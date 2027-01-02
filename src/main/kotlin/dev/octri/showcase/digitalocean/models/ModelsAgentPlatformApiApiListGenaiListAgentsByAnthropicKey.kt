@@ -5,17 +5,11 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * List of Agents that linked to a specific Anthropic Key
- */
+/** List of Agents that linked to a specific Anthropic Key */
 data class ApiListAgentsByAnthropicKeyOutput(
     val agents: List<ApiAgent>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
-    val meta: ApiMeta? = null
+    /** Meta information about the data set */
+    val meta: ApiMeta? = null,
 ) : SdkResource()

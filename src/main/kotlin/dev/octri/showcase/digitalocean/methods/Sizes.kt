@@ -19,9 +19,9 @@ import kotlinx.coroutines.flow.Flow
 object Sizes {
 
     /**
-     * To list all of available Droplet sizes, send a GET request to `/v2/sizes`. The response will be a JSON object
-     * with a key called `sizes`. The value of this will be an array of `size` objects each of which contain the
-     * standard size attributes.
+     * To list all of available Droplet sizes, send a GET request to `/v2/sizes`. The response will
+     * be a JSON object with a key called `sizes`. The value of this will be an array of `size`
+     * objects each of which contain the standard size attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -30,20 +30,27 @@ object Sizes {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllSizes {
         return sizesListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [sizesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sizesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sizesListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllSizes> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -55,23 +62,28 @@ object Sizes {
                 "GET",
                 "/v2/sizes",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "sizesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of available Droplet sizes, send a GET request to `/v2/sizes`. The response will be a JSON object
-     * with a key called `sizes`. The value of this will be an array of `size` objects each of which contain the
-     * standard size attributes.
+     * To list all of available Droplet sizes, send a GET request to `/v2/sizes`. The response will
+     * be a JSON object with a key called `sizes`. The value of this will be an array of `size`
+     * objects each of which contain the standard size attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -80,23 +92,22 @@ object Sizes {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Size> =
-        sdkItems(sizesListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Size> = sdkItems(sizesListPages(clientConfig, perPage, page, options))
 
     /** The pages of [sizesListPaginated], each with the answer it came in. */
     fun sizesListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllSizes, Size>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = sizesList(clientConfig, perPage, count, options)
-        val found = answer.sizes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllSizes, Size>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = sizesList(clientConfig, perPage, count, options)
+            val found = answer.sizes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

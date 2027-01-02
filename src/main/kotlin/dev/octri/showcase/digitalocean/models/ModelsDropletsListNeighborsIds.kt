@@ -8,7 +8,8 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class NeighborIds(
     /**
-     * An array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a physical server.
+     * An array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a
+     * physical server.
      */
     @JsonProperty("neighbor_ids") val neighborIds: List<List<Long>>? = null
 ) : SdkResource()

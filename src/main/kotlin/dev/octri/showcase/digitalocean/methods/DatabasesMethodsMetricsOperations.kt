@@ -14,22 +14,23 @@ import dev.octri.showcase.digitalocean.models.DatabasesBasicAuthCredentials
 internal object DatabasesMethodsDatabasesGetClusterMetricsCredentialsOperation {
     /**
      * To show the credentials for all database clusters' metrics endpoints, send a GET request to
-     * `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
+     * `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials`
+     * key.
      */
     suspend fun databasesGetClusterMetricsCredentials(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseMetricsAuth {
         return databasesGetClusterMetricsCredentialsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [databasesGetClusterMetricsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [databasesGetClusterMetricsCredentials], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun databasesGetClusterMetricsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseMetricsAuth> {
         return SdkClient.request<DatabaseMetricsAuth>(
             SdkClient.RequestSpec(
@@ -38,13 +39,14 @@ internal object DatabasesMethodsDatabasesGetClusterMetricsCredentialsOperation {
                 config = clientConfig,
                 operationId = "databasesGetClusterMetricsCredentials",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -52,30 +54,36 @@ internal object DatabasesMethodsDatabasesGetClusterMetricsCredentialsOperation {
 
 internal object DatabasesMethodsDatabasesUpdateClusterMetricsCredentialsOperation {
     /**
-     * Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
-     * username and password using `basic_auth_username` and `basic_auth_password`; the request body is optional. A
-     * successful request returns 204 with no response body.
+     * Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to
+     * set the basic-auth username and password using `basic_auth_username` and
+     * `basic_auth_password`; the request body is optional. A successful request returns 204 with no
+     * response body.
      *
      * To update the credentials for all database clusters' metrics endpoints, send a PUT request to
-     * `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code with no body
-     * in response.
+     * `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content
+     * status code with no body in response.
      */
     suspend fun databasesUpdateClusterMetricsCredentials(
         clientConfig: ClientConfig,
         credentials: DatabasesBasicAuthCredentials? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateClusterMetricsCredentialsWithRawResponse(clientConfig, credentials, options).data
+        return databasesUpdateClusterMetricsCredentialsWithRawResponse(
+                clientConfig,
+                credentials,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateClusterMetricsCredentials], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [databasesUpdateClusterMetricsCredentials], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun databasesUpdateClusterMetricsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         credentials: DatabasesBasicAuthCredentials? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -86,12 +94,13 @@ internal object DatabasesMethodsDatabasesUpdateClusterMetricsCredentialsOperatio
                 operationId = "databasesUpdateClusterMetricsCredentials",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

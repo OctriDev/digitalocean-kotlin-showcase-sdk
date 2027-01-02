@@ -10,41 +10,37 @@ import dev.octri.showcase.digitalocean.SdkResource
 import dev.octri.showcase.digitalocean.sdkNulls
 import kotlin.reflect.KProperty1
 
-data class CreateFirewallResponse(
-    val firewall: Firewall? = null
-) : SdkResource()
+data class CreateFirewallResponse(val firewall: Firewall? = null) : SdkResource()
 
 data class FirewallRequest(
     /**
-     * A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters
-     * must either be alphanumeric characters, a period (.), or a dash (-).
+     * A human-readable name for a firewall. The name must begin with an alphanumeric character.
+     * Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
      */
     val name: String? = null,
     /**
-     * An array containing the IDs of the Droplets assigned to the firewall. Requires `droplet:read` scope.
+     * An array containing the IDs of the Droplets assigned to the firewall. Requires `droplet:read`
+     * scope.
      */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
     val tags: ExistingTagsArray? = null,
     @JsonProperty("inbound_rules") val inboundRules: List<FirewallRulesInboundRulesItem>? = null,
     @JsonProperty("outbound_rules") val outboundRules: List<FirewallRulesOutboundRulesItem>? = null,
-    /** The fields to send as null, such as `FirewallRequest::dropletIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FirewallRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `FirewallRequest::dropletIds`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FirewallRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-data class GetFirewallResponse(
-    val firewall: Firewall? = null
-) : SdkResource()
+data class GetFirewallResponse(val firewall: Firewall? = null) : SdkResource()
 
 data class ListFirewallsResponse(
     val meta: MetaMeta,
     val firewalls: List<Firewall>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class PutFirewallResponse(
-    val firewall: Firewall? = null
-) : SdkResource()
+data class PutFirewallResponse(val firewall: Firewall? = null) : SdkResource()

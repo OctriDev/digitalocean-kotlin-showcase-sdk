@@ -34,37 +34,36 @@ import kotlinx.coroutines.flow.Flow
 
 object DedicatedInferenceMethods {
 
-    /**
-     * Provider tokens for model access (e.g. gated Hugging Face models).
-     */
+    /** Provider tokens for model access (e.g. gated Hugging Face models). */
     data class DedicatedInferenceUpdateRequestRequestAccessTokens(
-        /**
-         * Hugging Face token required for gated models.
-         */
+        /** Hugging Face token required for gated models. */
         @JsonProperty("hugging_face_token") val huggingFaceToken: String? = null
     ) : SdkResource()
 
     /**
      * Retrieve an existing Dedicated Inference by ID. Send a GET request to
-     * `/v2/dedicated-inferences/{dedicated_inference_id}`. The status in the response is one of active, new,
-     * provisioning, updating, deleting, or error.
+     * `/v2/dedicated-inferences/{dedicated_inference_id}`. The status in the response is one of
+     * active, new, provisioning, updating, deleting, or error.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      */
     suspend fun dedicatedInferencesGet(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DedicatedInferenceResponse {
-        return dedicatedInferencesGetWithRawResponse(clientConfig, dedicatedInferenceId, options).data
+        return dedicatedInferencesGetWithRawResponse(clientConfig, dedicatedInferenceId, options)
+            .data
     }
 
-    /** [dedicatedInferencesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dedicatedInferencesGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun dedicatedInferencesGetWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DedicatedInferenceResponse> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -76,53 +75,54 @@ object DedicatedInferenceMethods {
                 config = clientConfig,
                 operationId = "dedicatedInferencesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * Update an existing Dedicated Inference. Send a PATCH request to
-     * `/v2/dedicated-inferences/{dedicated_inference_id}` with updated `spec` and/or `access_tokens`. Status will move
-     * to updating and return to active when done.
+     * `/v2/dedicated-inferences/{dedicated_inference_id}` with updated `spec` and/or
+     * `access_tokens`. Status will move to updating and return to active when done.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param spec Structured configuration for a Dedicated Inference deployment.
-     * @param accessTokens Provider tokens for model access (e.g. gated Hugging Face
-     *   models).
+     * @param accessTokens Provider tokens for model access (e.g. gated Hugging Face models).
      */
     suspend fun dedicatedInferencesPatch(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         spec: DedicatedInferenceSpecRequest? = null,
         accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DedicatedInferenceUpdateAccepted {
         return dedicatedInferencesPatchWithRawResponse(
-            clientConfig,
-            dedicatedInferenceId,
-            spec,
-            accessTokens,
-            options
-        ).data
+                clientConfig,
+                dedicatedInferenceId,
+                spec,
+                accessTokens,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dedicatedInferencesPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dedicatedInferencesPatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesPatchWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         spec: DedicatedInferenceSpecRequest? = null,
         accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DedicatedInferenceUpdateAccepted> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -132,46 +132,49 @@ object DedicatedInferenceMethods {
                 "/v2/dedicated-inferences" +
                     "/${SdkClient.encodePathSegment(dedicatedInferenceId, name = "dedicated_inference_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "spec" to SdkClient.omitIfNull(spec),
-                    "access_tokens" to SdkClient.omitIfNull(accessTokens)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "spec" to SdkClient.omitIfNull(spec),
+                        "access_tokens" to SdkClient.omitIfNull(accessTokens),
+                    ),
                 operationId = "dedicatedInferencesPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * Delete an existing Dedicated Inference. Send a DELETE request to
-     * `/v2/dedicated-inferences/{dedicated_inference_id}`. The response 202 Accepted indicates the request was accepted
-     * for processing.
+     * `/v2/dedicated-inferences/{dedicated_inference_id}`. The response 202 Accepted indicates the
+     * request was accepted for processing.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      */
     suspend fun dedicatedInferencesDelete(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dedicatedInferencesDeleteWithRawResponse(clientConfig, dedicatedInferenceId, options).data
+        return dedicatedInferencesDeleteWithRawResponse(clientConfig, dedicatedInferenceId, options)
+            .data
     }
 
     /**
-     * [dedicatedInferencesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dedicatedInferencesDelete], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -184,48 +187,56 @@ object DedicatedInferenceMethods {
                 operationId = "dedicatedInferencesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List all Dedicated Inference instances for your team. Send a GET request to `/v2/dedicated-inferences`. You may
-     * filter by region and use page and per_page for pagination.
+     * List all Dedicated Inference instances for your team. Send a GET request to
+     * `/v2/dedicated-inferences`. You may filter by region and use page and per_page for
+     * pagination.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param region Filter by region. Dedicated Inference is only available in nyc2,
-     *   tor1, and atl1.
+     * @param region Filter by region. Dedicated Inference is only available in nyc2, tor1, and
+     *   atl1.
      */
     suspend fun dedicatedInferencesList(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         region: DedicatedInferencesListRegion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDedicatedInferences {
-        return dedicatedInferencesListWithRawResponse(clientConfig, perPage, page, region, options).data
+        return dedicatedInferencesListWithRawResponse(clientConfig, perPage, page, region, options)
+            .data
     }
 
     /**
-     * [dedicatedInferencesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dedicatedInferencesList], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         region: DedicatedInferencesListRegion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDedicatedInferences> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -237,38 +248,41 @@ object DedicatedInferenceMethods {
                 "GET",
                 "/v2/dedicated-inferences",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "region" to SdkClient.queryValue(region)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "region" to SdkClient.queryValue(region),
+                    ),
                 operationId = "dedicatedInferencesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List all Dedicated Inference instances for your team. Send a GET request to `/v2/dedicated-inferences`. You may
-     * filter by region and use page and per_page for pagination.
+     * List all Dedicated Inference instances for your team. Send a GET request to
+     * `/v2/dedicated-inferences`. You may filter by region and use page and per_page for
+     * pagination.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param region Filter by region. Dedicated Inference is only available in nyc2,
-     *   tor1, and atl1.
+     * @param region Filter by region. Dedicated Inference is only available in nyc2, tor1, and
+     *   atl1.
      */
     fun dedicatedInferencesListPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         region: DedicatedInferencesListRegion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DedicatedInference> =
         sdkItems(dedicatedInferencesListPages(clientConfig, perPage, page, region, options))
 
@@ -278,22 +292,24 @@ object DedicatedInferenceMethods {
         perPage: Long? = null,
         page: Long? = null,
         region: DedicatedInferencesListRegion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllDedicatedInferences, DedicatedInference>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dedicatedInferencesList(clientConfig, perPage, count, region, options)
-        val found = answer.dedicatedInferences.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllDedicatedInferences, DedicatedInference>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = dedicatedInferencesList(clientConfig, perPage, count, region, options)
+            val found = answer.dedicatedInferences.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Create a new Dedicated Inference for your team. Send a POST request to `/v2/dedicated-inferences` with a `spec`
-     * object (version, name, region, vpc, enable_public_endpoint, model_deployments) and optional `access_tokens` (e.g.
-     * hugging_face_token for gated models). The response code 202 Accepted indicates the request was accepted for
-     * processing; it does not indicate success or failure. The token value is returned only on create; store it
-     * securely.
+     * Create a new Dedicated Inference for your team. Send a POST request to
+     * `/v2/dedicated-inferences` with a `spec` object (version, name, region, vpc,
+     * enable_public_endpoint, model_deployments) and optional `access_tokens` (e.g.
+     * hugging_face_token for gated models). The response code 202 Accepted indicates the request
+     * was accepted for processing; it does not indicate success or failure. The token value is
+     * returned only on create; store it securely.
      *
      * @param spec Structured configuration for a Dedicated Inference deployment.
      * @param accessTokens Key-value pairs for provider tokens (e.g. Hugging Face).
@@ -302,45 +318,51 @@ object DedicatedInferenceMethods {
         clientConfig: ClientConfig,
         spec: DedicatedInferenceSpecRequest,
         accessTokens: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DedicatedInferenceProvisioning {
-        return dedicatedInferencesCreateWithRawResponse(clientConfig, spec, accessTokens, options).data
+        return dedicatedInferencesCreateWithRawResponse(clientConfig, spec, accessTokens, options)
+            .data
     }
 
     /**
-     * [dedicatedInferencesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dedicatedInferencesCreate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesCreateWithRawResponse(
         clientConfig: ClientConfig,
         spec: DedicatedInferenceSpecRequest,
         accessTokens: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DedicatedInferenceProvisioning> {
         return SdkClient.request<DedicatedInferenceProvisioning>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/dedicated-inferences",
                 config = clientConfig,
-                body = SdkClient.bodyMap("spec" to spec, "access_tokens" to SdkClient.omitIfNull(accessTokens)),
+                body =
+                    SdkClient.bodyMap(
+                        "spec" to spec,
+                        "access_tokens" to SdkClient.omitIfNull(accessTokens),
+                    ),
                 operationId = "dedicatedInferencesCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * List all accelerators (GPUs) in use by a Dedicated Inference instance. Send a GET request to
-     * `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators`. Optionally filter by slug and use page/per_page
-     * for pagination.
+     * `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators`. Optionally filter by slug
+     * and use page/per_page for pagination.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      * @param slug Filter accelerators by GPU slug.
@@ -351,21 +373,22 @@ object DedicatedInferenceMethods {
         perPage: Long? = null,
         page: Long? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AcceleratorsList {
         return dedicatedInferencesListAcceleratorsWithRawResponse(
-            clientConfig,
-            dedicatedInferenceId,
-            perPage,
-            page,
-            slug,
-            options
-        ).data
+                clientConfig,
+                dedicatedInferenceId,
+                perPage,
+                page,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dedicatedInferencesListAccelerators], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dedicatedInferencesListAccelerators], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dedicatedInferencesListAcceleratorsWithRawResponse(
         clientConfig: ClientConfig,
@@ -373,12 +396,16 @@ object DedicatedInferenceMethods {
         perPage: Long? = null,
         page: Long? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AcceleratorsList> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -392,31 +419,32 @@ object DedicatedInferenceMethods {
                     "/${SdkClient.encodePathSegment(dedicatedInferenceId, name = "dedicated_inference_id")}" +
                     "/accelerators",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "dedicatedInferencesListAccelerators",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * List all accelerators (GPUs) in use by a Dedicated Inference instance. Send a GET request to
-     * `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators`. Optionally filter by slug and use page/per_page
-     * for pagination.
+     * `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators`. Optionally filter by slug
+     * and use page/per_page for pagination.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      * @param slug Filter accelerators by GPU slug.
@@ -427,68 +455,78 @@ object DedicatedInferenceMethods {
         perPage: Long? = null,
         page: Long? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DedicatedInferenceAccelerator> =
         sdkItems(
-            dedicatedInferencesListAcceleratorsPages(clientConfig, dedicatedInferenceId, perPage, page, slug, options)
+            dedicatedInferencesListAcceleratorsPages(
+                clientConfig,
+                dedicatedInferenceId,
+                perPage,
+                page,
+                slug,
+                options,
+            )
         )
 
-    /** The pages of [dedicatedInferencesListAcceleratorsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [dedicatedInferencesListAcceleratorsPaginated], each with the answer it came in.
+     */
     fun dedicatedInferencesListAcceleratorsPages(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         perPage: Long? = null,
         page: Long? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AcceleratorsList, DedicatedInferenceAccelerator>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dedicatedInferencesListAccelerators(
-            clientConfig,
-            dedicatedInferenceId,
-            perPage,
-            count,
-            slug,
-            options
-        )
-        val found = answer.accelerators.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AcceleratorsList, DedicatedInferenceAccelerator>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                dedicatedInferencesListAccelerators(
+                    clientConfig,
+                    dedicatedInferenceId,
+                    perPage,
+                    count,
+                    slug,
+                    options,
+                )
+            val found = answer.accelerators.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * Retrieve a single accelerator by ID for a Dedicated Inference instance. Send a GET request to
      * `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators/{accelerator_id}`.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
-     * @param acceleratorId A unique identifier for a Dedicated Inference
-     *   accelerator.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
+     * @param acceleratorId A unique identifier for a Dedicated Inference accelerator.
      */
     suspend fun dedicatedInferencesGetAccelerator(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         acceleratorId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DedicatedInferenceAccelerator {
         return dedicatedInferencesGetAcceleratorWithRawResponse(
-            clientConfig,
-            dedicatedInferenceId,
-            acceleratorId,
-            options
-        ).data
+                clientConfig,
+                dedicatedInferenceId,
+                acceleratorId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dedicatedInferencesGetAccelerator], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dedicatedInferencesGetAccelerator], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dedicatedInferencesGetAcceleratorWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         acceleratorId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DedicatedInferenceAccelerator> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -504,39 +542,42 @@ object DedicatedInferenceMethods {
                 config = clientConfig,
                 operationId = "dedicatedInferencesGetAccelerator",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get the CA certificate for a Dedicated Inference instance (base64-encoded). Required for private endpoint
-     * connectivity. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/ca`.
+     * Get the CA certificate for a Dedicated Inference instance (base64-encoded). Required for
+     * private endpoint connectivity. Send a GET request to
+     * `/v2/dedicated-inferences/{dedicated_inference_id}/ca`.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      */
     suspend fun dedicatedInferencesGetCa(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CaCertificate {
-        return dedicatedInferencesGetCaWithRawResponse(clientConfig, dedicatedInferenceId, options).data
+        return dedicatedInferencesGetCaWithRawResponse(clientConfig, dedicatedInferenceId, options)
+            .data
     }
 
     /**
-     * [dedicatedInferencesGetCa], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dedicatedInferencesGetCa], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesGetCaWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CaCertificate> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -549,23 +590,24 @@ object DedicatedInferenceMethods {
                 config = clientConfig,
                 operationId = "dedicatedInferencesGetCa",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List all access tokens for a Dedicated Inference instance. Token values are not returned; only id, name,
-     * created_at, and is_managed. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
+     * List all access tokens for a Dedicated Inference instance. Token values are not returned;
+     * only id, name, created_at, and is_managed. Send a GET request to
+     * `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -574,32 +616,37 @@ object DedicatedInferenceMethods {
         dedicatedInferenceId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TokensList {
         return dedicatedInferencesListTokensWithRawResponse(
-            clientConfig,
-            dedicatedInferenceId,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                dedicatedInferenceId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dedicatedInferencesListTokens], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dedicatedInferencesListTokens], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesListTokensWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TokensList> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -613,26 +660,31 @@ object DedicatedInferenceMethods {
                     "/${SdkClient.encodePathSegment(dedicatedInferenceId, name = "dedicated_inference_id")}" +
                     "/tokens",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "dedicatedInferencesListTokens",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List all access tokens for a Dedicated Inference instance. Token values are not returned; only id, name,
-     * created_at, and is_managed. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
+     * List all access tokens for a Dedicated Inference instance. Token values are not returned;
+     * only id, name, created_at, and is_managed. Send a GET request to
+     * `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -641,9 +693,17 @@ object DedicatedInferenceMethods {
         dedicatedInferenceId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DedicatedInferenceAccessToken> =
-        sdkItems(dedicatedInferencesListTokensPages(clientConfig, dedicatedInferenceId, perPage, page, options))
+        sdkItems(
+            dedicatedInferencesListTokensPages(
+                clientConfig,
+                dedicatedInferenceId,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [dedicatedInferencesListTokensPaginated], each with the answer it came in. */
     fun dedicatedInferencesListTokensPages(
@@ -651,43 +711,56 @@ object DedicatedInferenceMethods {
         dedicatedInferenceId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<TokensList, DedicatedInferenceAccessToken>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dedicatedInferencesListTokens(clientConfig, dedicatedInferenceId, perPage, count, options)
-        val found = answer.tokens.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<TokensList, DedicatedInferenceAccessToken>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                dedicatedInferencesListTokens(
+                    clientConfig,
+                    dedicatedInferenceId,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.tokens.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * Create a new access token for a Dedicated Inference instance. Send a POST request to
-     * `/v2/dedicated-inferences/{dedicated_inference_id}/tokens` with a `name`. The token value is returned only once
-     * in the response; store it securely.
+     * `/v2/dedicated-inferences/{dedicated_inference_id}/tokens` with a `name`. The token value is
+     * returned only once in the response; store it securely.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param name Name for the new token.
      */
     suspend fun dedicatedInferencesCreateTokens(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TokenCreated {
-        return dedicatedInferencesCreateTokensWithRawResponse(clientConfig, dedicatedInferenceId, name, options).data
+        return dedicatedInferencesCreateTokensWithRawResponse(
+                clientConfig,
+                dedicatedInferenceId,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dedicatedInferencesCreateTokens], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dedicatedInferencesCreateTokens], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dedicatedInferencesCreateTokensWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TokenCreated> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -704,13 +777,14 @@ object DedicatedInferenceMethods {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "dedicatedInferencesCreateTokens",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -719,28 +793,33 @@ object DedicatedInferenceMethods {
      * Revoke (delete) an access token for a Dedicated Inference instance. Send a DELETE request to
      * `/v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}`.
      *
-     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference
-     *   instance.
+     * @param dedicatedInferenceId A unique identifier for a Dedicated Inference instance.
      * @param tokenId A unique identifier for a Dedicated Inference access token.
      */
     suspend fun dedicatedInferencesDeleteTokens(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dedicatedInferencesDeleteTokensWithRawResponse(clientConfig, dedicatedInferenceId, tokenId, options).data
+        return dedicatedInferencesDeleteTokensWithRawResponse(
+                clientConfig,
+                dedicatedInferenceId,
+                tokenId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dedicatedInferencesDeleteTokens], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dedicatedInferencesDeleteTokens], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dedicatedInferencesDeleteTokensWithRawResponse(
         clientConfig: ClientConfig,
         dedicatedInferenceId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("dedicated_inference_id", dedicatedInferenceId)
 
@@ -756,13 +835,14 @@ object DedicatedInferenceMethods {
                 operationId = "dedicatedInferencesDeleteTokens",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -773,18 +853,18 @@ object DedicatedInferenceMethods {
      */
     suspend fun dedicatedInferencesListSizes(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DedicatedInferenceSizesResponse {
         return dedicatedInferencesListSizesWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [dedicatedInferencesListSizes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dedicatedInferencesListSizes], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dedicatedInferencesListSizesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DedicatedInferenceSizesResponse> {
         return SdkClient.request<DedicatedInferenceSizesResponse>(
             SdkClient.RequestSpec(
@@ -793,34 +873,36 @@ object DedicatedInferenceMethods {
                 config = clientConfig,
                 operationId = "dedicatedInferencesListSizes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get supported GPU and model configurations for Dedicated Inference. Use this to discover supported GPU slugs and
-     * model slugs (e.g. Hugging Face). Send a GET request to `/v2/dedicated-inferences/gpu-model-config`.
+     * Get supported GPU and model configurations for Dedicated Inference. Use this to discover
+     * supported GPU slugs and model slugs (e.g. Hugging Face). Send a GET request to
+     * `/v2/dedicated-inferences/gpu-model-config`.
      */
     suspend fun dedicatedInferencesGetGpuModelConfig(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DedicatedInferenceGpuModelConfigsResponse {
         return dedicatedInferencesGetGpuModelConfigWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [dedicatedInferencesGetGpuModelConfig], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [dedicatedInferencesGetGpuModelConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dedicatedInferencesGetGpuModelConfigWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DedicatedInferenceGpuModelConfigsResponse> {
         return SdkClient.request<DedicatedInferenceGpuModelConfigsResponse>(
             SdkClient.RequestSpec(
@@ -829,14 +911,14 @@ object DedicatedInferenceMethods {
                 config = clientConfig,
                 operationId = "dedicatedInferencesGetGpuModelConfig",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

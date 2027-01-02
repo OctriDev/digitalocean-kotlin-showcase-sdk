@@ -16,8 +16,8 @@ import dev.octri.showcase.digitalocean.models.MonitoringGetDatabaseMysqlLoadMetr
 
 internal object MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation {
     /**
-     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
+     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -28,46 +28,49 @@ internal object MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbFrontendNlbUdpNetworkThroughputWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendNlbUdpNetworkThroughput], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendNlbUdpNetworkThroughput], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendNlbUdpNetworkThroughputWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendNlbUdpNetworkThroughput",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -75,8 +78,8 @@ internal object MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation {
 
 internal object MonitoringGetLbFrontendTlsConnectionsCurrentOperation {
     /**
-     * To retrieve frontend current TLS connections rate for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
+     * To retrieve frontend current TLS connections rate for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -87,40 +90,49 @@ internal object MonitoringGetLbFrontendTlsConnectionsCurrentOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendTlsConnectionsCurrentWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendTlsConnectionsCurrentWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendTlsConnectionsCurrent], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendTlsConnectionsCurrent], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsCurrentWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendTlsConnectionsCurrent",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -128,8 +140,8 @@ internal object MonitoringGetLbFrontendTlsConnectionsCurrentOperation {
 
 internal object MonitoringGetLbFrontendTlsConnectionsLimitOperation {
     /**
-     * To retrieve frontend max TLS connections limit for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
+     * To retrieve frontend max TLS connections limit for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -140,40 +152,49 @@ internal object MonitoringGetLbFrontendTlsConnectionsLimitOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendTlsConnectionsLimitWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendTlsConnectionsLimitWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendTlsConnectionsLimit], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetLbFrontendTlsConnectionsLimit], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsLimitWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendTlsConnectionsLimit",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -181,8 +202,9 @@ internal object MonitoringGetLbFrontendTlsConnectionsLimitOperation {
 
 internal object MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation {
     /**
-     * To retrieve frontend closed TLS connections for exceeded rate limit for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
+     * To retrieve frontend closed TLS connections for exceeded rate limit for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -193,27 +215,28 @@ internal object MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbFrontendTlsConnectionsExceedingRateLimitWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendTlsConnectionsExceedingRateLimit], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [monitoringGetLbFrontendTlsConnectionsExceedingRateLimit], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsExceedingRateLimitWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
@@ -221,19 +244,21 @@ internal object MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation
                 "/v2/monitoring/metrics/load_balancer" +
                     "/frontend_tls_connections_exceeding_rate_limit",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendTlsConnectionsExceedingRateLimit",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -241,8 +266,8 @@ internal object MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation
 
 internal object MonitoringGetLbDropletsHttpSessionDurationAvgOperation {
     /**
-     * To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
+     * To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send
+     * a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -253,46 +278,49 @@ internal object MonitoringGetLbDropletsHttpSessionDurationAvgOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbDropletsHttpSessionDurationAvgWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpSessionDurationAvg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbDropletsHttpSessionDurationAvg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDurationAvgWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpSessionDurationAvg",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -300,8 +328,9 @@ internal object MonitoringGetLbDropletsHttpSessionDurationAvgOperation {
 
 internal object MonitoringGetLbDropletsHttpSessionDuration50POperation {
     /**
-     * To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET
-     * request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
+     * To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -312,46 +341,49 @@ internal object MonitoringGetLbDropletsHttpSessionDuration50POperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbDropletsHttpSessionDuration50pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpSessionDuration50p], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbDropletsHttpSessionDuration50p], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDuration50pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpSessionDuration50p",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -359,8 +391,9 @@ internal object MonitoringGetLbDropletsHttpSessionDuration50POperation {
 
 internal object MonitoringGetLbDropletsHttpSessionDuration95POperation {
     /**
-     * To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET
-     * request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
+     * To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -371,46 +404,49 @@ internal object MonitoringGetLbDropletsHttpSessionDuration95POperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbDropletsHttpSessionDuration95pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpSessionDuration95p], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbDropletsHttpSessionDuration95p], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDuration95pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpSessionDuration95p",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -418,8 +454,8 @@ internal object MonitoringGetLbDropletsHttpSessionDuration95POperation {
 
 internal object MonitoringGetLbDropletsHttpResponseTimeAvgOperation {
     /**
-     * To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
+     * To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a
+     * GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -430,40 +466,49 @@ internal object MonitoringGetLbDropletsHttpResponseTimeAvgOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsHttpResponseTimeAvgWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsHttpResponseTimeAvgWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpResponseTimeAvg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetLbDropletsHttpResponseTimeAvg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTimeAvgWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpResponseTimeAvg",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -471,8 +516,8 @@ internal object MonitoringGetLbDropletsHttpResponseTimeAvgOperation {
 
 internal object MonitoringGetLbDropletsHttpResponseTime50POperation {
     /**
-     * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
+     * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -483,40 +528,49 @@ internal object MonitoringGetLbDropletsHttpResponseTime50POperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsHttpResponseTime50pWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsHttpResponseTime50pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpResponseTime50p], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetLbDropletsHttpResponseTime50p], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime50pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpResponseTime50p",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -524,8 +578,8 @@ internal object MonitoringGetLbDropletsHttpResponseTime50POperation {
 
 internal object MonitoringGetLbDropletsHttpResponseTime95POperation {
     /**
-     * To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
+     * To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -536,40 +590,49 @@ internal object MonitoringGetLbDropletsHttpResponseTime95POperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsHttpResponseTime95pWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsHttpResponseTime95pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpResponseTime95p], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetLbDropletsHttpResponseTime95p], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime95pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpResponseTime95p",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -577,8 +640,8 @@ internal object MonitoringGetLbDropletsHttpResponseTime95POperation {
 
 internal object MonitoringGetLbDropletsHttpResponseTime99POperation {
     /**
-     * To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
+     * To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -589,40 +652,49 @@ internal object MonitoringGetLbDropletsHttpResponseTime99POperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsHttpResponseTime99pWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsHttpResponseTime99pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpResponseTime99p], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetLbDropletsHttpResponseTime99p], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime99pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpResponseTime99p",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -642,40 +714,49 @@ internal object MonitoringGetLbDropletsQueueSizeOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsQueueSizeWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsQueueSizeWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsQueueSize], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetLbDropletsQueueSize], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsQueueSizeWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_queue_size",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsQueueSize",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -683,8 +764,8 @@ internal object MonitoringGetLbDropletsQueueSizeOperation {
 
 internal object MonitoringGetLbDropletsHttpResponsesOperation {
     /**
-     * To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
+     * To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -695,40 +776,49 @@ internal object MonitoringGetLbDropletsHttpResponsesOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsHttpResponsesWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsHttpResponsesWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHttpResponses], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetLbDropletsHttpResponses], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHttpResponsesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_http_responses",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHttpResponses",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -748,40 +838,49 @@ internal object MonitoringGetLbDropletsConnectionsOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsConnectionsWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsConnectionsWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsConnections], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetLbDropletsConnections], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsConnectionsWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_connections",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsConnections",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -801,40 +900,49 @@ internal object MonitoringGetLbDropletsHealthChecksOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsHealthChecksWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsHealthChecksWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsHealthChecks], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetLbDropletsHealthChecks], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsHealthChecksWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_health_checks",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsHealthChecks",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -854,40 +962,49 @@ internal object MonitoringGetLbDropletsDowntimeOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbDropletsDowntimeWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbDropletsDowntimeWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbDropletsDowntime], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetLbDropletsDowntime], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbDropletsDowntimeWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/droplets_downtime",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbDropletsDowntime",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -907,46 +1024,49 @@ internal object MonitoringGetDropletAutoscaleCurrentInstancesOperation {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletAutoscaleCurrentInstancesWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletAutoscaleCurrentInstances], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetDropletAutoscaleCurrentInstances], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentInstancesWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet_autoscale/current_instances",
                 config = clientConfig,
-                query = mapOf(
-                    "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletAutoscaleCurrentInstances",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -966,46 +1086,49 @@ internal object MonitoringGetDropletAutoscaleTargetInstancesOperation {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletAutoscaleTargetInstancesWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletAutoscaleTargetInstances], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetDropletAutoscaleTargetInstances], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletAutoscaleTargetInstancesWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet_autoscale/target_instances",
                 config = clientConfig,
-                query = mapOf(
-                    "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletAutoscaleTargetInstances",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1013,8 +1136,8 @@ internal object MonitoringGetDropletAutoscaleTargetInstancesOperation {
 
 internal object MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation {
     /**
-     * To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
+     * To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param start UNIX timestamp to start metric window.
@@ -1025,46 +1148,49 @@ internal object MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletAutoscaleCurrentCpuUtilizationYmlWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletAutoscaleCurrentCpuUtilizationYml], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [monitoringGetDropletAutoscaleCurrentCpuUtilizationYml], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentCpuUtilizationYmlWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization",
                 config = clientConfig,
-                query = mapOf(
-                    "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletAutoscaleCurrentCpuUtilizationYml",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1072,8 +1198,8 @@ internal object MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation {
 
 internal object MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation {
     /**
-     * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
+     * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET
+     * request to `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param start UNIX timestamp to start metric window.
@@ -1084,46 +1210,49 @@ internal object MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletAutoscaleTargetCpuUtilizationWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletAutoscaleTargetCpuUtilization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetDropletAutoscaleTargetCpuUtilization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletAutoscaleTargetCpuUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization",
                 config = clientConfig,
-                query = mapOf(
-                    "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletAutoscaleTargetCpuUtilization",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1131,8 +1260,8 @@ internal object MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation {
 
 internal object MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation {
     /**
-     * To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
+     * To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param start UNIX timestamp to start metric window.
@@ -1143,46 +1272,49 @@ internal object MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletAutoscaleCurrentMemoryUtilizationWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletAutoscaleCurrentMemoryUtilization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [monitoringGetDropletAutoscaleCurrentMemoryUtilization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentMemoryUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization",
                 config = clientConfig,
-                query = mapOf(
-                    "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletAutoscaleCurrentMemoryUtilization",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1190,8 +1322,8 @@ internal object MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation {
 
 internal object MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation {
     /**
-     * To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
+     * To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param start UNIX timestamp to start metric window.
@@ -1202,46 +1334,49 @@ internal object MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletAutoscaleTargetMemoryUtilizationWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletAutoscaleTargetMemoryUtilization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [monitoringGetDropletAutoscaleTargetMemoryUtilization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletAutoscaleTargetMemoryUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization",
                 config = clientConfig,
-                query = mapOf(
-                    "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "autoscale_pool_id" to SdkClient.queryValue(autoscalePoolId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletAutoscaleTargetMemoryUtilization",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1249,8 +1384,8 @@ internal object MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation {
 
 internal object MonitoringGetDatabaseMysqlCpuUsageOperation {
     /**
-     * Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
-     * **aggregate** to get avg, max, or min over the range.
+     * Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level
+     * CPU usage. Use **aggregate** to get avg, max, or min over the range.
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param aggregate Aggregation over the time range (avg, max, or min).
@@ -1263,21 +1398,22 @@ internal object MonitoringGetDatabaseMysqlCpuUsageOperation {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlCpuUsageWithRawResponse(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlCpuUsage], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDatabaseMysqlCpuUsage], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlCpuUsageWithRawResponse(
         clientConfig: ClientConfig,
@@ -1285,7 +1421,7 @@ internal object MonitoringGetDatabaseMysqlCpuUsageOperation {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -1294,21 +1430,23 @@ internal object MonitoringGetDatabaseMysqlCpuUsageOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/cpu_usage",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "aggregate" to SdkClient.queryValue(aggregate),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "aggregate" to SdkClient.queryValue(aggregate),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlCpuUsage",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1316,14 +1454,14 @@ internal object MonitoringGetDatabaseMysqlCpuUsageOperation {
 
 internal object MonitoringGetDatabaseMysqlLoadOperation {
     /**
-     * Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
-     * (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over
-     * that window over the time range.
+     * Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1**
+     * (1-minute), **load5** (5-minute), or **load15** (15-minute). Use **aggregate** to get either
+     * the average (avg) or maximum (max) over that window over the time range.
      *
      * @param dbId The DBaaS cluster UUID (database ID).
-     * @param metric Load window: **load1** (1-minute), **load5** (5-minute),
-     *   **load15** (15-minute). The value is either average or max over that window,
-     *   depending on the **aggregate** parameter (avg or max).
+     * @param metric Load window: **load1** (1-minute), **load5** (5-minute), **load15**
+     *   (15-minute). The value is either average or max over that window, depending on the
+     *   **aggregate** parameter (avg or max).
      * @param aggregate Aggregation over the time range (avg or max).
      * @param start UNIX timestamp to start metric window.
      * @param end UNIX timestamp to end metric window.
@@ -1335,22 +1473,23 @@ internal object MonitoringGetDatabaseMysqlLoadOperation {
         aggregate: MonitoringGetDatabaseMysqlLoadAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlLoadWithRawResponse(
-            clientConfig,
-            dbId,
-            metric,
-            aggregate,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                metric,
+                aggregate,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlLoad], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDatabaseMysqlLoad], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlLoadWithRawResponse(
         clientConfig: ClientConfig,
@@ -1359,7 +1498,7 @@ internal object MonitoringGetDatabaseMysqlLoadOperation {
         aggregate: MonitoringGetDatabaseMysqlLoadAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -1368,22 +1507,24 @@ internal object MonitoringGetDatabaseMysqlLoadOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/load",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "metric" to SdkClient.queryValue(metric),
-                    "aggregate" to SdkClient.queryValue(aggregate),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "metric" to SdkClient.queryValue(metric),
+                        "aggregate" to SdkClient.queryValue(aggregate),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlLoad",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1391,7 +1532,8 @@ internal object MonitoringGetDatabaseMysqlLoadOperation {
 
 internal object MonitoringGetDatabaseMysqlMemoryUsageOperation {
     /**
-     * Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+     * Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min)
+     * over the time range.
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param aggregate Aggregation over the time range (avg, max, or min).
@@ -1404,21 +1546,22 @@ internal object MonitoringGetDatabaseMysqlMemoryUsageOperation {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlMemoryUsageWithRawResponse(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlMemoryUsage], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDatabaseMysqlMemoryUsage], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlMemoryUsageWithRawResponse(
         clientConfig: ClientConfig,
@@ -1426,7 +1569,7 @@ internal object MonitoringGetDatabaseMysqlMemoryUsageOperation {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -1435,21 +1578,23 @@ internal object MonitoringGetDatabaseMysqlMemoryUsageOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/memory_usage",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "aggregate" to SdkClient.queryValue(aggregate),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "aggregate" to SdkClient.queryValue(aggregate),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlMemoryUsage",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

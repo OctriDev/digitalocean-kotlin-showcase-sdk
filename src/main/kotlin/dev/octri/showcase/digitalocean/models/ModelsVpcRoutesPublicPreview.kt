@@ -12,51 +12,40 @@ import java.time.OffsetDateTime
 data class AllVpcRoutes(
     val meta: MetaMeta,
     val routes: List<Route>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AllVpcSubnetRoutes(
     val meta: MetaMeta,
     val routes: List<Route>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class Route(
-    /**
-     * The unique identifier of the route.
-     */
+    /** The unique identifier of the route. */
     val id: String,
-    /**
-     * The route type inferred from how the route is sourced.
-     */
+    /** The route type inferred from how the route is sourced. */
     val type: RouteTypeEnum,
-    /**
-     * The destination IPv4 network for the route in CIDR notation.
-     */
+    /** The destination IPv4 network for the route in CIDR notation. */
     @JsonProperty("destination_cidr") val destinationCidr: String,
     /**
-     * The URNs of resources that act as next hops for the route. Supported next hops are Droplets, using a numeric ID
-     * in the format `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the format `do:nat_gateway:<uuid>`.
+     * The URNs of resources that act as next hops for the route. Supported next hops are Droplets,
+     * using a numeric ID in the format `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the
+     * format `do:nat_gateway:<uuid>`.
      */
     @JsonProperty("target_urns") val targetUrns: List<String>,
-    /**
-     * Whether the caller can update or delete the route.
-     */
+    /** Whether the caller can update or delete the route. */
     val modifiable: Boolean? = null,
-    /**
-     * The time when the route was created.
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null
+    /** The time when the route was created. */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The route type inferred from how the route is sourced.
- */
-class RouteTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The route type inferred from how the route is sourced. */
+class RouteTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RouteTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,30 +54,27 @@ class RouteTypeEnum private constructor(
         @JvmField val DYNAMIC = RouteTypeEnum("DYNAMIC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RouteTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RouteTypeEnum(value)
     }
 }
 
 data class RouteCreate(
-    /**
-     * A valid IPv4 CIDR accepted by the VPC routing product.
-     */
+    /** A valid IPv4 CIDR accepted by the VPC routing product. */
     @JsonProperty("destination_cidr") val destinationCidr: String,
     /**
-     * The URNs of supported next-hop resources. Droplet targets must use a numeric ID in the format `do:droplet:<id>`.
-     * VPC NAT Gateway targets use a UUID in the format `do:nat_gateway:<uuid>`.
+     * The URNs of supported next-hop resources. Droplet targets must use a numeric ID in the format
+     * `do:droplet:<id>`. VPC NAT Gateway targets use a UUID in the format `do:nat_gateway:<uuid>`.
      */
-    @JsonProperty("target_urns") val targetUrns: List<String>
+    @JsonProperty("target_urns") val targetUrns: List<String>,
 ) : SdkResource()
 
 data class RouteUpdate(
     /**
-     * The URNs of supported next-hop resources. Droplet targets must use a numeric ID in the format `do:droplet:<id>`.
-     * VPC NAT Gateway targets use a UUID in the format `do:nat_gateway:<uuid>`.
+     * The URNs of supported next-hop resources. Droplet targets must use a numeric ID in the format
+     * `do:droplet:<id>`. VPC NAT Gateway targets use a UUID in the format `do:nat_gateway:<uuid>`.
      */
     @JsonProperty("target_urns") val targetUrns: List<String>
 ) : SdkResource()
 
-data class SingleRoute(
-    val route: Route? = null
-) : SdkResource()
+data class SingleRoute(val route: Route? = null) : SdkResource()

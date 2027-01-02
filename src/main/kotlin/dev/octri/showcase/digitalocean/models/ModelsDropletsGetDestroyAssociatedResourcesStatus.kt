@@ -8,57 +8,50 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * An object containing additional information about resource related to a Droplet requested to be destroyed.
+ * An object containing additional information about resource related to a Droplet requested to be
+ * destroyed.
  */
 data class AssociatedResourceStatusResources(
     @JsonProperty("reserved_ips") val reservedIps: List<DestroyedAssociatedResource>? = null,
     @JsonProperty("floating_ips") val floatingIps: List<DestroyedAssociatedResource>? = null,
     val snapshots: List<DestroyedAssociatedResource>? = null,
     val volumes: List<DestroyedAssociatedResource>? = null,
-    @JsonProperty("volume_snapshots") val volumeSnapshots: List<DestroyedAssociatedResource>? = null
+    @JsonProperty("volume_snapshots")
+    val volumeSnapshots: List<DestroyedAssociatedResource>? = null,
 ) : SdkResource()
 
-/**
- * An objects containing information about a resources scheduled for deletion.
- */
+/** An objects containing information about a resources scheduled for deletion. */
 data class AssociatedResourceStatus(
-    /**
-     * An object containing information about a resource scheduled for deletion.
-     */
+    /** An object containing information about a resource scheduled for deletion. */
     val droplet: DestroyedAssociatedResource? = null,
     /**
-     * An object containing additional information about resource related to a Droplet requested to be destroyed.
+     * An object containing additional information about resource related to a Droplet requested to
+     * be destroyed.
      */
     val resources: AssociatedResourceStatusResources? = null,
     /**
-     * A time value given in ISO8601 combined date and time format indicating when the requested action was completed.
+     * A time value given in ISO8601 combined date and time format indicating when the requested
+     * action was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * A count of the associated resources that failed to be destroyed, if any.
-     */
-    val failures: Long? = null
+    /** A count of the associated resources that failed to be destroyed, if any. */
+    val failures: Long? = null,
 ) : SdkResource()
 
-/**
- * An object containing information about a resource scheduled for deletion.
- */
+/** An object containing information about a resource scheduled for deletion. */
 data class DestroyedAssociatedResource(
-    /**
-     * The unique identifier for the resource scheduled for deletion.
-     */
+    /** The unique identifier for the resource scheduled for deletion. */
     val id: String? = null,
-    /**
-     * The name of the resource scheduled for deletion.
-     */
+    /** The name of the resource scheduled for deletion. */
     val name: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format indicating when the resource was destroyed if the
-     * request was successful.
+     * A time value given in ISO8601 combined date and time format indicating when the resource was
+     * destroyed if the request was successful.
      */
     @JsonProperty("destroyed_at") val destroyedAt: OffsetDateTime? = null,
     /**
-     * A string indicating that the resource was not successfully destroyed and providing additional information.
+     * A string indicating that the resource was not successfully destroyed and providing additional
+     * information.
      */
-    @JsonProperty("error_message") val errorMessage: String? = null
+    @JsonProperty("error_message") val errorMessage: String? = null,
 ) : SdkResource()

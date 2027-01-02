@@ -36,26 +36,41 @@ internal object AppsListEventsOperation {
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppEvents {
-        return appsListEventsWithRawResponse(clientConfig, appId, page, perPage, eventTypes, options).data
+        return appsListEventsWithRawResponse(
+                clientConfig,
+                appId,
+                page,
+                perPage,
+                eventTypes,
+                options,
+            )
+            .data
     }
 
-    /** [appsListEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsListEventsWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppEvents> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         return SdkClient.request<AppEvents>(
@@ -63,20 +78,22 @@ internal object AppsListEventsOperation {
                 "GET",
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/events",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "event_types" to SdkClient.queryValue(eventTypes)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "event_types" to SdkClient.queryValue(eventTypes),
+                    ),
                 operationId = "appsListEvents",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -95,7 +112,7 @@ internal object AppsListEventsOperation {
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppEvent> =
         sdkItems(appsListEventsPages(clientConfig, appId, page, perPage, eventTypes, options))
 
@@ -106,21 +123,22 @@ internal object AppsListEventsOperation {
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AppEvents, AppEvent>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = appsListEvents(clientConfig, appId, count, perPage, eventTypes, options)
-        val found = answer.events.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AppEvents, AppEvent>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = appsListEvents(clientConfig, appId, count, perPage, eventTypes, options)
+            val found = answer.events.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object AppsGetEventOperation {
     /**
-     * Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details you
-     * need.
+     * Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the
+     * event whose details you need.
      *
      * Get a single event for an app.
      *
@@ -131,17 +149,20 @@ internal object AppsGetEventOperation {
         clientConfig: ClientConfig,
         appId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetEvent {
         return appsGetEventWithRawResponse(clientConfig, appId, eventId, options).data
     }
 
-    /** [appsGetEvent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetEvent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsGetEventWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetEvent> {
         return SdkClient.request<GetEvent>(
             SdkClient.RequestSpec(
@@ -151,13 +172,14 @@ internal object AppsGetEventOperation {
                 config = clientConfig,
                 operationId = "appsGetEvent",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -165,8 +187,9 @@ internal object AppsGetEventOperation {
 
 internal object AppsCancelEventOperation {
     /**
-     * Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event
-     * to cancel. The response includes the event details after the cancellation request.
+     * Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to
+     * identify the event to cancel. The response includes the event details after the cancellation
+     * request.
      *
      * Cancel an in-progress autoscaling event.
      *
@@ -177,17 +200,20 @@ internal object AppsCancelEventOperation {
         clientConfig: ClientConfig,
         appId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CancelEvent {
         return appsCancelEventWithRawResponse(clientConfig, appId, eventId, options).data
     }
 
-    /** [appsCancelEvent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsCancelEvent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsCancelEventWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CancelEvent> {
         return SdkClient.request<CancelEvent>(
             SdkClient.RequestSpec(
@@ -197,13 +223,14 @@ internal object AppsCancelEventOperation {
                 config = clientConfig,
                 operationId = "appsCancelEvent",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -215,13 +242,12 @@ internal object AppsGetEventLogsOperation {
      *
      * @param appId The app ID
      * @param eventId The event ID
-     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY:
-     *   Deploy-time logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of
-     *   crashed/restarted instances during runtime - AUTOSCALE_EVENT: Logs of an
-     *   autoscaling event (requires event_id)
+     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY: Deploy-time
+     *   logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of crashed/restarted instances during
+     *   runtime - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
      * @param follow Whether the logs should follow live updates.
-     * @param podConnectionTimeout An optional time duration to wait if the
-     *   underlying component instance is not immediately available. Default: `3m`.
+     * @param podConnectionTimeout An optional time duration to wait if the underlying component
+     *   instance is not immediately available. Default: `3m`.
      */
     suspend fun appsGetEventLogs(
         clientConfig: ClientConfig,
@@ -230,20 +256,24 @@ internal object AppsGetEventLogsOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return appsGetEventLogsWithRawResponse(
-            clientConfig,
-            appId,
-            eventId,
-            type,
-            follow,
-            podConnectionTimeout,
-            options
-        ).data
+                clientConfig,
+                appId,
+                eventId,
+                type,
+                follow,
+                podConnectionTimeout,
+                options,
+            )
+            .data
     }
 
-    /** [appsGetEventLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetEventLogs], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsGetEventLogsWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
@@ -251,7 +281,7 @@ internal object AppsGetEventLogsOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetLogsResponse> {
         return SdkClient.request<AppsGetLogsResponse>(
             SdkClient.RequestSpec(
@@ -259,20 +289,22 @@ internal object AppsGetEventLogsOperation {
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/events" +
                     "/${SdkClient.encodePathSegment(eventId, name = "event_id")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "follow" to SdkClient.queryValue(follow),
-                    "pod_connection_timeout" to
-                            SdkClient.queryValue(podConnectionTimeout)),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "follow" to SdkClient.queryValue(follow),
+                        "pod_connection_timeout" to SdkClient.queryValue(podConnectionTimeout),
+                    ),
                 operationId = "appsGetEventLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

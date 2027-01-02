@@ -226,41 +226,39 @@ import kotlin.Deprecated
 import kotlinx.coroutines.flow.Flow
 
 object AgentPlatformApi {
-    /**
-     * To list all agents, send a GET request to `/v2/gen-ai/agents`.
-     */
+    /** To list all agents, send a GET request to `/v2/gen-ai/agents`. */
     suspend fun genaiListAgents(
         clientConfig: ClientConfig,
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation.genaiListAgents(
-            clientConfig,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation
+            .genaiListAgents(
+                clientConfig,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all agents, send a GET request to `/v2/gen-ai/agents`.
-     */
+    /** To list all agents, send a GET request to `/v2/gen-ai/agents`. */
     suspend fun genaiListAgentsWithRawResponse(
         clientConfig: ClientConfig,
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation.genaiListAgentsWithRawResponse(
-            clientConfig,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation
+            .genaiListAgentsWithRawResponse(
+                clientConfig,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list all agents, send a GET request to `/v2/gen-ai/agents`.
@@ -270,38 +268,38 @@ object AgentPlatformApi {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgentPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation.genaiListAgentsPaginated(
-            clientConfig,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation
+            .genaiListAgentsPaginated(
+                clientConfig,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all agents, send a GET request to `/v2/gen-ai/agents`.
-     */
+    /** To list all agents, send a GET request to `/v2/gen-ai/agents`. */
     fun genaiListAgentsPages(
         clientConfig: ClientConfig,
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAgentsOutputPublic, ApiAgentPublic>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation.genaiListAgentsPages(
-            clientConfig,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsOperation
+            .genaiListAgentsPages(
+                clientConfig,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Creates a new agent in the specified project and region. Configure the agent with fields such as `name`,
-     * `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP servers. A 200 response returns the
-     * newly created agent object.
+     * Creates a new agent in the specified project and region. Configure the agent with fields such
+     * as `name`, `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP
+     * servers. A 200 response returns the newly created agent object.
      */
     suspend fun genaiCreateAgent(
         clientConfig: ClientConfig,
@@ -324,36 +322,37 @@ object AgentPlatformApi {
         webFetchEnabled: Boolean? = null,
         webSearchEnabled: Boolean? = null,
         workspaceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentOperation.genaiCreateAgent(
-            clientConfig,
-            anthropicKeyUuid,
-            description,
-            instruction,
-            knowledgeBaseUuid,
-            mcpServers,
-            modelProviderKeyUuid,
-            modelRouterUuid,
-            modelUuid,
-            name,
-            openAiKeyUuid,
-            projectId,
-            reasoningEffort,
-            region,
-            routerPresetSlug,
-            tags,
-            thinkingTokenBudget,
-            webFetchEnabled,
-            webSearchEnabled,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentOperation
+            .genaiCreateAgent(
+                clientConfig,
+                anthropicKeyUuid,
+                description,
+                instruction,
+                knowledgeBaseUuid,
+                mcpServers,
+                modelProviderKeyUuid,
+                modelRouterUuid,
+                modelUuid,
+                name,
+                openAiKeyUuid,
+                projectId,
+                reasoningEffort,
+                region,
+                routerPresetSlug,
+                tags,
+                thinkingTokenBudget,
+                webFetchEnabled,
+                webSearchEnabled,
+                workspaceUuid,
+                options,
+            )
 
     /**
-     * Creates a new agent in the specified project and region. Configure the agent with fields such as `name`,
-     * `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP servers. A 200 response returns the
-     * newly created agent object.
+     * Creates a new agent in the specified project and region. Configure the agent with fields such
+     * as `name`, `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP
+     * servers. A 200 response returns the newly created agent object.
      */
     suspend fun genaiCreateAgentWithRawResponse(
         clientConfig: ClientConfig,
@@ -376,31 +375,32 @@ object AgentPlatformApi {
         webFetchEnabled: Boolean? = null,
         webSearchEnabled: Boolean? = null,
         workspaceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentOperation.genaiCreateAgentWithRawResponse(
-            clientConfig,
-            anthropicKeyUuid,
-            description,
-            instruction,
-            knowledgeBaseUuid,
-            mcpServers,
-            modelProviderKeyUuid,
-            modelRouterUuid,
-            modelUuid,
-            name,
-            openAiKeyUuid,
-            projectId,
-            reasoningEffort,
-            region,
-            routerPresetSlug,
-            tags,
-            thinkingTokenBudget,
-            webFetchEnabled,
-            webSearchEnabled,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentOperation
+            .genaiCreateAgentWithRawResponse(
+                clientConfig,
+                anthropicKeyUuid,
+                description,
+                instruction,
+                knowledgeBaseUuid,
+                mcpServers,
+                modelProviderKeyUuid,
+                modelRouterUuid,
+                modelUuid,
+                name,
+                openAiKeyUuid,
+                projectId,
+                reasoningEffort,
+                region,
+                routerPresetSlug,
+                tags,
+                thinkingTokenBudget,
+                webFetchEnabled,
+                webSearchEnabled,
+                workspaceUuid,
+                options,
+            )
 
     /**
      * To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
@@ -410,15 +410,16 @@ object AgentPlatformApi {
         agentUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentAPIKeysOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation.genaiListAgentApiKeys(
-            clientConfig,
-            agentUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation
+            .genaiListAgentApiKeys(
+                clientConfig,
+                agentUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
@@ -428,15 +429,16 @@ object AgentPlatformApi {
         agentUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentAPIKeysOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation.genaiListAgentApiKeysWithRawResponse(
-            clientConfig,
-            agentUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation
+            .genaiListAgentApiKeysWithRawResponse(
+                clientConfig,
+                agentUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list all agent API keys, send a GET request to
@@ -447,15 +449,16 @@ object AgentPlatformApi {
         agentUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgentAPIKeyInfo> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation.genaiListAgentApiKeysPaginated(
-            clientConfig,
-            agentUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation
+            .genaiListAgentApiKeysPaginated(
+                clientConfig,
+                agentUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
@@ -465,15 +468,16 @@ object AgentPlatformApi {
         agentUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAgentAPIKeysOutput, ApiAgentAPIKeyInfo>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation.genaiListAgentApiKeysPages(
-            clientConfig,
-            agentUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentApiKeysOperation
+            .genaiListAgentApiKeysPages(
+                clientConfig,
+                agentUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To create an agent API key, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
@@ -483,15 +487,16 @@ object AgentPlatformApi {
         agentUuid: String,
         agentUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateAgentAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentApiKeyOperation.genaiCreateAgentApiKey(
-            clientConfig,
-            agentUuid,
-            agentUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentApiKeyOperation
+            .genaiCreateAgentApiKey(
+                clientConfig,
+                agentUuid,
+                agentUuid2,
+                name,
+                options,
+            )
 
     /**
      * To create an agent API key, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
@@ -501,20 +506,21 @@ object AgentPlatformApi {
         agentUuid: String,
         agentUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateAgentAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentApiKeyOperation.genaiCreateAgentApiKeyWithRawResponse(
-            clientConfig,
-            agentUuid,
-            agentUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAgentApiKeyOperation
+            .genaiCreateAgentApiKeyWithRawResponse(
+                clientConfig,
+                agentUuid,
+                agentUuid2,
+                name,
+                options,
+            )
 
     /**
-     * Replaces the configurable details of an API key for an agent. Use the agent and API key identifiers to select the
-     * key, and supply `name` in the optional request body to set its name. A 200 response returns the API key
-     * information.
+     * Replaces the configurable details of an API key for an agent. Use the agent and API key
+     * identifiers to select the key, and supply `name` in the optional request body to set its
+     * name. A 200 response returns the API key information.
      */
     suspend fun genaiUpdateAgentApiKey(
         clientConfig: ClientConfig,
@@ -523,22 +529,23 @@ object AgentPlatformApi {
         agentUuid2: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAgentAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentApiKeyOperation.genaiUpdateAgentApiKey(
-            clientConfig,
-            agentUuid,
-            apiKeyUuid,
-            agentUuid2,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentApiKeyOperation
+            .genaiUpdateAgentApiKey(
+                clientConfig,
+                agentUuid,
+                apiKeyUuid,
+                agentUuid2,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
-     * Replaces the configurable details of an API key for an agent. Use the agent and API key identifiers to select the
-     * key, and supply `name` in the optional request body to set its name. A 200 response returns the API key
-     * information.
+     * Replaces the configurable details of an API key for an agent. Use the agent and API key
+     * identifiers to select the key, and supply `name` in the optional request body to set its
+     * name. A 200 response returns the API key information.
      */
     suspend fun genaiUpdateAgentApiKeyWithRawResponse(
         clientConfig: ClientConfig,
@@ -547,17 +554,18 @@ object AgentPlatformApi {
         agentUuid2: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAgentAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentApiKeyOperation.genaiUpdateAgentApiKeyWithRawResponse(
-            clientConfig,
-            agentUuid,
-            apiKeyUuid,
-            agentUuid2,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentApiKeyOperation
+            .genaiUpdateAgentApiKeyWithRawResponse(
+                clientConfig,
+                agentUuid,
+                apiKeyUuid,
+                agentUuid2,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
      * To delete an API key for an agent, send a DELETE request to
@@ -567,14 +575,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteAgentAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentApiKeyOperation.genaiDeleteAgentApiKey(
-            clientConfig,
-            agentUuid,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentApiKeyOperation
+            .genaiDeleteAgentApiKey(
+                clientConfig,
+                agentUuid,
+                apiKeyUuid,
+                options,
+            )
 
     /**
      * To delete an API key for an agent, send a DELETE request to
@@ -584,14 +593,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteAgentAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentApiKeyOperation.genaiDeleteAgentApiKeyWithRawResponse(
-            clientConfig,
-            agentUuid,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentApiKeyOperation
+            .genaiDeleteAgentApiKeyWithRawResponse(
+                clientConfig,
+                agentUuid,
+                apiKeyUuid,
+                options,
+            )
 
     /**
      * To regenerate an agent API key, send a PUT request to
@@ -601,14 +611,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiRegenerateAgentAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateAgentApiKeyOperation.genaiRegenerateAgentApiKey(
-            clientConfig,
-            agentUuid,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateAgentApiKeyOperation
+            .genaiRegenerateAgentApiKey(
+                clientConfig,
+                agentUuid,
+                apiKeyUuid,
+                options,
+            )
 
     /**
      * To regenerate an agent API key, send a PUT request to
@@ -618,17 +629,19 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiRegenerateAgentAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateAgentApiKeyOperation.genaiRegenerateAgentApiKeyWithRawResponse(
-            clientConfig,
-            agentUuid,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateAgentApiKeyOperation
+            .genaiRegenerateAgentApiKeyWithRawResponse(
+                clientConfig,
+                agentUuid,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To create a function route for an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/functions`.
+     * To create a function route for an agent, send a POST request to
+     * `/v2/gen-ai/agents/{agent_uuid}/functions`.
      */
     suspend fun genaiAttachAgentFunction(
         clientConfig: ClientConfig,
@@ -640,23 +653,25 @@ object AgentPlatformApi {
         functionName: String? = null,
         inputSchema: Map<String, Any>? = null,
         outputSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiLinkAgentFunctionOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentFunctionOperation.genaiAttachAgentFunction(
-            clientConfig,
-            agentUuid,
-            agentUuid2,
-            description,
-            faasName,
-            faasNamespace,
-            functionName,
-            inputSchema,
-            outputSchema,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentFunctionOperation
+            .genaiAttachAgentFunction(
+                clientConfig,
+                agentUuid,
+                agentUuid2,
+                description,
+                faasName,
+                faasNamespace,
+                functionName,
+                inputSchema,
+                outputSchema,
+                options,
+            )
 
     /**
-     * To create a function route for an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/functions`.
+     * To create a function route for an agent, send a POST request to
+     * `/v2/gen-ai/agents/{agent_uuid}/functions`.
      */
     suspend fun genaiAttachAgentFunctionWithRawResponse(
         clientConfig: ClientConfig,
@@ -668,23 +683,25 @@ object AgentPlatformApi {
         functionName: String? = null,
         inputSchema: Map<String, Any>? = null,
         outputSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiLinkAgentFunctionOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentFunctionOperation.genaiAttachAgentFunctionWithRawResponse(
-            clientConfig,
-            agentUuid,
-            agentUuid2,
-            description,
-            faasName,
-            faasNamespace,
-            functionName,
-            inputSchema,
-            outputSchema,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentFunctionOperation
+            .genaiAttachAgentFunctionWithRawResponse(
+                clientConfig,
+                agentUuid,
+                agentUuid2,
+                description,
+                faasName,
+                faasNamespace,
+                functionName,
+                inputSchema,
+                outputSchema,
+                options,
+            )
 
     /**
-     * To update the function route, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
+     * To update the function route, send a PUT request to
+     * `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
      */
     suspend fun genaiUpdateAgentFunction(
         clientConfig: ClientConfig,
@@ -698,25 +715,27 @@ object AgentPlatformApi {
         functionUuid2: String? = null,
         inputSchema: Map<String, Any>? = null,
         outputSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAgentFunctionOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentFunctionOperation.genaiUpdateAgentFunction(
-            clientConfig,
-            agentUuid,
-            functionUuid,
-            agentUuid2,
-            description,
-            faasName,
-            faasNamespace,
-            functionName,
-            functionUuid2,
-            inputSchema,
-            outputSchema,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentFunctionOperation
+            .genaiUpdateAgentFunction(
+                clientConfig,
+                agentUuid,
+                functionUuid,
+                agentUuid2,
+                description,
+                faasName,
+                faasNamespace,
+                functionName,
+                functionUuid2,
+                inputSchema,
+                outputSchema,
+                options,
+            )
 
     /**
-     * To update the function route, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
+     * To update the function route, send a PUT request to
+     * `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
      */
     suspend fun genaiUpdateAgentFunctionWithRawResponse(
         clientConfig: ClientConfig,
@@ -730,22 +749,23 @@ object AgentPlatformApi {
         functionUuid2: String? = null,
         inputSchema: Map<String, Any>? = null,
         outputSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAgentFunctionOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentFunctionOperation.genaiUpdateAgentFunctionWithRawResponse(
-            clientConfig,
-            agentUuid,
-            functionUuid,
-            agentUuid2,
-            description,
-            faasName,
-            faasNamespace,
-            functionName,
-            functionUuid2,
-            inputSchema,
-            outputSchema,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentFunctionOperation
+            .genaiUpdateAgentFunctionWithRawResponse(
+                clientConfig,
+                agentUuid,
+                functionUuid,
+                agentUuid2,
+                description,
+                faasName,
+                faasNamespace,
+                functionName,
+                functionUuid2,
+                inputSchema,
+                outputSchema,
+                options,
+            )
 
     /**
      * To delete a function route from an agent, send a DELETE request to
@@ -755,14 +775,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         functionUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUnlinkAgentFunctionOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentFunctionOperation.genaiDetachAgentFunction(
-            clientConfig,
-            agentUuid,
-            functionUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentFunctionOperation
+            .genaiDetachAgentFunction(
+                clientConfig,
+                agentUuid,
+                functionUuid,
+                options,
+            )
 
     /**
      * To delete a function route from an agent, send a DELETE request to
@@ -772,50 +793,55 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         functionUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUnlinkAgentFunctionOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentFunctionOperation.genaiDetachAgentFunctionWithRawResponse(
-            clientConfig,
-            agentUuid,
-            functionUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentFunctionOperation
+            .genaiDetachAgentFunctionWithRawResponse(
+                clientConfig,
+                agentUuid,
+                functionUuid,
+                options,
+            )
 
     /**
-     * To attach guardrails to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
+     * To attach guardrails to an agent, send a POST request to
+     * `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
      */
     suspend fun genaiAttachAgentGuardrails(
         clientConfig: ClientConfig,
         agentUuid: String,
         agentUuid2: String? = null,
         guardrails: List<ApiAgentGuardrailInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiLinkAgentGuardrailOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentGuardrailsOperation.genaiAttachAgentGuardrails(
-            clientConfig,
-            agentUuid,
-            agentUuid2,
-            guardrails,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentGuardrailsOperation
+            .genaiAttachAgentGuardrails(
+                clientConfig,
+                agentUuid,
+                agentUuid2,
+                guardrails,
+                options,
+            )
 
     /**
-     * To attach guardrails to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
+     * To attach guardrails to an agent, send a POST request to
+     * `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
      */
     suspend fun genaiAttachAgentGuardrailsWithRawResponse(
         clientConfig: ClientConfig,
         agentUuid: String,
         agentUuid2: String? = null,
         guardrails: List<ApiAgentGuardrailInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiLinkAgentGuardrailOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentGuardrailsOperation.genaiAttachAgentGuardrailsWithRawResponse(
-            clientConfig,
-            agentUuid,
-            agentUuid2,
-            guardrails,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentGuardrailsOperation
+            .genaiAttachAgentGuardrailsWithRawResponse(
+                clientConfig,
+                agentUuid,
+                agentUuid2,
+                guardrails,
+                options,
+            )
 
     /**
      * To detach a guardrail from an agent, send a DELETE request to
@@ -825,14 +851,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         guardrailUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUnlinkAgentGuardrailOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentGuardrailOperation.genaiDetachAgentGuardrail(
-            clientConfig,
-            agentUuid,
-            guardrailUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentGuardrailOperation
+            .genaiDetachAgentGuardrail(
+                clientConfig,
+                agentUuid,
+                guardrailUuid,
+                options,
+            )
 
     /**
      * To detach a guardrail from an agent, send a DELETE request to
@@ -842,42 +869,47 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         guardrailUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUnlinkAgentGuardrailOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentGuardrailOperation.genaiDetachAgentGuardrailWithRawResponse(
-            clientConfig,
-            agentUuid,
-            guardrailUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentGuardrailOperation
+            .genaiDetachAgentGuardrailWithRawResponse(
+                clientConfig,
+                agentUuid,
+                guardrailUuid,
+                options,
+            )
 
     /**
-     * To attach knowledge bases to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
+     * To attach knowledge bases to an agent, send a POST request to
+     * `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
      */
     suspend fun genaiAttachKnowledgeBases(
         clientConfig: ClientConfig,
         agentUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiLinkKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBasesOperation.genaiAttachKnowledgeBases(
-            clientConfig,
-            agentUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBasesOperation
+            .genaiAttachKnowledgeBases(
+                clientConfig,
+                agentUuid,
+                options,
+            )
 
     /**
-     * To attach knowledge bases to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
+     * To attach knowledge bases to an agent, send a POST request to
+     * `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
      */
     suspend fun genaiAttachKnowledgeBasesWithRawResponse(
         clientConfig: ClientConfig,
         agentUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiLinkKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBasesOperation.genaiAttachKnowledgeBasesWithRawResponse(
-            clientConfig,
-            agentUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBasesOperation
+            .genaiAttachKnowledgeBasesWithRawResponse(
+                clientConfig,
+                agentUuid,
+                options,
+            )
 
     /**
      * To attach a knowledge base to an agent, send a POST request to
@@ -887,14 +919,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiLinkKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBaseOperation.genaiAttachKnowledgeBase(
-            clientConfig,
-            agentUuid,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBaseOperation
+            .genaiAttachKnowledgeBase(
+                clientConfig,
+                agentUuid,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * To attach a knowledge base to an agent, send a POST request to
@@ -904,14 +937,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiLinkKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBaseOperation.genaiAttachKnowledgeBaseWithRawResponse(
-            clientConfig,
-            agentUuid,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachKnowledgeBaseOperation
+            .genaiAttachKnowledgeBaseWithRawResponse(
+                clientConfig,
+                agentUuid,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * To detach a knowledge base from an agent, send a DELETE request to
@@ -921,14 +955,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUnlinkKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachKnowledgeBaseOperation.genaiDetachKnowledgeBase(
-            clientConfig,
-            agentUuid,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachKnowledgeBaseOperation
+            .genaiDetachKnowledgeBase(
+                clientConfig,
+                agentUuid,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * To detach a knowledge base from an agent, send a DELETE request to
@@ -938,19 +973,21 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         agentUuid: String,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUnlinkKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachKnowledgeBaseOperation.genaiDetachKnowledgeBaseWithRawResponse(
-            clientConfig,
-            agentUuid,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachKnowledgeBaseOperation
+            .genaiDetachKnowledgeBaseWithRawResponse(
+                clientConfig,
+                agentUuid,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
-     * Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and `child_agent_uuid` path
-     * parameters to identify the agents, and optionally provide `if_case` and `route_name` to configure the route. The
-     * response identifies the linked parent and child agents.
+     * Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and
+     * `child_agent_uuid` path parameters to identify the agents, and optionally provide `if_case`
+     * and `route_name` to configure the route. The response identifies the linked parent and child
+     * agents.
      */
     suspend fun genaiAttachAgent(
         clientConfig: ClientConfig,
@@ -960,23 +997,25 @@ object AgentPlatformApi {
         ifCase: String? = null,
         parentAgentUuid2: String? = null,
         routeName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiLinkAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentOperation.genaiAttachAgent(
-            clientConfig,
-            parentAgentUuid,
-            childAgentUuid,
-            childAgentUuid2,
-            ifCase,
-            parentAgentUuid2,
-            routeName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentOperation
+            .genaiAttachAgent(
+                clientConfig,
+                parentAgentUuid,
+                childAgentUuid,
+                childAgentUuid2,
+                ifCase,
+                parentAgentUuid2,
+                routeName,
+                options,
+            )
 
     /**
-     * Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and `child_agent_uuid` path
-     * parameters to identify the agents, and optionally provide `if_case` and `route_name` to configure the route. The
-     * response identifies the linked parent and child agents.
+     * Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and
+     * `child_agent_uuid` path parameters to identify the agents, and optionally provide `if_case`
+     * and `route_name` to configure the route. The response identifies the linked parent and child
+     * agents.
      */
     suspend fun genaiAttachAgentWithRawResponse(
         clientConfig: ClientConfig,
@@ -986,18 +1025,19 @@ object AgentPlatformApi {
         ifCase: String? = null,
         parentAgentUuid2: String? = null,
         routeName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiLinkAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentOperation.genaiAttachAgentWithRawResponse(
-            clientConfig,
-            parentAgentUuid,
-            childAgentUuid,
-            childAgentUuid2,
-            ifCase,
-            parentAgentUuid2,
-            routeName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiAttachAgentOperation
+            .genaiAttachAgentWithRawResponse(
+                clientConfig,
+                parentAgentUuid,
+                childAgentUuid,
+                childAgentUuid2,
+                ifCase,
+                parentAgentUuid2,
+                routeName,
+                options,
+            )
 
     /**
      * To update an agent route for an agent, send a PUT request to
@@ -1012,19 +1052,20 @@ object AgentPlatformApi {
         parentAgentUuid2: String? = null,
         routeName: String? = null,
         uuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateLinkedAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAttachedAgentOperation.genaiUpdateAttachedAgent(
-            clientConfig,
-            parentAgentUuid,
-            childAgentUuid,
-            childAgentUuid2,
-            ifCase,
-            parentAgentUuid2,
-            routeName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAttachedAgentOperation
+            .genaiUpdateAttachedAgent(
+                clientConfig,
+                parentAgentUuid,
+                childAgentUuid,
+                childAgentUuid2,
+                ifCase,
+                parentAgentUuid2,
+                routeName,
+                uuid,
+                options,
+            )
 
     /**
      * To update an agent route for an agent, send a PUT request to
@@ -1039,19 +1080,20 @@ object AgentPlatformApi {
         parentAgentUuid2: String? = null,
         routeName: String? = null,
         uuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateLinkedAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAttachedAgentOperation.genaiUpdateAttachedAgentWithRawResponse(
-            clientConfig,
-            parentAgentUuid,
-            childAgentUuid,
-            childAgentUuid2,
-            ifCase,
-            parentAgentUuid2,
-            routeName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAttachedAgentOperation
+            .genaiUpdateAttachedAgentWithRawResponse(
+                clientConfig,
+                parentAgentUuid,
+                childAgentUuid,
+                childAgentUuid2,
+                ifCase,
+                parentAgentUuid2,
+                routeName,
+                uuid,
+                options,
+            )
 
     /**
      * To delete an agent route from a parent agent, send a DELETE request to
@@ -1061,14 +1103,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         parentAgentUuid: String,
         childAgentUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUnlinkAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentOperation.genaiDetachAgent(
-            clientConfig,
-            parentAgentUuid,
-            childAgentUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentOperation
+            .genaiDetachAgent(
+                clientConfig,
+                parentAgentUuid,
+                childAgentUuid,
+                options,
+            )
 
     /**
      * To delete an agent route from a parent agent, send a DELETE request to
@@ -1078,49 +1121,52 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         parentAgentUuid: String,
         childAgentUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUnlinkAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentOperation.genaiDetachAgentWithRawResponse(
-            clientConfig,
-            parentAgentUuid,
-            childAgentUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDetachAgentOperation
+            .genaiDetachAgentWithRawResponse(
+                clientConfig,
+                parentAgentUuid,
+                childAgentUuid,
+                options,
+            )
 
     /**
-     * To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
-     * containing the agent.
+     * To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body
+     * is a JSON object containing the agent.
      */
     suspend fun genaiGetAgent(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentOperation.genaiGetAgent(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentOperation
+            .genaiGetAgent(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
-     * containing the agent.
+     * To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body
+     * is a JSON object containing the agent.
      */
     suspend fun genaiGetAgentWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentOperation.genaiGetAgentWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentOperation
+            .genaiGetAgentWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * Replaces the configuration of an existing agent. Supply the fields you want to change, such as `name`,
-     * `instruction`, or `model_uuid`; all listed body fields are optional. The response includes the updated agent
-     * object.
+     * Replaces the configuration of an existing agent. Supply the fields you want to change, such
+     * as `name`, `instruction`, or `model_uuid`; all listed body fields are optional. The response
+     * includes the updated agent object.
      */
     suspend fun genaiUpdateAgent(
         clientConfig: ClientConfig,
@@ -1152,45 +1198,46 @@ object AgentPlatformApi {
         uuid2: String? = null,
         webFetchEnabled: Boolean? = null,
         webSearchEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentOperation.genaiUpdateAgent(
-            clientConfig,
-            uuid,
-            agentLogInsightsEnabled,
-            allowedDomains,
-            anthropicKeyUuid,
-            clearMcpServers,
-            conversationLogsEnabled,
-            description,
-            instruction,
-            k,
-            maxTokens,
-            mcpServers,
-            modelProviderKeyUuid,
-            modelRouterUuid,
-            modelUuid,
-            name,
-            openAiKeyUuid,
-            projectId,
-            provideCitations,
-            reasoningEffort,
-            retrievalMethod,
-            routerPresetSlug,
-            tags,
-            temperature,
-            thinkingTokenBudget,
-            topP,
-            uuid2,
-            webFetchEnabled,
-            webSearchEnabled,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentOperation
+            .genaiUpdateAgent(
+                clientConfig,
+                uuid,
+                agentLogInsightsEnabled,
+                allowedDomains,
+                anthropicKeyUuid,
+                clearMcpServers,
+                conversationLogsEnabled,
+                description,
+                instruction,
+                k,
+                maxTokens,
+                mcpServers,
+                modelProviderKeyUuid,
+                modelRouterUuid,
+                modelUuid,
+                name,
+                openAiKeyUuid,
+                projectId,
+                provideCitations,
+                reasoningEffort,
+                retrievalMethod,
+                routerPresetSlug,
+                tags,
+                temperature,
+                thinkingTokenBudget,
+                topP,
+                uuid2,
+                webFetchEnabled,
+                webSearchEnabled,
+                options,
+            )
 
     /**
-     * Replaces the configuration of an existing agent. Supply the fields you want to change, such as `name`,
-     * `instruction`, or `model_uuid`; all listed body fields are optional. The response includes the updated agent
-     * object.
+     * Replaces the configuration of an existing agent. Supply the fields you want to change, such
+     * as `name`, `instruction`, or `model_uuid`; all listed body fields are optional. The response
+     * includes the updated agent object.
      */
     suspend fun genaiUpdateAgentWithRawResponse(
         clientConfig: ClientConfig,
@@ -1222,208 +1269,215 @@ object AgentPlatformApi {
         uuid2: String? = null,
         webFetchEnabled: Boolean? = null,
         webSearchEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentOperation.genaiUpdateAgentWithRawResponse(
-            clientConfig,
-            uuid,
-            agentLogInsightsEnabled,
-            allowedDomains,
-            anthropicKeyUuid,
-            clearMcpServers,
-            conversationLogsEnabled,
-            description,
-            instruction,
-            k,
-            maxTokens,
-            mcpServers,
-            modelProviderKeyUuid,
-            modelRouterUuid,
-            modelUuid,
-            name,
-            openAiKeyUuid,
-            projectId,
-            provideCitations,
-            reasoningEffort,
-            retrievalMethod,
-            routerPresetSlug,
-            tags,
-            temperature,
-            thinkingTokenBudget,
-            topP,
-            uuid2,
-            webFetchEnabled,
-            webSearchEnabled,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentOperation
+            .genaiUpdateAgentWithRawResponse(
+                clientConfig,
+                uuid,
+                agentLogInsightsEnabled,
+                allowedDomains,
+                anthropicKeyUuid,
+                clearMcpServers,
+                conversationLogsEnabled,
+                description,
+                instruction,
+                k,
+                maxTokens,
+                mcpServers,
+                modelProviderKeyUuid,
+                modelRouterUuid,
+                modelUuid,
+                name,
+                openAiKeyUuid,
+                projectId,
+                provideCitations,
+                reasoningEffort,
+                retrievalMethod,
+                routerPresetSlug,
+                tags,
+                temperature,
+                thinkingTokenBudget,
+                topP,
+                uuid2,
+                webFetchEnabled,
+                webSearchEnabled,
+                options,
+            )
 
-    /**
-     * To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
-     */
+    /** To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`. */
     suspend fun genaiDeleteAgent(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteAgentOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentOperation.genaiDeleteAgent(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentOperation
+            .genaiDeleteAgent(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
-     */
+    /** To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`. */
     suspend fun genaiDeleteAgentWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteAgentOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentOperation.genaiDeleteAgentWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAgentOperation
+            .genaiDeleteAgentWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
+     * To view agent routes for an agent, send a GET requtest to
+     * `/v2/gen-ai/agents/{uuid}/child_agents`.
      */
     suspend fun genaiGetAgentChildren(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetChildrenOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentChildrenOperation.genaiGetAgentChildren(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentChildrenOperation
+            .genaiGetAgentChildren(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
+     * To view agent routes for an agent, send a GET requtest to
+     * `/v2/gen-ai/agents/{uuid}/child_agents`.
      */
     suspend fun genaiGetAgentChildrenWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetChildrenOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentChildrenOperation.genaiGetAgentChildrenWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentChildrenOperation
+            .genaiGetAgentChildrenWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * Check whether an agent is public or private. To update the agent status, send a PUT request to
-     * `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
+     * Check whether an agent is public or private. To update the agent status, send a PUT request
+     * to `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
      */
     suspend fun genaiUpdateAgentDeploymentVisibility(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         visibility: ApiDeploymentVisibility? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAgentDeploymentVisbilityOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation.genaiUpdateAgentDeploymentVisibility(
-            clientConfig,
-            uuid,
-            uuid2,
-            visibility,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation
+            .genaiUpdateAgentDeploymentVisibility(
+                clientConfig,
+                uuid,
+                uuid2,
+                visibility,
+                options,
+            )
 
     /**
-     * Check whether an agent is public or private. To update the agent status, send a PUT request to
-     * `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
+     * Check whether an agent is public or private. To update the agent status, send a PUT request
+     * to `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
      */
     suspend fun genaiUpdateAgentDeploymentVisibilityWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         visibility: ApiDeploymentVisibility? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAgentDeploymentVisbilityOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation.genaiUpdateAgentDeploymentVisibilityWithRawResponse(
-            clientConfig,
-            uuid,
-            uuid2,
-            visibility,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation
+            .genaiUpdateAgentDeploymentVisibilityWithRawResponse(
+                clientConfig,
+                uuid,
+                uuid2,
+                visibility,
+                options,
+            )
 
     /**
-     * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the
-     * specified agent within the provided time range.
+     * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage
+     * metrics for the specified agent within the provided time range.
      */
     suspend fun genaiGetAgentUsage(
         clientConfig: ClientConfig,
         uuid: String,
         start: String? = null,
         stop: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetAgentUsageOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentUsageOperation.genaiGetAgentUsage(
-            clientConfig,
-            uuid,
-            start,
-            stop,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentUsageOperation
+            .genaiGetAgentUsage(
+                clientConfig,
+                uuid,
+                start,
+                stop,
+                options,
+            )
 
     /**
-     * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the
-     * specified agent within the provided time range.
+     * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage
+     * metrics for the specified agent within the provided time range.
      */
     suspend fun genaiGetAgentUsageWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         start: String? = null,
         stop: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetAgentUsageOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentUsageOperation.genaiGetAgentUsageWithRawResponse(
-            clientConfig,
-            uuid,
-            start,
-            stop,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAgentUsageOperation
+            .genaiGetAgentUsageWithRawResponse(
+                clientConfig,
+                uuid,
+                start,
+                stop,
+                options,
+            )
 
-    /**
-     * To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
-     */
+    /** To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`. */
     suspend fun genaiListAgentVersions(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentVersionsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation.genaiListAgentVersions(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation
+            .genaiListAgentVersions(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
-     */
+    /** To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`. */
     suspend fun genaiListAgentVersionsWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentVersionsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation.genaiListAgentVersionsWithRawResponse(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation
+            .genaiListAgentVersionsWithRawResponse(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list all agent versions, send a GET request to
@@ -1434,196 +1488,202 @@ object AgentPlatformApi {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgentVersion> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation.genaiListAgentVersionsPaginated(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation
+            .genaiListAgentVersionsPaginated(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
-     */
+    /** To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`. */
     fun genaiListAgentVersionsPages(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAgentVersionsOutput, ApiAgentVersion>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation.genaiListAgentVersionsPages(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentVersionsOperation
+            .genaiListAgentVersionsPages(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
+     * To update to a specific agent version, send a PUT request to
+     * `/v2/gen-ai/agents/{uuid}/versions`.
      */
     suspend fun genaiRollbackToAgentVersion(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         versionHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiRollbackToAgentVersionOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRollbackToAgentVersionOperation.genaiRollbackToAgentVersion(
-            clientConfig,
-            uuid,
-            uuid2,
-            versionHash,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRollbackToAgentVersionOperation
+            .genaiRollbackToAgentVersion(
+                clientConfig,
+                uuid,
+                uuid2,
+                versionHash,
+                options,
+            )
 
     /**
-     * To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
+     * To update to a specific agent version, send a PUT request to
+     * `/v2/gen-ai/agents/{uuid}/versions`.
      */
     suspend fun genaiRollbackToAgentVersionWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         versionHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiRollbackToAgentVersionOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRollbackToAgentVersionOperation.genaiRollbackToAgentVersionWithRawResponse(
-            clientConfig,
-            uuid,
-            uuid2,
-            versionHash,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRollbackToAgentVersionOperation
+            .genaiRollbackToAgentVersionWithRawResponse(
+                clientConfig,
+                uuid,
+                uuid2,
+                versionHash,
+                options,
+            )
 
-    /**
-     * To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
-     */
+    /** To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`. */
     suspend fun genaiListAnthropicApiKeys(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAnthropicAPIKeysOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation.genaiListAnthropicApiKeys(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation
+            .genaiListAnthropicApiKeys(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
-     */
+    /** To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`. */
     suspend fun genaiListAnthropicApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAnthropicAPIKeysOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation.genaiListAnthropicApiKeysWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation
+            .genaiListAnthropicApiKeysWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
+     * Iterates through all pages: To list all Anthropic API keys, send a GET request to
+     * `/v2/gen-ai/anthropic/keys`.
      */
     fun genaiListAnthropicApiKeysPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAnthropicAPIKeyInfo> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation.genaiListAnthropicApiKeysPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation
+            .genaiListAnthropicApiKeysPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
-     */
+    /** To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`. */
     fun genaiListAnthropicApiKeysPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAnthropicAPIKeysOutput, ApiAnthropicAPIKeyInfo>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation.genaiListAnthropicApiKeysPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAnthropicApiKeysOperation
+            .genaiListAnthropicApiKeysPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`.
-     */
+    /** To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`. */
     suspend fun genaiCreateAnthropicApiKey(
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateAnthropicAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAnthropicApiKeyOperation.genaiCreateAnthropicApiKey(
-            clientConfig,
-            apiKey,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAnthropicApiKeyOperation
+            .genaiCreateAnthropicApiKey(
+                clientConfig,
+                apiKey,
+                name,
+                options,
+            )
 
-    /**
-     * To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`.
-     */
+    /** To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`. */
     suspend fun genaiCreateAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateAnthropicAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAnthropicApiKeyOperation.genaiCreateAnthropicApiKeyWithRawResponse(
-            clientConfig,
-            apiKey,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateAnthropicApiKeyOperation
+            .genaiCreateAnthropicApiKeyWithRawResponse(
+                clientConfig,
+                apiKey,
+                name,
+                options,
+            )
 
     /**
-     * To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To retrieve details of an Anthropic API key, send a GET request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      */
     suspend fun genaiGetAnthropicApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetAnthropicAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAnthropicApiKeyOperation.genaiGetAnthropicApiKey(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAnthropicApiKeyOperation
+            .genaiGetAnthropicApiKey(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To retrieve details of an Anthropic API key, send a GET request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      */
     suspend fun genaiGetAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetAnthropicAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAnthropicApiKeyOperation.genaiGetAnthropicApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetAnthropicApiKeyOperation
+            .genaiGetAnthropicApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To update an Anthropic API key, send a PUT request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      */
     suspend fun genaiUpdateAnthropicApiKey(
         clientConfig: ClientConfig,
@@ -1631,19 +1691,21 @@ object AgentPlatformApi {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAnthropicAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation.genaiUpdateAnthropicApiKey(
-            clientConfig,
-            apiKeyUuid,
-            apiKey,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation
+            .genaiUpdateAnthropicApiKey(
+                clientConfig,
+                apiKeyUuid,
+                apiKey,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
-     * To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To update an Anthropic API key, send a PUT request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      */
     suspend fun genaiUpdateAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
@@ -1651,193 +1713,206 @@ object AgentPlatformApi {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAnthropicAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation.genaiUpdateAnthropicApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            apiKey,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation
+            .genaiUpdateAnthropicApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                apiKey,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
-     * To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To delete an Anthropic API key, send a DELETE request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      */
     suspend fun genaiDeleteAnthropicApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteAnthropicAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation.genaiDeleteAnthropicApiKey(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation
+            .genaiDeleteAnthropicApiKey(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To delete an Anthropic API key, send a DELETE request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      */
     suspend fun genaiDeleteAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteAnthropicAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation.genaiDeleteAnthropicApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation
+            .genaiDeleteAnthropicApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
+     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the
+     * results.
      */
     suspend fun genaiListAgentsByAnthropicKey(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsByAnthropicKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation.genaiListAgentsByAnthropicKey(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation
+            .genaiListAgentsByAnthropicKey(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
+     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the
+     * results.
      */
     suspend fun genaiListAgentsByAnthropicKeyWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsByAnthropicKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation.genaiListAgentsByAnthropicKeyWithRawResponse(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation
+            .genaiListAgentsByAnthropicKeyWithRawResponse(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to
-     * paginate the results.
+     * Iterates through all pages: Lists agents linked to a specific Anthropic key. Use `page` and
+     * `per_page` to paginate the results.
      */
     fun genaiListAgentsByAnthropicKeyPaginated(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgent> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation.genaiListAgentsByAnthropicKeyPaginated(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation
+            .genaiListAgentsByAnthropicKeyPaginated(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
+     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the
+     * results.
      */
     fun genaiListAgentsByAnthropicKeyPages(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAgentsByAnthropicKeyOutput, ApiAgent>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation.genaiListAgentsByAnthropicKeyPages(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation
+            .genaiListAgentsByAnthropicKeyPages(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
-     */
+    /** To list custom models, send a GET request to `/v2/gen-ai/custom_models`. */
     suspend fun genaiListCustomModels(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListCustomModelsOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation.genaiListCustomModels(
-            clientConfig,
-            page,
-            perPage,
-            status,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation
+            .genaiListCustomModels(
+                clientConfig,
+                page,
+                perPage,
+                status,
+                options,
+            )
 
-    /**
-     * To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
-     */
+    /** To list custom models, send a GET request to `/v2/gen-ai/custom_models`. */
     suspend fun genaiListCustomModelsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListCustomModelsOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation.genaiListCustomModelsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            status,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation
+            .genaiListCustomModelsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                status,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
+     * Iterates through all pages: To list custom models, send a GET request to
+     * `/v2/gen-ai/custom_models`.
      */
     fun genaiListCustomModelsPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiCustomModel> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation.genaiListCustomModelsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            status,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation
+            .genaiListCustomModelsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                status,
+                options,
+            )
 
-    /**
-     * To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
-     */
+    /** To list custom models, send a GET request to `/v2/gen-ai/custom_models`. */
     fun genaiListCustomModelsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListCustomModelsOutputPublic, ApiCustomModel>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation.genaiListCustomModelsPages(
-            clientConfig,
-            page,
-            perPage,
-            status,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListCustomModelsOperation
+            .genaiListCustomModelsPages(
+                clientConfig,
+                page,
+                perPage,
+                status,
+                options,
+            )
 
-    /**
-     * To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`.
-     */
+    /** To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`. */
     suspend fun genaiImportCustomModel(
         clientConfig: ClientConfig,
         acceptHfTokenStorage: Boolean? = null,
@@ -1848,24 +1923,23 @@ object AgentPlatformApi {
         sourceRef: CustomModelSourceRef? = null,
         sourceType: CustomModelSourceType? = null,
         tags: CustomModelTags? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiImportCustomModelOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiImportCustomModelOperation.genaiImportCustomModel(
-            clientConfig,
-            acceptHfTokenStorage,
-            acceptTermsAndConditions,
-            description,
-            name,
-            preferredGpuRegion,
-            sourceRef,
-            sourceType,
-            tags,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiImportCustomModelOperation
+            .genaiImportCustomModel(
+                clientConfig,
+                acceptHfTokenStorage,
+                acceptTermsAndConditions,
+                description,
+                name,
+                preferredGpuRegion,
+                sourceRef,
+                sourceType,
+                tags,
+                options,
+            )
 
-    /**
-     * To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`.
-     */
+    /** To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`. */
     suspend fun genaiImportCustomModelWithRawResponse(
         clientConfig: ClientConfig,
         acceptHfTokenStorage: Boolean? = null,
@@ -1876,81 +1950,85 @@ object AgentPlatformApi {
         sourceRef: CustomModelSourceRef? = null,
         sourceType: CustomModelSourceType? = null,
         tags: CustomModelTags? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiImportCustomModelOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiImportCustomModelOperation.genaiImportCustomModelWithRawResponse(
-            clientConfig,
-            acceptHfTokenStorage,
-            acceptTermsAndConditions,
-            description,
-            name,
-            preferredGpuRegion,
-            sourceRef,
-            sourceType,
-            tags,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiImportCustomModelOperation
+            .genaiImportCustomModelWithRawResponse(
+                clientConfig,
+                acceptHfTokenStorage,
+                acceptTermsAndConditions,
+                description,
+                name,
+                preferredGpuRegion,
+                sourceRef,
+                sourceType,
+                tags,
+                options,
+            )
 
     /**
-     * To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
+     * To retrieve details of a custom model, send a GET request to
+     * `/v2/gen-ai/custom_models/{uuid}`.
      */
     suspend fun genaiGetCustomModel(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetCustomModelOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetCustomModelOperation.genaiGetCustomModel(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetCustomModelOperation
+            .genaiGetCustomModel(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
+     * To retrieve details of a custom model, send a GET request to
+     * `/v2/gen-ai/custom_models/{uuid}`.
      */
     suspend fun genaiGetCustomModelWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetCustomModelOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetCustomModelOperation.genaiGetCustomModelWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetCustomModelOperation
+            .genaiGetCustomModelWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
-     */
+    /** To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`. */
     suspend fun genaiDeleteCustomModel(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteCustomModelOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteCustomModelOperation.genaiDeleteCustomModel(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteCustomModelOperation
+            .genaiDeleteCustomModel(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
-     */
+    /** To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`. */
     suspend fun genaiDeleteCustomModelWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteCustomModelOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteCustomModelOperation.genaiDeleteCustomModelWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteCustomModelOperation
+            .genaiDeleteCustomModelWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change;
-     * non-empty `input_modalities` and `output_modalities` lists replace the existing lists and are supported only for
-     * Spaces-imported models. A 200 response returns the updated custom model.
+     * Updates metadata for a custom model identified by its UUID. Supply any metadata fields you
+     * want to change; non-empty `input_modalities` and `output_modalities` lists replace the
+     * existing lists and are supported only for Spaces-imported models. A 200 response returns the
+     * updated custom model.
      */
     suspend fun genaiUpdateCustomModelMetadata(
         clientConfig: ClientConfig,
@@ -1963,26 +2041,29 @@ object AgentPlatformApi {
         parameters: String? = null,
         tags: CustomModelTags? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateCustomModelMetadataOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateCustomModelMetadataOperation.genaiUpdateCustomModelMetadata(
-            clientConfig,
-            uuid,
-            description,
-            inputModalities,
-            license,
-            name,
-            outputModalities,
-            parameters,
-            tags,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateCustomModelMetadataOperation
+            .genaiUpdateCustomModelMetadata(
+                clientConfig,
+                uuid,
+                description,
+                inputModalities,
+                license,
+                name,
+                outputModalities,
+                parameters,
+                tags,
+                uuid2,
+                options,
+            )
 
     /**
-     * Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change;
-     * non-empty `input_modalities` and `output_modalities` lists replace the existing lists and are supported only for
-     * Spaces-imported models. A 200 response returns the updated custom model.
+     * Updates metadata for a custom model identified by its UUID. Supply any metadata fields you
+     * want to change; non-empty `input_modalities` and `output_modalities` lists replace the
+     * existing lists and are supported only for Spaces-imported models. A 200 response returns the
+     * updated custom model.
      */
     suspend fun genaiUpdateCustomModelMetadataWithRawResponse(
         clientConfig: ClientConfig,
@@ -1995,62 +2076,62 @@ object AgentPlatformApi {
         parameters: String? = null,
         tags: CustomModelTags? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateCustomModelMetadataOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateCustomModelMetadataOperation.genaiUpdateCustomModelMetadataWithRawResponse(
-            clientConfig,
-            uuid,
-            description,
-            inputModalities,
-            license,
-            name,
-            outputModalities,
-            parameters,
-            tags,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateCustomModelMetadataOperation
+            .genaiUpdateCustomModelMetadataWithRawResponse(
+                clientConfig,
+                uuid,
+                description,
+                inputModalities,
+                license,
+                name,
+                outputModalities,
+                parameters,
+                tags,
+                uuid2,
+                options,
+            )
 
-    /**
-     * To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
-     */
+    /** To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`. */
     suspend fun genaiListEvaluationDatasets(
         clientConfig: ClientConfig,
         datasetType: GenaiListEvaluationDatasetsDatasetType? = null,
         datasetParadigm: ApiEvaluationDatasetParadigm? = null,
         hasGroundTruth: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationDatasetsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationDatasetsOperation.genaiListEvaluationDatasets(
-            clientConfig,
-            datasetType,
-            datasetParadigm,
-            hasGroundTruth,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationDatasetsOperation
+            .genaiListEvaluationDatasets(
+                clientConfig,
+                datasetType,
+                datasetParadigm,
+                hasGroundTruth,
+                options,
+            )
 
-    /**
-     * To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
-     */
+    /** To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`. */
     suspend fun genaiListEvaluationDatasetsWithRawResponse(
         clientConfig: ClientConfig,
         datasetType: GenaiListEvaluationDatasetsDatasetType? = null,
         datasetParadigm: ApiEvaluationDatasetParadigm? = null,
         hasGroundTruth: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationDatasetsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationDatasetsOperation.genaiListEvaluationDatasetsWithRawResponse(
-            clientConfig,
-            datasetType,
-            datasetParadigm,
-            hasGroundTruth,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationDatasetsOperation
+            .genaiListEvaluationDatasetsWithRawResponse(
+                clientConfig,
+                datasetType,
+                datasetParadigm,
+                hasGroundTruth,
+                options,
+            )
 
     /**
-     * Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the dataset row format and
-     * `dataset_type` to identify its type; both fields have defaults when omitted. Include `file_upload_dataset` to
-     * associate an uploaded file with the dataset.
+     * Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the
+     * dataset row format and `dataset_type` to identify its type; both fields have defaults when
+     * omitted. Include `file_upload_dataset` to associate an uploaded file with the dataset.
      */
     suspend fun genaiCreateEvaluationDataset(
         clientConfig: ClientConfig,
@@ -2058,21 +2139,23 @@ object AgentPlatformApi {
         datasetType: ApiEvaluationDatasetType? = null,
         fileUploadDataset: ApiFileUploadDataSource? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateEvaluationDatasetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateEvaluationDatasetOperation.genaiCreateEvaluationDataset(
-            clientConfig,
-            datasetParadigm,
-            datasetType,
-            fileUploadDataset,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateEvaluationDatasetOperation
+            .genaiCreateEvaluationDataset(
+                clientConfig,
+                datasetParadigm,
+                datasetType,
+                fileUploadDataset,
+                name,
+                options,
+            )
 
     /**
-     * Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the dataset row format and
-     * `dataset_type` to identify its type; both fields have defaults when omitted. Include `file_upload_dataset` to
-     * associate an uploaded file with the dataset.
+     * Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the
+     * dataset row format and `dataset_type` to identify its type; both fields have defaults when
+     * omitted. Include `file_upload_dataset` to associate an uploaded file with the dataset.
      */
     suspend fun genaiCreateEvaluationDatasetWithRawResponse(
         clientConfig: ClientConfig,
@@ -2080,16 +2163,18 @@ object AgentPlatformApi {
         datasetType: ApiEvaluationDatasetType? = null,
         fileUploadDataset: ApiFileUploadDataSource? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateEvaluationDatasetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateEvaluationDatasetOperation.genaiCreateEvaluationDatasetWithRawResponse(
-            clientConfig,
-            datasetParadigm,
-            datasetType,
-            fileUploadDataset,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateEvaluationDatasetOperation
+            .genaiCreateEvaluationDatasetWithRawResponse(
+                clientConfig,
+                datasetParadigm,
+                datasetType,
+                fileUploadDataset,
+                name,
+                options,
+            )
 
     /**
      * To create presigned URLs for evaluation dataset file upload, send a POST request to
@@ -2098,13 +2183,15 @@ object AgentPlatformApi {
     suspend fun genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOperation.genaiCreateEvaluationDatasetFileUploadPresignedUrls(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOperation
+            .genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
      * To create presigned URLs for evaluation dataset file upload, send a POST request to
@@ -2113,43 +2200,51 @@ object AgentPlatformApi {
     suspend fun genaiCreateEvaluationDatasetFileUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOperation.genaiCreateEvaluationDatasetFileUploadPresignedUrlsWithRawResponse(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOperation
+            .genaiCreateEvaluationDatasetFileUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
-     * To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This
-     * works for both model and agent evaluation datasets.
+     * To delete an evaluation dataset, send a DELETE request to
+     * `/v2/genai/evaluation_datasets/{dataset_uuid}`. This works for both model and agent
+     * evaluation datasets.
      */
     suspend fun genaiDeleteEvaluationDataset(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteEvaluationDatasetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteEvaluationDatasetOperation.genaiDeleteEvaluationDataset(
-            clientConfig,
-            datasetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteEvaluationDatasetOperation
+            .genaiDeleteEvaluationDataset(
+                clientConfig,
+                datasetUuid,
+                options,
+            )
 
     /**
-     * To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This
-     * works for both model and agent evaluation datasets.
+     * To delete an evaluation dataset, send a DELETE request to
+     * `/v2/genai/evaluation_datasets/{dataset_uuid}`. This works for both model and agent
+     * evaluation datasets.
      */
     suspend fun genaiDeleteEvaluationDatasetWithRawResponse(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteEvaluationDatasetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteEvaluationDatasetOperation.genaiDeleteEvaluationDatasetWithRawResponse(
-            clientConfig,
-            datasetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteEvaluationDatasetOperation
+            .genaiDeleteEvaluationDatasetWithRawResponse(
+                clientConfig,
+                datasetUuid,
+                options,
+            )
 
     /**
      * To get a presigned download URL for an evaluation dataset, send a GET request to
@@ -2158,13 +2253,15 @@ object AgentPlatformApi {
     suspend fun genaiGetEvaluationDatasetDownloadUrl(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationDatasetDownloadURLOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationDatasetDownloadUrlOperation.genaiGetEvaluationDatasetDownloadUrl(
-            clientConfig,
-            datasetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationDatasetDownloadUrlOperation
+            .genaiGetEvaluationDatasetDownloadUrl(
+                clientConfig,
+                datasetUuid,
+                options,
+            )
 
     /**
      * To get a presigned download URL for an evaluation dataset, send a GET request to
@@ -2173,81 +2270,88 @@ object AgentPlatformApi {
     suspend fun genaiGetEvaluationDatasetDownloadUrlWithRawResponse(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationDatasetDownloadURLOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationDatasetDownloadUrlOperation.genaiGetEvaluationDatasetDownloadUrlWithRawResponse(
-            clientConfig,
-            datasetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationDatasetDownloadUrlOperation
+            .genaiGetEvaluationDatasetDownloadUrlWithRawResponse(
+                clientConfig,
+                datasetUuid,
+                options,
+            )
 
-    /**
-     * To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-     */
+    /** To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`. */
     suspend fun genaiListEvaluationMetrics(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationMetricsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationMetricsOperation.genaiListEvaluationMetrics(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationMetricsOperation
+            .genaiListEvaluationMetrics(
+                clientConfig,
+                options,
+            )
 
-    /**
-     * To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-     */
+    /** To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`. */
     suspend fun genaiListEvaluationMetricsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationMetricsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationMetricsOperation.genaiListEvaluationMetricsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationMetricsOperation
+            .genaiListEvaluationMetricsWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`, and `config` to
-     * define the metric and the judge instructions; prompt and model response are included in the judge context. Set
-     * `requires_ground_truth` in `config` when each evaluation row must provide ground truth.
+     * Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`,
+     * and `config` to define the metric and the judge instructions; prompt and model response are
+     * included in the judge context. Set `requires_ground_truth` in `config` when each evaluation
+     * row must provide ground truth.
      */
     suspend fun genaiCreateCustomEvaluationMetric(
         clientConfig: ClientConfig,
         config: ApiCustomEvaluationMetricConfig? = null,
         description: String? = null,
         metricName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateCustomEvaluationMetricOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateCustomEvaluationMetricOperation.genaiCreateCustomEvaluationMetric(
-            clientConfig,
-            config,
-            description,
-            metricName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateCustomEvaluationMetricOperation
+            .genaiCreateCustomEvaluationMetric(
+                clientConfig,
+                config,
+                description,
+                metricName,
+                options,
+            )
 
     /**
-     * Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`, and `config` to
-     * define the metric and the judge instructions; prompt and model response are included in the judge context. Set
-     * `requires_ground_truth` in `config` when each evaluation row must provide ground truth.
+     * Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`,
+     * and `config` to define the metric and the judge instructions; prompt and model response are
+     * included in the judge context. Set `requires_ground_truth` in `config` when each evaluation
+     * row must provide ground truth.
      */
     suspend fun genaiCreateCustomEvaluationMetricWithRawResponse(
         clientConfig: ClientConfig,
         config: ApiCustomEvaluationMetricConfig? = null,
         description: String? = null,
         metricName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateCustomEvaluationMetricOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateCustomEvaluationMetricOperation.genaiCreateCustomEvaluationMetricWithRawResponse(
-            clientConfig,
-            config,
-            description,
-            metricName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateCustomEvaluationMetricOperation
+            .genaiCreateCustomEvaluationMetricWithRawResponse(
+                clientConfig,
+                config,
+                description,
+                metricName,
+                options,
+            )
 
     /**
-     * Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the
-     * metric and provide the metric fields you want to update. The update issues a new metric UUID.
+     * Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid`
+     * to identify the metric and provide the metric fields you want to update. The update issues a
+     * new metric UUID.
      */
     suspend fun genaiUpdateCustomEvaluationMetric(
         clientConfig: ClientConfig,
@@ -2256,21 +2360,24 @@ object AgentPlatformApi {
         description: String? = null,
         metricName: String? = null,
         metricUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateCustomEvaluationMetricOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation.genaiUpdateCustomEvaluationMetric(
-            clientConfig,
-            metricUuid,
-            config,
-            description,
-            metricName,
-            metricUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation
+            .genaiUpdateCustomEvaluationMetric(
+                clientConfig,
+                metricUuid,
+                config,
+                description,
+                metricName,
+                metricUuid2,
+                options,
+            )
 
     /**
-     * Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the
-     * metric and provide the metric fields you want to update. The update issues a new metric UUID.
+     * Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid`
+     * to identify the metric and provide the metric fields you want to update. The update issues a
+     * new metric UUID.
      */
     suspend fun genaiUpdateCustomEvaluationMetricWithRawResponse(
         clientConfig: ClientConfig,
@@ -2279,17 +2386,19 @@ object AgentPlatformApi {
         description: String? = null,
         metricName: String? = null,
         metricUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateCustomEvaluationMetricOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation.genaiUpdateCustomEvaluationMetricWithRawResponse(
-            clientConfig,
-            metricUuid,
-            config,
-            description,
-            metricName,
-            metricUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation
+            .genaiUpdateCustomEvaluationMetricWithRawResponse(
+                clientConfig,
+                metricUuid,
+                config,
+                description,
+                metricName,
+                metricUuid2,
+                options,
+            )
 
     /**
      * To soft-delete a custom model evaluation metric, send a DELETE request to
@@ -2298,13 +2407,15 @@ object AgentPlatformApi {
     suspend fun genaiDeleteCustomEvaluationMetric(
         clientConfig: ClientConfig,
         metricUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteCustomEvaluationMetricOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteCustomEvaluationMetricOperation.genaiDeleteCustomEvaluationMetric(
-            clientConfig,
-            metricUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteCustomEvaluationMetricOperation
+            .genaiDeleteCustomEvaluationMetric(
+                clientConfig,
+                metricUuid,
+                options,
+            )
 
     /**
      * To soft-delete a custom model evaluation metric, send a DELETE request to
@@ -2313,53 +2424,53 @@ object AgentPlatformApi {
     suspend fun genaiDeleteCustomEvaluationMetricWithRawResponse(
         clientConfig: ClientConfig,
         metricUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteCustomEvaluationMetricOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteCustomEvaluationMetricOperation.genaiDeleteCustomEvaluationMetricWithRawResponse(
-            clientConfig,
-            metricUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteCustomEvaluationMetricOperation
+            .genaiDeleteCustomEvaluationMetricWithRawResponse(
+                clientConfig,
+                metricUuid,
+                options,
+            )
 
-    /**
-     * To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
-     */
+    /** To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`. */
     suspend fun genaiRunEvaluationTestCase(
         clientConfig: ClientConfig,
         agentDeploymentNames: List<String>? = null,
         agentUuids: List<String>? = null,
         runName: String? = null,
         testCaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiRunEvaluationTestCaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRunEvaluationTestCaseOperation.genaiRunEvaluationTestCase(
-            clientConfig,
-            agentDeploymentNames,
-            agentUuids,
-            runName,
-            testCaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRunEvaluationTestCaseOperation
+            .genaiRunEvaluationTestCase(
+                clientConfig,
+                agentDeploymentNames,
+                agentUuids,
+                runName,
+                testCaseUuid,
+                options,
+            )
 
-    /**
-     * To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
-     */
+    /** To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`. */
     suspend fun genaiRunEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
         agentDeploymentNames: List<String>? = null,
         agentUuids: List<String>? = null,
         runName: String? = null,
         testCaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiRunEvaluationTestCaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRunEvaluationTestCaseOperation.genaiRunEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            agentDeploymentNames,
-            agentUuids,
-            runName,
-            testCaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRunEvaluationTestCaseOperation
+            .genaiRunEvaluationTestCaseWithRawResponse(
+                clientConfig,
+                agentDeploymentNames,
+                agentUuids,
+                runName,
+                testCaseUuid,
+                options,
+            )
 
     /**
      * To retrive information about an existing evaluation run, send a GET request to
@@ -2368,13 +2479,14 @@ object AgentPlatformApi {
     suspend fun genaiGetEvaluationRun(
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunOperation.genaiGetEvaluationRun(
-            clientConfig,
-            evaluationRunUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunOperation
+            .genaiGetEvaluationRun(
+                clientConfig,
+                evaluationRunUuid,
+                options,
+            )
 
     /**
      * To retrive information about an existing evaluation run, send a GET request to
@@ -2383,13 +2495,14 @@ object AgentPlatformApi {
     suspend fun genaiGetEvaluationRunWithRawResponse(
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunOperation.genaiGetEvaluationRunWithRawResponse(
-            clientConfig,
-            evaluationRunUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunOperation
+            .genaiGetEvaluationRunWithRawResponse(
+                clientConfig,
+                evaluationRunUuid,
+                options,
+            )
 
     /**
      * To retrieve results of an evaluation run, send a GET request to
@@ -2400,15 +2513,17 @@ object AgentPlatformApi {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationRunResultsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunResultsOperation.genaiGetEvaluationRunResults(
-            clientConfig,
-            evaluationRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationRunResultsOperation
+            .genaiGetEvaluationRunResults(
+                clientConfig,
+                evaluationRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To retrieve results of an evaluation run, send a GET request to
@@ -2419,15 +2534,17 @@ object AgentPlatformApi {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationRunResultsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunResultsOperation.genaiGetEvaluationRunResultsWithRawResponse(
-            clientConfig,
-            evaluationRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationRunResultsOperation
+            .genaiGetEvaluationRunResultsWithRawResponse(
+                clientConfig,
+                evaluationRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To retrieve results of an evaluation run, send a GET request to
@@ -2438,15 +2555,17 @@ object AgentPlatformApi {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiPrompt> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunResultsOperation.genaiGetEvaluationRunResultsPaginated(
-            clientConfig,
-            evaluationRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationRunResultsOperation
+            .genaiGetEvaluationRunResultsPaginated(
+                clientConfig,
+                evaluationRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To retrieve results of an evaluation run, send a GET request to
@@ -2457,15 +2576,17 @@ object AgentPlatformApi {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiGetEvaluationRunResultsOutput, ApiPrompt>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunResultsOperation.genaiGetEvaluationRunResultsPages(
-            clientConfig,
-            evaluationRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationRunResultsOperation
+            .genaiGetEvaluationRunResultsPages(
+                clientConfig,
+                evaluationRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To retrieve results of an evaluation run, send a GET request to
@@ -2475,14 +2596,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
         promptId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationRunPromptResultsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation.genaiGetEvaluationRunPromptResults(
-            clientConfig,
-            evaluationRunUuid,
-            promptId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation
+            .genaiGetEvaluationRunPromptResults(
+                clientConfig,
+                evaluationRunUuid,
+                promptId,
+                options,
+            )
 
     /**
      * To retrieve results of an evaluation run, send a GET request to
@@ -2492,43 +2615,49 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
         promptId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationRunPromptResultsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation.genaiGetEvaluationRunPromptResultsWithRawResponse(
-            clientConfig,
-            evaluationRunUuid,
-            promptId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation
+            .genaiGetEvaluationRunPromptResultsWithRawResponse(
+                clientConfig,
+                evaluationRunUuid,
+                promptId,
+                options,
+            )
 
     /**
      * To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
      */
     suspend fun genaiListEvaluationTestCases(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationTestCasesOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationTestCasesOperation.genaiListEvaluationTestCases(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListEvaluationTestCasesOperation
+            .genaiListEvaluationTestCases(
+                clientConfig,
+                options,
+            )
 
     /**
      * To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
      */
     suspend fun genaiListEvaluationTestCasesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationTestCasesOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationTestCasesOperation.genaiListEvaluationTestCasesWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListEvaluationTestCasesOperation
+            .genaiListEvaluationTestCasesWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Creates an evaluation test case for a dataset in a workspace. Supply the test case name and any applicable
-     * `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200 response returns the new test case
-     * UUID.
+     * Creates an evaluation test case for a dataset in a workspace. Supply the test case name and
+     * any applicable `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200
+     * response returns the new test case UUID.
      */
     suspend fun genaiCreateEvaluationTestCase(
         clientConfig: ClientConfig,
@@ -2539,24 +2668,26 @@ object AgentPlatformApi {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         workspaceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateEvaluationTestCaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateEvaluationTestCaseOperation.genaiCreateEvaluationTestCase(
-            clientConfig,
-            agentWorkspaceName,
-            datasetUuid,
-            description,
-            metrics,
-            name,
-            starMetric,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateEvaluationTestCaseOperation
+            .genaiCreateEvaluationTestCase(
+                clientConfig,
+                agentWorkspaceName,
+                datasetUuid,
+                description,
+                metrics,
+                name,
+                starMetric,
+                workspaceUuid,
+                options,
+            )
 
     /**
-     * Creates an evaluation test case for a dataset in a workspace. Supply the test case name and any applicable
-     * `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200 response returns the new test case
-     * UUID.
+     * Creates an evaluation test case for a dataset in a workspace. Supply the test case name and
+     * any applicable `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200
+     * response returns the new test case UUID.
      */
     suspend fun genaiCreateEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -2567,19 +2698,21 @@ object AgentPlatformApi {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         workspaceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateEvaluationTestCaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateEvaluationTestCaseOperation.genaiCreateEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            agentWorkspaceName,
-            datasetUuid,
-            description,
-            metrics,
-            name,
-            starMetric,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateEvaluationTestCaseOperation
+            .genaiCreateEvaluationTestCaseWithRawResponse(
+                clientConfig,
+                agentWorkspaceName,
+                datasetUuid,
+                description,
+                metrics,
+                name,
+                starMetric,
+                workspaceUuid,
+                options,
+            )
 
     /**
      * To list all evaluation runs by test case, send a GET request to
@@ -2589,14 +2722,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         evaluationTestCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationRunsByTestCaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationRunsByTestCaseOperation.genaiListEvaluationRunsByTestCase(
-            clientConfig,
-            evaluationTestCaseUuid,
-            evaluationTestCaseVersion,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListEvaluationRunsByTestCaseOperation
+            .genaiListEvaluationRunsByTestCase(
+                clientConfig,
+                evaluationTestCaseUuid,
+                evaluationTestCaseVersion,
+                options,
+            )
 
     /**
      * To list all evaluation runs by test case, send a GET request to
@@ -2606,14 +2741,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         evaluationTestCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationRunsByTestCaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationRunsByTestCaseOperation.genaiListEvaluationRunsByTestCaseWithRawResponse(
-            clientConfig,
-            evaluationTestCaseUuid,
-            evaluationTestCaseVersion,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListEvaluationRunsByTestCaseOperation
+            .genaiListEvaluationRunsByTestCaseWithRawResponse(
+                clientConfig,
+                evaluationTestCaseUuid,
+                evaluationTestCaseVersion,
+                options,
+            )
 
     /**
      * To retrive information about an existing evaluation test case, send a GET request to
@@ -2623,14 +2760,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         testCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationTestCaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationTestCaseOperation.genaiGetEvaluationTestCase(
-            clientConfig,
-            testCaseUuid,
-            evaluationTestCaseVersion,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationTestCaseOperation
+            .genaiGetEvaluationTestCase(
+                clientConfig,
+                testCaseUuid,
+                evaluationTestCaseVersion,
+                options,
+            )
 
     /**
      * To retrive information about an existing evaluation test case, send a GET request to
@@ -2640,19 +2778,21 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         testCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationTestCaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationTestCaseOperation.genaiGetEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            testCaseUuid,
-            evaluationTestCaseVersion,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetEvaluationTestCaseOperation
+            .genaiGetEvaluationTestCaseWithRawResponse(
+                clientConfig,
+                testCaseUuid,
+                evaluationTestCaseVersion,
+                options,
+            )
 
     /**
-     * Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path parameter to select the test
-     * case, and provide any configuration fields to update, such as its name, dataset, metrics, or star metric. A 200
-     * response returns the test case UUID and its new version.
+     * Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path
+     * parameter to select the test case, and provide any configuration fields to update, such as
+     * its name, dataset, metrics, or star metric. A 200 response returns the test case UUID and its
+     * new version.
      */
     suspend fun genaiUpdateEvaluationTestCase(
         clientConfig: ClientConfig,
@@ -2663,24 +2803,27 @@ object AgentPlatformApi {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         testCaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateEvaluationTestCaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation.genaiUpdateEvaluationTestCase(
-            clientConfig,
-            testCaseUuid,
-            datasetUuid,
-            description,
-            metrics,
-            name,
-            starMetric,
-            testCaseUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation
+            .genaiUpdateEvaluationTestCase(
+                clientConfig,
+                testCaseUuid,
+                datasetUuid,
+                description,
+                metrics,
+                name,
+                starMetric,
+                testCaseUuid2,
+                options,
+            )
 
     /**
-     * Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path parameter to select the test
-     * case, and provide any configuration fields to update, such as its name, dataset, metrics, or star metric. A 200
-     * response returns the test case UUID and its new version.
+     * Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path
+     * parameter to select the test case, and provide any configuration fields to update, such as
+     * its name, dataset, metrics, or star metric. A 200 response returns the test case UUID and its
+     * new version.
      */
     suspend fun genaiUpdateEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -2691,116 +2834,129 @@ object AgentPlatformApi {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         testCaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateEvaluationTestCaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation.genaiUpdateEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            testCaseUuid,
-            datasetUuid,
-            description,
-            metrics,
-            name,
-            starMetric,
-            testCaseUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation
+            .genaiUpdateEvaluationTestCaseWithRawResponse(
+                clientConfig,
+                testCaseUuid,
+                datasetUuid,
+                description,
+                metrics,
+                name,
+                starMetric,
+                testCaseUuid2,
+                options,
+            )
 
     /**
-     * To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
+     * To list all indexing jobs for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs`.
      */
     suspend fun genaiListIndexingJobs(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBaseIndexingJobsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation.genaiListIndexingJobs(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation
+            .genaiListIndexingJobs(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
+     * To list all indexing jobs for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs`.
      */
     suspend fun genaiListIndexingJobsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBaseIndexingJobsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation.genaiListIndexingJobsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation
+            .genaiListIndexingJobsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all indexing jobs for a knowledge base, send a GET request to
-     * `/v2/gen-ai/indexing_jobs`.
+     * Iterates through all pages: To list all indexing jobs for a knowledge base, send a GET
+     * request to `/v2/gen-ai/indexing_jobs`.
      */
     fun genaiListIndexingJobsPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiIndexingJob> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation.genaiListIndexingJobsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation
+            .genaiListIndexingJobsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
+     * To list all indexing jobs for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs`.
      */
     fun genaiListIndexingJobsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListKnowledgeBaseIndexingJobsOutput, ApiIndexingJob>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation.genaiListIndexingJobsPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsOperation
+            .genaiListIndexingJobsPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To start an indexing job for a knowledge base, send a POST request to `/v2/gen-ai/indexing_jobs`.
+     * To start an indexing job for a knowledge base, send a POST request to
+     * `/v2/gen-ai/indexing_jobs`.
      */
     suspend fun genaiCreateIndexingJob(
         clientConfig: ClientConfig,
         dataSourceUuids: List<String>? = null,
         knowledgeBaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiStartKnowledgeBaseIndexingJobOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateIndexingJobOperation.genaiCreateIndexingJob(
-            clientConfig,
-            dataSourceUuids,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateIndexingJobOperation
+            .genaiCreateIndexingJob(
+                clientConfig,
+                dataSourceUuids,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
-     * To start an indexing job for a knowledge base, send a POST request to `/v2/gen-ai/indexing_jobs`.
+     * To start an indexing job for a knowledge base, send a POST request to
+     * `/v2/gen-ai/indexing_jobs`.
      */
     suspend fun genaiCreateIndexingJobWithRawResponse(
         clientConfig: ClientConfig,
         dataSourceUuids: List<String>? = null,
         knowledgeBaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiStartKnowledgeBaseIndexingJobOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateIndexingJobOperation.genaiCreateIndexingJobWithRawResponse(
-            clientConfig,
-            dataSourceUuids,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateIndexingJobOperation
+            .genaiCreateIndexingJobWithRawResponse(
+                clientConfig,
+                dataSourceUuids,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * To list all datasources for an indexing job, send a GET request to
@@ -2809,13 +2965,15 @@ object AgentPlatformApi {
     suspend fun genaiListIndexingJobDataSources(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListIndexingJobDataSourcesOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobDataSourcesOperation.genaiListIndexingJobDataSources(
-            clientConfig,
-            indexingJobUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListIndexingJobDataSourcesOperation
+            .genaiListIndexingJobDataSources(
+                clientConfig,
+                indexingJobUuid,
+                options,
+            )
 
     /**
      * To list all datasources for an indexing job, send a GET request to
@@ -2824,13 +2982,15 @@ object AgentPlatformApi {
     suspend fun genaiListIndexingJobDataSourcesWithRawResponse(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListIndexingJobDataSourcesOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobDataSourcesOperation.genaiListIndexingJobDataSourcesWithRawResponse(
-            clientConfig,
-            indexingJobUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListIndexingJobDataSourcesOperation
+            .genaiListIndexingJobDataSourcesWithRawResponse(
+                clientConfig,
+                indexingJobUuid,
+                options,
+            )
 
     /**
      * To get a signed URL for indexing job details, send a GET request to
@@ -2839,13 +2999,15 @@ object AgentPlatformApi {
     suspend fun genaiGetIndexingJobDetailsSignedUrl(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetIndexingJobDetailsSignedURLOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation.genaiGetIndexingJobDetailsSignedUrl(
-            clientConfig,
-            indexingJobUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation
+            .genaiGetIndexingJobDetailsSignedUrl(
+                clientConfig,
+                indexingJobUuid,
+                options,
+            )
 
     /**
      * To get a signed URL for indexing job details, send a GET request to
@@ -2854,142 +3016,151 @@ object AgentPlatformApi {
     suspend fun genaiGetIndexingJobDetailsSignedUrlWithRawResponse(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetIndexingJobDetailsSignedURLOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation.genaiGetIndexingJobDetailsSignedUrlWithRawResponse(
-            clientConfig,
-            indexingJobUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation
+            .genaiGetIndexingJobDetailsSignedUrlWithRawResponse(
+                clientConfig,
+                indexingJobUuid,
+                options,
+            )
 
     /**
-     * To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
+     * To get status of an indexing Job for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs/{uuid}`.
      */
     suspend fun genaiGetIndexingJob(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetKnowledgeBaseIndexingJobOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetIndexingJobOperation.genaiGetIndexingJob(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetIndexingJobOperation
+            .genaiGetIndexingJob(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
+     * To get status of an indexing Job for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs/{uuid}`.
      */
     suspend fun genaiGetIndexingJobWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetKnowledgeBaseIndexingJobOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetIndexingJobOperation.genaiGetIndexingJobWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetIndexingJobOperation
+            .genaiGetIndexingJobWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
+     * To cancel an indexing job for a knowledge base, send a PUT request to
+     * `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
      */
     suspend fun genaiCancelIndexingJob(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCancelKnowledgeBaseIndexingJobOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCancelIndexingJobOperation.genaiCancelIndexingJob(
-            clientConfig,
-            uuid,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCancelIndexingJobOperation
+            .genaiCancelIndexingJob(
+                clientConfig,
+                uuid,
+                uuid2,
+                options,
+            )
 
     /**
-     * To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
+     * To cancel an indexing job for a knowledge base, send a PUT request to
+     * `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
      */
     suspend fun genaiCancelIndexingJobWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCancelKnowledgeBaseIndexingJobOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCancelIndexingJobOperation.genaiCancelIndexingJobWithRawResponse(
-            clientConfig,
-            uuid,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCancelIndexingJobOperation
+            .genaiCancelIndexingJobWithRawResponse(
+                clientConfig,
+                uuid,
+                uuid2,
+                options,
+            )
 
-    /**
-     * To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
-     */
+    /** To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`. */
     suspend fun genaiListKnowledgeBases(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBasesOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation.genaiListKnowledgeBases(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation
+            .genaiListKnowledgeBases(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
-     */
+    /** To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`. */
     suspend fun genaiListKnowledgeBasesWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBasesOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation.genaiListKnowledgeBasesWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation
+            .genaiListKnowledgeBasesWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
+     * Iterates through all pages: To list all knowledge bases, send a GET request to
+     * `/v2/gen-ai/knowledge_bases`.
      */
     fun genaiListKnowledgeBasesPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiKnowledgeBase> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation.genaiListKnowledgeBasesPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation
+            .genaiListKnowledgeBasesPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
-     */
+    /** To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`. */
     fun genaiListKnowledgeBasesPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListKnowledgeBasesOutput, ApiKnowledgeBase>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation.genaiListKnowledgeBasesPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBasesOperation
+            .genaiListKnowledgeBasesPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Creates a knowledge base in a specified region and project, optionally using an existing database. Configure its
-     * name, embedding model, size, tags, VPC, and retrieval reranking with the corresponding fields. You can attach
-     * data sources during creation or add them later.
+     * Creates a knowledge base in a specified region and project, optionally using an existing
+     * database. Configure its name, embedding model, size, tags, VPC, and retrieval reranking with
+     * the corresponding fields. You can attach data sources during creation or add them later.
      */
     suspend fun genaiCreateKnowledgeBase(
         clientConfig: ClientConfig,
@@ -3003,27 +3174,28 @@ object AgentPlatformApi {
         size: ApiOpenSearchPlanSize? = null,
         tags: List<String>? = null,
         vpcUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateKnowledgeBaseOperation.genaiCreateKnowledgeBase(
-            clientConfig,
-            databaseId,
-            datasources,
-            embeddingModelUuid,
-            name,
-            projectId,
-            region,
-            rerankingConfig,
-            size,
-            tags,
-            vpcUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateKnowledgeBaseOperation
+            .genaiCreateKnowledgeBase(
+                clientConfig,
+                databaseId,
+                datasources,
+                embeddingModelUuid,
+                name,
+                projectId,
+                region,
+                rerankingConfig,
+                size,
+                tags,
+                vpcUuid,
+                options,
+            )
 
     /**
-     * Creates a knowledge base in a specified region and project, optionally using an existing database. Configure its
-     * name, embedding model, size, tags, VPC, and retrieval reranking with the corresponding fields. You can attach
-     * data sources during creation or add them later.
+     * Creates a knowledge base in a specified region and project, optionally using an existing
+     * database. Configure its name, embedding model, size, tags, VPC, and retrieval reranking with
+     * the corresponding fields. You can attach data sources during creation or add them later.
      */
     suspend fun genaiCreateKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -3037,22 +3209,23 @@ object AgentPlatformApi {
         size: ApiOpenSearchPlanSize? = null,
         tags: List<String>? = null,
         vpcUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateKnowledgeBaseOperation.genaiCreateKnowledgeBaseWithRawResponse(
-            clientConfig,
-            databaseId,
-            datasources,
-            embeddingModelUuid,
-            name,
-            projectId,
-            region,
-            rerankingConfig,
-            size,
-            tags,
-            vpcUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateKnowledgeBaseOperation
+            .genaiCreateKnowledgeBaseWithRawResponse(
+                clientConfig,
+                databaseId,
+                datasources,
+                embeddingModelUuid,
+                name,
+                projectId,
+                region,
+                rerankingConfig,
+                size,
+                tags,
+                vpcUuid,
+                options,
+            )
 
     /**
      * To create presigned URLs for knowledge base data source file upload, send a POST request to
@@ -3061,13 +3234,15 @@ object AgentPlatformApi {
     suspend fun genaiCreateDataSourceFileUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateDataSourceFileUploadPresignedUrlsOperation.genaiCreateDataSourceFileUploadPresignedUrls(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateDataSourceFileUploadPresignedUrlsOperation
+            .genaiCreateDataSourceFileUploadPresignedUrls(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
      * To create presigned URLs for knowledge base data source file upload, send a POST request to
@@ -3076,13 +3251,15 @@ object AgentPlatformApi {
     suspend fun genaiCreateDataSourceFileUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateDataSourceFileUploadPresignedUrlsOperation.genaiCreateDataSourceFileUploadPresignedUrlsWithRawResponse(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateDataSourceFileUploadPresignedUrlsOperation
+            .genaiCreateDataSourceFileUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
      * To list all data sources for a knowledge base, send a GET request to
@@ -3093,15 +3270,17 @@ object AgentPlatformApi {
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBaseDataSourcesOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation.genaiListKnowledgeBaseDataSources(
-            clientConfig,
-            knowledgeBaseUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation
+            .genaiListKnowledgeBaseDataSources(
+                clientConfig,
+                knowledgeBaseUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To list all data sources for a knowledge base, send a GET request to
@@ -3112,34 +3291,38 @@ object AgentPlatformApi {
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBaseDataSourcesOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation.genaiListKnowledgeBaseDataSourcesWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation
+            .genaiListKnowledgeBaseDataSourcesWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all data sources for a knowledge base, send a GET request to
-     * `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
+     * Iterates through all pages: To list all data sources for a knowledge base, send a GET request
+     * to `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
      */
     fun genaiListKnowledgeBaseDataSourcesPaginated(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiKnowledgeBaseDataSource> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation.genaiListKnowledgeBaseDataSourcesPaginated(
-            clientConfig,
-            knowledgeBaseUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation
+            .genaiListKnowledgeBaseDataSourcesPaginated(
+                clientConfig,
+                knowledgeBaseUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To list all data sources for a knowledge base, send a GET request to
@@ -3150,20 +3333,23 @@ object AgentPlatformApi {
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListKnowledgeBaseDataSourcesOutput, ApiKnowledgeBaseDataSource>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation.genaiListKnowledgeBaseDataSourcesPages(
-            clientConfig,
-            knowledgeBaseUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation
+            .genaiListKnowledgeBaseDataSourcesPages(
+                clientConfig,
+                knowledgeBaseUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Adds a data source configuration to a knowledge base. Supply the source-specific settings for an AWS S3 bucket,
-     * Spaces bucket, or web crawler, and optionally configure chunking. Use this operation to add sources after
-     * creating a knowledge base or to attach a source during a later update.
+     * Adds a data source configuration to a knowledge base. Supply the source-specific settings for
+     * an AWS S3 bucket, Spaces bucket, or web crawler, and optionally configure chunking. Use this
+     * operation to add sources after creating a knowledge base or to attach a source during a later
+     * update.
      */
     suspend fun genaiCreateKnowledgeBaseDataSource(
         clientConfig: ClientConfig,
@@ -3174,24 +3360,27 @@ object AgentPlatformApi {
         knowledgeBaseUuid2: String? = null,
         spacesDataSource: ApiSpacesDataSource? = null,
         webCrawlerDataSource: ApiWebCrawlerDataSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateKnowledgeBaseDataSourceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation.genaiCreateKnowledgeBaseDataSource(
-            clientConfig,
-            knowledgeBaseUuid,
-            awsDataSource,
-            chunkingAlgorithm,
-            chunkingOptions,
-            knowledgeBaseUuid2,
-            spacesDataSource,
-            webCrawlerDataSource,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation
+            .genaiCreateKnowledgeBaseDataSource(
+                clientConfig,
+                knowledgeBaseUuid,
+                awsDataSource,
+                chunkingAlgorithm,
+                chunkingOptions,
+                knowledgeBaseUuid2,
+                spacesDataSource,
+                webCrawlerDataSource,
+                options,
+            )
 
     /**
-     * Adds a data source configuration to a knowledge base. Supply the source-specific settings for an AWS S3 bucket,
-     * Spaces bucket, or web crawler, and optionally configure chunking. Use this operation to add sources after
-     * creating a knowledge base or to attach a source during a later update.
+     * Adds a data source configuration to a knowledge base. Supply the source-specific settings for
+     * an AWS S3 bucket, Spaces bucket, or web crawler, and optionally configure chunking. Use this
+     * operation to add sources after creating a knowledge base or to attach a source during a later
+     * update.
      */
     suspend fun genaiCreateKnowledgeBaseDataSourceWithRawResponse(
         clientConfig: ClientConfig,
@@ -3202,24 +3391,26 @@ object AgentPlatformApi {
         knowledgeBaseUuid2: String? = null,
         spacesDataSource: ApiSpacesDataSource? = null,
         webCrawlerDataSource: ApiWebCrawlerDataSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateKnowledgeBaseDataSourceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation.genaiCreateKnowledgeBaseDataSourceWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            awsDataSource,
-            chunkingAlgorithm,
-            chunkingOptions,
-            knowledgeBaseUuid2,
-            spacesDataSource,
-            webCrawlerDataSource,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation
+            .genaiCreateKnowledgeBaseDataSourceWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                awsDataSource,
+                chunkingAlgorithm,
+                chunkingOptions,
+                knowledgeBaseUuid2,
+                spacesDataSource,
+                webCrawlerDataSource,
+                options,
+            )
 
     /**
-     * Replaces the chunking configuration for a data source in a knowledge base. Supply `chunking_algorithm` and
-     * `chunking_options` to configure how the source is divided for indexing. Use the path identifiers to select the
-     * knowledge base and data source to update.
+     * Replaces the chunking configuration for a data source in a knowledge base. Supply
+     * `chunking_algorithm` and `chunking_options` to configure how the source is divided for
+     * indexing. Use the path identifiers to select the knowledge base and data source to update.
      */
     suspend fun genaiUpdateKnowledgeBaseDataSource(
         clientConfig: ClientConfig,
@@ -3229,23 +3420,25 @@ object AgentPlatformApi {
         chunkingOptions: ApiChunkingOptions? = null,
         dataSourceUuid2: String? = null,
         knowledgeBaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateKnowledgeBaseDataSourceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation.genaiUpdateKnowledgeBaseDataSource(
-            clientConfig,
-            knowledgeBaseUuid,
-            dataSourceUuid,
-            chunkingAlgorithm,
-            chunkingOptions,
-            dataSourceUuid2,
-            knowledgeBaseUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation
+            .genaiUpdateKnowledgeBaseDataSource(
+                clientConfig,
+                knowledgeBaseUuid,
+                dataSourceUuid,
+                chunkingAlgorithm,
+                chunkingOptions,
+                dataSourceUuid2,
+                knowledgeBaseUuid2,
+                options,
+            )
 
     /**
-     * Replaces the chunking configuration for a data source in a knowledge base. Supply `chunking_algorithm` and
-     * `chunking_options` to configure how the source is divided for indexing. Use the path identifiers to select the
-     * knowledge base and data source to update.
+     * Replaces the chunking configuration for a data source in a knowledge base. Supply
+     * `chunking_algorithm` and `chunking_options` to configure how the source is divided for
+     * indexing. Use the path identifiers to select the knowledge base and data source to update.
      */
     suspend fun genaiUpdateKnowledgeBaseDataSourceWithRawResponse(
         clientConfig: ClientConfig,
@@ -3255,18 +3448,20 @@ object AgentPlatformApi {
         chunkingOptions: ApiChunkingOptions? = null,
         dataSourceUuid2: String? = null,
         knowledgeBaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateKnowledgeBaseDataSourceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation.genaiUpdateKnowledgeBaseDataSourceWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            dataSourceUuid,
-            chunkingAlgorithm,
-            chunkingOptions,
-            dataSourceUuid2,
-            knowledgeBaseUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation
+            .genaiUpdateKnowledgeBaseDataSourceWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                dataSourceUuid,
+                chunkingAlgorithm,
+                chunkingOptions,
+                dataSourceUuid2,
+                knowledgeBaseUuid2,
+                options,
+            )
 
     /**
      * To delete a data source from a knowledge base, send a DELETE request to
@@ -3276,14 +3471,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteKnowledgeBaseDataSourceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteKnowledgeBaseDataSourceOperation.genaiDeleteKnowledgeBaseDataSource(
-            clientConfig,
-            knowledgeBaseUuid,
-            dataSourceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteKnowledgeBaseDataSourceOperation
+            .genaiDeleteKnowledgeBaseDataSource(
+                clientConfig,
+                knowledgeBaseUuid,
+                dataSourceUuid,
+                options,
+            )
 
     /**
      * To delete a data source from a knowledge base, send a DELETE request to
@@ -3293,14 +3490,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteKnowledgeBaseDataSourceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteKnowledgeBaseDataSourceOperation.genaiDeleteKnowledgeBaseDataSourceWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            dataSourceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteKnowledgeBaseDataSourceOperation
+            .genaiDeleteKnowledgeBaseDataSourceWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                dataSourceUuid,
+                options,
+            )
 
     /**
      * To list latest 15 indexing jobs for a knowledge base, send a GET request to
@@ -3309,13 +3508,15 @@ object AgentPlatformApi {
     suspend fun genaiListIndexingJobsByKnowledgeBase(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBaseIndexingJobsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsByKnowledgeBaseOperation.genaiListIndexingJobsByKnowledgeBase(
-            clientConfig,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListIndexingJobsByKnowledgeBaseOperation
+            .genaiListIndexingJobsByKnowledgeBase(
+                clientConfig,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * To list latest 15 indexing jobs for a knowledge base, send a GET request to
@@ -3324,13 +3525,15 @@ object AgentPlatformApi {
     suspend fun genaiListIndexingJobsByKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBaseIndexingJobsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListIndexingJobsByKnowledgeBaseOperation.genaiListIndexingJobsByKnowledgeBaseWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListIndexingJobsByKnowledgeBaseOperation
+            .genaiListIndexingJobsByKnowledgeBaseWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * To retrive information about an existing knowledge base, send a GET request to
@@ -3339,13 +3542,14 @@ object AgentPlatformApi {
     suspend fun genaiGetKnowledgeBase(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetKnowledgeBaseOperation.genaiGetKnowledgeBase(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetKnowledgeBaseOperation
+            .genaiGetKnowledgeBase(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
      * To retrive information about an existing knowledge base, send a GET request to
@@ -3354,17 +3558,16 @@ object AgentPlatformApi {
     suspend fun genaiGetKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetKnowledgeBaseOperation.genaiGetKnowledgeBaseWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetKnowledgeBaseOperation
+            .genaiGetKnowledgeBaseWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
-     */
+    /** To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`. */
     suspend fun genaiUpdateKnowledgeBase(
         clientConfig: ClientConfig,
         uuid: String,
@@ -3374,23 +3577,22 @@ object AgentPlatformApi {
         rerankingConfig: ApiRerankingConfiguration? = null,
         tags: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateKnowledgeBaseOperation.genaiUpdateKnowledgeBase(
-            clientConfig,
-            uuid,
-            databaseId,
-            name,
-            projectId,
-            rerankingConfig,
-            tags,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateKnowledgeBaseOperation
+            .genaiUpdateKnowledgeBase(
+                clientConfig,
+                uuid,
+                databaseId,
+                name,
+                projectId,
+                rerankingConfig,
+                tags,
+                uuid2,
+                options,
+            )
 
-    /**
-     * To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
-     */
+    /** To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`. */
     suspend fun genaiUpdateKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
@@ -3400,47 +3602,46 @@ object AgentPlatformApi {
         rerankingConfig: ApiRerankingConfiguration? = null,
         tags: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateKnowledgeBaseOperation.genaiUpdateKnowledgeBaseWithRawResponse(
-            clientConfig,
-            uuid,
-            databaseId,
-            name,
-            projectId,
-            rerankingConfig,
-            tags,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateKnowledgeBaseOperation
+            .genaiUpdateKnowledgeBaseWithRawResponse(
+                clientConfig,
+                uuid,
+                databaseId,
+                name,
+                projectId,
+                rerankingConfig,
+                tags,
+                uuid2,
+                options,
+            )
 
-    /**
-     * To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
-     */
+    /** To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`. */
     suspend fun genaiDeleteKnowledgeBase(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteKnowledgeBaseOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteKnowledgeBaseOperation.genaiDeleteKnowledgeBase(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteKnowledgeBaseOperation
+            .genaiDeleteKnowledgeBase(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
-     */
+    /** To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`. */
     suspend fun genaiDeleteKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteKnowledgeBaseOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteKnowledgeBaseOperation.genaiDeleteKnowledgeBaseWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteKnowledgeBaseOperation
+            .genaiDeleteKnowledgeBaseWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
      * To create presigned URLs for model evaluation dataset file upload, send a POST request to
@@ -3449,13 +3650,15 @@ object AgentPlatformApi {
     suspend fun genaiCreateModelEvalDatasetUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelEvalDatasetUploadPresignedUrlsOperation.genaiCreateModelEvalDatasetUploadPresignedUrls(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateModelEvalDatasetUploadPresignedUrlsOperation
+            .genaiCreateModelEvalDatasetUploadPresignedUrls(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
      * To create presigned URLs for model evaluation dataset file upload, send a POST request to
@@ -3464,61 +3667,75 @@ object AgentPlatformApi {
     suspend fun genaiCreateModelEvalDatasetUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelEvalDatasetUploadPresignedUrlsOperation.genaiCreateModelEvalDatasetUploadPresignedUrlsWithRawResponse(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateModelEvalDatasetUploadPresignedUrlsOperation
+            .genaiCreateModelEvalDatasetUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
-     * To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
+     * To list all available metrics for model evaluation, send a GET request to
+     * `/v2/genai/model_evaluation_metrics`.
      */
     suspend fun genaiListModelEvaluationMetrics(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelEvaluationMetricsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationMetricsOperation.genaiListModelEvaluationMetrics(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationMetricsOperation
+            .genaiListModelEvaluationMetrics(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
+     * To list all available metrics for model evaluation, send a GET request to
+     * `/v2/genai/model_evaluation_metrics`.
      */
     suspend fun genaiListModelEvaluationMetricsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelEvaluationMetricsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationMetricsOperation.genaiListModelEvaluationMetricsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationMetricsOperation
+            .genaiListModelEvaluationMetricsWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
+     * To list all saved model evaluation presets, send a GET request to
+     * `/v2/genai/model_evaluation_presets`.
      */
     suspend fun genaiListModelEvaluationPresets(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelEvaluationPresetsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationPresetsOperation.genaiListModelEvaluationPresets(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationPresetsOperation
+            .genaiListModelEvaluationPresets(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
+     * To list all saved model evaluation presets, send a GET request to
+     * `/v2/genai/model_evaluation_presets`.
      */
     suspend fun genaiListModelEvaluationPresetsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelEvaluationPresetsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationPresetsOperation.genaiListModelEvaluationPresetsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationPresetsOperation
+            .genaiListModelEvaluationPresetsWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
      * To retrieve a saved model evaluation preset, send a GET request to
@@ -3527,13 +3744,15 @@ object AgentPlatformApi {
     suspend fun genaiGetModelEvaluationPreset(
         clientConfig: ClientConfig,
         evalPresetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetModelEvaluationPresetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationPresetOperation.genaiGetModelEvaluationPreset(
-            clientConfig,
-            evalPresetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetModelEvaluationPresetOperation
+            .genaiGetModelEvaluationPreset(
+                clientConfig,
+                evalPresetUuid,
+                options,
+            )
 
     /**
      * To retrieve a saved model evaluation preset, send a GET request to
@@ -3542,13 +3761,15 @@ object AgentPlatformApi {
     suspend fun genaiGetModelEvaluationPresetWithRawResponse(
         clientConfig: ClientConfig,
         evalPresetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetModelEvaluationPresetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationPresetOperation.genaiGetModelEvaluationPresetWithRawResponse(
-            clientConfig,
-            evalPresetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetModelEvaluationPresetOperation
+            .genaiGetModelEvaluationPresetWithRawResponse(
+                clientConfig,
+                evalPresetUuid,
+                options,
+            )
 
     /**
      * To delete a saved model evaluation preset, send a DELETE request to
@@ -3557,13 +3778,15 @@ object AgentPlatformApi {
     suspend fun genaiDeleteModelEvaluationPreset(
         clientConfig: ClientConfig,
         evalPresetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteModelEvaluationPresetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelEvaluationPresetOperation.genaiDeleteModelEvaluationPreset(
-            clientConfig,
-            evalPresetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteModelEvaluationPresetOperation
+            .genaiDeleteModelEvaluationPreset(
+                clientConfig,
+                evalPresetUuid,
+                options,
+            )
 
     /**
      * To delete a saved model evaluation preset, send a DELETE request to
@@ -3572,17 +3795,17 @@ object AgentPlatformApi {
     suspend fun genaiDeleteModelEvaluationPresetWithRawResponse(
         clientConfig: ClientConfig,
         evalPresetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteModelEvaluationPresetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelEvaluationPresetOperation.genaiDeleteModelEvaluationPresetWithRawResponse(
-            clientConfig,
-            evalPresetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteModelEvaluationPresetOperation
+            .genaiDeleteModelEvaluationPresetWithRawResponse(
+                clientConfig,
+                evalPresetUuid,
+                options,
+            )
 
-    /**
-     * To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`.
-     */
+    /** To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`. */
     suspend fun genaiListModelEvaluationRuns(
         clientConfig: ClientConfig,
         evalPresetUuid: String? = null,
@@ -3594,25 +3817,25 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListModelEvaluationRunsSortBy? = null,
         sortDirection: GenaiListModelEvaluationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelEvaluationRunsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationRunsOperation.genaiListModelEvaluationRuns(
-            clientConfig,
-            evalPresetUuid,
-            status,
-            page,
-            perPage,
-            statuses,
-            candidateTypes,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationRunsOperation
+            .genaiListModelEvaluationRuns(
+                clientConfig,
+                evalPresetUuid,
+                status,
+                page,
+                perPage,
+                statuses,
+                candidateTypes,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`.
-     */
+    /** To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`. */
     suspend fun genaiListModelEvaluationRunsWithRawResponse(
         clientConfig: ClientConfig,
         evalPresetUuid: String? = null,
@@ -3624,21 +3847,23 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListModelEvaluationRunsSortBy? = null,
         sortDirection: GenaiListModelEvaluationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelEvaluationRunsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationRunsOperation.genaiListModelEvaluationRunsWithRawResponse(
-            clientConfig,
-            evalPresetUuid,
-            status,
-            page,
-            perPage,
-            statuses,
-            candidateTypes,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationRunsOperation
+            .genaiListModelEvaluationRunsWithRawResponse(
+                clientConfig,
+                evalPresetUuid,
+                status,
+                page,
+                perPage,
+                statuses,
+                candidateTypes,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list model evaluation runs, send a GET request to
@@ -3655,25 +3880,25 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListModelEvaluationRunsSortBy? = null,
         sortDirection: GenaiListModelEvaluationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelEvaluationRunSummary> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationRunsOperation.genaiListModelEvaluationRunsPaginated(
-            clientConfig,
-            evalPresetUuid,
-            status,
-            page,
-            perPage,
-            statuses,
-            candidateTypes,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationRunsOperation
+            .genaiListModelEvaluationRunsPaginated(
+                clientConfig,
+                evalPresetUuid,
+                status,
+                page,
+                perPage,
+                statuses,
+                candidateTypes,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`.
-     */
+    /** To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`. */
     fun genaiListModelEvaluationRunsPages(
         clientConfig: ClientConfig,
         evalPresetUuid: String? = null,
@@ -3685,27 +3910,30 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListModelEvaluationRunsSortBy? = null,
         sortDirection: GenaiListModelEvaluationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelEvaluationRunsOutput, ApiModelEvaluationRunSummary>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelEvaluationRunsOperation.genaiListModelEvaluationRunsPages(
-            clientConfig,
-            evalPresetUuid,
-            status,
-            page,
-            perPage,
-            statuses,
-            candidateTypes,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelEvaluationRunsOperation
+            .genaiListModelEvaluationRunsPages(
+                clientConfig,
+                evalPresetUuid,
+                status,
+                page,
+                perPage,
+                statuses,
+                candidateTypes,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * Creates a model evaluation run to score a candidate model against a dataset using selected metrics and a judge
-     * model. Configure the candidate, dataset, metrics, and judge with the corresponding fields;
-     * `candidate_model_source` defaults to the serverless model source, and `epochs` defaults to 1 and is capped at 3.
-     * A successful response returns the created run's `eval_run_uuid`.
+     * Creates a model evaluation run to score a candidate model against a dataset using selected
+     * metrics and a judge model. Configure the candidate, dataset, metrics, and judge with the
+     * corresponding fields; `candidate_model_source` defaults to the serverless model source, and
+     * `epochs` defaults to 1 and is capped at 3. A successful response returns the created run's
+     * `eval_run_uuid`.
      */
     suspend fun genaiCreateModelEvaluationRun(
         clientConfig: ClientConfig,
@@ -3724,33 +3952,36 @@ object AgentPlatformApi {
         saveAsPreset: Boolean? = null,
         source: String? = null,
         starMetric: ApiStarMetric? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateModelEvaluationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelEvaluationRunOperation.genaiCreateModelEvaluationRun(
-            clientConfig,
-            candidateInferenceConfig,
-            candidateModelName,
-            candidateModelSource,
-            candidateModelUuid,
-            datasetUuid,
-            epochs,
-            evalPresetUuid,
-            judgeModelUuid,
-            metricUuids,
-            name,
-            presetName,
-            presetSaveSections,
-            saveAsPreset,
-            source,
-            starMetric,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateModelEvaluationRunOperation
+            .genaiCreateModelEvaluationRun(
+                clientConfig,
+                candidateInferenceConfig,
+                candidateModelName,
+                candidateModelSource,
+                candidateModelUuid,
+                datasetUuid,
+                epochs,
+                evalPresetUuid,
+                judgeModelUuid,
+                metricUuids,
+                name,
+                presetName,
+                presetSaveSections,
+                saveAsPreset,
+                source,
+                starMetric,
+                options,
+            )
 
     /**
-     * Creates a model evaluation run to score a candidate model against a dataset using selected metrics and a judge
-     * model. Configure the candidate, dataset, metrics, and judge with the corresponding fields;
-     * `candidate_model_source` defaults to the serverless model source, and `epochs` defaults to 1 and is capped at 3.
-     * A successful response returns the created run's `eval_run_uuid`.
+     * Creates a model evaluation run to score a candidate model against a dataset using selected
+     * metrics and a judge model. Configure the candidate, dataset, metrics, and judge with the
+     * corresponding fields; `candidate_model_source` defaults to the serverless model source, and
+     * `epochs` defaults to 1 and is capped at 3. A successful response returns the created run's
+     * `eval_run_uuid`.
      */
     suspend fun genaiCreateModelEvaluationRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -3769,63 +4000,69 @@ object AgentPlatformApi {
         saveAsPreset: Boolean? = null,
         source: String? = null,
         starMetric: ApiStarMetric? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateModelEvaluationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelEvaluationRunOperation.genaiCreateModelEvaluationRunWithRawResponse(
-            clientConfig,
-            candidateInferenceConfig,
-            candidateModelName,
-            candidateModelSource,
-            candidateModelUuid,
-            datasetUuid,
-            epochs,
-            evalPresetUuid,
-            judgeModelUuid,
-            metricUuids,
-            name,
-            presetName,
-            presetSaveSections,
-            saveAsPreset,
-            source,
-            starMetric,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateModelEvaluationRunOperation
+            .genaiCreateModelEvaluationRunWithRawResponse(
+                clientConfig,
+                candidateInferenceConfig,
+                candidateModelName,
+                candidateModelSource,
+                candidateModelUuid,
+                datasetUuid,
+                epochs,
+                evalPresetUuid,
+                judgeModelUuid,
+                metricUuids,
+                name,
+                presetName,
+                presetSaveSections,
+                saveAsPreset,
+                source,
+                starMetric,
+                options,
+            )
 
     /**
-     * To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
+     * To retrieve a model evaluation run, send a GET request to
+     * `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
      */
     suspend fun genaiGetModelEvaluationRun(
         clientConfig: ClientConfig,
         evalRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetModelEvaluationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation.genaiGetModelEvaluationRun(
-            clientConfig,
-            evalRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation
+            .genaiGetModelEvaluationRun(
+                clientConfig,
+                evalRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
+     * To retrieve a model evaluation run, send a GET request to
+     * `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
      */
     suspend fun genaiGetModelEvaluationRunWithRawResponse(
         clientConfig: ClientConfig,
         evalRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetModelEvaluationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation.genaiGetModelEvaluationRunWithRawResponse(
-            clientConfig,
-            evalRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation
+            .genaiGetModelEvaluationRunWithRawResponse(
+                clientConfig,
+                evalRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To retrieve a model evaluation run, send a GET request to
@@ -3836,67 +4073,76 @@ object AgentPlatformApi {
         evalRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelEvaluationResult> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation.genaiGetModelEvaluationRunPaginated(
-            clientConfig,
-            evalRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation
+            .genaiGetModelEvaluationRunPaginated(
+                clientConfig,
+                evalRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
+     * To retrieve a model evaluation run, send a GET request to
+     * `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
      */
     fun genaiGetModelEvaluationRunPages(
         clientConfig: ClientConfig,
         evalRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiGetModelEvaluationRunOutput, ApiModelEvaluationResult>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation.genaiGetModelEvaluationRunPages(
-            clientConfig,
-            evalRunUuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunOperation
+            .genaiGetModelEvaluationRunPages(
+                clientConfig,
+                evalRunUuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To delete a model evaluation run, send a DELETE request to `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
-     * The run must be in a terminal status (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs
-     * still in progress, either wait for the run to finish or cancel it, then retry the delete once the run reaches a
+     * To delete a model evaluation run, send a DELETE request to
+     * `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`. The run must be in a terminal status
+     * (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs still in progress,
+     * either wait for the run to finish or cancel it, then retry the delete once the run reaches a
      * terminal status.
      */
     suspend fun genaiDeleteModelEvaluationRun(
         clientConfig: ClientConfig,
         evalRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteModelEvaluationRunOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelEvaluationRunOperation.genaiDeleteModelEvaluationRun(
-            clientConfig,
-            evalRunUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteModelEvaluationRunOperation
+            .genaiDeleteModelEvaluationRun(
+                clientConfig,
+                evalRunUuid,
+                options,
+            )
 
     /**
-     * To delete a model evaluation run, send a DELETE request to `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
-     * The run must be in a terminal status (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs
-     * still in progress, either wait for the run to finish or cancel it, then retry the delete once the run reaches a
+     * To delete a model evaluation run, send a DELETE request to
+     * `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`. The run must be in a terminal status
+     * (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs still in progress,
+     * either wait for the run to finish or cancel it, then retry the delete once the run reaches a
      * terminal status.
      */
     suspend fun genaiDeleteModelEvaluationRunWithRawResponse(
         clientConfig: ClientConfig,
         evalRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteModelEvaluationRunOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelEvaluationRunOperation.genaiDeleteModelEvaluationRunWithRawResponse(
-            clientConfig,
-            evalRunUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteModelEvaluationRunOperation
+            .genaiDeleteModelEvaluationRunWithRawResponse(
+                clientConfig,
+                evalRunUuid,
+                options,
+            )
 
     /**
      * To update a model evaluation run's display name, send a PATCH request to
@@ -3907,15 +4153,17 @@ object AgentPlatformApi {
         evalRunUuid: String,
         evalRunUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateModelEvaluationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelEvaluationRunOperation.genaiUpdateModelEvaluationRun(
-            clientConfig,
-            evalRunUuid,
-            evalRunUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateModelEvaluationRunOperation
+            .genaiUpdateModelEvaluationRun(
+                clientConfig,
+                evalRunUuid,
+                evalRunUuid2,
+                name,
+                options,
+            )
 
     /**
      * To update a model evaluation run's display name, send a PATCH request to
@@ -3926,15 +4174,17 @@ object AgentPlatformApi {
         evalRunUuid: String,
         evalRunUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateModelEvaluationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelEvaluationRunOperation.genaiUpdateModelEvaluationRunWithRawResponse(
-            clientConfig,
-            evalRunUuid,
-            evalRunUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiUpdateModelEvaluationRunOperation
+            .genaiUpdateModelEvaluationRunWithRawResponse(
+                clientConfig,
+                evalRunUuid,
+                evalRunUuid2,
+                name,
+                options,
+            )
 
     /**
      * To cancel an in-progress model evaluation run, send a PUT request to
@@ -3944,14 +4194,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         evalRunUuid: String,
         evalRunUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCancelModelEvaluationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCancelModelEvaluationRunOperation.genaiCancelModelEvaluationRun(
-            clientConfig,
-            evalRunUuid,
-            evalRunUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCancelModelEvaluationRunOperation
+            .genaiCancelModelEvaluationRun(
+                clientConfig,
+                evalRunUuid,
+                evalRunUuid2,
+                options,
+            )
 
     /**
      * To cancel an in-progress model evaluation run, send a PUT request to
@@ -3961,84 +4213,88 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         evalRunUuid: String,
         evalRunUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCancelModelEvaluationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCancelModelEvaluationRunOperation.genaiCancelModelEvaluationRunWithRawResponse(
-            clientConfig,
-            evalRunUuid,
-            evalRunUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCancelModelEvaluationRunOperation
+            .genaiCancelModelEvaluationRunWithRawResponse(
+                clientConfig,
+                evalRunUuid,
+                evalRunUuid2,
+                options,
+            )
 
     /**
-     * To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a GET request to
-     * `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
+     * To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send
+     * a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
      */
     suspend fun genaiGetModelEvaluationRunResultsDownloadUrl(
         clientConfig: ClientConfig,
         evalRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetModelEvaluationRunResultsDownloadURLOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunResultsDownloadUrlOperation.genaiGetModelEvaluationRunResultsDownloadUrl(
-            clientConfig,
-            evalRunUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetModelEvaluationRunResultsDownloadUrlOperation
+            .genaiGetModelEvaluationRunResultsDownloadUrl(
+                clientConfig,
+                evalRunUuid,
+                options,
+            )
 
     /**
-     * To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a GET request to
-     * `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
+     * To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send
+     * a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
      */
     suspend fun genaiGetModelEvaluationRunResultsDownloadUrlWithRawResponse(
         clientConfig: ClientConfig,
         evalRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetModelEvaluationRunResultsDownloadURLOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelEvaluationRunResultsDownloadUrlOperation.genaiGetModelEvaluationRunResultsDownloadUrlWithRawResponse(
-            clientConfig,
-            evalRunUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetModelEvaluationRunResultsDownloadUrlOperation
+            .genaiGetModelEvaluationRunResultsDownloadUrlWithRawResponse(
+                clientConfig,
+                evalRunUuid,
+                options,
+            )
 
-    /**
-     * To list all models, send a GET request to `/v2/gen-ai/models`.
-     */
+    /** To list all models, send a GET request to `/v2/gen-ai/models`. */
     suspend fun genaiListModels(
         clientConfig: ClientConfig,
         usecases: List<GenaiListModelsUsecase>? = null,
         publicOnly: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelsOutputPublic =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation.genaiListModels(
-            clientConfig,
-            usecases,
-            publicOnly,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation
+            .genaiListModels(
+                clientConfig,
+                usecases,
+                publicOnly,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all models, send a GET request to `/v2/gen-ai/models`.
-     */
+    /** To list all models, send a GET request to `/v2/gen-ai/models`. */
     suspend fun genaiListModelsWithRawResponse(
         clientConfig: ClientConfig,
         usecases: List<GenaiListModelsUsecase>? = null,
         publicOnly: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelsOutputPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation.genaiListModelsWithRawResponse(
-            clientConfig,
-            usecases,
-            publicOnly,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation
+            .genaiListModelsWithRawResponse(
+                clientConfig,
+                usecases,
+                publicOnly,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list all models, send a GET request to `/v2/gen-ai/models`.
@@ -4049,242 +4305,252 @@ object AgentPlatformApi {
         publicOnly: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelPublic> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation.genaiListModelsPaginated(
-            clientConfig,
-            usecases,
-            publicOnly,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation
+            .genaiListModelsPaginated(
+                clientConfig,
+                usecases,
+                publicOnly,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all models, send a GET request to `/v2/gen-ai/models`.
-     */
+    /** To list all models, send a GET request to `/v2/gen-ai/models`. */
     fun genaiListModelsPages(
         clientConfig: ClientConfig,
         usecases: List<GenaiListModelsUsecase>? = null,
         publicOnly: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelsOutputPublic, ApiModelPublic>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation.genaiListModelsPages(
-            clientConfig,
-            usecases,
-            publicOnly,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelsOperation
+            .genaiListModelsPages(
+                clientConfig,
+                usecases,
+                publicOnly,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
-     */
+    /** To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`. */
     suspend fun genaiListModelApiKeys(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelAPIKeysOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation.genaiListModelApiKeys(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation
+            .genaiListModelApiKeys(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
-     */
+    /** To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`. */
     suspend fun genaiListModelApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelAPIKeysOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation.genaiListModelApiKeysWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation
+            .genaiListModelApiKeysWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
+     * Iterates through all pages: To list all model API keys, send a GET request to
+     * `/v2/gen-ai/models/api_keys`.
      */
     fun genaiListModelApiKeysPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelAPIKeyInfo> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation.genaiListModelApiKeysPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation
+            .genaiListModelApiKeysPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
-     */
+    /** To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`. */
     fun genaiListModelApiKeysPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelAPIKeysOutput, ApiModelAPIKeyInfo>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation.genaiListModelApiKeysPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelApiKeysOperation
+            .genaiListModelApiKeysPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone` response.**
-     * Creating model API keys through this endpoint is no longer supported. To create a model access key, visit the
-     * manage page in the control panel.
-     * Previously, you could create a model API key by sending a POST request to `/v2/gen-ai/models/api_keys`.
+     * **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone`
+     * response.** Creating model API keys through this endpoint is no longer supported. To create a
+     * model access key, visit the manage page in the control panel. Previously, you could create a
+     * model API key by sending a POST request to `/v2/gen-ai/models/api_keys`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun genaiCreateModelApiKey(
         clientConfig: ClientConfig,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiError =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelApiKeyOperation.genaiCreateModelApiKey(
-            clientConfig,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelApiKeyOperation
+            .genaiCreateModelApiKey(
+                clientConfig,
+                name,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone` response.**
-     * Creating model API keys through this endpoint is no longer supported. To create a model access key, visit the
-     * manage page in the control panel.
-     * Previously, you could create a model API key by sending a POST request to `/v2/gen-ai/models/api_keys`.
+     * **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone`
+     * response.** Creating model API keys through this endpoint is no longer supported. To create a
+     * model access key, visit the manage page in the control panel. Previously, you could create a
+     * model API key by sending a POST request to `/v2/gen-ai/models/api_keys`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun genaiCreateModelApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiError> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelApiKeyOperation.genaiCreateModelApiKeyWithRawResponse(
-            clientConfig,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelApiKeyOperation
+            .genaiCreateModelApiKeyWithRawResponse(
+                clientConfig,
+                name,
+                options,
+            )
 
     /**
-     * Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the key and provide
-     * `name` to set its display name; the request body is optional.
+     * Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the
+     * key and provide `name` to set its display name; the request body is optional.
      */
     suspend fun genaiUpdateModelApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateModelAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelApiKeyOperation.genaiUpdateModelApiKey(
-            clientConfig,
-            apiKeyUuid,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelApiKeyOperation
+            .genaiUpdateModelApiKey(
+                clientConfig,
+                apiKeyUuid,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
-     * Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the key and provide
-     * `name` to set its display name; the request body is optional.
+     * Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the
+     * key and provide `name` to set its display name; the request body is optional.
      */
     suspend fun genaiUpdateModelApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateModelAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelApiKeyOperation.genaiUpdateModelApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelApiKeyOperation
+            .genaiUpdateModelApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
-     * To delete an API key for a model, send a DELETE request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
+     * To delete an API key for a model, send a DELETE request to
+     * `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
      */
     suspend fun genaiDeleteModelApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteModelAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelApiKeyOperation.genaiDeleteModelApiKey(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelApiKeyOperation
+            .genaiDeleteModelApiKey(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To delete an API key for a model, send a DELETE request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
+     * To delete an API key for a model, send a DELETE request to
+     * `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
      */
     suspend fun genaiDeleteModelApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteModelAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelApiKeyOperation.genaiDeleteModelApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelApiKeyOperation
+            .genaiDeleteModelApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
+     * To regenerate a model API key, send a PUT request to
+     * `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
      */
     suspend fun genaiRegenerateModelApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiRegenerateModelAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateModelApiKeyOperation.genaiRegenerateModelApiKey(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateModelApiKeyOperation
+            .genaiRegenerateModelApiKey(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
+     * To regenerate a model API key, send a PUT request to
+     * `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
      */
     suspend fun genaiRegenerateModelApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiRegenerateModelAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateModelApiKeyOperation.genaiRegenerateModelApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiRegenerateModelApiKeyOperation
+            .genaiRegenerateModelApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * Lists models available in the model catalog with pagination, filtering, and sorting options. Use `search` and the
-     * model filters to narrow the results, and use `page` and `per_page` to paginate the results.
+     * Lists models available in the model catalog with pagination, filtering, and sorting options.
+     * Use `search` and the model filters to narrow the results, and use `page` and `per_page` to
+     * paginate the results.
      */
     suspend fun genaiListModelCatalog(
         clientConfig: ClientConfig,
@@ -4299,27 +4565,29 @@ object AgentPlatformApi {
         perPage: Long? = null,
         sortDirection: GenaiListModelCatalogSortDirection? = null,
         useCase: GenaiListModelCatalogUseCase? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelCatalogOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation.genaiListModelCatalog(
-            clientConfig,
-            page,
-            limit,
-            search,
-            modelType,
-            provider,
-            availability,
-            badges,
-            sortBy,
-            perPage,
-            sortDirection,
-            useCase,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation
+            .genaiListModelCatalog(
+                clientConfig,
+                page,
+                limit,
+                search,
+                modelType,
+                provider,
+                availability,
+                badges,
+                sortBy,
+                perPage,
+                sortDirection,
+                useCase,
+                options,
+            )
 
     /**
-     * Lists models available in the model catalog with pagination, filtering, and sorting options. Use `search` and the
-     * model filters to narrow the results, and use `page` and `per_page` to paginate the results.
+     * Lists models available in the model catalog with pagination, filtering, and sorting options.
+     * Use `search` and the model filters to narrow the results, and use `page` and `per_page` to
+     * paginate the results.
      */
     suspend fun genaiListModelCatalogWithRawResponse(
         clientConfig: ClientConfig,
@@ -4334,28 +4602,29 @@ object AgentPlatformApi {
         perPage: Long? = null,
         sortDirection: GenaiListModelCatalogSortDirection? = null,
         useCase: GenaiListModelCatalogUseCase? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelCatalogOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation.genaiListModelCatalogWithRawResponse(
-            clientConfig,
-            page,
-            limit,
-            search,
-            modelType,
-            provider,
-            availability,
-            badges,
-            sortBy,
-            perPage,
-            sortDirection,
-            useCase,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation
+            .genaiListModelCatalogWithRawResponse(
+                clientConfig,
+                page,
+                limit,
+                search,
+                modelType,
+                provider,
+                availability,
+                badges,
+                sortBy,
+                perPage,
+                sortDirection,
+                useCase,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists models available in the model catalog with pagination, filtering, and sorting
-     * options. Use `search` and the model filters to narrow the results, and use `page` and `per_page` to paginate the
-     * results.
+     * Iterates through all pages: Lists models available in the model catalog with pagination,
+     * filtering, and sorting options. Use `search` and the model filters to narrow the results, and
+     * use `page` and `per_page` to paginate the results.
      */
     fun genaiListModelCatalogPaginated(
         clientConfig: ClientConfig,
@@ -4370,27 +4639,29 @@ object AgentPlatformApi {
         perPage: Long? = null,
         sortDirection: GenaiListModelCatalogSortDirection? = null,
         useCase: GenaiListModelCatalogUseCase? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelCatalogEntry> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation.genaiListModelCatalogPaginated(
-            clientConfig,
-            page,
-            limit,
-            search,
-            modelType,
-            provider,
-            availability,
-            badges,
-            sortBy,
-            perPage,
-            sortDirection,
-            useCase,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation
+            .genaiListModelCatalogPaginated(
+                clientConfig,
+                page,
+                limit,
+                search,
+                modelType,
+                provider,
+                availability,
+                badges,
+                sortBy,
+                perPage,
+                sortDirection,
+                useCase,
+                options,
+            )
 
     /**
-     * Lists models available in the model catalog with pagination, filtering, and sorting options. Use `search` and the
-     * model filters to narrow the results, and use `page` and `per_page` to paginate the results.
+     * Lists models available in the model catalog with pagination, filtering, and sorting options.
+     * Use `search` and the model filters to narrow the results, and use `page` and `per_page` to
+     * paginate the results.
      */
     fun genaiListModelCatalogPages(
         clientConfig: ClientConfig,
@@ -4405,127 +4676,127 @@ object AgentPlatformApi {
         perPage: Long? = null,
         sortDirection: GenaiListModelCatalogSortDirection? = null,
         useCase: GenaiListModelCatalogUseCase? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelCatalogOutput, ApiModelCatalogEntry>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation.genaiListModelCatalogPages(
-            clientConfig,
-            page,
-            limit,
-            search,
-            modelType,
-            provider,
-            availability,
-            badges,
-            sortBy,
-            perPage,
-            sortDirection,
-            useCase,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelCatalogOperation
+            .genaiListModelCatalogPages(
+                clientConfig,
+                page,
+                limit,
+                search,
+                modelType,
+                provider,
+                availability,
+                badges,
+                sortBy,
+                perPage,
+                sortDirection,
+                useCase,
+                options,
+            )
 
     /**
-     * Retrieves detailed information about a specific model in the catalog, including its capabilities, pricing, and
-     * code examples. Use the `id` path parameter to look up a catalog entry, or use `model_id` to look it up by the
-     * identifier used for API calls.
+     * Retrieves detailed information about a specific model in the catalog, including its
+     * capabilities, pricing, and code examples. Use the `id` path parameter to look up a catalog
+     * entry, or use `model_id` to look it up by the identifier used for API calls.
      */
     suspend fun genaiGetModelCatalogCard(
         clientConfig: ClientConfig,
         id: String,
         modelId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetModelCatalogCardOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelCatalogCardOperation.genaiGetModelCatalogCard(
-            clientConfig,
-            id,
-            modelId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelCatalogCardOperation
+            .genaiGetModelCatalogCard(
+                clientConfig,
+                id,
+                modelId,
+                options,
+            )
 
     /**
-     * Retrieves detailed information about a specific model in the catalog, including its capabilities, pricing, and
-     * code examples. Use the `id` path parameter to look up a catalog entry, or use `model_id` to look it up by the
-     * identifier used for API calls.
+     * Retrieves detailed information about a specific model in the catalog, including its
+     * capabilities, pricing, and code examples. Use the `id` path parameter to look up a catalog
+     * entry, or use `model_id` to look it up by the identifier used for API calls.
      */
     suspend fun genaiGetModelCatalogCardWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         modelId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetModelCatalogCardOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelCatalogCardOperation.genaiGetModelCatalogCardWithRawResponse(
-            clientConfig,
-            id,
-            modelId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelCatalogCardOperation
+            .genaiGetModelCatalogCardWithRawResponse(
+                clientConfig,
+                id,
+                modelId,
+                options,
+            )
 
-    /**
-     * To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
-     */
+    /** To list model routers, send a GET request to `/v2/gen-ai/models/routers`. */
     suspend fun genaiListModelRouters(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelRoutersOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation.genaiListModelRouters(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation
+            .genaiListModelRouters(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
-     */
+    /** To list model routers, send a GET request to `/v2/gen-ai/models/routers`. */
     suspend fun genaiListModelRoutersWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelRoutersOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation.genaiListModelRoutersWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation
+            .genaiListModelRoutersWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
+     * Iterates through all pages: To list model routers, send a GET request to
+     * `/v2/gen-ai/models/routers`.
      */
     fun genaiListModelRoutersPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelRouter> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation.genaiListModelRoutersPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation
+            .genaiListModelRoutersPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
-     */
+    /** To list model routers, send a GET request to `/v2/gen-ai/models/routers`. */
     fun genaiListModelRoutersPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelRoutersOutput, ApiModelRouter>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation.genaiListModelRoutersPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRoutersOperation
+            .genaiListModelRoutersPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
-     */
+    /** To create a model router, send a POST request to `/v2/gen-ai/models/routers`. */
     suspend fun genaiCreateModelRouter(
         clientConfig: ClientConfig,
         description: String? = null,
@@ -4533,21 +4804,20 @@ object AgentPlatformApi {
         name: String? = null,
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateModelRouterOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelRouterOperation.genaiCreateModelRouter(
-            clientConfig,
-            description,
-            fallbackModels,
-            name,
-            policies,
-            regions,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelRouterOperation
+            .genaiCreateModelRouter(
+                clientConfig,
+                description,
+                fallbackModels,
+                name,
+                policies,
+                regions,
+                options,
+            )
 
-    /**
-     * To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
-     */
+    /** To create a model router, send a POST request to `/v2/gen-ai/models/routers`. */
     suspend fun genaiCreateModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         description: String? = null,
@@ -4555,49 +4825,48 @@ object AgentPlatformApi {
         name: String? = null,
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateModelRouterOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelRouterOperation.genaiCreateModelRouterWithRawResponse(
-            clientConfig,
-            description,
-            fallbackModels,
-            name,
-            policies,
-            regions,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateModelRouterOperation
+            .genaiCreateModelRouterWithRawResponse(
+                clientConfig,
+                description,
+                fallbackModels,
+                name,
+                policies,
+                regions,
+                options,
+            )
 
-    /**
-     * To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`.
-     */
+    /** To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`. */
     suspend fun genaiListModelRouterPresets(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelRouterPresetsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation.genaiListModelRouterPresets(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation
+            .genaiListModelRouterPresets(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`.
-     */
+    /** To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`. */
     suspend fun genaiListModelRouterPresetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelRouterPresetsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation.genaiListModelRouterPresetsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation
+            .genaiListModelRouterPresetsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list model router presets, send a GET request to
@@ -4607,62 +4876,68 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelRouterPreset> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation.genaiListModelRouterPresetsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation
+            .genaiListModelRouterPresetsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`.
-     */
+    /** To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`. */
     fun genaiListModelRouterPresetsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelRouterPresetsOutput, ApiModelRouterPreset>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation.genaiListModelRouterPresetsPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterPresetsOperation
+            .genaiListModelRouterPresetsPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
+     * To list model router task presets, send a GET request to
+     * `/v2/gen-ai/models/routers/tasks/presets`.
      */
     suspend fun genaiListModelRouterTaskPresets(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelRouterTaskPresetsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterTaskPresetsOperation.genaiListModelRouterTaskPresets(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelRouterTaskPresetsOperation
+            .genaiListModelRouterTaskPresets(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
+     * To list model router task presets, send a GET request to
+     * `/v2/gen-ai/models/routers/tasks/presets`.
      */
     suspend fun genaiListModelRouterTaskPresetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelRouterTaskPresetsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterTaskPresetsOperation.genaiListModelRouterTaskPresetsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelRouterTaskPresetsOperation
+            .genaiListModelRouterTaskPresetsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list model router task presets, send a GET request to
@@ -4672,63 +4947,72 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelRouterTaskPreset> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterTaskPresetsOperation.genaiListModelRouterTaskPresetsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelRouterTaskPresetsOperation
+            .genaiListModelRouterTaskPresetsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
+     * To list model router task presets, send a GET request to
+     * `/v2/gen-ai/models/routers/tasks/presets`.
      */
     fun genaiListModelRouterTaskPresetsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListModelRouterTaskPresetsOutput, ApiModelRouterTaskPreset>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListModelRouterTaskPresetsOperation.genaiListModelRouterTaskPresetsPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListModelRouterTaskPresetsOperation
+            .genaiListModelRouterTaskPresetsPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
+     * To retrieve details of a model router, send a GET request to
+     * `/v2/gen-ai/models/routers/{uuid}`.
      */
     suspend fun genaiGetModelRouter(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetModelRouterOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelRouterOperation.genaiGetModelRouter(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelRouterOperation
+            .genaiGetModelRouter(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
+     * To retrieve details of a model router, send a GET request to
+     * `/v2/gen-ai/models/routers/{uuid}`.
      */
     suspend fun genaiGetModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetModelRouterOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelRouterOperation.genaiGetModelRouterWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetModelRouterOperation
+            .genaiGetModelRouterWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update, such
-     * as `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it or
-     * set it to `["all"]`.
+     * Replaces the configuration of a model router identified by its UUID. Supply any settings you
+     * want to update, such as `name`, `description`, or `policies`. The deprecated `regions` field
+     * does not affect deployment; omit it or set it to `["all"]`.
      */
     suspend fun genaiUpdateModelRouter(
         clientConfig: ClientConfig,
@@ -4739,24 +5023,25 @@ object AgentPlatformApi {
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateModelRouterOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelRouterOperation.genaiUpdateModelRouter(
-            clientConfig,
-            uuid,
-            description,
-            fallbackModels,
-            name,
-            policies,
-            regions,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelRouterOperation
+            .genaiUpdateModelRouter(
+                clientConfig,
+                uuid,
+                description,
+                fallbackModels,
+                name,
+                policies,
+                regions,
+                uuid2,
+                options,
+            )
 
     /**
-     * Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update, such
-     * as `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it or
-     * set it to `["all"]`.
+     * Replaces the configuration of a model router identified by its UUID. Supply any settings you
+     * want to update, such as `name`, `description`, or `policies`. The deprecated `regions` field
+     * does not affect deployment; omit it or set it to `["all"]`.
      */
     suspend fun genaiUpdateModelRouterWithRawResponse(
         clientConfig: ClientConfig,
@@ -4767,239 +5052,247 @@ object AgentPlatformApi {
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateModelRouterOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelRouterOperation.genaiUpdateModelRouterWithRawResponse(
-            clientConfig,
-            uuid,
-            description,
-            fallbackModels,
-            name,
-            policies,
-            regions,
-            uuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateModelRouterOperation
+            .genaiUpdateModelRouterWithRawResponse(
+                clientConfig,
+                uuid,
+                description,
+                fallbackModels,
+                name,
+                policies,
+                regions,
+                uuid2,
+                options,
+            )
 
-    /**
-     * To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
-     */
+    /** To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`. */
     suspend fun genaiDeleteModelRouter(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteModelRouterOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelRouterOperation.genaiDeleteModelRouter(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelRouterOperation
+            .genaiDeleteModelRouter(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
-     */
+    /** To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`. */
     suspend fun genaiDeleteModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteModelRouterOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelRouterOperation.genaiDeleteModelRouterWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteModelRouterOperation
+            .genaiDeleteModelRouterWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
      * To obtain the refresh token, needed for creation of data sources, send a GET request to
-     * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
+     * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the
+     * field 'code'
      */
     suspend fun genaiCreateOauth2DropboxTokens(
         clientConfig: ClientConfig,
         code: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDropboxOauth2GetTokensOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation.genaiCreateOauth2DropboxTokens(
-            clientConfig,
-            code,
-            redirectUrl,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation
+            .genaiCreateOauth2DropboxTokens(
+                clientConfig,
+                code,
+                redirectUrl,
+                options,
+            )
 
     /**
      * To obtain the refresh token, needed for creation of data sources, send a GET request to
-     * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
+     * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the
+     * field 'code'
      */
     suspend fun genaiCreateOauth2DropboxTokensWithRawResponse(
         clientConfig: ClientConfig,
         code: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDropboxOauth2GetTokensOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation.genaiCreateOauth2DropboxTokensWithRawResponse(
-            clientConfig,
-            code,
-            redirectUrl,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation
+            .genaiCreateOauth2DropboxTokensWithRawResponse(
+                clientConfig,
+                code,
+                redirectUrl,
+                options,
+            )
 
     /**
-     * To generate an Oauth2-URL for use with your localhost, send a GET request to `/v2/gen-ai/oauth2/url`. Pass
-     * 'http://localhost:3000 as redirect_url
+     * To generate an Oauth2-URL for use with your localhost, send a GET request to
+     * `/v2/gen-ai/oauth2/url`. Pass 'http://localhost:3000 as redirect_url
      */
     suspend fun genaiGetOauth2Url(
         clientConfig: ClientConfig,
         type: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGenerateOauth2URLOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOauth2UrlOperation.genaiGetOauth2Url(
-            clientConfig,
-            type,
-            redirectUrl,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOauth2UrlOperation
+            .genaiGetOauth2Url(
+                clientConfig,
+                type,
+                redirectUrl,
+                options,
+            )
 
     /**
-     * To generate an Oauth2-URL for use with your localhost, send a GET request to `/v2/gen-ai/oauth2/url`. Pass
-     * 'http://localhost:3000 as redirect_url
+     * To generate an Oauth2-URL for use with your localhost, send a GET request to
+     * `/v2/gen-ai/oauth2/url`. Pass 'http://localhost:3000 as redirect_url
      */
     suspend fun genaiGetOauth2UrlWithRawResponse(
         clientConfig: ClientConfig,
         type: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGenerateOauth2URLOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOauth2UrlOperation.genaiGetOauth2UrlWithRawResponse(
-            clientConfig,
-            type,
-            redirectUrl,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOauth2UrlOperation
+            .genaiGetOauth2UrlWithRawResponse(
+                clientConfig,
+                type,
+                redirectUrl,
+                options,
+            )
 
-    /**
-     * To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
-     */
+    /** To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`. */
     suspend fun genaiListOpenaiApiKeys(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListOpenAIAPIKeysOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation.genaiListOpenaiApiKeys(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation
+            .genaiListOpenaiApiKeys(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
-     */
+    /** To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`. */
     suspend fun genaiListOpenaiApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListOpenAIAPIKeysOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation.genaiListOpenaiApiKeysWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation
+            .genaiListOpenaiApiKeysWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
+     * Iterates through all pages: To list all OpenAI API keys, send a GET request to
+     * `/v2/gen-ai/openai/keys`.
      */
     fun genaiListOpenaiApiKeysPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiOpenAIAPIKeyInfo> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation.genaiListOpenaiApiKeysPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation
+            .genaiListOpenaiApiKeysPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
-     */
+    /** To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`. */
     fun genaiListOpenaiApiKeysPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListOpenAIAPIKeysOutput, ApiOpenAIAPIKeyInfo>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation.genaiListOpenaiApiKeysPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListOpenaiApiKeysOperation
+            .genaiListOpenaiApiKeysPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
-     */
+    /** To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`. */
     suspend fun genaiCreateOpenaiApiKey(
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateOpenAIAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateOpenaiApiKeyOperation.genaiCreateOpenaiApiKey(
-            clientConfig,
-            apiKey,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateOpenaiApiKeyOperation
+            .genaiCreateOpenaiApiKey(
+                clientConfig,
+                apiKey,
+                name,
+                options,
+            )
 
-    /**
-     * To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
-     */
+    /** To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`. */
     suspend fun genaiCreateOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateOpenAIAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateOpenaiApiKeyOperation.genaiCreateOpenaiApiKeyWithRawResponse(
-            clientConfig,
-            apiKey,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateOpenaiApiKeyOperation
+            .genaiCreateOpenaiApiKeyWithRawResponse(
+                clientConfig,
+                apiKey,
+                name,
+                options,
+            )
 
     /**
-     * To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+     * To retrieve details of an OpenAI API key, send a GET request to
+     * `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      */
     suspend fun genaiGetOpenaiApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetOpenAIAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOpenaiApiKeyOperation.genaiGetOpenaiApiKey(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOpenaiApiKeyOperation
+            .genaiGetOpenaiApiKey(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+     * To retrieve details of an OpenAI API key, send a GET request to
+     * `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      */
     suspend fun genaiGetOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetOpenAIAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOpenaiApiKeyOperation.genaiGetOpenaiApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetOpenaiApiKeyOperation
+            .genaiGetOpenaiApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
      * To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
@@ -5010,16 +5303,17 @@ object AgentPlatformApi {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateOpenAIAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation.genaiUpdateOpenaiApiKey(
-            clientConfig,
-            apiKeyUuid,
-            apiKey,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation
+            .genaiUpdateOpenaiApiKey(
+                clientConfig,
+                apiKeyUuid,
+                apiKey,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
      * To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
@@ -5030,155 +5324,164 @@ object AgentPlatformApi {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateOpenAIAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation.genaiUpdateOpenaiApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            apiKey,
-            apiKeyUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation
+            .genaiUpdateOpenaiApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                apiKey,
+                apiKeyUuid2,
+                name,
+                options,
+            )
 
     /**
-     * To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+     * To delete an OpenAI API key, send a DELETE request to
+     * `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      */
     suspend fun genaiDeleteOpenaiApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteOpenAIAPIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation.genaiDeleteOpenaiApiKey(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation
+            .genaiDeleteOpenaiApiKey(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+     * To delete an OpenAI API key, send a DELETE request to
+     * `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      */
     suspend fun genaiDeleteOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteOpenAIAPIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation.genaiDeleteOpenaiApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation
+            .genaiDeleteOpenaiApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                options,
+            )
 
     /**
-     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
-     * includes pagination metadata and links to other pages.
+     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the
+     * results. The response includes pagination metadata and links to other pages.
      */
     suspend fun genaiListAgentsByOpenaiKey(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsByOpenAIKeyOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation.genaiListAgentsByOpenaiKey(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation
+            .genaiListAgentsByOpenaiKey(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
-     * includes pagination metadata and links to other pages.
+     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the
+     * results. The response includes pagination metadata and links to other pages.
      */
     suspend fun genaiListAgentsByOpenaiKeyWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsByOpenAIKeyOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation.genaiListAgentsByOpenaiKeyWithRawResponse(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation
+            .genaiListAgentsByOpenaiKeyWithRawResponse(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate
-     * the results. The response includes pagination metadata and links to other pages.
+     * Iterates through all pages: Lists agents linked to a specific OpenAI key. Use `page` and
+     * `per_page` to paginate the results. The response includes pagination metadata and links to
+     * other pages.
      */
     fun genaiListAgentsByOpenaiKeyPaginated(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgent> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation.genaiListAgentsByOpenaiKeyPaginated(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation
+            .genaiListAgentsByOpenaiKeyPaginated(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
-     * includes pagination metadata and links to other pages.
+     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the
+     * results. The response includes pagination metadata and links to other pages.
      */
     fun genaiListAgentsByOpenaiKeyPages(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAgentsByOpenAIKeyOutput, ApiAgent>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation.genaiListAgentsByOpenaiKeyPages(
-            clientConfig,
-            uuid,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation
+            .genaiListAgentsByOpenaiKeyPages(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
 
-    /**
-     * To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
-     */
+    /** To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`. */
     suspend fun genaiListDatacenterRegions(
         clientConfig: ClientConfig,
         servesInference: Boolean? = null,
         servesBatch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListRegionsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListDatacenterRegionsOperation.genaiListDatacenterRegions(
-            clientConfig,
-            servesInference,
-            servesBatch,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListDatacenterRegionsOperation
+            .genaiListDatacenterRegions(
+                clientConfig,
+                servesInference,
+                servesBatch,
+                options,
+            )
 
-    /**
-     * To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
-     */
+    /** To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`. */
     suspend fun genaiListDatacenterRegionsWithRawResponse(
         clientConfig: ClientConfig,
         servesInference: Boolean? = null,
         servesBatch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListRegionsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListDatacenterRegionsOperation.genaiListDatacenterRegionsWithRawResponse(
-            clientConfig,
-            servesInference,
-            servesBatch,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListDatacenterRegionsOperation
+            .genaiListDatacenterRegionsWithRawResponse(
+                clientConfig,
+                servesInference,
+                servesBatch,
+                options,
+            )
 
     /**
-     * To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
+     * To list the platform-curated Common Scenario & Goal Library, send a GET request to
+     * `/v2/gen-ai/scenario_library`.
      */
     suspend fun genaiListScenarioLibrary(
         clientConfig: ClientConfig,
@@ -5188,21 +5491,23 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenarioLibraryOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation.genaiListScenarioLibrary(
-            clientConfig,
-            page,
-            perPage,
-            category,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation
+            .genaiListScenarioLibrary(
+                clientConfig,
+                page,
+                perPage,
+                category,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
+     * To list the platform-curated Common Scenario & Goal Library, send a GET request to
+     * `/v2/gen-ai/scenario_library`.
      */
     suspend fun genaiListScenarioLibraryWithRawResponse(
         clientConfig: ClientConfig,
@@ -5212,22 +5517,23 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenarioLibraryOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation.genaiListScenarioLibraryWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            category,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation
+            .genaiListScenarioLibraryWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                category,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list the platform-curated Common Scenario & Goal Library, send a GET request to
-     * `/v2/gen-ai/scenario_library`.
+     * Iterates through all pages: To list the platform-curated Common Scenario & Goal Library, send
+     * a GET request to `/v2/gen-ai/scenario_library`.
      */
     fun genaiListScenarioLibraryPaginated(
         clientConfig: ClientConfig,
@@ -5237,21 +5543,23 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenarioLibraryEntry> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation.genaiListScenarioLibraryPaginated(
-            clientConfig,
-            page,
-            perPage,
-            category,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation
+            .genaiListScenarioLibraryPaginated(
+                clientConfig,
+                page,
+                perPage,
+                category,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
+     * To list the platform-curated Common Scenario & Goal Library, send a GET request to
+     * `/v2/gen-ai/scenario_library`.
      */
     fun genaiListScenarioLibraryPages(
         clientConfig: ClientConfig,
@@ -5261,62 +5569,70 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListScenarioLibraryOutput, ApiScenarioLibraryEntry>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation.genaiListScenarioLibraryPages(
-            clientConfig,
-            page,
-            perPage,
-            category,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryOperation
+            .genaiListScenarioLibraryPages(
+                clientConfig,
+                page,
+                perPage,
+                category,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
-     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into
-     * a new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library
+     * scenarios are copied into a new scenario set owned by the calling team. The new set is ready
+     * to use when creating a simulation run.
      */
     suspend fun genaiCreateScenarioSetFromLibrary(
         clientConfig: ClientConfig,
         libraryScenarioUuid: String,
         libraryScenarioUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateScenarioSetFromLibraryOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation.genaiCreateScenarioSetFromLibrary(
-            clientConfig,
-            libraryScenarioUuid,
-            libraryScenarioUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation
+            .genaiCreateScenarioSetFromLibrary(
+                clientConfig,
+                libraryScenarioUuid,
+                libraryScenarioUuid2,
+                name,
+                options,
+            )
 
     /**
      * To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
-     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into
-     * a new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library
+     * scenarios are copied into a new scenario set owned by the calling team. The new set is ready
+     * to use when creating a simulation run.
      */
     suspend fun genaiCreateScenarioSetFromLibraryWithRawResponse(
         clientConfig: ClientConfig,
         libraryScenarioUuid: String,
         libraryScenarioUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateScenarioSetFromLibraryOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation.genaiCreateScenarioSetFromLibraryWithRawResponse(
-            clientConfig,
-            libraryScenarioUuid,
-            libraryScenarioUuid2,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation
+            .genaiCreateScenarioSetFromLibraryWithRawResponse(
+                clientConfig,
+                libraryScenarioUuid,
+                libraryScenarioUuid2,
+                name,
+                options,
+            )
 
     /**
-     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
-     * send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a
+     * team-owned scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
      */
     suspend fun genaiListScenarioLibraryScenarios(
         clientConfig: ClientConfig,
@@ -5326,22 +5642,25 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenariosOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryScenariosOperation.genaiListScenarioLibraryScenarios(
-            clientConfig,
-            libraryScenarioUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListScenarioLibraryScenariosOperation
+            .genaiListScenarioLibraryScenarios(
+                clientConfig,
+                libraryScenarioUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
-     * send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a
+     * team-owned scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
      */
     suspend fun genaiListScenarioLibraryScenariosWithRawResponse(
         clientConfig: ClientConfig,
@@ -5351,22 +5670,25 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenariosOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryScenariosOperation.genaiListScenarioLibraryScenariosWithRawResponse(
-            clientConfig,
-            libraryScenarioUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListScenarioLibraryScenariosOperation
+            .genaiListScenarioLibraryScenariosWithRawResponse(
+                clientConfig,
+                libraryScenarioUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list the scenarios inside a Common Scenario & Goal Library entry without creating
-     * a team-owned scenario set, send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+     * Iterates through all pages: To list the scenarios inside a Common Scenario & Goal Library
+     * entry without creating a team-owned scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
      */
     fun genaiListScenarioLibraryScenariosPaginated(
         clientConfig: ClientConfig,
@@ -5376,22 +5698,25 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenario> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryScenariosOperation.genaiListScenarioLibraryScenariosPaginated(
-            clientConfig,
-            libraryScenarioUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListScenarioLibraryScenariosOperation
+            .genaiListScenarioLibraryScenariosPaginated(
+                clientConfig,
+                libraryScenarioUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
-     * send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a
+     * team-owned scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
      */
     fun genaiListScenarioLibraryScenariosPages(
         clientConfig: ClientConfig,
@@ -5401,22 +5726,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListScenariosOutput, ApiScenario>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioLibraryScenariosOperation.genaiListScenarioLibraryScenariosPages(
-            clientConfig,
-            libraryScenarioUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListScenarioLibraryScenariosOperation
+            .genaiListScenarioLibraryScenariosPages(
+                clientConfig,
+                libraryScenarioUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
-     */
+    /** To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`. */
     suspend fun genaiListScenarioSets(
         clientConfig: ClientConfig,
         page: Long? = null,
@@ -5426,23 +5751,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenarioSetsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation.genaiListScenarioSets(
-            clientConfig,
-            page,
-            perPage,
-            statuses,
-            sourceKinds,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation
+            .genaiListScenarioSets(
+                clientConfig,
+                page,
+                perPage,
+                statuses,
+                sourceKinds,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
-     */
+    /** To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`. */
     suspend fun genaiListScenarioSetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
@@ -5452,22 +5776,24 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenarioSetsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation.genaiListScenarioSetsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            statuses,
-            sourceKinds,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation
+            .genaiListScenarioSetsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                statuses,
+                sourceKinds,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
+     * Iterates through all pages: To list scenario sets, send a GET request to
+     * `/v2/gen-ai/scenario_sets`.
      */
     fun genaiListScenarioSetsPaginated(
         clientConfig: ClientConfig,
@@ -5478,23 +5804,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenarioSet> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation.genaiListScenarioSetsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            statuses,
-            sourceKinds,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation
+            .genaiListScenarioSetsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                statuses,
+                sourceKinds,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
-     */
+    /** To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`. */
     fun genaiListScenarioSetsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
@@ -5504,94 +5829,102 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListScenarioSetsOutput, ApiScenarioSet>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation.genaiListScenarioSetsPages(
-            clientConfig,
-            page,
-            perPage,
-            statuses,
-            sourceKinds,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenarioSetsOperation
+            .genaiListScenarioSetsPages(
+                clientConfig,
+                page,
+                perPage,
+                statuses,
+                sourceKinds,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios`
-     * or `file_upload_scenario_set`. The set is created in the ready state.
+     * To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly
+     * one of `scenarios` or `file_upload_scenario_set`. The set is created in the ready state.
      */
     suspend fun genaiCreateScenarioSet(
         clientConfig: ClientConfig,
         fileUploadScenarioSet: ApiFileUploadDataSource? = null,
         name: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateScenarioSetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetOperation.genaiCreateScenarioSet(
-            clientConfig,
-            fileUploadScenarioSet,
-            name,
-            scenarios,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetOperation
+            .genaiCreateScenarioSet(
+                clientConfig,
+                fileUploadScenarioSet,
+                name,
+                scenarios,
+                options,
+            )
 
     /**
-     * To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios`
-     * or `file_upload_scenario_set`. The set is created in the ready state.
+     * To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly
+     * one of `scenarios` or `file_upload_scenario_set`. The set is created in the ready state.
      */
     suspend fun genaiCreateScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         fileUploadScenarioSet: ApiFileUploadDataSource? = null,
         name: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateScenarioSetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetOperation.genaiCreateScenarioSetWithRawResponse(
-            clientConfig,
-            fileUploadScenarioSet,
-            name,
-            scenarios,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetOperation
+            .genaiCreateScenarioSetWithRawResponse(
+                clientConfig,
+                fileUploadScenarioSet,
+                name,
+                scenarios,
+                options,
+            )
 
     /**
      * To create presigned URLs for uploading a scenario set file, send a POST request to
-     * `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored object in Create Scenario
-     * Set as `file_upload_scenario_set`.
+     * `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored
+     * object in Create Scenario Set as `file_upload_scenario_set`.
      */
     suspend fun genaiCreateScenarioSetUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetUploadPresignedUrlsOperation.genaiCreateScenarioSetUploadPresignedUrls(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateScenarioSetUploadPresignedUrlsOperation
+            .genaiCreateScenarioSetUploadPresignedUrls(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
      * To create presigned URLs for uploading a scenario set file, send a POST request to
-     * `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored object in Create Scenario
-     * Set as `file_upload_scenario_set`.
+     * `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored
+     * object in Create Scenario Set as `file_upload_scenario_set`.
      */
     suspend fun genaiCreateScenarioSetUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScenarioSetUploadPresignedUrlsOperation.genaiCreateScenarioSetUploadPresignedUrlsWithRawResponse(
-            clientConfig,
-            files,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateScenarioSetUploadPresignedUrlsOperation
+            .genaiCreateScenarioSetUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
 
     /**
-     * To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
-     * scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches a
-     * ready, failed, or cancelled status.
+     * To dispatch goal-driven scenario generation, send a POST request to
+     * `/v2/gen-ai/scenario_sets/generate`. The scenario set is returned in the generating state.
+     * Poll the retrieve scenario set endpoint until the set reaches a ready, failed, or cancelled
+     * status.
      */
     suspend fun genaiCreateGeneratedScenarioSet(
         clientConfig: ClientConfig,
@@ -5599,21 +5932,24 @@ object AgentPlatformApi {
         goalDescription: String? = null,
         name: String? = null,
         numScenarios: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGenerateScenarioSetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation.genaiCreateGeneratedScenarioSet(
-            clientConfig,
-            generatorModelUuid,
-            goalDescription,
-            name,
-            numScenarios,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation
+            .genaiCreateGeneratedScenarioSet(
+                clientConfig,
+                generatorModelUuid,
+                goalDescription,
+                name,
+                numScenarios,
+                options,
+            )
 
     /**
-     * To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
-     * scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches a
-     * ready, failed, or cancelled status.
+     * To dispatch goal-driven scenario generation, send a POST request to
+     * `/v2/gen-ai/scenario_sets/generate`. The scenario set is returned in the generating state.
+     * Poll the retrieve scenario set endpoint until the set reaches a ready, failed, or cancelled
+     * status.
      */
     suspend fun genaiCreateGeneratedScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
@@ -5621,50 +5957,57 @@ object AgentPlatformApi {
         goalDescription: String? = null,
         name: String? = null,
         numScenarios: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGenerateScenarioSetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation.genaiCreateGeneratedScenarioSetWithRawResponse(
-            clientConfig,
-            generatorModelUuid,
-            goalDescription,
-            name,
-            numScenarios,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation
+            .genaiCreateGeneratedScenarioSetWithRawResponse(
+                clientConfig,
+                generatorModelUuid,
+                goalDescription,
+                name,
+                numScenarios,
+                options,
+            )
 
     /**
-     * To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
+     * To retrieve a scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
      */
     suspend fun genaiGetScenarioSet(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetScenarioSetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScenarioSetOperation.genaiGetScenarioSet(
-            clientConfig,
-            scenarioSetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScenarioSetOperation
+            .genaiGetScenarioSet(
+                clientConfig,
+                scenarioSetUuid,
+                options,
+            )
 
     /**
-     * To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
+     * To retrieve a scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
      */
     suspend fun genaiGetScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetScenarioSetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScenarioSetOperation.genaiGetScenarioSetWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScenarioSetOperation
+            .genaiGetScenarioSetWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                options,
+            )
 
     /**
-     * To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide
-     * a new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same scenario
-     * set UUID, remints scenario UUIDs, and is rejected unless the set is ready and no simulation run references it.
-     * There is no file-upload path on update.
+     * To update a scenario set in place, send a PUT request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide a new `name` and/or replacement
+     * `scenarios`. At least one is required. Replacing contents keeps the same scenario set UUID,
+     * remints scenario UUIDs, and is rejected unless the set is ready and no simulation run
+     * references it. There is no file-upload path on update.
      */
     suspend fun genaiUpdateScenarioSet(
         clientConfig: ClientConfig,
@@ -5672,22 +6015,24 @@ object AgentPlatformApi {
         name: String? = null,
         scenarioSetUuid2: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateScenarioSetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateScenarioSetOperation.genaiUpdateScenarioSet(
-            clientConfig,
-            scenarioSetUuid,
-            name,
-            scenarioSetUuid2,
-            scenarios,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateScenarioSetOperation
+            .genaiUpdateScenarioSet(
+                clientConfig,
+                scenarioSetUuid,
+                name,
+                scenarioSetUuid2,
+                scenarios,
+                options,
+            )
 
     /**
-     * To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide
-     * a new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same scenario
-     * set UUID, remints scenario UUIDs, and is rejected unless the set is ready and no simulation run references it.
-     * There is no file-upload path on update.
+     * To update a scenario set in place, send a PUT request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide a new `name` and/or replacement
+     * `scenarios`. At least one is required. Replacing contents keeps the same scenario set UUID,
+     * remints scenario UUIDs, and is rejected unless the set is ready and no simulation run
+     * references it. There is no file-upload path on update.
      */
     suspend fun genaiUpdateScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
@@ -5695,46 +6040,51 @@ object AgentPlatformApi {
         name: String? = null,
         scenarioSetUuid2: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateScenarioSetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateScenarioSetOperation.genaiUpdateScenarioSetWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            name,
-            scenarioSetUuid2,
-            scenarios,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateScenarioSetOperation
+            .genaiUpdateScenarioSetWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                name,
+                scenarioSetUuid2,
+                scenarios,
+                options,
+            )
 
     /**
-     * To delete a scenario set, send a DELETE request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set
-     * that is referenced by a simulation run cannot be deleted.
+     * To delete a scenario set, send a DELETE request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set that is referenced by a
+     * simulation run cannot be deleted.
      */
     suspend fun genaiDeleteScenarioSet(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteScenarioSetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteScenarioSetOperation.genaiDeleteScenarioSet(
-            clientConfig,
-            scenarioSetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteScenarioSetOperation
+            .genaiDeleteScenarioSet(
+                clientConfig,
+                scenarioSetUuid,
+                options,
+            )
 
     /**
-     * To delete a scenario set, send a DELETE request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set
-     * that is referenced by a simulation run cannot be deleted.
+     * To delete a scenario set, send a DELETE request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set that is referenced by a
+     * simulation run cannot be deleted.
      */
     suspend fun genaiDeleteScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteScenarioSetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteScenarioSetOperation.genaiDeleteScenarioSetWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteScenarioSetOperation
+            .genaiDeleteScenarioSetWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                options,
+            )
 
     /**
      * To retrieve a presigned download URL for a scenario set file, send a GET request to
@@ -5743,13 +6093,15 @@ object AgentPlatformApi {
     suspend fun genaiGetScenarioSetDownloadUrl(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetScenarioSetDownloadURLOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation.genaiGetScenarioSetDownloadUrl(
-            clientConfig,
-            scenarioSetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation
+            .genaiGetScenarioSetDownloadUrl(
+                clientConfig,
+                scenarioSetUuid,
+                options,
+            )
 
     /**
      * To retrieve a presigned download URL for a scenario set file, send a GET request to
@@ -5758,49 +6110,55 @@ object AgentPlatformApi {
     suspend fun genaiGetScenarioSetDownloadUrlWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetScenarioSetDownloadURLOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation.genaiGetScenarioSetDownloadUrlWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation
+            .genaiGetScenarioSetDownloadUrlWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                options,
+            )
 
     /**
-     * To duplicate a scenario set, send a POST request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The
-     * source set must be ready. The new set is named `{original name} duplicate` and contains a copy of the source
-     * scenarios.
+     * To duplicate a scenario set, send a POST request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The source set must be ready. The
+     * new set is named `{original name} duplicate` and contains a copy of the source scenarios.
      */
     suspend fun genaiCreateDuplicateScenarioSet(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
         scenarioSetUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDuplicateScenarioSetOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation.genaiCreateDuplicateScenarioSet(
-            clientConfig,
-            scenarioSetUuid,
-            scenarioSetUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation
+            .genaiCreateDuplicateScenarioSet(
+                clientConfig,
+                scenarioSetUuid,
+                scenarioSetUuid2,
+                options,
+            )
 
     /**
-     * To duplicate a scenario set, send a POST request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The
-     * source set must be ready. The new set is named `{original name} duplicate` and contains a copy of the source
-     * scenarios.
+     * To duplicate a scenario set, send a POST request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The source set must be ready. The
+     * new set is named `{original name} duplicate` and contains a copy of the source scenarios.
      */
     suspend fun genaiCreateDuplicateScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
         scenarioSetUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDuplicateScenarioSetOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation.genaiCreateDuplicateScenarioSetWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            scenarioSetUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation
+            .genaiCreateDuplicateScenarioSetWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                scenarioSetUuid2,
+                options,
+            )
 
     /**
      * To list the scenarios in a scenario set, send a GET request to
@@ -5814,18 +6172,19 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenariosOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation.genaiListScenarios(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation
+            .genaiListScenarios(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * To list the scenarios in a scenario set, send a GET request to
@@ -5839,18 +6198,19 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenariosOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation.genaiListScenariosWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation
+            .genaiListScenariosWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list the scenarios in a scenario set, send a GET request to
@@ -5864,18 +6224,19 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenario> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation.genaiListScenariosPaginated(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation
+            .genaiListScenariosPaginated(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * To list the scenarios in a scenario set, send a GET request to
@@ -5889,54 +6250,61 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListScenariosOutput, ApiScenario>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation.genaiListScenariosPages(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListScenariosOperation
+            .genaiListScenariosPages(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
+     * To create scheduled indexing for a knowledge base, send a POST request to
+     * `/v2/gen-ai/scheduled-indexing`.
      */
     suspend fun genaiCreateScheduledIndexing(
         clientConfig: ClientConfig,
         days: List<Int>? = null,
         knowledgeBaseUuid: String? = null,
         time: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateScheduledIndexingOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScheduledIndexingOperation.genaiCreateScheduledIndexing(
-            clientConfig,
-            days,
-            knowledgeBaseUuid,
-            time,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateScheduledIndexingOperation
+            .genaiCreateScheduledIndexing(
+                clientConfig,
+                days,
+                knowledgeBaseUuid,
+                time,
+                options,
+            )
 
     /**
-     * To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
+     * To create scheduled indexing for a knowledge base, send a POST request to
+     * `/v2/gen-ai/scheduled-indexing`.
      */
     suspend fun genaiCreateScheduledIndexingWithRawResponse(
         clientConfig: ClientConfig,
         days: List<Int>? = null,
         knowledgeBaseUuid: String? = null,
         time: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateScheduledIndexingOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateScheduledIndexingOperation.genaiCreateScheduledIndexingWithRawResponse(
-            clientConfig,
-            days,
-            knowledgeBaseUuid,
-            time,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiCreateScheduledIndexingOperation
+            .genaiCreateScheduledIndexingWithRawResponse(
+                clientConfig,
+                days,
+                knowledgeBaseUuid,
+                time,
+                options,
+            )
 
     /**
      * Get Scheduled Indexing for knowledge base using knoweldge base uuid, send a GET request to
@@ -5945,13 +6313,14 @@ object AgentPlatformApi {
     suspend fun genaiGetScheduledIndexing(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetScheduledIndexingOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScheduledIndexingOperation.genaiGetScheduledIndexing(
-            clientConfig,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScheduledIndexingOperation
+            .genaiGetScheduledIndexing(
+                clientConfig,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
      * Get Scheduled Indexing for knowledge base using knoweldge base uuid, send a GET request to
@@ -5960,45 +6329,50 @@ object AgentPlatformApi {
     suspend fun genaiGetScheduledIndexingWithRawResponse(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetScheduledIndexingOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScheduledIndexingOperation.genaiGetScheduledIndexingWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetScheduledIndexingOperation
+            .genaiGetScheduledIndexingWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                options,
+            )
 
     /**
-     * Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
+     * Delete Scheduled Indexing for knowledge base, send a DELETE request to
+     * `/v2/gen-ai/scheduled-indexing/{uuid}`.
      */
     suspend fun genaiDeleteScheduledIndexing(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteScheduledIndexingOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteScheduledIndexingOperation.genaiDeleteScheduledIndexing(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteScheduledIndexingOperation
+            .genaiDeleteScheduledIndexing(
+                clientConfig,
+                uuid,
+                options,
+            )
 
     /**
-     * Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
+     * Delete Scheduled Indexing for knowledge base, send a DELETE request to
+     * `/v2/gen-ai/scheduled-indexing/{uuid}`.
      */
     suspend fun genaiDeleteScheduledIndexingWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteScheduledIndexingOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteScheduledIndexingOperation.genaiDeleteScheduledIndexingWithRawResponse(
-            clientConfig,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiDeleteScheduledIndexingOperation
+            .genaiDeleteScheduledIndexingWithRawResponse(
+                clientConfig,
+                uuid,
+                options,
+            )
 
-    /**
-     * To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
-     */
+    /** To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`. */
     suspend fun genaiListSimulationRuns(
         clientConfig: ClientConfig,
         scenarioSetUuid: String? = null,
@@ -6008,23 +6382,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListSimulationRunsOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation.genaiListSimulationRuns(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            statuses,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation
+            .genaiListSimulationRuns(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                statuses,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
-     */
+    /** To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`. */
     suspend fun genaiListSimulationRunsWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String? = null,
@@ -6034,22 +6407,24 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListSimulationRunsOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation.genaiListSimulationRunsWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            statuses,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation
+            .genaiListSimulationRunsWithRawResponse(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                statuses,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
+     * Iterates through all pages: To list simulation runs, send a GET request to
+     * `/v2/gen-ai/simulation_runs`.
      */
     fun genaiListSimulationRunsPaginated(
         clientConfig: ClientConfig,
@@ -6060,23 +6435,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiSimulationRun> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation.genaiListSimulationRunsPaginated(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            statuses,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation
+            .genaiListSimulationRunsPaginated(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                statuses,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
-    /**
-     * To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
-     */
+    /** To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`. */
     fun genaiListSimulationRunsPages(
         clientConfig: ClientConfig,
         scenarioSetUuid: String? = null,
@@ -6086,24 +6460,25 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListSimulationRunsOutput, ApiSimulationRun>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation.genaiListSimulationRunsPages(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            statuses,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationRunsOperation
+            .genaiListSimulationRunsPages(
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                statuses,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario set must be ready.
-     * Judge and user simulator models are optional and use platform defaults when omitted. The run is returned in the
-     * pending state.
+     * To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario
+     * set must be ready. Judge and user simulator models are optional and use platform defaults
+     * when omitted. The run is returned in the pending state.
      */
     suspend fun genaiCreateSimulationRun(
         clientConfig: ClientConfig,
@@ -6116,26 +6491,27 @@ object AgentPlatformApi {
         scenarioSetUuid: String? = null,
         userSimulatorConfig: Map<String, Any>? = null,
         userSimulatorModelUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateSimulationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateSimulationRunOperation.genaiCreateSimulationRun(
-            clientConfig,
-            agentConfig,
-            evaluationConfig,
-            explorationBudget,
-            judgeModelUuid,
-            maxTurns,
-            name,
-            scenarioSetUuid,
-            userSimulatorConfig,
-            userSimulatorModelUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateSimulationRunOperation
+            .genaiCreateSimulationRun(
+                clientConfig,
+                agentConfig,
+                evaluationConfig,
+                explorationBudget,
+                judgeModelUuid,
+                maxTurns,
+                name,
+                scenarioSetUuid,
+                userSimulatorConfig,
+                userSimulatorModelUuid,
+                options,
+            )
 
     /**
-     * To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario set must be ready.
-     * Judge and user simulator models are optional and use platform defaults when omitted. The run is returned in the
-     * pending state.
+     * To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario
+     * set must be ready. Judge and user simulator models are optional and use platform defaults
+     * when omitted. The run is returned in the pending state.
      */
     suspend fun genaiCreateSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -6148,21 +6524,22 @@ object AgentPlatformApi {
         scenarioSetUuid: String? = null,
         userSimulatorConfig: Map<String, Any>? = null,
         userSimulatorModelUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateSimulationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateSimulationRunOperation.genaiCreateSimulationRunWithRawResponse(
-            clientConfig,
-            agentConfig,
-            evaluationConfig,
-            explorationBudget,
-            judgeModelUuid,
-            maxTurns,
-            name,
-            scenarioSetUuid,
-            userSimulatorConfig,
-            userSimulatorModelUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateSimulationRunOperation
+            .genaiCreateSimulationRunWithRawResponse(
+                clientConfig,
+                agentConfig,
+                evaluationConfig,
+                explorationBudget,
+                judgeModelUuid,
+                maxTurns,
+                name,
+                scenarioSetUuid,
+                userSimulatorConfig,
+                userSimulatorModelUuid,
+                options,
+            )
 
     /**
      * To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
@@ -6170,13 +6547,14 @@ object AgentPlatformApi {
     suspend fun genaiGetSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationRunOperation.genaiGetSimulationRun(
-            clientConfig,
-            runUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationRunOperation
+            .genaiGetSimulationRun(
+                clientConfig,
+                runUuid,
+                options,
+            )
 
     /**
      * To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
@@ -6184,117 +6562,132 @@ object AgentPlatformApi {
     suspend fun genaiGetSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationRunOperation.genaiGetSimulationRunWithRawResponse(
-            clientConfig,
-            runUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationRunOperation
+            .genaiGetSimulationRunWithRawResponse(
+                clientConfig,
+                runUuid,
+                options,
+            )
 
     /**
-     * To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only
-     * the name is mutable; run configuration and results are immutable.
+     * To update a simulation run's display name, send a PUT request to
+     * `/v2/gen-ai/simulation_runs/{run_uuid}`. Only the name is mutable; run configuration and
+     * results are immutable.
      */
     suspend fun genaiUpdateSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
         name: String? = null,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateSimulationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateSimulationRunOperation.genaiUpdateSimulationRun(
-            clientConfig,
-            runUuid,
-            name,
-            runUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateSimulationRunOperation
+            .genaiUpdateSimulationRun(
+                clientConfig,
+                runUuid,
+                name,
+                runUuid2,
+                options,
+            )
 
     /**
-     * To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only
-     * the name is mutable; run configuration and results are immutable.
+     * To update a simulation run's display name, send a PUT request to
+     * `/v2/gen-ai/simulation_runs/{run_uuid}`. Only the name is mutable; run configuration and
+     * results are immutable.
      */
     suspend fun genaiUpdateSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         name: String? = null,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateSimulationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateSimulationRunOperation.genaiUpdateSimulationRunWithRawResponse(
-            clientConfig,
-            runUuid,
-            name,
-            runUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateSimulationRunOperation
+            .genaiUpdateSimulationRunWithRawResponse(
+                clientConfig,
+                runUuid,
+                name,
+                runUuid2,
+                options,
+            )
 
     /**
-     * To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in
-     * a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
-     * `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run
-     * first, then retry the delete.
+     * To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
+     * The run must be in a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`,
+     * `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`, `SIMULATION_RUN_STATUS_FAILED`, or
+     * `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run first, then
+     * retry the delete.
      */
     suspend fun genaiDeleteSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteSimulationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteSimulationRunOperation.genaiDeleteSimulationRun(
-            clientConfig,
-            runUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteSimulationRunOperation
+            .genaiDeleteSimulationRun(
+                clientConfig,
+                runUuid,
+                options,
+            )
 
     /**
-     * To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in
-     * a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
-     * `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run
-     * first, then retry the delete.
+     * To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
+     * The run must be in a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`,
+     * `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`, `SIMULATION_RUN_STATUS_FAILED`, or
+     * `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run first, then
+     * retry the delete.
      */
     suspend fun genaiDeleteSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteSimulationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteSimulationRunOperation.genaiDeleteSimulationRunWithRawResponse(
-            clientConfig,
-            runUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteSimulationRunOperation
+            .genaiDeleteSimulationRunWithRawResponse(
+                clientConfig,
+                runUuid,
+                options,
+            )
 
     /**
-     * To cancel an in-progress simulation run, send a PATCH request to `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
+     * To cancel an in-progress simulation run, send a PATCH request to
+     * `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
      */
     suspend fun genaiPatchCancelSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCancelSimulationRunOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiPatchCancelSimulationRunOperation.genaiPatchCancelSimulationRun(
-            clientConfig,
-            runUuid,
-            runUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiPatchCancelSimulationRunOperation
+            .genaiPatchCancelSimulationRun(
+                clientConfig,
+                runUuid,
+                runUuid2,
+                options,
+            )
 
     /**
-     * To cancel an in-progress simulation run, send a PATCH request to `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
+     * To cancel an in-progress simulation run, send a PATCH request to
+     * `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
      */
     suspend fun genaiPatchCancelSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCancelSimulationRunOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiPatchCancelSimulationRunOperation.genaiPatchCancelSimulationRunWithRawResponse(
-            clientConfig,
-            runUuid,
-            runUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiPatchCancelSimulationRunOperation
+            .genaiPatchCancelSimulationRunWithRawResponse(
+                clientConfig,
+                runUuid,
+                runUuid2,
+                options,
+            )
 
     /**
      * To list the episodes within a simulation run, send a GET request to
@@ -6311,21 +6704,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListSimulationEpisodesOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation.genaiListSimulationEpisodes(
-            clientConfig,
-            runUuid,
-            scenarioUuid,
-            page,
-            perPage,
-            statuses,
-            verdicts,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation
+            .genaiListSimulationEpisodes(
+                clientConfig,
+                runUuid,
+                scenarioUuid,
+                page,
+                perPage,
+                statuses,
+                verdicts,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * To list the episodes within a simulation run, send a GET request to
@@ -6342,25 +6736,26 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListSimulationEpisodesOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation.genaiListSimulationEpisodesWithRawResponse(
-            clientConfig,
-            runUuid,
-            scenarioUuid,
-            page,
-            perPage,
-            statuses,
-            verdicts,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation
+            .genaiListSimulationEpisodesWithRawResponse(
+                clientConfig,
+                runUuid,
+                scenarioUuid,
+                page,
+                perPage,
+                statuses,
+                verdicts,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list the episodes within a simulation run, send a GET request to
-     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes`.
+     * Iterates through all pages: To list the episodes within a simulation run, send a GET request
+     * to `/v2/gen-ai/simulation_runs/{run_uuid}/episodes`.
      */
     fun genaiListSimulationEpisodesPaginated(
         clientConfig: ClientConfig,
@@ -6373,21 +6768,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiSimulationEpisode> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation.genaiListSimulationEpisodesPaginated(
-            clientConfig,
-            runUuid,
-            scenarioUuid,
-            page,
-            perPage,
-            statuses,
-            verdicts,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation
+            .genaiListSimulationEpisodesPaginated(
+                clientConfig,
+                runUuid,
+                scenarioUuid,
+                page,
+                perPage,
+                statuses,
+                verdicts,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * To list the episodes within a simulation run, send a GET request to
@@ -6404,21 +6800,22 @@ object AgentPlatformApi {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListSimulationEpisodesOutput, ApiSimulationEpisode>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation.genaiListSimulationEpisodesPages(
-            clientConfig,
-            runUuid,
-            scenarioUuid,
-            page,
-            perPage,
-            statuses,
-            verdicts,
-            search,
-            sortBy,
-            sortDirection,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListSimulationEpisodesOperation
+            .genaiListSimulationEpisodesPages(
+                clientConfig,
+                runUuid,
+                scenarioUuid,
+                page,
+                perPage,
+                statuses,
+                verdicts,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
 
     /**
      * To retrieve a single episode, send a GET request to
@@ -6428,14 +6825,15 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationEpisodeOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeOperation.genaiGetSimulationEpisode(
-            clientConfig,
-            runUuid,
-            episodeUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeOperation
+            .genaiGetSimulationEpisode(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
 
     /**
      * To retrieve a single episode, send a GET request to
@@ -6445,50 +6843,55 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationEpisodeOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeOperation.genaiGetSimulationEpisodeWithRawResponse(
-            clientConfig,
-            runUuid,
-            episodeUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeOperation
+            .genaiGetSimulationEpisodeWithRawResponse(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
 
     /**
      * To retrieve an episode's live trajectory, send a GET request to
-     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the episode is running to
-     * watch turn-by-turn progress.
+     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the
+     * episode is running to watch turn-by-turn progress.
      */
     suspend fun genaiGetSimulationEpisodeTrajectory(
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationEpisodeTrajectoryOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation.genaiGetSimulationEpisodeTrajectory(
-            clientConfig,
-            runUuid,
-            episodeUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation
+            .genaiGetSimulationEpisodeTrajectory(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
 
     /**
      * To retrieve an episode's live trajectory, send a GET request to
-     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the episode is running to
-     * watch turn-by-turn progress.
+     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the
+     * episode is running to watch turn-by-turn progress.
      */
     suspend fun genaiGetSimulationEpisodeTrajectoryWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationEpisodeTrajectoryOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation.genaiGetSimulationEpisodeTrajectoryWithRawResponse(
-            clientConfig,
-            runUuid,
-            episodeUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation
+            .genaiGetSimulationEpisodeTrajectoryWithRawResponse(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
 
     /**
      * To retrieve a presigned download URL for an episode's trajectory, send a GET request to
@@ -6498,14 +6901,16 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationEpisodeTrajectoryURLOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryUrlOperation.genaiGetSimulationEpisodeTrajectoryUrl(
-            clientConfig,
-            runUuid,
-            episodeUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryUrlOperation
+            .genaiGetSimulationEpisodeTrajectoryUrl(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
 
     /**
      * To retrieve a presigned download URL for an episode's trajectory, send a GET request to
@@ -6515,110 +6920,114 @@ object AgentPlatformApi {
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationEpisodeTrajectoryURLOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryUrlOperation.genaiGetSimulationEpisodeTrajectoryUrlWithRawResponse(
-            clientConfig,
-            runUuid,
-            episodeUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryUrlOperation
+            .genaiGetSimulationEpisodeTrajectoryUrlWithRawResponse(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
 
-    /**
-     * To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
-     */
+    /** To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`. */
     suspend fun genaiListWorkspaces(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListWorkspacesOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListWorkspacesOperation.genaiListWorkspaces(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListWorkspacesOperation
+            .genaiListWorkspaces(
+                clientConfig,
+                options,
+            )
 
-    /**
-     * To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
-     */
+    /** To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`. */
     suspend fun genaiListWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListWorkspacesOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListWorkspacesOperation.genaiListWorkspacesWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListWorkspacesOperation
+            .genaiListWorkspacesWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON
-     * object with the newly created workspace object.
+     * To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body
+     * contains a JSON object with the newly created workspace object.
      */
     suspend fun genaiCreateWorkspace(
         clientConfig: ClientConfig,
         agentUuids: List<String>? = null,
         description: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateWorkspaceOperation.genaiCreateWorkspace(
-            clientConfig,
-            agentUuids,
-            description,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateWorkspaceOperation
+            .genaiCreateWorkspace(
+                clientConfig,
+                agentUuids,
+                description,
+                name,
+                options,
+            )
 
     /**
-     * To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON
-     * object with the newly created workspace object.
+     * To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body
+     * contains a JSON object with the newly created workspace object.
      */
     suspend fun genaiCreateWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         agentUuids: List<String>? = null,
         description: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateWorkspaceOperation.genaiCreateWorkspaceWithRawResponse(
-            clientConfig,
-            agentUuids,
-            description,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiCreateWorkspaceOperation
+            .genaiCreateWorkspaceWithRawResponse(
+                clientConfig,
+                agentUuids,
+                description,
+                name,
+                options,
+            )
 
     /**
-     * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is
-     * a JSON object containing the workspace.
+     * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`.
+     * The response body is a JSON object containing the workspace.
      */
     suspend fun genaiGetWorkspace(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetWorkspaceOperation.genaiGetWorkspace(
-            clientConfig,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetWorkspaceOperation
+            .genaiGetWorkspace(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
 
     /**
-     * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is
-     * a JSON object containing the workspace.
+     * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`.
+     * The response body is a JSON object containing the workspace.
      */
     suspend fun genaiGetWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetWorkspaceOperation.genaiGetWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiGetWorkspaceOperation
+            .genaiGetWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
 
     /**
-     * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
-     * JSON object containing the workspace.
+     * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The
+     * response body is a JSON object containing the workspace.
      */
     suspend fun genaiUpdateWorkspace(
         clientConfig: ClientConfig,
@@ -6626,20 +7035,21 @@ object AgentPlatformApi {
         description: String? = null,
         name: String? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateWorkspaceOperation.genaiUpdateWorkspace(
-            clientConfig,
-            workspaceUuid,
-            description,
-            name,
-            workspaceUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateWorkspaceOperation
+            .genaiUpdateWorkspace(
+                clientConfig,
+                workspaceUuid,
+                description,
+                name,
+                workspaceUuid2,
+                options,
+            )
 
     /**
-     * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
-     * JSON object containing the workspace.
+     * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The
+     * response body is a JSON object containing the workspace.
      */
     suspend fun genaiUpdateWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
@@ -6647,47 +7057,47 @@ object AgentPlatformApi {
         description: String? = null,
         name: String? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateWorkspaceOperation.genaiUpdateWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            description,
-            name,
-            workspaceUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateWorkspaceOperation
+            .genaiUpdateWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                description,
+                name,
+                workspaceUuid2,
+                options,
+            )
 
-    /**
-     * To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
-     */
+    /** To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`. */
     suspend fun genaiDeleteWorkspace(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteWorkspaceOperation.genaiDeleteWorkspace(
-            clientConfig,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteWorkspaceOperation
+            .genaiDeleteWorkspace(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
 
-    /**
-     * To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
-     */
+    /** To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`. */
     suspend fun genaiDeleteWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteWorkspaceOperation.genaiDeleteWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiDeleteWorkspaceOperation
+            .genaiDeleteWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
 
     /**
-     * To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+     * To list all agents by a Workspace, send a GET request to
+     * `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      */
     suspend fun genaiListAgentsByWorkspace(
         clientConfig: ClientConfig,
@@ -6695,19 +7105,21 @@ object AgentPlatformApi {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsByWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation.genaiListAgentsByWorkspace(
-            clientConfig,
-            workspaceUuid,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation
+            .genaiListAgentsByWorkspace(
+                clientConfig,
+                workspaceUuid,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+     * To list all agents by a Workspace, send a GET request to
+     * `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      */
     suspend fun genaiListAgentsByWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
@@ -6715,16 +7127,17 @@ object AgentPlatformApi {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsByWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation.genaiListAgentsByWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation
+            .genaiListAgentsByWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list all agents by a Workspace, send a GET request to
@@ -6736,19 +7149,21 @@ object AgentPlatformApi {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgent> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation.genaiListAgentsByWorkspacePaginated(
-            clientConfig,
-            workspaceUuid,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation
+            .genaiListAgentsByWorkspacePaginated(
+                clientConfig,
+                workspaceUuid,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+     * To list all agents by a Workspace, send a GET request to
+     * `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      */
     fun genaiListAgentsByWorkspacePages(
         clientConfig: ClientConfig,
@@ -6756,16 +7171,17 @@ object AgentPlatformApi {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiListAgentsByWorkspaceOutput, ApiAgent>> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation.genaiListAgentsByWorkspacePages(
-            clientConfig,
-            workspaceUuid,
-            onlyDeployed,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListAgentsByWorkspaceOperation
+            .genaiListAgentsByWorkspacePages(
+                clientConfig,
+                workspaceUuid,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To move all listed agents a given workspace, send a PUT request to
@@ -6776,15 +7192,16 @@ object AgentPlatformApi {
         workspaceUuid: String,
         agentUuids: List<String>? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiMoveAgentsToWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation.genaiUpdateAgentsWorkspace(
-            clientConfig,
-            workspaceUuid,
-            agentUuids,
-            workspaceUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation
+            .genaiUpdateAgentsWorkspace(
+                clientConfig,
+                workspaceUuid,
+                agentUuids,
+                workspaceUuid2,
+                options,
+            )
 
     /**
      * To move all listed agents a given workspace, send a PUT request to
@@ -6795,15 +7212,16 @@ object AgentPlatformApi {
         workspaceUuid: String,
         agentUuids: List<String>? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiMoveAgentsToWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation.genaiUpdateAgentsWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            agentUuids,
-            workspaceUuid2,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation
+            .genaiUpdateAgentsWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                agentUuids,
+                workspaceUuid2,
+                options,
+            )
 
     /**
      * To list all evaluation test cases by a workspace, send a GET request to
@@ -6812,13 +7230,15 @@ object AgentPlatformApi {
     suspend fun genaiListEvaluationTestCasesByWorkspace(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationTestCasesByWorkspaceOutput =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationTestCasesByWorkspaceOperation.genaiListEvaluationTestCasesByWorkspace(
-            clientConfig,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListEvaluationTestCasesByWorkspaceOperation
+            .genaiListEvaluationTestCasesByWorkspace(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
 
     /**
      * To list all evaluation test cases by a workspace, send a GET request to
@@ -6827,11 +7247,13 @@ object AgentPlatformApi {
     suspend fun genaiListEvaluationTestCasesByWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationTestCasesByWorkspaceOutput> =
-        dev.octri.showcase.digitalocean.methods.AgentPlatformApiGenaiListEvaluationTestCasesByWorkspaceOperation.genaiListEvaluationTestCasesByWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .AgentPlatformApiGenaiListEvaluationTestCasesByWorkspaceOperation
+            .genaiListEvaluationTestCasesByWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
 }

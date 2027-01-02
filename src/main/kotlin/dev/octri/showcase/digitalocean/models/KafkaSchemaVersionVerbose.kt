@@ -9,36 +9,26 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class KafkaSchemaVersionVerbose(
-    /**
-     * The id for schema.
-     */
+    /** The id for schema. */
     @JsonProperty("schema_id") val schemaId: Long? = null,
-    /**
-     * The version of the schema.
-     */
+    /** The version of the schema. */
     val version: String? = null,
-    /**
-     * The name of the schema subject.
-     */
+    /** The name of the schema subject. */
     @JsonProperty("subject_name") val subjectName: String? = null,
-    /**
-     * The type of the schema.
-     */
+    /** The type of the schema. */
     @JsonProperty("schema_type") val schemaType: KafkaSchemaVersionVerboseSchemaTypeEnum? = null,
-    /**
-     * The schema definition in the specified format.
-     */
-    val schema: String? = null
+    /** The schema definition in the specified format. */
+    val schema: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the schema.
- */
-class KafkaSchemaVersionVerboseSchemaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaSchemaVersionVerboseSchemaTypeEnum && value == other.value
+/** The type of the schema. */
+class KafkaSchemaVersionVerboseSchemaTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaSchemaVersionVerboseSchemaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,6 +38,7 @@ class KafkaSchemaVersionVerboseSchemaTypeEnum private constructor(
         @JvmField val PROTOBUF = KafkaSchemaVersionVerboseSchemaTypeEnum("PROTOBUF")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaSchemaVersionVerboseSchemaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaSchemaVersionVerboseSchemaTypeEnum(value)
     }
 }

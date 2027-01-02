@@ -12,28 +12,29 @@ import kotlinx.coroutines.flow.Flow
 
 class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
-     * `detach` and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to
-     * paginate the results.
+     * Triggers an attach or detach action on a block storage volume identified by name. Set `type`
+     * to `attach` or `detach` and provide the volume, Droplet, and region details for the action.
+     * Use `page` and `per_page` to paginate the results.
      *
-     * To initiate an action on a block storage volume by Name, send a POST request to `~/v2/volumes/actions`. The body
-     * should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to a
-     * Droplet | Attribute | Details | | ----------- |
-     * ------------------------------------------------------------------- | | type | This must be `attach` | |
-     * volume_name | The name of the block storage volume | | droplet_id | Set to the Droplet's ID | | region |…
+     * To initiate an action on a block storage volume by Name, send a POST request to
+     * `~/v2/volumes/actions`. The body should contain the appropriate attributes for the respective
+     * action. ## Attach a Block Storage Volume to a Droplet | Attribute | Details | | ----------- |
+     * ------------------------------------------------------------------- | | type | This must be
+     * `attach` | | volume_name | The name of the block storage volume | | droplet_id | Set to the
+     * Droplet's ID | | region |…
      */
     suspend fun volumeActionsPost(
         body: VolumeActionsPostBody,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActionResponse {
         return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsPost(
             clientConfig,
             body,
             perPage,
             page,
-            options
+            options,
         )
     }
 
@@ -45,14 +46,14 @@ class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActions {
         return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsList(
             clientConfig,
             volumeId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
@@ -64,15 +65,16 @@ class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VolumeAction> {
-        return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsListPaginated(
-            clientConfig,
-            volumeId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.BlockStorageActions
+            .volumeActionsListPaginated(
+                clientConfig,
+                volumeId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -83,34 +85,35 @@ class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VolumeActions, VolumeAction>> {
         return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsListPages(
             clientConfig,
             volumeId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the action
-     * to perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
-     * `per_page` to paginate the results.
+     * Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set
+     * `type` to the action to perform and provide the corresponding Droplet or size details, along
+     * with the volume's region. Use `page` and `per_page` to paginate the results.
      *
-     * To initiate an action on a block storage volume by Id, send a POST request to `~/v2/volumes/$VOLUME_ID/actions`.
-     * The body should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to
-     * a Droplet | Attribute | Details | | ---------- |
-     * ------------------------------------------------------------------- | | type | This must be `attach` | |
-     * droplet_id | Set to the Droplet's ID | | region | Set to the slug representing the region where…
+     * To initiate an action on a block storage volume by Id, send a POST request to
+     * `~/v2/volumes/$VOLUME_ID/actions`. The body should contain the appropriate attributes for the
+     * respective action. ## Attach a Block Storage Volume to a Droplet | Attribute | Details | |
+     * ---------- | ------------------------------------------------------------------- | | type |
+     * This must be `attach` | | droplet_id | Set to the Droplet's ID | | region | Set to the slug
+     * representing the region where…
      */
     suspend fun volumeActionsPostById(
         volumeId: String,
         body: VolumeActionsPostByIdBody,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActionResponse {
         return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsPostById(
             clientConfig,
@@ -118,19 +121,20 @@ class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
             body,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
+     * To retrieve the status of a volume action, send a GET request to
+     * `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
      */
     suspend fun volumeActionsGet(
         volumeId: String,
         actionId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActionResponse {
         return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsGet(
             clientConfig,
@@ -138,39 +142,47 @@ class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
             actionId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BlockStorageActionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BlockStorageActionsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
-         * `detach` and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to
-         * paginate the results.
+         * Triggers an attach or detach action on a block storage volume identified by name. Set
+         * `type` to `attach` or `detach` and provide the volume, Droplet, and region details for
+         * the action. Use `page` and `per_page` to paginate the results.
          *
-         * To initiate an action on a block storage volume by Name, send a POST request to `~/v2/volumes/actions`. The
-         * body should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to
-         * a Droplet | Attribute | Details | | ----------- |
-         * ------------------------------------------------------------------- | | type | This must be `attach` | |
-         * volume_name | The name of the block storage volume | | droplet_id | Set to the Droplet's ID | | region |…
+         * To initiate an action on a block storage volume by Name, send a POST request to
+         * `~/v2/volumes/actions`. The body should contain the appropriate attributes for the
+         * respective action. ## Attach a Block Storage Volume to a Droplet | Attribute | Details |
+         * | ----------- | ------------------------------------------------------------------- | |
+         * type | This must be `attach` | | volume_name | The name of the block storage volume | |
+         * droplet_id | Set to the Droplet's ID | | region |…
          */
         suspend fun volumeActionsPost(
             body: VolumeActionsPostBody,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VolumeActionResponse> {
-            return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsPostWithRawResponse(
-                clientConfig,
-                body,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.BlockStorageActions
+                .volumeActionsPostWithRawResponse(
+                    clientConfig,
+                    body,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
@@ -181,64 +193,70 @@ class BlockStorageActionsNamespace(private val clientConfig: ClientConfig) {
             volumeId: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VolumeActions> {
-            return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsListWithRawResponse(
-                clientConfig,
-                volumeId,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.BlockStorageActions
+                .volumeActionsListWithRawResponse(
+                    clientConfig,
+                    volumeId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the
-         * action to perform and provide the corresponding Droplet or size details, along with the volume's region. Use
-         * `page` and `per_page` to paginate the results.
+         * Triggers an attach, detach, or resize action on a block storage volume identified by ID.
+         * Set `type` to the action to perform and provide the corresponding Droplet or size
+         * details, along with the volume's region. Use `page` and `per_page` to paginate the
+         * results.
          *
          * To initiate an action on a block storage volume by Id, send a POST request to
-         * `~/v2/volumes/$VOLUME_ID/actions`. The body should contain the appropriate attributes for the respective
-         * action. ## Attach a Block Storage Volume to a Droplet | Attribute | Details | | ---------- |
-         * ------------------------------------------------------------------- | | type | This must be `attach` | |
-         * droplet_id | Set to the Droplet's ID | | region | Set to the slug representing the region where…
+         * `~/v2/volumes/$VOLUME_ID/actions`. The body should contain the appropriate attributes for
+         * the respective action. ## Attach a Block Storage Volume to a Droplet | Attribute |
+         * Details | | ---------- |
+         * ------------------------------------------------------------------- | | type | This must
+         * be `attach` | | droplet_id | Set to the Droplet's ID | | region | Set to the slug
+         * representing the region where…
          */
         suspend fun volumeActionsPostById(
             volumeId: String,
             body: VolumeActionsPostByIdBody,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VolumeActionResponse> {
-            return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsPostByIdWithRawResponse(
-                clientConfig,
-                volumeId,
-                body,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.BlockStorageActions
+                .volumeActionsPostByIdWithRawResponse(
+                    clientConfig,
+                    volumeId,
+                    body,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
+         * To retrieve the status of a volume action, send a GET request to
+         * `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
          */
         suspend fun volumeActionsGet(
             volumeId: String,
             actionId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VolumeActionResponse> {
-            return dev.octri.showcase.digitalocean.methods.BlockStorageActions.volumeActionsGetWithRawResponse(
-                clientConfig,
-                volumeId,
-                actionId,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.BlockStorageActions
+                .volumeActionsGetWithRawResponse(
+                    clientConfig,
+                    volumeId,
+                    actionId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
-
     }
 }

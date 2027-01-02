@@ -8,41 +8,29 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppHealth(
     val components: List<AppComponentHealth>? = null,
-    @JsonProperty("functions_components") val functionsComponents: List<AppFunctionsComponentHealth>? = null
+    @JsonProperty("functions_components")
+    val functionsComponents: List<AppFunctionsComponentHealth>? = null,
 ) : SdkResource()
 
 data class AppHealthCheckSpec(
-    /**
-     * The number of failed health checks before considered unhealthy.
-     */
+    /** The number of failed health checks before considered unhealthy. */
     @JsonProperty("failure_threshold") val failureThreshold: Int? = null,
-    /**
-     * The port on which the health check will be performed.
-     */
+    /** The port on which the health check will be performed. */
     val port: Long? = null,
     /**
-     * The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP
-     * health check used instead.
+     * The route path used for the HTTP health check ping. If not set, the HTTP health check will be
+     * disabled and a TCP health check used instead.
      */
     @JsonProperty("http_path") val httpPath: String? = null,
-    /**
-     * The number of seconds to wait before beginning health checks.
-     */
+    /** The number of seconds to wait before beginning health checks. */
     @JsonProperty("initial_delay_seconds") val initialDelaySeconds: Int? = null,
-    /**
-     * The number of seconds to wait between health checks.
-     */
+    /** The number of seconds to wait between health checks. */
     @JsonProperty("period_seconds") val periodSeconds: Int? = null,
-    /**
-     * The number of successful health checks before considered healthy.
-     */
+    /** The number of successful health checks before considered healthy. */
     @JsonProperty("success_threshold") val successThreshold: Int? = null,
-    /**
-     * The number of seconds after which the check times out.
-     */
-    @JsonProperty("timeout_seconds") val timeoutSeconds: Int? = null
+    /** The number of seconds after which the check times out. */
+    @JsonProperty("timeout_seconds") val timeoutSeconds: Int? = null,
 ) : SdkResource()
 
-data class AppHealthResponse(
-    @JsonProperty("app_health") val appHealth: AppHealth? = null
-) : SdkResource()
+data class AppHealthResponse(@JsonProperty("app_health") val appHealth: AppHealth? = null) :
+    SdkResource()

@@ -12,17 +12,23 @@ import dev.octri.showcase.digitalocean.models.KubernetesOptions
 
 internal object KubernetesListOptionsOperation {
     /**
-     * To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available node
-     * sizes, send a GET request to `/v2/kubernetes/options`.
+     * To list the versions of Kubernetes available for use, the regions that support Kubernetes,
+     * and the available node sizes, send a GET request to `/v2/kubernetes/options`.
      */
-    suspend fun kubernetesListOptions(clientConfig: ClientConfig, options: RequestOptions? = null): KubernetesOptions {
+    suspend fun kubernetesListOptions(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): KubernetesOptions {
         return kubernetesListOptionsWithRawResponse(clientConfig, options).data
     }
 
-    /** [kubernetesListOptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesListOptions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesListOptionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KubernetesOptions> {
         return SdkClient.request<KubernetesOptions>(
             SdkClient.RequestSpec(
@@ -31,13 +37,14 @@ internal object KubernetesListOptionsOperation {
                 config = clientConfig,
                 operationId = "kubernetesListOptions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

@@ -61,16 +61,19 @@ internal object AgentPlatformApiGenaiGetEvaluationRunOperation {
     suspend fun genaiGetEvaluationRun(
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationRunOutput {
         return genaiGetEvaluationRunWithRawResponse(clientConfig, evaluationRunUuid, options).data
     }
 
-    /** [genaiGetEvaluationRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetEvaluationRun], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiGetEvaluationRunWithRawResponse(
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationRunOutput> {
         return SdkClient.request<ApiGetEvaluationRunOutput>(
             SdkClient.RequestSpec(
@@ -80,13 +83,14 @@ internal object AgentPlatformApiGenaiGetEvaluationRunOperation {
                 config = clientConfig,
                 operationId = "genaiGetEvaluationRun",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -106,21 +110,28 @@ internal object AgentPlatformApiGenaiGetEvaluationRunResultsOperation {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationRunResultsOutput {
-        return genaiGetEvaluationRunResultsWithRawResponse(clientConfig, evaluationRunUuid, page, perPage, options).data
+        return genaiGetEvaluationRunResultsWithRawResponse(
+                clientConfig,
+                evaluationRunUuid,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetEvaluationRunResults], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiGetEvaluationRunResults], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiGetEvaluationRunResultsWithRawResponse(
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationRunResultsOutput> {
         return SdkClient.request<ApiGetEvaluationRunResultsOutput>(
             SdkClient.RequestSpec(
@@ -129,16 +140,21 @@ internal object AgentPlatformApiGenaiGetEvaluationRunResultsOperation {
                     "/${SdkClient.encodePathSegment(evaluationRunUuid, name = "evaluation_run_uuid")}" +
                     "/results",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiGetEvaluationRunResults",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -156,9 +172,17 @@ internal object AgentPlatformApiGenaiGetEvaluationRunResultsOperation {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiPrompt> =
-        sdkItems(genaiGetEvaluationRunResultsPages(clientConfig, evaluationRunUuid, page, perPage, options))
+        sdkItems(
+            genaiGetEvaluationRunResultsPages(
+                clientConfig,
+                evaluationRunUuid,
+                page,
+                perPage,
+                options,
+            )
+        )
 
     /** The pages of [genaiGetEvaluationRunResultsPaginated], each with the answer it came in. */
     fun genaiGetEvaluationRunResultsPages(
@@ -166,15 +190,23 @@ internal object AgentPlatformApiGenaiGetEvaluationRunResultsOperation {
         evaluationRunUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiGetEvaluationRunResultsOutput, ApiPrompt>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiGetEvaluationRunResults(clientConfig, evaluationRunUuid, count, perPage, options)
-        val found = answer.prompts.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiGetEvaluationRunResultsOutput, ApiPrompt>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiGetEvaluationRunResults(
+                    clientConfig,
+                    evaluationRunUuid,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.prompts.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation {
@@ -189,25 +221,26 @@ internal object AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation {
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
         promptId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationRunPromptResultsOutput {
         return genaiGetEvaluationRunPromptResultsWithRawResponse(
-            clientConfig,
-            evaluationRunUuid,
-            promptId,
-            options
-        ).data
+                clientConfig,
+                evaluationRunUuid,
+                promptId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetEvaluationRunPromptResults], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiGetEvaluationRunPromptResults], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiGetEvaluationRunPromptResultsWithRawResponse(
         clientConfig: ClientConfig,
         evaluationRunUuid: String,
         promptId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationRunPromptResultsOutput> {
         return SdkClient.request<ApiGetEvaluationRunPromptResultsOutput>(
             SdkClient.RequestSpec(
@@ -218,13 +251,14 @@ internal object AgentPlatformApiGenaiGetEvaluationRunPromptResultsOperation {
                 config = clientConfig,
                 operationId = "genaiGetEvaluationRunPromptResults",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -236,18 +270,18 @@ internal object AgentPlatformApiGenaiListEvaluationTestCasesOperation {
      */
     suspend fun genaiListEvaluationTestCases(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationTestCasesOutput {
         return genaiListEvaluationTestCasesWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [genaiListEvaluationTestCases], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListEvaluationTestCases], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListEvaluationTestCasesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationTestCasesOutput> {
         return SdkClient.request<ApiListEvaluationTestCasesOutput>(
             SdkClient.RequestSpec(
@@ -256,13 +290,14 @@ internal object AgentPlatformApiGenaiListEvaluationTestCasesOperation {
                 config = clientConfig,
                 operationId = "genaiListEvaluationTestCases",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -270,9 +305,9 @@ internal object AgentPlatformApiGenaiListEvaluationTestCasesOperation {
 
 internal object AgentPlatformApiGenaiCreateEvaluationTestCaseOperation {
     /**
-     * Creates an evaluation test case for a dataset in a workspace. Supply the test case name and any applicable
-     * `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200 response returns the new test case
-     * UUID.
+     * Creates an evaluation test case for a dataset in a workspace. Supply the test case name and
+     * any applicable `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200
+     * response returns the new test case UUID.
      *
      * To create an evaluation test-case send a POST request to `/v2/gen-ai/evaluation_test_cases`.
      *
@@ -291,24 +326,25 @@ internal object AgentPlatformApiGenaiCreateEvaluationTestCaseOperation {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         workspaceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateEvaluationTestCaseOutput {
         return genaiCreateEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            agentWorkspaceName,
-            datasetUuid,
-            description,
-            metrics,
-            name,
-            starMetric,
-            workspaceUuid,
-            options
-        ).data
+                clientConfig,
+                agentWorkspaceName,
+                datasetUuid,
+                description,
+                metrics,
+                name,
+                starMetric,
+                workspaceUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -319,30 +355,33 @@ internal object AgentPlatformApiGenaiCreateEvaluationTestCaseOperation {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         workspaceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateEvaluationTestCaseOutput> {
         return SdkClient.request<ApiCreateEvaluationTestCaseOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/evaluation_test_cases",
                 config = clientConfig,
-                body = SdkClient.bodyMap("agent_workspace_name" to
-                        SdkClient.omitIfNull(agentWorkspaceName),
+                body =
+                    SdkClient.bodyMap(
+                        "agent_workspace_name" to SdkClient.omitIfNull(agentWorkspaceName),
                         "dataset_uuid" to SdkClient.omitIfNull(datasetUuid),
                         "description" to SdkClient.omitIfNull(description),
                         "metrics" to SdkClient.omitIfNull(metrics),
                         "name" to SdkClient.omitIfNull(name),
                         "star_metric" to SdkClient.omitIfNull(starMetric),
-                        "workspace_uuid" to SdkClient.omitIfNull(workspaceUuid)),
+                        "workspace_uuid" to SdkClient.omitIfNull(workspaceUuid),
+                    ),
                 operationId = "genaiCreateEvaluationTestCase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -360,25 +399,26 @@ internal object AgentPlatformApiGenaiListEvaluationRunsByTestCaseOperation {
         clientConfig: ClientConfig,
         evaluationTestCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationRunsByTestCaseOutput {
         return genaiListEvaluationRunsByTestCaseWithRawResponse(
-            clientConfig,
-            evaluationTestCaseUuid,
-            evaluationTestCaseVersion,
-            options
-        ).data
+                clientConfig,
+                evaluationTestCaseUuid,
+                evaluationTestCaseVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListEvaluationRunsByTestCase], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListEvaluationRunsByTestCase], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListEvaluationRunsByTestCaseWithRawResponse(
         clientConfig: ClientConfig,
         evaluationTestCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationRunsByTestCaseOutput> {
         return SdkClient.request<ApiListEvaluationRunsByTestCaseOutput>(
             SdkClient.RequestSpec(
@@ -387,17 +427,21 @@ internal object AgentPlatformApiGenaiListEvaluationRunsByTestCaseOperation {
                     "/${SdkClient.encodePathSegment(evaluationTestCaseUuid, name = "evaluation_test_case_uuid")}" +
                     "/evaluation_runs",
                 config = clientConfig,
-                query = mapOf("evaluation_test_case_version" to
-                        SdkClient.queryValue(evaluationTestCaseVersion)),
+                query =
+                    mapOf(
+                        "evaluation_test_case_version" to
+                            SdkClient.queryValue(evaluationTestCaseVersion)
+                    ),
                 operationId = "genaiListEvaluationRunsByTestCase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -415,24 +459,26 @@ internal object AgentPlatformApiGenaiGetEvaluationTestCaseOperation {
         clientConfig: ClientConfig,
         testCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationTestCaseOutput {
         return genaiGetEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            testCaseUuid,
-            evaluationTestCaseVersion,
-            options
-        ).data
+                clientConfig,
+                testCaseUuid,
+                evaluationTestCaseVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiGetEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiGetEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
         testCaseUuid: String,
         evaluationTestCaseVersion: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationTestCaseOutput> {
         return SdkClient.request<ApiGetEvaluationTestCaseOutput>(
             SdkClient.RequestSpec(
@@ -440,17 +486,21 @@ internal object AgentPlatformApiGenaiGetEvaluationTestCaseOperation {
                 "/v2/gen-ai/evaluation_test_cases" +
                     "/${SdkClient.encodePathSegment(testCaseUuid, name = "test_case_uuid")}",
                 config = clientConfig,
-                query = mapOf("evaluation_test_case_version" to
-                        SdkClient.queryValue(evaluationTestCaseVersion)),
+                query =
+                    mapOf(
+                        "evaluation_test_case_version" to
+                            SdkClient.queryValue(evaluationTestCaseVersion)
+                    ),
                 operationId = "genaiGetEvaluationTestCase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -458,11 +508,13 @@ internal object AgentPlatformApiGenaiGetEvaluationTestCaseOperation {
 
 internal object AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation {
     /**
-     * Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path parameter to select the test
-     * case, and provide any configuration fields to update, such as its name, dataset, metrics, or star metric. A 200
-     * response returns the test case UUID and its new version.
+     * Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path
+     * parameter to select the test case, and provide any configuration fields to update, such as
+     * its name, dataset, metrics, or star metric. A 200 response returns the test case UUID and its
+     * new version.
      *
-     * To update an evaluation test-case send a PUT request to `/v2/gen-ai/evaluation_test_cases/{test_case_uuid}`.
+     * To update an evaluation test-case send a PUT request to
+     * `/v2/gen-ai/evaluation_test_cases/{test_case_uuid}`.
      *
      * @param testCaseUuid Test-case UUID to update
      * @param datasetUuid Dataset against which the test‑case is executed.
@@ -479,24 +531,25 @@ internal object AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         testCaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateEvaluationTestCaseOutput {
         return genaiUpdateEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            testCaseUuid,
-            datasetUuid,
-            description,
-            metrics,
-            name,
-            starMetric,
-            testCaseUuid2,
-            options
-        ).data
+                clientConfig,
+                testCaseUuid,
+                datasetUuid,
+                description,
+                metrics,
+                name,
+                starMetric,
+                testCaseUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiUpdateEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -507,7 +560,7 @@ internal object AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation {
         name: String? = null,
         starMetric: ApiStarMetric? = null,
         testCaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateEvaluationTestCaseOutput> {
         return SdkClient.request<ApiUpdateEvaluationTestCaseOutput>(
             SdkClient.RequestSpec(
@@ -515,23 +568,25 @@ internal object AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation {
                 "/v2/gen-ai/evaluation_test_cases" +
                     "/${SdkClient.encodePathSegment(testCaseUuid, name = "test_case_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "dataset_uuid" to SdkClient.omitIfNull(datasetUuid),
-                    "description" to SdkClient.omitIfNull(description),
-                    "metrics" to SdkClient.omitIfNull(metrics),
-                    "name" to SdkClient.omitIfNull(name),
-                    "star_metric" to SdkClient.omitIfNull(starMetric),
-                    "test_case_uuid" to SdkClient.omitIfNull(testCaseUuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "dataset_uuid" to SdkClient.omitIfNull(datasetUuid),
+                        "description" to SdkClient.omitIfNull(description),
+                        "metrics" to SdkClient.omitIfNull(metrics),
+                        "name" to SdkClient.omitIfNull(name),
+                        "star_metric" to SdkClient.omitIfNull(starMetric),
+                        "test_case_uuid" to SdkClient.omitIfNull(testCaseUuid2),
+                    ),
                 operationId = "genaiUpdateEvaluationTestCase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -539,7 +594,8 @@ internal object AgentPlatformApiGenaiUpdateEvaluationTestCaseOperation {
 
 internal object AgentPlatformApiGenaiListIndexingJobsOperation {
     /**
-     * To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
+     * To list all indexing jobs for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs`.
      *
      * @param page Page number.
      * @param perPage Items per page.
@@ -548,39 +604,48 @@ internal object AgentPlatformApiGenaiListIndexingJobsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBaseIndexingJobsOutput {
         return genaiListIndexingJobsWithRawResponse(clientConfig, page, perPage, options).data
     }
 
-    /** [genaiListIndexingJobs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListIndexingJobs], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiListIndexingJobsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBaseIndexingJobsOutput> {
         return SdkClient.request<ApiListKnowledgeBaseIndexingJobsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/indexing_jobs",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListIndexingJobs",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
+     * To list all indexing jobs for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs`.
      *
      * @param page Page number.
      * @param perPage Items per page.
@@ -589,7 +654,7 @@ internal object AgentPlatformApiGenaiListIndexingJobsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiIndexingJob> =
         sdkItems(genaiListIndexingJobsPages(clientConfig, page, perPage, options))
 
@@ -598,59 +663,72 @@ internal object AgentPlatformApiGenaiListIndexingJobsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListKnowledgeBaseIndexingJobsOutput, ApiIndexingJob>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListIndexingJobs(clientConfig, count, perPage, options)
-        val found = answer.jobs.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListKnowledgeBaseIndexingJobsOutput, ApiIndexingJob>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListIndexingJobs(clientConfig, count, perPage, options)
+            val found = answer.jobs.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateIndexingJobOperation {
     /**
-     * To start an indexing job for a knowledge base, send a POST request to `/v2/gen-ai/indexing_jobs`.
+     * To start an indexing job for a knowledge base, send a POST request to
+     * `/v2/gen-ai/indexing_jobs`.
      *
-     * @param dataSourceUuids List of data source ids to index, if none are provided,
-     *   all data sources will be indexed
+     * @param dataSourceUuids List of data source ids to index, if none are provided, all data
+     *   sources will be indexed
      * @param knowledgeBaseUuid Knowledge base id
      */
     suspend fun genaiCreateIndexingJob(
         clientConfig: ClientConfig,
         dataSourceUuids: List<String>? = null,
         knowledgeBaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiStartKnowledgeBaseIndexingJobOutput {
-        return genaiCreateIndexingJobWithRawResponse(clientConfig, dataSourceUuids, knowledgeBaseUuid, options).data
+        return genaiCreateIndexingJobWithRawResponse(
+                clientConfig,
+                dataSourceUuids,
+                knowledgeBaseUuid,
+                options,
+            )
+            .data
     }
 
-    /** [genaiCreateIndexingJob], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiCreateIndexingJob], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiCreateIndexingJobWithRawResponse(
         clientConfig: ClientConfig,
         dataSourceUuids: List<String>? = null,
         knowledgeBaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiStartKnowledgeBaseIndexingJobOutput> {
         return SdkClient.request<ApiStartKnowledgeBaseIndexingJobOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/indexing_jobs",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "data_source_uuids" to SdkClient.omitIfNull(dataSourceUuids),
-                    "knowledge_base_uuid" to
-                            SdkClient.omitIfNull(knowledgeBaseUuid)),
+                body =
+                    SdkClient.bodyMap(
+                        "data_source_uuids" to SdkClient.omitIfNull(dataSourceUuids),
+                        "knowledge_base_uuid" to SdkClient.omitIfNull(knowledgeBaseUuid),
+                    ),
                 operationId = "genaiCreateIndexingJob",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -666,19 +744,24 @@ internal object AgentPlatformApiGenaiListIndexingJobDataSourcesOperation {
     suspend fun genaiListIndexingJobDataSources(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListIndexingJobDataSourcesOutput {
-        return genaiListIndexingJobDataSourcesWithRawResponse(clientConfig, indexingJobUuid, options).data
+        return genaiListIndexingJobDataSourcesWithRawResponse(
+                clientConfig,
+                indexingJobUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListIndexingJobDataSources], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListIndexingJobDataSources], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListIndexingJobDataSourcesWithRawResponse(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListIndexingJobDataSourcesOutput> {
         return SdkClient.request<ApiListIndexingJobDataSourcesOutput>(
             SdkClient.RequestSpec(
@@ -689,13 +772,14 @@ internal object AgentPlatformApiGenaiListIndexingJobDataSourcesOperation {
                 config = clientConfig,
                 operationId = "genaiListIndexingJobDataSources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -711,19 +795,24 @@ internal object AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation {
     suspend fun genaiGetIndexingJobDetailsSignedUrl(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetIndexingJobDetailsSignedURLOutput {
-        return genaiGetIndexingJobDetailsSignedUrlWithRawResponse(clientConfig, indexingJobUuid, options).data
+        return genaiGetIndexingJobDetailsSignedUrlWithRawResponse(
+                clientConfig,
+                indexingJobUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetIndexingJobDetailsSignedUrl], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiGetIndexingJobDetailsSignedUrl], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiGetIndexingJobDetailsSignedUrlWithRawResponse(
         clientConfig: ClientConfig,
         indexingJobUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetIndexingJobDetailsSignedURLOutput> {
         return SdkClient.request<ApiGetIndexingJobDetailsSignedURLOutput>(
             SdkClient.RequestSpec(
@@ -734,13 +823,14 @@ internal object AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation {
                 config = clientConfig,
                 operationId = "genaiGetIndexingJobDetailsSignedUrl",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -748,23 +838,27 @@ internal object AgentPlatformApiGenaiGetIndexingJobDetailsSignedUrlOperation {
 
 internal object AgentPlatformApiGenaiGetIndexingJobOperation {
     /**
-     * To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
+     * To get status of an indexing Job for a knowledge base, send a GET request to
+     * `/v2/gen-ai/indexing_jobs/{uuid}`.
      *
      * @param uuid Indexing job id
      */
     suspend fun genaiGetIndexingJob(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetKnowledgeBaseIndexingJobOutput {
         return genaiGetIndexingJobWithRawResponse(clientConfig, uuid, options).data
     }
 
-    /** [genaiGetIndexingJob], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetIndexingJob], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetIndexingJobWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetKnowledgeBaseIndexingJobOutput> {
         return SdkClient.request<ApiGetKnowledgeBaseIndexingJobOutput>(
             SdkClient.RequestSpec(
@@ -773,13 +867,14 @@ internal object AgentPlatformApiGenaiGetIndexingJobOperation {
                 config = clientConfig,
                 operationId = "genaiGetIndexingJob",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -787,7 +882,8 @@ internal object AgentPlatformApiGenaiGetIndexingJobOperation {
 
 internal object AgentPlatformApiGenaiCancelIndexingJobOperation {
     /**
-     * To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
+     * To cancel an indexing job for a knowledge base, send a PUT request to
+     * `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
      *
      * @param uuid A unique identifier for an indexing job.
      * @param uuid2 A unique identifier for an indexing job.
@@ -796,17 +892,20 @@ internal object AgentPlatformApiGenaiCancelIndexingJobOperation {
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCancelKnowledgeBaseIndexingJobOutput {
         return genaiCancelIndexingJobWithRawResponse(clientConfig, uuid, uuid2, options).data
     }
 
-    /** [genaiCancelIndexingJob], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiCancelIndexingJob], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiCancelIndexingJobWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCancelKnowledgeBaseIndexingJobOutput> {
         return SdkClient.request<ApiCancelKnowledgeBaseIndexingJobOutput>(
             SdkClient.RequestSpec(
@@ -817,13 +916,14 @@ internal object AgentPlatformApiGenaiCancelIndexingJobOperation {
                 body = SdkClient.bodyMap("uuid" to SdkClient.omitIfNull(uuid2)),
                 operationId = "genaiCancelIndexingJob",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -840,35 +940,41 @@ internal object AgentPlatformApiGenaiListKnowledgeBasesOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBasesOutput {
         return genaiListKnowledgeBasesWithRawResponse(clientConfig, page, perPage, options).data
     }
 
     /**
-     * [genaiListKnowledgeBases], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListKnowledgeBases], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListKnowledgeBasesWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBasesOutput> {
         return SdkClient.request<ApiListKnowledgeBasesOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/knowledge_bases",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListKnowledgeBases",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -883,7 +989,7 @@ internal object AgentPlatformApiGenaiListKnowledgeBasesOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiKnowledgeBase> =
         sdkItems(genaiListKnowledgeBasesPages(clientConfig, page, perPage, options))
 
@@ -892,39 +998,38 @@ internal object AgentPlatformApiGenaiListKnowledgeBasesOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListKnowledgeBasesOutput, ApiKnowledgeBase>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListKnowledgeBases(clientConfig, count, perPage, options)
-        val found = answer.knowledgeBases.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListKnowledgeBasesOutput, ApiKnowledgeBase>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListKnowledgeBases(clientConfig, count, perPage, options)
+            val found = answer.knowledgeBases.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateKnowledgeBaseOperation {
     /**
-     * Creates a knowledge base in a specified region and project, optionally using an existing database. Configure its
-     * name, embedding model, size, tags, VPC, and retrieval reranking with the corresponding fields. You can attach
-     * data sources during creation or add them later.
+     * Creates a knowledge base in a specified region and project, optionally using an existing
+     * database. Configure its name, embedding model, size, tags, VPC, and retrieval reranking with
+     * the corresponding fields. You can attach data sources during creation or add them later.
      *
      * To create a knowledge base, send a POST request to `/v2/gen-ai/knowledge_bases`.
      *
-     * @param databaseId Identifier of the DigitalOcean OpenSearch database this
-     *   knowledge base will use, optional. If not provided, we create a new database
-     *   for the knowledge base in the same region as the knowledge base.
-     * @param datasources Optional data sources to attach at creation. Omit or use an
-     *   empty list to create the knowledge base without sources, then add sources
-     *   (with chunking strategy and sizes) using Add a Data Source to a Knowledge
-     *   Base. When provided, see Organize Data Sources for best practices.
+     * @param databaseId Identifier of the DigitalOcean OpenSearch database this knowledge base will
+     *   use, optional. If not provided, we create a new database for the knowledge base in the same
+     *   region as the knowledge base.
+     * @param datasources Optional data sources to attach at creation. Omit or use an empty list to
+     *   create the knowledge base without sources, then add sources (with chunking strategy and
+     *   sizes) using Add a Data Source to a Knowledge Base. When provided, see Organize Data
+     *   Sources for best practices.
      * @param embeddingModelUuid Identifier for the embedding model.
      * @param name Name of the knowledge base.
-     * @param projectId Identifier of the DigitalOcean project this knowledge base
-     *   will belong to.
+     * @param projectId Identifier of the DigitalOcean project this knowledge base will belong to.
      * @param region The datacenter region to deploy the knowledge base in.
-     * @param rerankingConfig Configuration for cross-encoder reranking during
-     *   retrieval.
+     * @param rerankingConfig Configuration for cross-encoder reranking during retrieval.
      * @param tags Tags to organize your knowledge base.
      * @param vpcUuid The VPC to deploy the knowledge base database in
      */
@@ -940,26 +1045,28 @@ internal object AgentPlatformApiGenaiCreateKnowledgeBaseOperation {
         size: ApiOpenSearchPlanSize? = null,
         tags: List<String>? = null,
         vpcUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateKnowledgeBaseOutput {
         return genaiCreateKnowledgeBaseWithRawResponse(
-            clientConfig,
-            databaseId,
-            datasources,
-            embeddingModelUuid,
-            name,
-            projectId,
-            region,
-            rerankingConfig,
-            size,
-            tags,
-            vpcUuid,
-            options
-        ).data
+                clientConfig,
+                databaseId,
+                datasources,
+                embeddingModelUuid,
+                name,
+                projectId,
+                region,
+                rerankingConfig,
+                size,
+                tags,
+                vpcUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateKnowledgeBase], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiCreateKnowledgeBase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -973,34 +1080,36 @@ internal object AgentPlatformApiGenaiCreateKnowledgeBaseOperation {
         size: ApiOpenSearchPlanSize? = null,
         tags: List<String>? = null,
         vpcUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateKnowledgeBaseOutput> {
         return SdkClient.request<ApiCreateKnowledgeBaseOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/knowledge_bases",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "database_id" to SdkClient.omitIfNull(databaseId),
-                    "datasources" to SdkClient.omitIfNull(datasources),
-                    "embedding_model_uuid" to
-                            SdkClient.omitIfNull(embeddingModelUuid),
-                            "name" to SdkClient.omitIfNull(name),
-                            "project_id" to SdkClient.omitIfNull(projectId),
-                            "region" to SdkClient.omitIfNull(region),
-                            "reranking_config" to SdkClient.omitIfNull(rerankingConfig),
-                            "size" to SdkClient.omitIfNull(size),
-                            "tags" to SdkClient.omitIfNull(tags),
-                            "vpc_uuid" to SdkClient.omitIfNull(vpcUuid)),
+                body =
+                    SdkClient.bodyMap(
+                        "database_id" to SdkClient.omitIfNull(databaseId),
+                        "datasources" to SdkClient.omitIfNull(datasources),
+                        "embedding_model_uuid" to SdkClient.omitIfNull(embeddingModelUuid),
+                        "name" to SdkClient.omitIfNull(name),
+                        "project_id" to SdkClient.omitIfNull(projectId),
+                        "region" to SdkClient.omitIfNull(region),
+                        "reranking_config" to SdkClient.omitIfNull(rerankingConfig),
+                        "size" to SdkClient.omitIfNull(size),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "vpc_uuid" to SdkClient.omitIfNull(vpcUuid),
+                    ),
                 operationId = "genaiCreateKnowledgeBase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1016,19 +1125,24 @@ internal object AgentPlatformApiGenaiCreateDataSourceFileUploadPresignedUrlsOper
     suspend fun genaiCreateDataSourceFileUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-        return genaiCreateDataSourceFileUploadPresignedUrlsWithRawResponse(clientConfig, files, options).data
+        return genaiCreateDataSourceFileUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateDataSourceFileUploadPresignedUrls], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [genaiCreateDataSourceFileUploadPresignedUrls], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun genaiCreateDataSourceFileUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> {
         return SdkClient.request<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
             SdkClient.RequestSpec(
@@ -1038,13 +1152,14 @@ internal object AgentPlatformApiGenaiCreateDataSourceFileUploadPresignedUrlsOper
                 body = SdkClient.bodyMap("files" to SdkClient.omitIfNull(files)),
                 operationId = "genaiCreateDataSourceFileUploadPresignedUrls",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1064,27 +1179,28 @@ internal object AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation {
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBaseDataSourcesOutput {
         return genaiListKnowledgeBaseDataSourcesWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                knowledgeBaseUuid,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListKnowledgeBaseDataSources], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListKnowledgeBaseDataSources], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListKnowledgeBaseDataSourcesWithRawResponse(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBaseDataSourcesOutput> {
         return SdkClient.request<ApiListKnowledgeBaseDataSourcesOutput>(
             SdkClient.RequestSpec(
@@ -1093,16 +1209,21 @@ internal object AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation {
                     "/${SdkClient.encodePathSegment(knowledgeBaseUuid, name = "knowledge_base_uuid")}" +
                     "/data_sources",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListKnowledgeBaseDataSources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1120,32 +1241,51 @@ internal object AgentPlatformApiGenaiListKnowledgeBaseDataSourcesOperation {
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiKnowledgeBaseDataSource> =
-        sdkItems(genaiListKnowledgeBaseDataSourcesPages(clientConfig, knowledgeBaseUuid, page, perPage, options))
+        sdkItems(
+            genaiListKnowledgeBaseDataSourcesPages(
+                clientConfig,
+                knowledgeBaseUuid,
+                page,
+                perPage,
+                options,
+            )
+        )
 
-    /** The pages of [genaiListKnowledgeBaseDataSourcesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [genaiListKnowledgeBaseDataSourcesPaginated], each with the answer it came in.
+     */
     fun genaiListKnowledgeBaseDataSourcesPages(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListKnowledgeBaseDataSourcesOutput, ApiKnowledgeBaseDataSource>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListKnowledgeBaseDataSources(clientConfig, knowledgeBaseUuid, count, perPage, options)
-        val found = answer.knowledgeBaseDataSources.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListKnowledgeBaseDataSourcesOutput, ApiKnowledgeBaseDataSource>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListKnowledgeBaseDataSources(
+                    clientConfig,
+                    knowledgeBaseUuid,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.knowledgeBaseDataSources.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation {
     /**
-     * Adds a data source configuration to a knowledge base. Supply the source-specific settings for an AWS S3 bucket,
-     * Spaces bucket, or web crawler, and optionally configure chunking. Use this operation to add sources after
-     * creating a knowledge base or to attach a source during a later update.
+     * Adds a data source configuration to a knowledge base. Supply the source-specific settings for
+     * an AWS S3 bucket, Spaces bucket, or web crawler, and optionally configure chunking. Use this
+     * operation to add sources after creating a knowledge base or to attach a source during a later
+     * update.
      *
      * To add a data source to a knowledge base, send a POST request to
      * `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
@@ -1165,24 +1305,25 @@ internal object AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation {
         knowledgeBaseUuid2: String? = null,
         spacesDataSource: ApiSpacesDataSource? = null,
         webCrawlerDataSource: ApiWebCrawlerDataSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateKnowledgeBaseDataSourceOutput {
         return genaiCreateKnowledgeBaseDataSourceWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            awsDataSource,
-            chunkingAlgorithm,
-            chunkingOptions,
-            knowledgeBaseUuid2,
-            spacesDataSource,
-            webCrawlerDataSource,
-            options
-        ).data
+                clientConfig,
+                knowledgeBaseUuid,
+                awsDataSource,
+                chunkingAlgorithm,
+                chunkingOptions,
+                knowledgeBaseUuid2,
+                spacesDataSource,
+                webCrawlerDataSource,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateKnowledgeBaseDataSource], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateKnowledgeBaseDataSource], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiCreateKnowledgeBaseDataSourceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1193,7 +1334,7 @@ internal object AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation {
         knowledgeBaseUuid2: String? = null,
         spacesDataSource: ApiSpacesDataSource? = null,
         webCrawlerDataSource: ApiWebCrawlerDataSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateKnowledgeBaseDataSourceOutput> {
         return SdkClient.request<ApiCreateKnowledgeBaseDataSourceOutput>(
             SdkClient.RequestSpec(
@@ -1202,24 +1343,25 @@ internal object AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation {
                     "/${SdkClient.encodePathSegment(knowledgeBaseUuid, name = "knowledge_base_uuid")}" +
                     "/data_sources",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "aws_data_source" to SdkClient.omitIfNull(awsDataSource),
-                    "chunking_algorithm" to
-                            SdkClient.omitIfNull(chunkingAlgorithm),
-                            "chunking_options" to SdkClient.omitIfNull(chunkingOptions),
-                            "knowledge_base_uuid" to
-                            SdkClient.omitIfNull(knowledgeBaseUuid2), "spaces_data_source" to
-                            SdkClient.omitIfNull(spacesDataSource), "web_crawler_data_source" to
-                            SdkClient.omitIfNull(webCrawlerDataSource)),
+                body =
+                    SdkClient.bodyMap(
+                        "aws_data_source" to SdkClient.omitIfNull(awsDataSource),
+                        "chunking_algorithm" to SdkClient.omitIfNull(chunkingAlgorithm),
+                        "chunking_options" to SdkClient.omitIfNull(chunkingOptions),
+                        "knowledge_base_uuid" to SdkClient.omitIfNull(knowledgeBaseUuid2),
+                        "spaces_data_source" to SdkClient.omitIfNull(spacesDataSource),
+                        "web_crawler_data_source" to SdkClient.omitIfNull(webCrawlerDataSource),
+                    ),
                 operationId = "genaiCreateKnowledgeBaseDataSource",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1227,9 +1369,9 @@ internal object AgentPlatformApiGenaiCreateKnowledgeBaseDataSourceOperation {
 
 internal object AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation {
     /**
-     * Replaces the chunking configuration for a data source in a knowledge base. Supply `chunking_algorithm` and
-     * `chunking_options` to configure how the source is divided for indexing. Use the path identifiers to select the
-     * knowledge base and data source to update.
+     * Replaces the chunking configuration for a data source in a knowledge base. Supply
+     * `chunking_algorithm` and `chunking_options` to configure how the source is divided for
+     * indexing. Use the path identifiers to select the knowledge base and data source to update.
      *
      * To update a data source (e.g. chunking options), send a PUT request to
      * `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
@@ -1247,23 +1389,24 @@ internal object AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation {
         chunkingOptions: ApiChunkingOptions? = null,
         dataSourceUuid2: String? = null,
         knowledgeBaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateKnowledgeBaseDataSourceOutput {
         return genaiUpdateKnowledgeBaseDataSourceWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            dataSourceUuid,
-            chunkingAlgorithm,
-            chunkingOptions,
-            dataSourceUuid2,
-            knowledgeBaseUuid2,
-            options
-        ).data
+                clientConfig,
+                knowledgeBaseUuid,
+                dataSourceUuid,
+                chunkingAlgorithm,
+                chunkingOptions,
+                dataSourceUuid2,
+                knowledgeBaseUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateKnowledgeBaseDataSource], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiUpdateKnowledgeBaseDataSource], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiUpdateKnowledgeBaseDataSourceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1273,7 +1416,7 @@ internal object AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation {
         chunkingOptions: ApiChunkingOptions? = null,
         dataSourceUuid2: String? = null,
         knowledgeBaseUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateKnowledgeBaseDataSourceOutput> {
         return SdkClient.request<ApiUpdateKnowledgeBaseDataSourceOutput>(
             SdkClient.RequestSpec(
@@ -1283,21 +1426,23 @@ internal object AgentPlatformApiGenaiUpdateKnowledgeBaseDataSourceOperation {
                     "/data_sources" +
                     "/${SdkClient.encodePathSegment(dataSourceUuid, name = "data_source_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("chunking_algorithm" to
-                        SdkClient.omitIfNull(chunkingAlgorithm),
+                body =
+                    SdkClient.bodyMap(
+                        "chunking_algorithm" to SdkClient.omitIfNull(chunkingAlgorithm),
                         "chunking_options" to SdkClient.omitIfNull(chunkingOptions),
                         "data_source_uuid" to SdkClient.omitIfNull(dataSourceUuid2),
-                        "knowledge_base_uuid" to
-                        SdkClient.omitIfNull(knowledgeBaseUuid2)),
+                        "knowledge_base_uuid" to SdkClient.omitIfNull(knowledgeBaseUuid2),
+                    ),
                 operationId = "genaiUpdateKnowledgeBaseDataSource",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1315,25 +1460,26 @@ internal object AgentPlatformApiGenaiDeleteKnowledgeBaseDataSourceOperation {
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteKnowledgeBaseDataSourceOutput {
         return genaiDeleteKnowledgeBaseDataSourceWithRawResponse(
-            clientConfig,
-            knowledgeBaseUuid,
-            dataSourceUuid,
-            options
-        ).data
+                clientConfig,
+                knowledgeBaseUuid,
+                dataSourceUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiDeleteKnowledgeBaseDataSource], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiDeleteKnowledgeBaseDataSource], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiDeleteKnowledgeBaseDataSourceWithRawResponse(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteKnowledgeBaseDataSourceOutput> {
         return SdkClient.request<ApiDeleteKnowledgeBaseDataSourceOutput>(
             SdkClient.RequestSpec(
@@ -1345,13 +1491,14 @@ internal object AgentPlatformApiGenaiDeleteKnowledgeBaseDataSourceOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteKnowledgeBaseDataSource",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1367,19 +1514,24 @@ internal object AgentPlatformApiGenaiListIndexingJobsByKnowledgeBaseOperation {
     suspend fun genaiListIndexingJobsByKnowledgeBase(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListKnowledgeBaseIndexingJobsOutput {
-        return genaiListIndexingJobsByKnowledgeBaseWithRawResponse(clientConfig, knowledgeBaseUuid, options).data
+        return genaiListIndexingJobsByKnowledgeBaseWithRawResponse(
+                clientConfig,
+                knowledgeBaseUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListIndexingJobsByKnowledgeBase], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [genaiListIndexingJobsByKnowledgeBase], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListIndexingJobsByKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListKnowledgeBaseIndexingJobsOutput> {
         return SdkClient.request<ApiListKnowledgeBaseIndexingJobsOutput>(
             SdkClient.RequestSpec(
@@ -1390,13 +1542,14 @@ internal object AgentPlatformApiGenaiListIndexingJobsByKnowledgeBaseOperation {
                 config = clientConfig,
                 operationId = "genaiListIndexingJobsByKnowledgeBase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1412,16 +1565,19 @@ internal object AgentPlatformApiGenaiGetKnowledgeBaseOperation {
     suspend fun genaiGetKnowledgeBase(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetKnowledgeBaseOutput {
         return genaiGetKnowledgeBaseWithRawResponse(clientConfig, uuid, options).data
     }
 
-    /** [genaiGetKnowledgeBase], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetKnowledgeBase], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiGetKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetKnowledgeBaseOutput> {
         return SdkClient.request<ApiGetKnowledgeBaseOutput>(
             SdkClient.RequestSpec(
@@ -1430,13 +1586,14 @@ internal object AgentPlatformApiGenaiGetKnowledgeBaseOperation {
                 config = clientConfig,
                 operationId = "genaiGetKnowledgeBase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1447,13 +1604,10 @@ internal object AgentPlatformApiGenaiUpdateKnowledgeBaseOperation {
      * To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
      *
      * @param uuid Knowledge base id
-     * @param databaseId The id of the DigitalOcean database this knowledge base will
-     *   use, optional.
+     * @param databaseId The id of the DigitalOcean database this knowledge base will use, optional.
      * @param name Knowledge base name
-     * @param projectId The id of the DigitalOcean project this knowledge base will
-     *   belong to
-     * @param rerankingConfig Configuration for cross-encoder reranking during
-     *   retrieval.
+     * @param projectId The id of the DigitalOcean project this knowledge base will belong to
+     * @param rerankingConfig Configuration for cross-encoder reranking during retrieval.
      * @param tags Tags to organize your knowledge base.
      * @param uuid2 Knowledge base id
      */
@@ -1466,23 +1620,25 @@ internal object AgentPlatformApiGenaiUpdateKnowledgeBaseOperation {
         rerankingConfig: ApiRerankingConfiguration? = null,
         tags: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateKnowledgeBaseOutput {
         return genaiUpdateKnowledgeBaseWithRawResponse(
-            clientConfig,
-            uuid,
-            databaseId,
-            name,
-            projectId,
-            rerankingConfig,
-            tags,
-            uuid2,
-            options
-        ).data
+                clientConfig,
+                uuid,
+                databaseId,
+                name,
+                projectId,
+                rerankingConfig,
+                tags,
+                uuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateKnowledgeBase], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiUpdateKnowledgeBase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateKnowledgeBaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -1493,30 +1649,32 @@ internal object AgentPlatformApiGenaiUpdateKnowledgeBaseOperation {
         rerankingConfig: ApiRerankingConfiguration? = null,
         tags: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateKnowledgeBaseOutput> {
         return SdkClient.request<ApiUpdateKnowledgeBaseOutput>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/gen-ai/knowledge_bases/${SdkClient.encodePathSegment(uuid, name = "uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "database_id" to SdkClient.omitIfNull(databaseId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "project_id" to SdkClient.omitIfNull(projectId),
-                    "reranking_config" to SdkClient.omitIfNull(rerankingConfig),
-                    "tags" to SdkClient.omitIfNull(tags),
-                    "uuid" to SdkClient.omitIfNull(uuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "database_id" to SdkClient.omitIfNull(databaseId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "project_id" to SdkClient.omitIfNull(projectId),
+                        "reranking_config" to SdkClient.omitIfNull(rerankingConfig),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "uuid" to SdkClient.omitIfNull(uuid2),
+                    ),
                 operationId = "genaiUpdateKnowledgeBase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

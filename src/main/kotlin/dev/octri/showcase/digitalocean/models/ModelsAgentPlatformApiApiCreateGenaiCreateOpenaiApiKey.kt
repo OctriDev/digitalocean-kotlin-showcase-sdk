@@ -6,26 +6,16 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * CreateOpenAIAPIKeyInputPublic is used to create a new OpenAI API key for a specific agent.
- */
+/** CreateOpenAIAPIKeyInputPublic is used to create a new OpenAI API key for a specific agent. */
 data class ApiCreateOpenAIAPIKeyInputPublic(
-    /**
-     * OpenAI API key
-     */
+    /** OpenAI API key */
     @JsonProperty("api_key") val apiKey: String? = null,
-    /**
-     * Name of the key
-     */
-    val name: String? = null
+    /** Name of the key */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * CreateOpenAIAPIKeyOutput is used to return the newly created OpenAI API key.
- */
+/** CreateOpenAIAPIKeyOutput is used to return the newly created OpenAI API key. */
 data class ApiCreateOpenAIAPIKeyOutput(
-    /**
-     * OpenAI API Key Info
-     */
+    /** OpenAI API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiOpenAIAPIKeyInfo? = null
 ) : SdkResource()

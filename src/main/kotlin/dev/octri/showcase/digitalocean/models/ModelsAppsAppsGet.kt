@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppsGetExecResponse(
-    /**
-     * A websocket URL that allows sending/receiving console input and receiving console output.
-     */
+    /** A websocket URL that allows sending/receiving console input and receiving console output. */
     val url: String? = null
 ) : SdkResource()
 
@@ -20,8 +18,8 @@ data class AppsGetInstanceSizeResponse(
 data class AppsGetLogsResponse(
     @JsonProperty("historic_urls") val historicUrls: List<String>? = null,
     /**
-     * A URL of the real-time live logs. This URL may use either the `` or `wss://` protocols and will keep pushing live
-     * logs as they become available.
+     * A URL of the real-time live logs. This URL may use either the `` or `wss://` protocols and
+     * will keep pushing live logs as they become available.
      */
-    @JsonProperty("live_url") val liveUrl: String? = null
+    @JsonProperty("live_url") val liveUrl: String? = null,
 ) : SdkResource()

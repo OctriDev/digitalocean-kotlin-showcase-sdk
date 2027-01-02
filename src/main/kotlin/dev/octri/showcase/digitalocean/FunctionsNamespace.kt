@@ -14,70 +14,82 @@ import dev.octri.showcase.digitalocean.models.TriggerResponse
 
 class FunctionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
-     * `/v2/functions/namespaces`.
+     * Returns a list of namespaces associated with the current user. To get all namespaces, send a
+     * GET request to `/v2/functions/namespaces`.
      */
     suspend fun listNamespaces(options: RequestOptions? = null): ListNamespaces {
-        return dev.octri.showcase.digitalocean.methods.Functions.functionsListNamespaces(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Functions.functionsListNamespaces(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
-     * namespace is a collection of functions and their associated packages, triggers, and project specifications. To
-     * create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label` properties.
+     * Creates a new serverless functions namespace in the desired region and associates it with the
+     * provided label. A namespace is a collection of functions and their associated packages,
+     * triggers, and project specifications. To create a namespace, send a POST request to
+     * `/v2/functions/namespaces` with the `region` and `label` properties.
      */
-    suspend fun createNamespace(region: String, label: String, options: RequestOptions? = null): NamespaceCreated {
+    suspend fun createNamespace(
+        region: String,
+        label: String,
+        options: RequestOptions? = null,
+    ): NamespaceCreated {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsCreateNamespace(
             clientConfig,
             region,
             label,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
+     * Gets the namespace details for the given namespace UUID. To get namespace details, send a GET
+     * request to `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
      */
-    suspend fun getNamespace(namespaceId: String, options: RequestOptions? = null): NamespaceCreated {
+    suspend fun getNamespace(
+        namespaceId: String,
+        options: RequestOptions? = null,
+    ): NamespaceCreated {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsGetNamespace(
             clientConfig,
             namespaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
-     * packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the namespace are
-     * not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted for reporting
-     * purposes. To delete namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A successful
+     * Deletes the given namespace. When a namespace is deleted all assets, in the namespace are
+     * deleted, this includes packages, functions and triggers. Deleting a namespace is a
+     * destructive operation and assets in the namespace are not recoverable after deletion. Some
+     * metadata is retained, such as activations, or soft deleted for reporting purposes. To delete
+     * namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A successful
      * deletion returns a 204 response.
      */
     suspend fun deleteNamespace(namespaceId: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsDeleteNamespace(
             clientConfig,
             namespaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET
-     * request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
+     * Returns a list of triggers associated with the current user and namespace. To get all
+     * triggers, send a GET request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
      */
     suspend fun listTriggers(namespaceId: String, options: RequestOptions? = null): ListTriggers {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsListTriggers(
             clientConfig,
             namespaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
-     * `scheduled_details` properties.
+     * Creates a new trigger for a given function in a namespace. To create a trigger, send a POST
+     * request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`,
+     * `type`, `is_enabled` and `scheduled_details` properties.
      */
     suspend fun createTrigger(
         namespaceId: String,
@@ -86,7 +98,7 @@ class FunctionsNamespace(private val clientConfig: ClientConfig) {
         type: String,
         isEnabled: Boolean,
         scheduledDetails: ScheduledDetails,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsCreateTrigger(
             clientConfig,
@@ -96,7 +108,7 @@ class FunctionsNamespace(private val clientConfig: ClientConfig) {
             type,
             isEnabled,
             scheduledDetails,
-            options
+            options,
         )
     }
 
@@ -104,26 +116,30 @@ class FunctionsNamespace(private val clientConfig: ClientConfig) {
      * Gets the trigger details. To get the trigger details, send a GET request to
      * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`.
      */
-    suspend fun getTrigger(namespaceId: String, triggerName: String, options: RequestOptions? = null): TriggerResponse {
+    suspend fun getTrigger(
+        namespaceId: String,
+        triggerName: String,
+        options: RequestOptions? = null,
+    ): TriggerResponse {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsGetTrigger(
             clientConfig,
             namespaceId,
             triggerName,
-            options
+            options,
         )
     }
 
     /**
      * Updates the details of the given trigger. To update a trigger, send a PUT request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
-     * `scheduled_details` properties.
+     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the
+     * `is_enabled ` or `scheduled_details` properties.
      */
     suspend fun updateTrigger(
         namespaceId: String,
         triggerName: String,
         isEnabled: Boolean? = null,
         scheduledDetails: ScheduledDetails? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsUpdateTrigger(
             clientConfig,
@@ -131,165 +147,196 @@ class FunctionsNamespace(private val clientConfig: ClientConfig) {
             triggerName,
             isEnabled,
             scheduledDetails,
-            options
+            options,
         )
     }
 
     /**
      * Deletes the given trigger. To delete trigger, send a DELETE request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204 response.
+     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion
+     * returns a 204 response.
      */
-    suspend fun deleteTrigger(namespaceId: String, triggerName: String, options: RequestOptions? = null): Unit {
+    suspend fun deleteTrigger(
+        namespaceId: String,
+        triggerName: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsDeleteTrigger(
             clientConfig,
             namespaceId,
             triggerName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
-     * `/v2/functions/namespaces/{namespace_id}/keys`.
+     * Lists all access keys for a serverless functions namespace. To list access keys, send a GET
+     * request to `/v2/functions/namespaces/{namespace_id}/keys`.
      */
     suspend fun accessKeyList(namespaceId: String, options: RequestOptions? = null): AccessKeyList {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyList(
             clientConfig,
             namespaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new access key for a serverless functions namespace. The access key can be used to authenticate
-     * requests to the namespace's functions. The secret key is only returned once upon creation. To create an access
-     * key, send a POST request to `/v2/functions/namespaces/{namespace_id}/keys`.
+     * Creates a new access key for a serverless functions namespace. The access key can be used to
+     * authenticate requests to the namespace's functions. The secret key is only returned once upon
+     * creation. To create an access key, send a POST request to
+     * `/v2/functions/namespaces/{namespace_id}/keys`.
      */
     suspend fun accessKeyCreate(
         namespaceId: String,
         name: String,
         expiresIn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessKeyCreate {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyCreate(
             clientConfig,
             namespaceId,
             name,
             expiresIn,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT
-     * request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+     * Updates the name of an access key for a serverless functions namespace. To update an access
+     * key, send a PUT request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
      */
     suspend fun accessKeyUpdate(
         namespaceId: String,
         keyId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessKeyUpdate {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyUpdate(
             clientConfig,
             namespaceId,
             keyId,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
-     * `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+     * Deletes an access key for a serverless functions namespace. To delete an access key, send a
+     * DELETE request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
      */
-    suspend fun accessKeyDelete(namespaceId: String, keyId: String, options: RequestOptions? = null): Map<String, Any> {
+    suspend fun accessKeyDelete(
+        namespaceId: String,
+        keyId: String,
+        options: RequestOptions? = null,
+    ): Map<String, Any> {
         return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyDelete(
             clientConfig,
             namespaceId,
             keyId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [FunctionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [FunctionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
-         * `/v2/functions/namespaces`.
+         * Returns a list of namespaces associated with the current user. To get all namespaces,
+         * send a GET request to `/v2/functions/namespaces`.
          */
         suspend fun listNamespaces(options: RequestOptions? = null): SdkResponse<ListNamespaces> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsListNamespacesWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsListNamespacesWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Creates a new serverless functions namespace in the desired region and associates it with the provided label.
-         * A namespace is a collection of functions and their associated packages, triggers, and project specifications.
-         * To create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label`
-         * properties.
+         * Creates a new serverless functions namespace in the desired region and associates it with
+         * the provided label. A namespace is a collection of functions and their associated
+         * packages, triggers, and project specifications. To create a namespace, send a POST
+         * request to `/v2/functions/namespaces` with the `region` and `label` properties.
          */
         suspend fun createNamespace(
             region: String,
             label: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NamespaceCreated> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsCreateNamespaceWithRawResponse(
-                clientConfig,
-                region,
-                label,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsCreateNamespaceWithRawResponse(
+                    clientConfig,
+                    region,
+                    label,
+                    options,
+                )
         }
 
         /**
-         * Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to
-         * `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
+         * Gets the namespace details for the given namespace UUID. To get namespace details, send a
+         * GET request to `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
          */
-        suspend fun getNamespace(namespaceId: String, options: RequestOptions? = null): SdkResponse<NamespaceCreated> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsGetNamespaceWithRawResponse(
-                clientConfig,
-                namespaceId,
-                options
-            )
+        suspend fun getNamespace(
+            namespaceId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<NamespaceCreated> {
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsGetNamespaceWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    options,
+                )
         }
 
         /**
-         * Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this
-         * includes packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the
-         * namespace are not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted
-         * for reporting purposes. To delete namespace, send a DELETE request to
-         * `/v2/functions/namespaces/$NAMESPACE_ID`. A successful deletion returns a 204 response.
+         * Deletes the given namespace. When a namespace is deleted all assets, in the namespace are
+         * deleted, this includes packages, functions and triggers. Deleting a namespace is a
+         * destructive operation and assets in the namespace are not recoverable after deletion.
+         * Some metadata is retained, such as activations, or soft deleted for reporting purposes.
+         * To delete namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A
+         * successful deletion returns a 204 response.
          */
-        suspend fun deleteNamespace(namespaceId: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsDeleteNamespaceWithRawResponse(
-                clientConfig,
-                namespaceId,
-                options
-            )
+        suspend fun deleteNamespace(
+            namespaceId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsDeleteNamespaceWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    options,
+                )
         }
 
         /**
-         * Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET
-         * request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
+         * Returns a list of triggers associated with the current user and namespace. To get all
+         * triggers, send a GET request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
          */
-        suspend fun listTriggers(namespaceId: String, options: RequestOptions? = null): SdkResponse<ListTriggers> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsListTriggersWithRawResponse(
-                clientConfig,
-                namespaceId,
-                options
-            )
+        suspend fun listTriggers(
+            namespaceId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ListTriggers> {
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsListTriggersWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    options,
+                )
         }
 
         /**
-         * Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
-         * `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
-         * `scheduled_details` properties.
+         * Creates a new trigger for a given function in a namespace. To create a trigger, send a
+         * POST request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`,
+         * `function`, `type`, `is_enabled` and `scheduled_details` properties.
          */
         suspend fun createTrigger(
             namespaceId: String,
@@ -298,18 +345,19 @@ class FunctionsNamespace(private val clientConfig: ClientConfig) {
             type: String,
             isEnabled: Boolean,
             scheduledDetails: ScheduledDetails,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TriggerResponse> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsCreateTriggerWithRawResponse(
-                clientConfig,
-                namespaceId,
-                name,
-                function,
-                type,
-                isEnabled,
-                scheduledDetails,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsCreateTriggerWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    name,
+                    function,
+                    type,
+                    isEnabled,
+                    scheduledDetails,
+                    options,
+                )
         }
 
         /**
@@ -319,123 +367,134 @@ class FunctionsNamespace(private val clientConfig: ClientConfig) {
         suspend fun getTrigger(
             namespaceId: String,
             triggerName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TriggerResponse> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsGetTriggerWithRawResponse(
-                clientConfig,
-                namespaceId,
-                triggerName,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsGetTriggerWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    triggerName,
+                    options,
+                )
         }
 
         /**
          * Updates the details of the given trigger. To update a trigger, send a PUT request to
-         * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
-         * `scheduled_details` properties.
+         * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the
+         * `is_enabled ` or `scheduled_details` properties.
          */
         suspend fun updateTrigger(
             namespaceId: String,
             triggerName: String,
             isEnabled: Boolean? = null,
             scheduledDetails: ScheduledDetails? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TriggerResponse> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsUpdateTriggerWithRawResponse(
-                clientConfig,
-                namespaceId,
-                triggerName,
-                isEnabled,
-                scheduledDetails,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsUpdateTriggerWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    triggerName,
+                    isEnabled,
+                    scheduledDetails,
+                    options,
+                )
         }
 
         /**
          * Deletes the given trigger. To delete trigger, send a DELETE request to
-         * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204
-         * response.
+         * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion
+         * returns a 204 response.
          */
         suspend fun deleteTrigger(
             namespaceId: String,
             triggerName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsDeleteTriggerWithRawResponse(
-                clientConfig,
-                namespaceId,
-                triggerName,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsDeleteTriggerWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    triggerName,
+                    options,
+                )
         }
 
         /**
-         * Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
-         * `/v2/functions/namespaces/{namespace_id}/keys`.
+         * Lists all access keys for a serverless functions namespace. To list access keys, send a
+         * GET request to `/v2/functions/namespaces/{namespace_id}/keys`.
          */
-        suspend fun accessKeyList(namespaceId: String, options: RequestOptions? = null): SdkResponse<AccessKeyList> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyListWithRawResponse(
-                clientConfig,
-                namespaceId,
-                options
-            )
+        suspend fun accessKeyList(
+            namespaceId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AccessKeyList> {
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsAccessKeyListWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    options,
+                )
         }
 
         /**
-         * Creates a new access key for a serverless functions namespace. The access key can be used to authenticate
-         * requests to the namespace's functions. The secret key is only returned once upon creation. To create an
-         * access key, send a POST request to `/v2/functions/namespaces/{namespace_id}/keys`.
+         * Creates a new access key for a serverless functions namespace. The access key can be used
+         * to authenticate requests to the namespace's functions. The secret key is only returned
+         * once upon creation. To create an access key, send a POST request to
+         * `/v2/functions/namespaces/{namespace_id}/keys`.
          */
         suspend fun accessKeyCreate(
             namespaceId: String,
             name: String,
             expiresIn: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AccessKeyCreate> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyCreateWithRawResponse(
-                clientConfig,
-                namespaceId,
-                name,
-                expiresIn,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsAccessKeyCreateWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    name,
+                    expiresIn,
+                    options,
+                )
         }
 
         /**
-         * Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT
-         * request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+         * Updates the name of an access key for a serverless functions namespace. To update an
+         * access key, send a PUT request to
+         * `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
          */
         suspend fun accessKeyUpdate(
             namespaceId: String,
             keyId: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AccessKeyUpdate> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyUpdateWithRawResponse(
-                clientConfig,
-                namespaceId,
-                keyId,
-                name,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsAccessKeyUpdateWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    keyId,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
-         * `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+         * Deletes an access key for a serverless functions namespace. To delete an access key, send
+         * a DELETE request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
          */
         suspend fun accessKeyDelete(
             namespaceId: String,
             keyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.digitalocean.methods.Functions.functionsAccessKeyDeleteWithRawResponse(
-                clientConfig,
-                namespaceId,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Functions
+                .functionsAccessKeyDeleteWithRawResponse(
+                    clientConfig,
+                    namespaceId,
+                    keyId,
+                    options,
+                )
         }
-
     }
 }

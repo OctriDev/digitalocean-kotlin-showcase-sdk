@@ -6,9 +6,7 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * An alternative way to provide auth information. for internal use only.
- */
+/** An alternative way to provide auth information. for internal use only. */
 data class ApiAuditHeader(
     @JsonProperty("actor_id") val actorId: String? = null,
     @JsonProperty("actor_ip") val actorIp: String? = null,
@@ -16,5 +14,5 @@ data class ApiAuditHeader(
     @JsonProperty("context_urn") val contextUrn: String? = null,
     @JsonProperty("origin_application") val originApplication: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
-    @JsonProperty("user_uuid") val userUuid: String? = null
+    @JsonProperty("user_uuid") val userUuid: String? = null,
 ) : SdkResource()

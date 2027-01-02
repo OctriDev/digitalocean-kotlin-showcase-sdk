@@ -19,153 +19,193 @@ import kotlinx.coroutines.flow.Flow
 
 class BillingNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
+     * To retrieve the balances on a customer's account, send a GET request to
+     * `/v2/customers/my/balance`.
      */
     suspend fun balanceGet(options: RequestOptions? = null): Balance {
         return dev.octri.showcase.digitalocean.methods.Billing.balanceGet(clientConfig, options)
     }
 
     /**
-     * To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET
-     * request to `/v2/customers/my/prepayment_config`.
+     * To retrieve the prepayment configuration and current prepayment status for a customer's
+     * account, send a GET request to `/v2/customers/my/prepayment_config`.
      */
     suspend fun prepaymentConfigGet(options: RequestOptions? = null): PrepaymentConfigResponse {
-        return dev.octri.showcase.digitalocean.methods.Billing.prepaymentConfigGet(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Billing.prepaymentConfigGet(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
-     * `/v2/customers/my/prepayment_status`.
+     * To retrieve the prepayment gate status and balances for a customer's account, send a GET
+     * request to `/v2/customers/my/prepayment_status`.
      */
     suspend fun prepaymentStatusGet(options: RequestOptions? = null): PrepaymentStatusResponse {
-        return dev.octri.showcase.digitalocean.methods.Billing.prepaymentStatusGet(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Billing.prepaymentStatusGet(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
+     * To retrieve a list of all billing history entries, send a GET request to
+     * `/v2/customers/my/billing_history`.
      */
     suspend fun historyList(options: RequestOptions? = null): BillingHistoryResponse {
-        return dev.octri.showcase.digitalocean.methods.Billing.billingHistoryList(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Billing.billingHistoryList(
+            clientConfig,
+            options,
+        )
     }
 
-    /**
-     * To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
-     */
-    suspend fun invoicesList(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Invoices {
-        return dev.octri.showcase.digitalocean.methods.Billing.invoicesList(clientConfig, perPage, page, options)
+    /** To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`. */
+    suspend fun invoicesList(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Invoices {
+        return dev.octri.showcase.digitalocean.methods.Billing.invoicesList(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
-    /**
-     * To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
-     */
+    /** To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`. */
     fun invoicesListPaginated(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InvoicePreview> {
         return dev.octri.showcase.digitalocean.methods.Billing.invoicesListPaginated(
             clientConfig,
             perPage,
             page,
-            options
+            options,
+        )
+    }
+
+    /** To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`. */
+    fun invoicesListPages(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Invoices, InvoicePreview>> {
+        return dev.octri.showcase.digitalocean.methods.Billing.invoicesListPages(
+            clientConfig,
+            perPage,
+            page,
+            options,
         )
     }
 
     /**
-     * To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
-     */
-    fun invoicesListPages(
-        perPage: Long? = null,
-        page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Invoices, InvoicePreview>> {
-        return dev.octri.showcase.digitalocean.methods.Billing.invoicesListPages(clientConfig, perPage, page, options)
-    }
-
-    /**
-     * To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
+     * To retrieve the invoice items for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID`.
      */
     suspend fun invoicesGetByUuid(
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Invoice {
         return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetByUuid(
             clientConfig,
             invoiceUuid,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
+     * To retrieve the invoice items for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID`.
      */
     fun invoicesGetByUuidPaginated(
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InvoiceItem> {
         return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetByUuidPaginated(
             clientConfig,
             invoiceUuid,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
+     * To retrieve the invoice items for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID`.
      */
     fun invoicesGetByUuidPages(
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Invoice, InvoiceItem>> {
         return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetByUuidPages(
             clientConfig,
             invoiceUuid,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
+     * To retrieve a CSV for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
      */
     suspend fun invoicesGetCsvByUuid(invoiceUuid: String, options: RequestOptions? = null): String {
-        return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetCsvByUuid(clientConfig, invoiceUuid, options)
+        return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetCsvByUuid(
+            clientConfig,
+            invoiceUuid,
+            options,
+        )
     }
 
     /**
-     * To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
+     * To retrieve a PDF for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
      */
-    suspend fun invoicesGetPdfByUuid(invoiceUuid: String, options: RequestOptions? = null): ByteArray {
-        return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetPdfByUuid(clientConfig, invoiceUuid, options)
+    suspend fun invoicesGetPdfByUuid(
+        invoiceUuid: String,
+        options: RequestOptions? = null,
+    ): ByteArray {
+        return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetPdfByUuid(
+            clientConfig,
+            invoiceUuid,
+            options,
+        )
     }
 
     /**
-     * To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
+     * To retrieve a summary for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
      */
-    suspend fun invoicesGetSummaryByUuid(invoiceUuid: String, options: RequestOptions? = null): InvoiceSummary {
+    suspend fun invoicesGetSummaryByUuid(
+        invoiceUuid: String,
+        options: RequestOptions? = null,
+    ): InvoiceSummary {
         return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetSummaryByUuid(
             clientConfig,
             invoiceUuid,
-            options
+            options,
         )
     }
 
     /**
-     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
-     * total amount, region, SKU, and description for a specified date range. It is important to note that the daily
-     * resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
-     * estimates do not necessarily encompass all invoicing factors for the entire month.
+     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice
+     * items, including total amount, region, SKU, and description for a specified date range. It is
+     * important to note that the daily resource usage may not reflect month-end billing totals when
+     * totaled for a given month as nightly invoice item estimates do not necessarily encompass all
+     * invoicing factors for the entire month.
      */
     suspend fun insightsList(
         accountUrn: String,
@@ -173,7 +213,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingInsights {
         return dev.octri.showcase.digitalocean.methods.Billing.billingInsightsList(
             clientConfig,
@@ -182,15 +222,16 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             endDate,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
-     * total amount, region, SKU, and description for a specified date range. It is important to note that the daily
-     * resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
-     * estimates do not necessarily encompass all invoicing factors for the entire month.
+     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice
+     * items, including total amount, region, SKU, and description for a specified date range. It is
+     * important to note that the daily resource usage may not reflect month-end billing totals when
+     * totaled for a given month as nightly invoice item estimates do not necessarily encompass all
+     * invoicing factors for the entire month.
      */
     fun insightsListPaginated(
         accountUrn: String,
@@ -198,7 +239,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingDataPoint> {
         return dev.octri.showcase.digitalocean.methods.Billing.billingInsightsListPaginated(
             clientConfig,
@@ -207,15 +248,16 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             endDate,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
-     * total amount, region, SKU, and description for a specified date range. It is important to note that the daily
-     * resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
-     * estimates do not necessarily encompass all invoicing factors for the entire month.
+     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice
+     * items, including total amount, region, SKU, and description for a specified date range. It is
+     * important to note that the daily resource usage may not reflect month-end billing totals when
+     * totaled for a given month as nightly invoice item estimates do not necessarily encompass all
+     * invoicing factors for the entire month.
      */
     fun insightsListPages(
         accountUrn: String,
@@ -223,7 +265,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<BillingInsights, BillingDataPoint>> {
         return dev.octri.showcase.digitalocean.methods.Billing.billingInsightsListPages(
             clientConfig,
@@ -232,52 +274,72 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             endDate,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BillingNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BillingNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
+         * To retrieve the balances on a customer's account, send a GET request to
+         * `/v2/customers/my/balance`.
          */
         suspend fun balanceGet(options: RequestOptions? = null): SdkResponse<Balance> {
-            return dev.octri.showcase.digitalocean.methods.Billing.balanceGetWithRawResponse(clientConfig, options)
-        }
-
-        /**
-         * To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET
-         * request to `/v2/customers/my/prepayment_config`.
-         */
-        suspend fun prepaymentConfigGet(options: RequestOptions? = null): SdkResponse<PrepaymentConfigResponse> {
-            return dev.octri.showcase.digitalocean.methods.Billing.prepaymentConfigGetWithRawResponse(
+            return dev.octri.showcase.digitalocean.methods.Billing.balanceGetWithRawResponse(
                 clientConfig,
-                options
+                options,
             )
         }
 
         /**
-         * To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
-         * `/v2/customers/my/prepayment_status`.
+         * To retrieve the prepayment configuration and current prepayment status for a customer's
+         * account, send a GET request to `/v2/customers/my/prepayment_config`.
          */
-        suspend fun prepaymentStatusGet(options: RequestOptions? = null): SdkResponse<PrepaymentStatusResponse> {
-            return dev.octri.showcase.digitalocean.methods.Billing.prepaymentStatusGetWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun prepaymentConfigGet(
+            options: RequestOptions? = null
+        ): SdkResponse<PrepaymentConfigResponse> {
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .prepaymentConfigGetWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
+         * To retrieve the prepayment gate status and balances for a customer's account, send a GET
+         * request to `/v2/customers/my/prepayment_status`.
          */
-        suspend fun historyList(options: RequestOptions? = null): SdkResponse<BillingHistoryResponse> {
-            return dev.octri.showcase.digitalocean.methods.Billing.billingHistoryListWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun prepaymentStatusGet(
+            options: RequestOptions? = null
+        ): SdkResponse<PrepaymentStatusResponse> {
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .prepaymentStatusGetWithRawResponse(
+                    clientConfig,
+                    options,
+                )
+        }
+
+        /**
+         * To retrieve a list of all billing history entries, send a GET request to
+         * `/v2/customers/my/billing_history`.
+         */
+        suspend fun historyList(
+            options: RequestOptions? = null
+        ): SdkResponse<BillingHistoryResponse> {
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .billingHistoryListWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
@@ -286,13 +348,13 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         suspend fun invoicesList(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Invoices> {
             return dev.octri.showcase.digitalocean.methods.Billing.invoicesListWithRawResponse(
                 clientConfig,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
@@ -304,37 +366,47 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             invoiceUuid: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Invoice> {
             return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetByUuidWithRawResponse(
                 clientConfig,
                 invoiceUuid,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
+         * To retrieve a CSV for an invoice, send a GET request to
+         * `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
          */
-        suspend fun invoicesGetCsvByUuid(invoiceUuid: String, options: RequestOptions? = null): SdkResponse<String> {
-            return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetCsvByUuidWithRawResponse(
-                clientConfig,
-                invoiceUuid,
-                options
-            )
+        suspend fun invoicesGetCsvByUuid(
+            invoiceUuid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<String> {
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .invoicesGetCsvByUuidWithRawResponse(
+                    clientConfig,
+                    invoiceUuid,
+                    options,
+                )
         }
 
         /**
-         * To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
+         * To retrieve a PDF for an invoice, send a GET request to
+         * `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
          */
-        suspend fun invoicesGetPdfByUuid(invoiceUuid: String, options: RequestOptions? = null): SdkResponse<ByteArray> {
-            return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetPdfByUuidWithRawResponse(
-                clientConfig,
-                invoiceUuid,
-                options
-            )
+        suspend fun invoicesGetPdfByUuid(
+            invoiceUuid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ByteArray> {
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .invoicesGetPdfByUuidWithRawResponse(
+                    clientConfig,
+                    invoiceUuid,
+                    options,
+                )
         }
 
         /**
@@ -343,20 +415,22 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun invoicesGetSummaryByUuid(
             invoiceUuid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<InvoiceSummary> {
-            return dev.octri.showcase.digitalocean.methods.Billing.invoicesGetSummaryByUuidWithRawResponse(
-                clientConfig,
-                invoiceUuid,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .invoicesGetSummaryByUuidWithRawResponse(
+                    clientConfig,
+                    invoiceUuid,
+                    options,
+                )
         }
 
         /**
-         * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items,
-         * including total amount, region, SKU, and description for a specified date range. It is important to note that
-         * the daily resource usage may not reflect month-end billing totals when totaled for a given month as nightly
-         * invoice item estimates do not necessarily encompass all invoicing factors for the entire month.
+         * This endpoint returns day-over-day changes in billing resource usage based on nightly
+         * invoice items, including total amount, region, SKU, and description for a specified date
+         * range. It is important to note that the daily resource usage may not reflect month-end
+         * billing totals when totaled for a given month as nightly invoice item estimates do not
+         * necessarily encompass all invoicing factors for the entire month.
          */
         suspend fun insightsList(
             accountUrn: String,
@@ -364,18 +438,18 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             endDate: LocalDate,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingInsights> {
-            return dev.octri.showcase.digitalocean.methods.Billing.billingInsightsListWithRawResponse(
-                clientConfig,
-                accountUrn,
-                startDate,
-                endDate,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Billing
+                .billingInsightsListWithRawResponse(
+                    clientConfig,
+                    accountUrn,
+                    startDate,
+                    endDate,
+                    perPage,
+                    page,
+                    options,
+                )
         }
-
     }
 }

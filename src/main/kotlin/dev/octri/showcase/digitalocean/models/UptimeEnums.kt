@@ -6,11 +6,12 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UptimeCreateCheckRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeCreateCheckRegionsItemEnum && value == other.value
+class UptimeCreateCheckRegionsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeCreateCheckRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,18 +22,18 @@ class UptimeCreateCheckRegionsItemEnum private constructor(
         @JvmField val SE_ASIA = UptimeCreateCheckRegionsItemEnum("se_asia")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeCreateCheckRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeCreateCheckRegionsItemEnum(value)
     }
 }
 
-/**
- * The type of health check to perform.
- */
-class UptimeCreateCheckTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeCreateCheckTypeEnum && value == other.value
+/** The type of health check to perform. */
+class UptimeCreateCheckTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeCreateCheckTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,15 +43,17 @@ class UptimeCreateCheckTypeEnum private constructor(
         @JvmField val HTTPS = UptimeCreateCheckTypeEnum("https")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeCreateCheckTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeCreateCheckTypeEnum(value)
     }
 }
 
-class UptimeUpdateCheckRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeUpdateCheckRegionsItemEnum && value == other.value
+class UptimeUpdateCheckRegionsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeUpdateCheckRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -61,18 +64,18 @@ class UptimeUpdateCheckRegionsItemEnum private constructor(
         @JvmField val SE_ASIA = UptimeUpdateCheckRegionsItemEnum("se_asia")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeUpdateCheckRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeUpdateCheckRegionsItemEnum(value)
     }
 }
 
-/**
- * The type of health check to perform.
- */
-class UptimeUpdateCheckTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeUpdateCheckTypeEnum && value == other.value
+/** The type of health check to perform. */
+class UptimeUpdateCheckTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeUpdateCheckTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,18 +85,18 @@ class UptimeUpdateCheckTypeEnum private constructor(
         @JvmField val HTTPS = UptimeUpdateCheckTypeEnum("https")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeUpdateCheckTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeUpdateCheckTypeEnum(value)
     }
 }
 
-/**
- * The comparison operator used against the alert's threshold.
- */
-class UptimeCreateAlertComparisonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeCreateAlertComparisonEnum && value == other.value
+/** The comparison operator used against the alert's threshold. */
+class UptimeCreateAlertComparisonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeCreateAlertComparisonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -102,18 +105,18 @@ class UptimeCreateAlertComparisonEnum private constructor(
         @JvmField val LESS_THAN = UptimeCreateAlertComparisonEnum("less_than")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeCreateAlertComparisonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeCreateAlertComparisonEnum(value)
     }
 }
 
-/**
- * Period of time the threshold must be exceeded to trigger the alert.
- */
-class UptimeCreateAlertPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeCreateAlertPeriodEnum && value == other.value
+/** Period of time the threshold must be exceeded to trigger the alert. */
+class UptimeCreateAlertPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeCreateAlertPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -127,18 +130,18 @@ class UptimeCreateAlertPeriodEnum private constructor(
         @JvmField val V1H = UptimeCreateAlertPeriodEnum("1h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeCreateAlertPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeCreateAlertPeriodEnum(value)
     }
 }
 
-/**
- * The type of alert.
- */
-class UptimeCreateAlertTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeCreateAlertTypeEnum && value == other.value
+/** The type of alert. */
+class UptimeCreateAlertTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeCreateAlertTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,18 +152,18 @@ class UptimeCreateAlertTypeEnum private constructor(
         @JvmField val SSL_EXPIRY = UptimeCreateAlertTypeEnum("ssl_expiry")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeCreateAlertTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeCreateAlertTypeEnum(value)
     }
 }
 
-/**
- * The comparison operator used against the alert's threshold.
- */
-class UptimeUpdateAlertComparisonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeUpdateAlertComparisonEnum && value == other.value
+/** The comparison operator used against the alert's threshold. */
+class UptimeUpdateAlertComparisonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeUpdateAlertComparisonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -169,18 +172,18 @@ class UptimeUpdateAlertComparisonEnum private constructor(
         @JvmField val LESS_THAN = UptimeUpdateAlertComparisonEnum("less_than")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeUpdateAlertComparisonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeUpdateAlertComparisonEnum(value)
     }
 }
 
-/**
- * Period of time the threshold must be exceeded to trigger the alert.
- */
-class UptimeUpdateAlertPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeUpdateAlertPeriodEnum && value == other.value
+/** Period of time the threshold must be exceeded to trigger the alert. */
+class UptimeUpdateAlertPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeUpdateAlertPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -194,18 +197,18 @@ class UptimeUpdateAlertPeriodEnum private constructor(
         @JvmField val V1H = UptimeUpdateAlertPeriodEnum("1h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeUpdateAlertPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeUpdateAlertPeriodEnum(value)
     }
 }
 
-/**
- * The type of alert.
- */
-class UptimeUpdateAlertTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UptimeUpdateAlertTypeEnum && value == other.value
+/** The type of alert. */
+class UptimeUpdateAlertTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UptimeUpdateAlertTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,6 +219,7 @@ class UptimeUpdateAlertTypeEnum private constructor(
         @JvmField val SSL_EXPIRY = UptimeUpdateAlertTypeEnum("ssl_expiry")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UptimeUpdateAlertTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UptimeUpdateAlertTypeEnum(value)
     }
 }

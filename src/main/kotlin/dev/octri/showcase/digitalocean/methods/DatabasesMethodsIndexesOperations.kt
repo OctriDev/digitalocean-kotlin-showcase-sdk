@@ -13,27 +13,32 @@ import dev.octri.showcase.digitalocean.models.OpensearchIndexes
 
 internal object DatabasesMethodsDatabasesListOpeasearchIndexesOperation {
     /**
-     * To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
-     * result will be a JSON object with a `indexes` key.
+     * To list all of a OpenSearch cluster's indexes, send a GET request to
+     * `/v2/databases/$DATABASE_ID/indexes`. The result will be a JSON object with a `indexes` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListOpeasearchIndexes(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OpensearchIndexes {
-        return databasesListOpeasearchIndexesWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesListOpeasearchIndexesWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesListOpeasearchIndexes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesListOpeasearchIndexes], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesListOpeasearchIndexesWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OpensearchIndexes> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -46,13 +51,14 @@ internal object DatabasesMethodsDatabasesListOpeasearchIndexesOperation {
                 config = clientConfig,
                 operationId = "databasesListOpeasearchIndexes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -61,8 +67,8 @@ internal object DatabasesMethodsDatabasesListOpeasearchIndexesOperation {
 internal object DatabasesMethodsDatabasesDeleteOpensearchIndexOperation {
     /**
      * To delete a single index within OpenSearch cluster, send a DELETE request to
-     * `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This indicates that the request
-     * was processed successfully, but that no response body is needed.
+     * `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This
+     * indicates that the request was processed successfully, but that no response body is needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param indexName The name of the OpenSearch index.
@@ -71,20 +77,26 @@ internal object DatabasesMethodsDatabasesDeleteOpensearchIndexOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         indexName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteOpensearchIndexWithRawResponse(clientConfig, databaseClusterUuid, indexName, options).data
+        return databasesDeleteOpensearchIndexWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                indexName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesDeleteOpensearchIndex], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesDeleteOpensearchIndex], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDeleteOpensearchIndexWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         indexName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -98,13 +110,14 @@ internal object DatabasesMethodsDatabasesDeleteOpensearchIndexOperation {
                 operationId = "databasesDeleteOpensearchIndex",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

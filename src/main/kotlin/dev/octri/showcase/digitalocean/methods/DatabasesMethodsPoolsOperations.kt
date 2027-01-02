@@ -16,28 +16,33 @@ import dev.octri.showcase.digitalocean.models.DatabaseConnectionRequest
 
 internal object DatabasesMethodsDatabasesListConnectionPoolsOperation {
     /**
-     * To list all of the connection pools available to a PostgreSQL database cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/pools`. The result will be a JSON object with a `pools` key. This will be set to an
-     * array of connection pool objects.
+     * To list all of the connection pools available to a PostgreSQL database cluster, send a GET
+     * request to `/v2/databases/$DATABASE_ID/pools`. The result will be a JSON object with a
+     * `pools` key. This will be set to an array of connection pool objects.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListConnectionPools(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectionPools {
-        return databasesListConnectionPoolsWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesListConnectionPoolsWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesListConnectionPools], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesListConnectionPools], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesListConnectionPoolsWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectionPools> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -50,13 +55,14 @@ internal object DatabasesMethodsDatabasesListConnectionPoolsOperation {
                 config = clientConfig,
                 operationId = "databasesListConnectionPools",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -64,30 +70,31 @@ internal object DatabasesMethodsDatabasesListConnectionPoolsOperation {
 
 internal object DatabasesMethodsDatabasesAddConnectionPoolOperation {
     /**
-     * Creates a PgBouncer connection pool for a PostgreSQL database cluster. Supply `name`, `mode`, `size`, and `db`;
-     * choose a transaction mode supported by PgBouncer and set the pool size according to the primary node's capacity.
-     * The response includes the created pool and its connection details.
+     * Creates a PgBouncer connection pool for a PostgreSQL database cluster. Supply `name`, `mode`,
+     * `size`, and `db`; choose a transaction mode supported by PgBouncer and set the pool size
+     * according to the primary node's capacity. The response includes the created pool and its
+     * connection details.
      *
-     * For PostgreSQL database clusters, connection pools can be used to allow a database to share its idle connections.
-     * The popular PostgreSQL connection pooling utility PgBouncer is used to provide this service. See here for more
-     * information about how and why to use PgBouncer connection pooling including details about the available
-     * transaction modes. To add a new connection pool to a PostgreSQL database cluster, send a POST request to
+     * For PostgreSQL database clusters, connection pools can be used to allow a database to share
+     * its idle connections. The popular PostgreSQL connection pooling utility PgBouncer is used to
+     * provide this service. See here for more information about how and why to use PgBouncer
+     * connection pooling including details about the available transaction modes. To add a new
+     * connection pool to a PostgreSQL database cluster, send a POST request to
      * `/v2/databases/$DATABASE_ID/pools` specifying…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
-     * @param name A unique name for the connection pool. Must be between 3 and 60
-     *   characters.
-     * @param mode The PGBouncer transaction mode for the connection pool. The
-     *   allowed values are session, transaction, and statement.
-     * @param size The desired size of the PGBouncer connection pool. The maximum
-     *   allowed size is determined by the size of the cluster's primary node. 25
-     *   backend server connections are allowed for every 1GB of RAM. Three are
-     *   reserved for maintenance. For example, a primary node with 1 GB of RAM allows
-     *   for a maximum of 22 backend server connections while one with 4 GB would allow
-     *   for 97. Note that these are shared across all connection pools in a cluster.
+     * @param name A unique name for the connection pool. Must be between 3 and 60 characters.
+     * @param mode The PGBouncer transaction mode for the connection pool. The allowed values are
+     *   session, transaction, and statement.
+     * @param size The desired size of the PGBouncer connection pool. The maximum allowed size is
+     *   determined by the size of the cluster's primary node. 25 backend server connections are
+     *   allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary
+     *   node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with
+     *   4 GB would allow for 97. Note that these are shared across all connection pools in a
+     *   cluster.
      * @param db The database for use with the connection pool.
-     * @param user The name of the user for use with the connection pool. When
-     *   excluded, all sessions connect to the database as the inbound user.
+     * @param user The name of the user for use with the connection pool. When excluded, all
+     *   sessions connect to the database as the inbound user.
      */
     suspend fun databasesAddConnectionPool(
         clientConfig: ClientConfig,
@@ -101,26 +108,28 @@ internal object DatabasesMethodsDatabasesAddConnectionPoolOperation {
         privateConnection: DatabaseConnection? = null,
         standbyConnection: DatabaseConnection? = null,
         standbyPrivateConnection: DatabaseConnection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectionPoolResponse {
         return databasesAddConnectionPoolWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            name,
-            mode,
-            size,
-            db,
-            user,
-            connection,
-            privateConnection,
-            standbyConnection,
-            standbyPrivateConnection,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                name,
+                mode,
+                size,
+                db,
+                user,
+                connection,
+                privateConnection,
+                standbyConnection,
+                standbyPrivateConnection,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesAddConnectionPool], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesAddConnectionPool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesAddConnectionPoolWithRawResponse(
         clientConfig: ClientConfig,
@@ -134,7 +143,7 @@ internal object DatabasesMethodsDatabasesAddConnectionPoolOperation {
         privateConnection: DatabaseConnection? = null,
         standbyConnection: DatabaseConnection? = null,
         standbyPrivateConnection: DatabaseConnection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectionPoolResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -145,26 +154,29 @@ internal object DatabasesMethodsDatabasesAddConnectionPoolOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/pools",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "mode" to mode,
-                    "size" to size,
-                    "db" to db,
-                    "user" to SdkClient.omitIfNull(user),
-                    "connection" to SdkClient.omitIfNull(connection),
-                    "private_connection" to
-                            SdkClient.omitIfNull(privateConnection), "standby_connection" to
-                            SdkClient.omitIfNull(standbyConnection), "standby_private_connection" to
-                            SdkClient.omitIfNull(standbyPrivateConnection)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "mode" to mode,
+                        "size" to size,
+                        "db" to db,
+                        "user" to SdkClient.omitIfNull(user),
+                        "connection" to SdkClient.omitIfNull(connection),
+                        "private_connection" to SdkClient.omitIfNull(privateConnection),
+                        "standby_connection" to SdkClient.omitIfNull(standbyConnection),
+                        "standby_private_connection" to
+                            SdkClient.omitIfNull(standbyPrivateConnection),
+                    ),
                 operationId = "databasesAddConnectionPool",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -172,8 +184,9 @@ internal object DatabasesMethodsDatabasesAddConnectionPoolOperation {
 
 internal object DatabasesMethodsDatabasesGetConnectionPoolOperation {
     /**
-     * To show information about an existing connection pool for a PostgreSQL database cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. The response will be a JSON object with a `pool` key.
+     * To show information about an existing connection pool for a PostgreSQL database cluster, send
+     * a GET request to `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. The response will be a JSON
+     * object with a `pool` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param poolName The name used to identify the connection pool.
@@ -182,19 +195,26 @@ internal object DatabasesMethodsDatabasesGetConnectionPoolOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         poolName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectionPoolResponse {
-        return databasesGetConnectionPoolWithRawResponse(clientConfig, databaseClusterUuid, poolName, options).data
+        return databasesGetConnectionPoolWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                poolName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesGetConnectionPool], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesGetConnectionPool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesGetConnectionPoolWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         poolName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectionPoolResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -207,13 +227,14 @@ internal object DatabasesMethodsDatabasesGetConnectionPoolOperation {
                 config = clientConfig,
                 operationId = "databasesGetConnectionPool",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -226,17 +247,17 @@ internal object DatabasesMethodsDatabasesUpdateConnectionPoolOperation {
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param poolName The name used to identify the connection pool.
-     * @param mode The PGBouncer transaction mode for the connection pool. The
-     *   allowed values are session, transaction, and statement.
-     * @param size The desired size of the PGBouncer connection pool. The maximum
-     *   allowed size is determined by the size of the cluster's primary node. 25
-     *   backend server connections are allowed for every 1GB of RAM. Three are
-     *   reserved for maintenance. For example, a primary node with 1 GB of RAM allows
-     *   for a maximum of 22 backend server connections while one with 4 GB would allow
-     *   for 97. Note that these are shared across all connection pools in a cluster.
+     * @param mode The PGBouncer transaction mode for the connection pool. The allowed values are
+     *   session, transaction, and statement.
+     * @param size The desired size of the PGBouncer connection pool. The maximum allowed size is
+     *   determined by the size of the cluster's primary node. 25 backend server connections are
+     *   allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary
+     *   node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with
+     *   4 GB would allow for 97. Note that these are shared across all connection pools in a
+     *   cluster.
      * @param db The database for use with the connection pool.
-     * @param user The name of the user for use with the connection pool. When
-     *   excluded, all sessions connect to the database as the inbound user.
+     * @param user The name of the user for use with the connection pool. When excluded, all
+     *   sessions connect to the database as the inbound user.
      */
     suspend fun databasesUpdateConnectionPool(
         clientConfig: ClientConfig,
@@ -246,23 +267,24 @@ internal object DatabasesMethodsDatabasesUpdateConnectionPoolOperation {
         size: Int,
         db: String,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return databasesUpdateConnectionPoolWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            poolName,
-            mode,
-            size,
-            db,
-            user,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                poolName,
+                mode,
+                size,
+                db,
+                user,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateConnectionPool], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesUpdateConnectionPool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateConnectionPoolWithRawResponse(
         clientConfig: ClientConfig,
@@ -272,7 +294,7 @@ internal object DatabasesMethodsDatabasesUpdateConnectionPoolOperation {
         size: Int,
         db: String,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -283,22 +305,24 @@ internal object DatabasesMethodsDatabasesUpdateConnectionPoolOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/pools/${SdkClient.encodePathSegment(poolName, name = "pool_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "mode" to mode,
-                    "size" to size,
-                    "db" to db,
-                    "user" to SdkClient.omitIfNull(user)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "mode" to mode,
+                        "size" to size,
+                        "db" to db,
+                        "user" to SdkClient.omitIfNull(user),
+                    ),
                 operationId = "databasesUpdateConnectionPool",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -306,9 +330,9 @@ internal object DatabasesMethodsDatabasesUpdateConnectionPoolOperation {
 
 internal object DatabasesMethodsDatabasesDeleteConnectionPoolOperation {
     /**
-     * To delete a specific connection pool for a PostgreSQL database cluster, send a DELETE request to
-     * `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. A status of 204 will be given. This indicates that the request was
-     * processed successfully, but that no response body is needed.
+     * To delete a specific connection pool for a PostgreSQL database cluster, send a DELETE request
+     * to `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. A status of 204 will be given. This
+     * indicates that the request was processed successfully, but that no response body is needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param poolName The name used to identify the connection pool.
@@ -317,20 +341,26 @@ internal object DatabasesMethodsDatabasesDeleteConnectionPoolOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         poolName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteConnectionPoolWithRawResponse(clientConfig, databaseClusterUuid, poolName, options).data
+        return databasesDeleteConnectionPoolWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                poolName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesDeleteConnectionPool], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesDeleteConnectionPool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDeleteConnectionPoolWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         poolName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -344,13 +374,14 @@ internal object DatabasesMethodsDatabasesDeleteConnectionPoolOperation {
                 operationId = "databasesDeleteConnectionPool",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

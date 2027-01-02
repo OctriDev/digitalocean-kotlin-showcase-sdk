@@ -34,23 +34,30 @@ object VpcSubnetsPublicPreview {
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcSubnets {
         return vpcSubnetsListWithRawResponse(clientConfig, vpcUuid, perPage, page, options).data
     }
 
-    /** [vpcSubnetsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcSubnetsListWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllVpcSubnets> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -62,16 +69,21 @@ object VpcSubnetsPublicPreview {
                 "GET",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcUuid, name = "vpc_uuid")}/subnets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcSubnetsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -88,7 +100,7 @@ object VpcSubnetsPublicPreview {
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcSubnet> =
         sdkItems(vpcSubnetsListPages(clientConfig, vpcUuid, perPage, page, options))
 
@@ -98,42 +110,46 @@ object VpcSubnetsPublicPreview {
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllVpcSubnets, VpcSubnet>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcSubnetsList(clientConfig, vpcUuid, perPage, count, options)
-        val found = answer.vpcSubnet.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllVpcSubnets, VpcSubnet>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vpcSubnetsList(clientConfig, vpcUuid, perPage, count, options)
+            val found = answer.vpcSubnet.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a name and, optionally,
-     * an IP range.
+     * To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a
+     * name and, optionally, an IP range.
      *
      * @param vpcUuid The unique identifier of the VPC to which the subnet belongs.
      * @param name The human-readable name of the VPC subnet.
-     * @param ipRange An RFC1918 CIDR range between /16 and /24 that does not overlap
-     *   another team or VPC network.
+     * @param ipRange An RFC1918 CIDR range between /16 and /24 that does not overlap another team
+     *   or VPC network.
      */
     suspend fun vpcSubnetsCreate(
         clientConfig: ClientConfig,
         vpcUuid: String,
         name: String,
         ipRange: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleVpcSubnet {
         return vpcSubnetsCreateWithRawResponse(clientConfig, vpcUuid, name, ipRange, options).data
     }
 
-    /** [vpcSubnetsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcSubnetsCreateWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         name: String,
         ipRange: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SingleVpcSubnet> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -145,22 +161,25 @@ object VpcSubnetsPublicPreview {
                 "POST",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcUuid, name = "vpc_uuid")}/subnets",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "ip_range" to SdkClient.omitIfNull(ipRange)),
+                body =
+                    SdkClient.bodyMap("name" to name, "ip_range" to SdkClient.omitIfNull(ipRange)),
                 operationId = "vpcSubnetsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
+     * To retrieve a specific subnet within a VPC, send a GET request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
      *
      * @param vpcUuid The unique identifier of the VPC to which the subnet belongs.
      * @param subnetUuid The unique identifier of a VPC subnet.
@@ -169,17 +188,20 @@ object VpcSubnetsPublicPreview {
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleVpcSubnet {
         return vpcSubnetsGetWithRawResponse(clientConfig, vpcUuid, subnetUuid, options).data
     }
 
-    /** [vpcSubnetsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcSubnetsGetWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SingleVpcSubnet> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -193,13 +215,14 @@ object VpcSubnetsPublicPreview {
                 config = clientConfig,
                 operationId = "vpcSubnetsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -217,18 +240,22 @@ object VpcSubnetsPublicPreview {
         vpcUuid: String,
         subnetUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleVpcSubnet {
-        return vpcSubnetsUpdateWithRawResponse(clientConfig, vpcUuid, subnetUuid, name, options).data
+        return vpcSubnetsUpdateWithRawResponse(clientConfig, vpcUuid, subnetUuid, name, options)
+            .data
     }
 
-    /** [vpcSubnetsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcSubnetsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SingleVpcSubnet> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -246,20 +273,22 @@ object VpcSubnetsPublicPreview {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "vpcSubnetsUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
-     * successful request returns a 204 status code with no response body.
+     * To delete a specific subnet from a VPC, send a DELETE request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A successful request returns a 204 status code
+     * with no response body.
      *
      * @param vpcUuid The unique identifier of the VPC to which the subnet belongs.
      * @param subnetUuid The unique identifier of a VPC subnet.
@@ -268,17 +297,20 @@ object VpcSubnetsPublicPreview {
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return vpcSubnetsDeleteWithRawResponse(clientConfig, vpcUuid, subnetUuid, options).data
     }
 
-    /** [vpcSubnetsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcSubnetsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -293,22 +325,23 @@ object VpcSubnetsPublicPreview {
                 operationId = "vpcSubnetsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list all resources that are members of a VPC subnet, send a GET request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-     * `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
-     * viewing Droplets requires the `droplet:read` scope.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type,
+     * include the `resource_type` query parameter. Only resources that you are authorized to view
+     * are returned. For example, viewing Droplets requires the `droplet:read` scope.
      *
      * @param vpcUuid The unique identifier of the VPC to which the subnet belongs.
      * @param subnetUuid The unique identifier of a VPC subnet.
@@ -323,20 +356,24 @@ object VpcSubnetsPublicPreview {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcSubnetMembers {
         return vpcSubnetsListMembersWithRawResponse(
-            clientConfig,
-            vpcUuid,
-            subnetUuid,
-            resourceType,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                resourceType,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [vpcSubnetsListMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetsListMembers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcSubnetsListMembersWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
@@ -344,14 +381,18 @@ object VpcSubnetsPublicPreview {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcSubnetMembers> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
         Validation.validateUuid("subnet_uuid", subnetUuid)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -364,29 +405,31 @@ object VpcSubnetsPublicPreview {
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcUuid, name = "vpc_uuid")}/subnets" +
                     "/${SdkClient.encodePathSegment(subnetUuid, name = "subnet_uuid")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "resource_type" to SdkClient.queryValue(resourceType),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "resource_type" to SdkClient.queryValue(resourceType),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcSubnetsListMembers",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list all resources that are members of a VPC subnet, send a GET request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-     * `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
-     * viewing Droplets requires the `droplet:read` scope.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type,
+     * include the `resource_type` query parameter. Only resources that you are authorized to view
+     * are returned. For example, viewing Droplets requires the `droplet:read` scope.
      *
      * @param vpcUuid The unique identifier of the VPC to which the subnet belongs.
      * @param subnetUuid The unique identifier of a VPC subnet.
@@ -401,9 +444,19 @@ object VpcSubnetsPublicPreview {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcMember> =
-        sdkItems(vpcSubnetsListMembersPages(clientConfig, vpcUuid, subnetUuid, resourceType, perPage, page, options))
+        sdkItems(
+            vpcSubnetsListMembersPages(
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                resourceType,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [vpcSubnetsListMembersPaginated], each with the answer it came in. */
     fun vpcSubnetsListMembersPages(
@@ -413,14 +466,23 @@ object VpcSubnetsPublicPreview {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VpcSubnetMembers, VpcMember>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcSubnetsListMembers(clientConfig, vpcUuid, subnetUuid, resourceType, perPage, count, options)
-        val found = answer.members.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VpcSubnetMembers, VpcMember>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                vpcSubnetsListMembers(
+                    clientConfig,
+                    vpcUuid,
+                    subnetUuid,
+                    resourceType,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.members.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

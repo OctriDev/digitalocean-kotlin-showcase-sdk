@@ -35,30 +35,32 @@ import kotlinx.coroutines.flow.Flow
 object Signals {
 
     /**
-     * To list all signals consent records for your team, send a GET request to `/v1/consent`. Each record indicates
-     * whether signals collection is enabled for a source: per-environment records (`source: agent`) for Harness
-     * Runtime, and the team-level record (`source: inference`) for Serverless Inference chat completions. Pass
-     * `?source=agent` or `?source=inference` to return only that source's records. When filtered, the response also
-     * echoes the `source`.
+     * To list all signals consent records for your team, send a GET request to `/v1/consent`. Each
+     * record indicates whether signals collection is enabled for a source: per-environment records
+     * (`source: agent`) for Harness Runtime, and the team-level record (`source: inference`) for
+     * Serverless Inference chat completions. Pass `?source=agent` or `?source=inference` to return
+     * only that source's records. When filtered, the response also echoes the `source`.
      *
-     * @param source Filter consent records by source. `agent` returns
-     *   per-environment records (Harness Runtime); `inference` returns the team-level
-     *   record for Serverless Inference chat completions. When omitted, records for
-     *   all sources are returned.
+     * @param source Filter consent records by source. `agent` returns per-environment records
+     *   (Harness Runtime); `inference` returns the team-level record for Serverless Inference chat
+     *   completions. When omitted, records for all sources are returned.
      */
     suspend fun signalsListConsents(
         clientConfig: ClientConfig,
         source: SignalsListConsentsSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListConsents {
         return signalsListConsentsWithRawResponse(clientConfig, source, options).data
     }
 
-    /** [signalsListConsents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsListConsents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun signalsListConsentsWithRawResponse(
         clientConfig: ClientConfig,
         source: SignalsListConsentsSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListConsents> {
         return SdkClient.request<ListConsents>(
             SdkClient.RequestSpec(
@@ -68,47 +70,49 @@ object Signals {
                 query = mapOf("source" to SdkClient.queryValue(source)),
                 operationId = "signalsListConsents",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To enable or disable signals collection for a source that is consented at the team level, send a PUT request to
-     * `/v1/consent?source=inference` with an `enabled` boolean in the request body. Currently the only team-level
-     * source is `inference`, which covers Serverless Inference chat completions made by your team. To revoke consent,
-     * send the same request with `enabled` set to `false`. The `source` query parameter is required. Per-environment
-     * consent for Harness Runtime…
+     * To enable or disable signals collection for a source that is consented at the team level,
+     * send a PUT request to `/v1/consent?source=inference` with an `enabled` boolean in the request
+     * body. Currently the only team-level source is `inference`, which covers Serverless Inference
+     * chat completions made by your team. To revoke consent, send the same request with `enabled`
+     * set to `false`. The `source` query parameter is required. Per-environment consent for Harness
+     * Runtime…
      *
-     * @param source The consent source to update. Only team-level sources are
-     *   accepted on this endpoint; currently `inference` (Serverless Inference chat
-     *   completions). Per-environment consent (`agent`) is managed with `PUT
-     *   /v1/consent/{agent_id}` instead.
+     * @param source The consent source to update. Only team-level sources are accepted on this
+     *   endpoint; currently `inference` (Serverless Inference chat completions). Per-environment
+     *   consent (`agent`) is managed with `PUT /v1/consent/{agent_id}` instead.
      * @param enabled Whether to enable signals collection for this source.
      */
     suspend fun signalsUpdateTeamConsent(
         clientConfig: ClientConfig,
         source: SignalsUpdateTeamConsentSource,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTeamConsentResponse {
         return signalsUpdateTeamConsentWithRawResponse(clientConfig, source, enabled, options).data
     }
 
     /**
-     * [signalsUpdateTeamConsent], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [signalsUpdateTeamConsent], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun signalsUpdateTeamConsentWithRawResponse(
         clientConfig: ClientConfig,
         source: SignalsUpdateTeamConsentSource,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateTeamConsentResponse> {
         return SdkClient.request<UpdateTeamConsentResponse>(
             SdkClient.RequestSpec(
@@ -119,39 +123,44 @@ object Signals {
                 body = SdkClient.bodyMap("enabled" to enabled),
                 operationId = "signalsUpdateTeamConsent",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the consent record for a specific environment, send a GET request to `/v1/consent/{agent_id}`. The
-     * response includes an `enabled` field indicating whether signals collection is on for this environment. This
-     * endpoint only serves per-environment (`source: agent`) records. Team-level inference consent is read from `GET
+     * To retrieve the consent record for a specific environment, send a GET request to
+     * `/v1/consent/{agent_id}`. The response includes an `enabled` field indicating whether signals
+     * collection is on for this environment. This endpoint only serves per-environment (`source:
+     * agent`) records. Team-level inference consent is read from `GET
      * /v1/consent?source=inference`.
      *
-     * @param agentId A unique identifier for an environment. For Harness Runtime,
-     *   this is the Environment Config ID.
+     * @param agentId A unique identifier for an environment. For Harness Runtime, this is the
+     *   Environment Config ID.
      */
     suspend fun signalsGetConsent(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentConsent {
         return signalsGetConsentWithRawResponse(clientConfig, agentId, options).data
     }
 
-    /** [signalsGetConsent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsGetConsent], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun signalsGetConsentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentConsent> {
         Validation.validateUuid("agent_id", agentId)
 
@@ -162,43 +171,47 @@ object Signals {
                 config = clientConfig,
                 operationId = "signalsGetConsent",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To enable or disable signals collection for a specific environment, send a PUT request to
-     * `/v1/consent/{agent_id}` with an `enabled` boolean in the request body. This endpoint only manages
-     * per-environment (`source: agent`) consent. To manage team-level consent for Serverless Inference, use `PUT
-     * /v1/consent?source=inference` instead.
+     * `/v1/consent/{agent_id}` with an `enabled` boolean in the request body. This endpoint only
+     * manages per-environment (`source: agent`) consent. To manage team-level consent for
+     * Serverless Inference, use `PUT /v1/consent?source=inference` instead.
      *
-     * @param agentId A unique identifier for an environment. For Harness Runtime,
-     *   this is the Environment Config ID.
+     * @param agentId A unique identifier for an environment. For Harness Runtime, this is the
+     *   Environment Config ID.
      * @param enabled Whether to enable signals collection for this environment.
      */
     suspend fun signalsUpdateConsent(
         clientConfig: ClientConfig,
         agentId: String,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateConsentResponse {
         return signalsUpdateConsentWithRawResponse(clientConfig, agentId, enabled, options).data
     }
 
-    /** [signalsUpdateConsent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsUpdateConsent], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun signalsUpdateConsentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateConsentResponse> {
         Validation.validateUuid("agent_id", agentId)
 
@@ -210,34 +223,33 @@ object Signals {
                 body = SdkClient.bodyMap("enabled" to enabled),
                 operationId = "signalsUpdateConsent",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list signals sessions for a specific environment, send a GET request to
-     * `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based pagination with `limit` and
-     * `after` parameters.
+     * `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based pagination
+     * with `limit` and `after` parameters.
      *
-     * @param agentId A unique identifier for an environment. For Harness Runtime,
-     *   this is the Environment Config ID.
+     * @param agentId A unique identifier for an environment. For Harness Runtime, this is the
+     *   Environment Config ID.
      * @param limit Maximum number of items to return per page.
-     * @param after An opaque cursor string returned from a previous page. Pass this
-     *   value to retrieve the next page of results.
-     * @param startTime Filter results to those occurring at or after this timestamp
-     *   (RFC 3339).
-     * @param endTime Filter results to those occurring at or before this timestamp
-     *   (RFC 3339).
-     * @param signalType Filter results by signal type. Use the export options
-     *   endpoint to list available signal types.
+     * @param after An opaque cursor string returned from a previous page. Pass this value to
+     *   retrieve the next page of results.
+     * @param startTime Filter results to those occurring at or after this timestamp (RFC 3339).
+     * @param endTime Filter results to those occurring at or before this timestamp (RFC 3339).
+     * @param signalType Filter results by signal type. Use the export options endpoint to list
+     *   available signal types.
      */
     suspend fun signalsListAgentSessions(
         clientConfig: ClientConfig,
@@ -247,22 +259,24 @@ object Signals {
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
         signalType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionsResponseResponse {
         return signalsListAgentSessionsWithRawResponse(
-            clientConfig,
-            agentId,
-            limit,
-            after,
-            startTime,
-            endTime,
-            signalType,
-            options
-        ).data
+                clientConfig,
+                agentId,
+                limit,
+                after,
+                startTime,
+                endTime,
+                signalType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [signalsListAgentSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [signalsListAgentSessions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun signalsListAgentSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -272,7 +286,7 @@ object Signals {
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
         signalType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionsResponseResponse> {
         Validation.validateUuid("agent_id", agentId)
 
@@ -294,41 +308,42 @@ object Signals {
                 "/v1/signals/agents/${SdkClient.encodePathSegment(agentId, name = "agent_id")}" +
                     "/sessions",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "start_time" to
-                            SdkClient.queryValue(startTime, format = "date-time"), "end_time" to
-                            SdkClient.queryValue(endTime, format = "date-time"),
-                            "signal_type" to SdkClient.queryValue(signalType)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "start_time" to SdkClient.queryValue(startTime, format = "date-time"),
+                        "end_time" to SdkClient.queryValue(endTime, format = "date-time"),
+                        "signal_type" to SdkClient.queryValue(signalType),
+                    ),
                 operationId = "signalsListAgentSessions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list the dialogue turns within a specific session, send a GET request to
-     * `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of conversation between a
-     * user and the environment, along with any signals detected. Results are paginated using cursor-based pagination.
+     * `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of
+     * conversation between a user and the environment, along with any signals detected. Results are
+     * paginated using cursor-based pagination.
      *
      * @param sessionId A unique identifier for a signals session.
      * @param limit Maximum number of items to return per page.
-     * @param after An opaque cursor string returned from a previous page. Pass this
-     *   value to retrieve the next page of results.
-     * @param startTime Filter results to those occurring at or after this timestamp
-     *   (RFC 3339).
-     * @param endTime Filter results to those occurring at or before this timestamp
-     *   (RFC 3339).
-     * @param signalType Filter results by signal type. Use the export options
-     *   endpoint to list available signal types.
+     * @param after An opaque cursor string returned from a previous page. Pass this value to
+     *   retrieve the next page of results.
+     * @param startTime Filter results to those occurring at or after this timestamp (RFC 3339).
+     * @param endTime Filter results to those occurring at or before this timestamp (RFC 3339).
+     * @param signalType Filter results by signal type. Use the export options endpoint to list
+     *   available signal types.
      */
     suspend fun signalsListSessionDialogues(
         clientConfig: ClientConfig,
@@ -338,23 +353,24 @@ object Signals {
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
         signalType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDialoguesResponse {
         return signalsListSessionDialoguesWithRawResponse(
-            clientConfig,
-            sessionId,
-            limit,
-            after,
-            startTime,
-            endTime,
-            signalType,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                limit,
+                after,
+                startTime,
+                endTime,
+                signalType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [signalsListSessionDialogues], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [signalsListSessionDialogues], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun signalsListSessionDialoguesWithRawResponse(
         clientConfig: ClientConfig,
@@ -364,7 +380,7 @@ object Signals {
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
         signalType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListDialoguesResponse> {
         Validation.validateUuid("session_id", sessionId)
 
@@ -386,49 +402,54 @@ object Signals {
                 "/v1/signals/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/dialogues",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "start_time" to
-                            SdkClient.queryValue(startTime, format = "date-time"), "end_time" to
-                            SdkClient.queryValue(endTime, format = "date-time"),
-                            "signal_type" to SdkClient.queryValue(signalType)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "start_time" to SdkClient.queryValue(startTime, format = "date-time"),
+                        "end_time" to SdkClient.queryValue(endTime, format = "date-time"),
+                        "signal_type" to SdkClient.queryValue(signalType),
+                    ),
                 operationId = "signalsListSessionDialogues",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list signals export jobs for your team, send a GET request to `/v1/signals/exports`. Results are paginated
-     * using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals export jobs for your team, send a GET request to `/v1/signals/exports`.
+     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
      *
      * @param limit Maximum number of items to return per page.
-     * @param after An opaque cursor string returned from a previous page. Pass this
-     *   value to retrieve the next page of results.
+     * @param after An opaque cursor string returned from a previous page. Pass this value to
+     *   retrieve the next page of results.
      */
     suspend fun signalsListExports(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListExportsResponse {
         return signalsListExportsWithRawResponse(clientConfig, limit, after, options).data
     }
 
-    /** [signalsListExports], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsListExports], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun signalsListExportsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListExportsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -439,40 +460,43 @@ object Signals {
                 "GET",
                 "/v1/signals/exports",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "signalsListExports",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To create a new signals data export, send a POST request to `/v1/signals/exports`. To export one Harness Runtime
-     * environment, include its `agent_id` (`type` defaults to `agent`). To export the team's Serverless Inference
-     * Signals conversations, set `type` to `inference` and omit `agent_id`. You may optionally filter the export by
-     * `signal_type`, `session_ids`, `start_time`, and `end_time`. Use the export options endpoint to discover available
-     * signal types. The export job runs…
+     * To create a new signals data export, send a POST request to `/v1/signals/exports`. To export
+     * one Harness Runtime environment, include its `agent_id` (`type` defaults to `agent`). To
+     * export the team's Serverless Inference Signals conversations, set `type` to `inference` and
+     * omit `agent_id`. You may optionally filter the export by `signal_type`, `session_ids`,
+     * `start_time`, and `end_time`. Use the export options endpoint to discover available signal
+     * types. The export job runs…
      *
-     * @param type The scope of the export. `agent` exports Signals conversations for
-     *   one Harness Runtime environment and requires `agent_id`. `inference` exports
-     *   Serverless Inference Signals conversations for the whole team (team-wide; omit
-     *   `agent_id`). Defaults to `agent` when `agent_id` is provided and to
-     *   `inference` when it is omitted.
-     * @param agentId The environment whose data should be exported. For Harness
-     *   Runtime, this is the Environment Config ID. Required when `type` is `agent`;
-     *   must be omitted when `type` is `inference`.
-     * @param signalType Filter the export to only include the specified signal
-     *   types. Use the export options endpoint to list available values.
-     * @param sessionIds Optional list of specific session IDs to include in the
-     *   export.
-     * @param startTime Include only sessions that started at or after this
-     *   timestamp.
+     * @param type The scope of the export. `agent` exports Signals conversations for one Harness
+     *   Runtime environment and requires `agent_id`. `inference` exports Serverless Inference
+     *   Signals conversations for the whole team (team-wide; omit `agent_id`). Defaults to `agent`
+     *   when `agent_id` is provided and to `inference` when it is omitted.
+     * @param agentId The environment whose data should be exported. For Harness Runtime, this is
+     *   the Environment Config ID. Required when `type` is `agent`; must be omitted when `type` is
+     *   `inference`.
+     * @param signalType Filter the export to only include the specified signal types. Use the
+     *   export options endpoint to list available values.
+     * @param sessionIds Optional list of specific session IDs to include in the export.
+     * @param startTime Include only sessions that started at or after this timestamp.
      * @param endTime Include only sessions that started at or before this timestamp.
      */
     suspend fun signalsCreateExport(
@@ -483,21 +507,25 @@ object Signals {
         sessionIds: List<String>? = null,
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExportJob {
         return signalsCreateExportWithRawResponse(
-            clientConfig,
-            type,
-            agentId,
-            signalType,
-            sessionIds,
-            startTime,
-            endTime,
-            options
-        ).data
+                clientConfig,
+                type,
+                agentId,
+                signalType,
+                sessionIds,
+                startTime,
+                endTime,
+                options,
+            )
+            .data
     }
 
-    /** [signalsCreateExport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsCreateExport], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun signalsCreateExportWithRawResponse(
         clientConfig: ClientConfig,
         type: CreateExportRequestTypeEnum? = null,
@@ -506,7 +534,7 @@ object Signals {
         sessionIds: List<String>? = null,
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExportJob> {
         if (agentId != null) {
             Validation.validateUuid("agent_id", agentId)
@@ -525,43 +553,49 @@ object Signals {
                 "POST",
                 "/v1/signals/exports",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "type" to SdkClient.omitIfNull(type),
-                    "agent_id" to SdkClient.omitIfNull(agentId),
-                    "signal_type" to SdkClient.omitIfNull(signalType),
-                    "session_ids" to SdkClient.omitIfNull(sessionIds),
-                    "start_time" to SdkClient.omitIfNull(startTime),
-                    "end_time" to SdkClient.omitIfNull(endTime)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to SdkClient.omitIfNull(type),
+                        "agent_id" to SdkClient.omitIfNull(agentId),
+                        "signal_type" to SdkClient.omitIfNull(signalType),
+                        "session_ids" to SdkClient.omitIfNull(sessionIds),
+                        "start_time" to SdkClient.omitIfNull(startTime),
+                        "end_time" to SdkClient.omitIfNull(endTime),
+                    ),
                 operationId = "signalsCreateExport",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To retrieve the available filter options for creating an export, send a GET request to
-     * `/v1/signals/exports/options`. The response lists valid signal types that can be used in the `signal_type` filter
-     * when creating an export.
+     * `/v1/signals/exports/options`. The response lists valid signal types that can be used in the
+     * `signal_type` filter when creating an export.
      */
-    suspend fun signalsGetExportOptions(clientConfig: ClientConfig, options: RequestOptions? = null): ExportOptions {
+    suspend fun signalsGetExportOptions(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ExportOptions {
         return signalsGetExportOptionsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [signalsGetExportOptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [signalsGetExportOptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun signalsGetExportOptionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExportOptions> {
         return SdkClient.request<ExportOptions>(
             SdkClient.RequestSpec(
@@ -570,12 +604,13 @@ object Signals {
                 config = clientConfig,
                 operationId = "signalsGetExportOptions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -589,16 +624,19 @@ object Signals {
     suspend fun signalsGetExport(
         clientConfig: ClientConfig,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExportJob {
         return signalsGetExportWithRawResponse(clientConfig, exportId, options).data
     }
 
-    /** [signalsGetExport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsGetExport], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun signalsGetExportWithRawResponse(
         clientConfig: ClientConfig,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExportJob> {
         Validation.validateUuid("export_id", exportId)
 
@@ -609,39 +647,41 @@ object Signals {
                 config = clientConfig,
                 operationId = "signalsGetExport",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To retrieve a pre-signed download URL for a completed export, send a GET request to
-     * `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL is temporary and
-     * will expire.
+     * `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL
+     * is temporary and will expire.
      *
      * @param exportId A unique identifier for an export job.
      */
     suspend fun signalsGetExportDownload(
         clientConfig: ClientConfig,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExportDownload {
         return signalsGetExportDownloadWithRawResponse(clientConfig, exportId, options).data
     }
 
     /**
-     * [signalsGetExportDownload], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [signalsGetExportDownload], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun signalsGetExportDownloadWithRawResponse(
         clientConfig: ClientConfig,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExportDownload> {
         Validation.validateUuid("export_id", exportId)
 
@@ -653,40 +693,45 @@ object Signals {
                 config = clientConfig,
                 operationId = "signalsGetExportDownload",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
-     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals data deletion jobs for your team, newest first, send a GET request to
+     * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit` and
+     * `after` parameters.
      *
      * @param limit Maximum number of items to return per page.
-     * @param after An opaque cursor string returned from a previous page. Pass this
-     *   value to retrieve the next page of results.
+     * @param after An opaque cursor string returned from a previous page. Pass this value to
+     *   retrieve the next page of results.
      */
     suspend fun signalsListDeletions(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDeletionsResponse {
         return signalsListDeletionsWithRawResponse(clientConfig, limit, after, options).data
     }
 
-    /** [signalsListDeletions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsListDeletions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun signalsListDeletionsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListDeletionsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -697,33 +742,39 @@ object Signals {
                 "GET",
                 "/v1/signals/deletions",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "signalsListDeletions",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
-     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals data deletion jobs for your team, newest first, send a GET request to
+     * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit` and
+     * `after` parameters.
      *
      * @param limit Maximum number of items to return per page.
-     * @param after An opaque cursor string returned from a previous page. Pass this
-     *   value to retrieve the next page of results.
+     * @param after An opaque cursor string returned from a previous page. Pass this value to
+     *   retrieve the next page of results.
      */
     fun signalsListDeletionsPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListDeletionsResponseEdgesItem> =
         sdkItems(signalsListDeletionsPages(clientConfig, limit, after, options))
 
@@ -732,49 +783,56 @@ object Signals {
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListDeletionsResponse, ListDeletionsResponseEdgesItem>> = sdkPages(after) { position ->
-        val answer = signalsListDeletions(clientConfig, limit, position, options)
-        val found = answer.edges.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.pageInfo?.hasNextPage == true) answer.pageInfo.endCursor?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListDeletionsResponse, ListDeletionsResponseEdgesItem>> =
+        sdkPages(after) { position ->
+            val answer = signalsListDeletions(clientConfig, limit, position, options)
+            val found = answer.edges.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next =
+                if (answer.pageInfo?.hasNextPage == true)
+                    answer.pageInfo.endCursor?.takeIf { it.isNotEmpty() }
+                else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * To permanently delete Signals conversation data, send a POST request to `/v1/signals/deletions`. Deletion cannot
-     * be undone. Two deletion types are supported: - `agent` — deletes Signals conversations for one Harness Runtime
-     * environment and turns off collection for that environment. Requires `agent_id`, which is the environment's
-     * Environment Config ID (the environment's `agent_id`). On create, matching conversations are hidden from Signals
-     * reads immediately. Wait until the…
+     * To permanently delete Signals conversation data, send a POST request to
+     * `/v1/signals/deletions`. Deletion cannot be undone. Two deletion types are supported: -
+     * `agent` — deletes Signals conversations for one Harness Runtime environment and turns off
+     * collection for that environment. Requires `agent_id`, which is the environment's Environment
+     * Config ID (the environment's `agent_id`). On create, matching conversations are hidden from
+     * Signals reads immediately. Wait until the…
      *
-     * @param type The scope of the deletion. `agent` deletes Signals conversations
-     *   for one Harness Runtime environment and requires `agent_id`. `inference`
-     *   deletes Serverless Inference Signals conversations for the whole team
-     *   (team-wide; omit `agent_id`).
-     * @param teamId The team whose data should be deleted. Must match the
-     *   authenticated team.
-     * @param agentId The Harness Runtime Environment Config ID of the environment
-     *   whose conversations should be deleted. This is the environment's `agent_id`.
-     *   Required when `type` is `agent`; must be omitted when `type` is `inference`.
+     * @param type The scope of the deletion. `agent` deletes Signals conversations for one Harness
+     *   Runtime environment and requires `agent_id`. `inference` deletes Serverless Inference
+     *   Signals conversations for the whole team (team-wide; omit `agent_id`).
+     * @param teamId The team whose data should be deleted. Must match the authenticated team.
+     * @param agentId The Harness Runtime Environment Config ID of the environment whose
+     *   conversations should be deleted. This is the environment's `agent_id`. Required when `type`
+     *   is `agent`; must be omitted when `type` is `inference`.
      */
     suspend fun signalsCreateDeletion(
         clientConfig: ClientConfig,
         type: CreateDeletionRequestTypeEnum,
         teamId: Long,
         agentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletionJob {
-        return signalsCreateDeletionWithRawResponse(clientConfig, type, teamId, agentId, options).data
+        return signalsCreateDeletionWithRawResponse(clientConfig, type, teamId, agentId, options)
+            .data
     }
 
-    /** [signalsCreateDeletion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsCreateDeletion], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun signalsCreateDeletionWithRawResponse(
         clientConfig: ClientConfig,
         type: CreateDeletionRequestTypeEnum,
         teamId: Long,
         agentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletionJob> {
         if (agentId != null) {
             Validation.validateUuid("agent_id", agentId)
@@ -785,22 +843,24 @@ object Signals {
                 "POST",
                 "/v1/signals/deletions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "type" to type,
-                    "team_id" to teamId,
-                    "agent_id" to SdkClient.omitIfNull(agentId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "team_id" to teamId,
+                        "agent_id" to SdkClient.omitIfNull(agentId),
+                    ),
                 operationId = "signalsCreateDeletion",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -814,16 +874,19 @@ object Signals {
     suspend fun signalsGetDeletion(
         clientConfig: ClientConfig,
         deletionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletionJob {
         return signalsGetDeletionWithRawResponse(clientConfig, deletionId, options).data
     }
 
-    /** [signalsGetDeletion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signalsGetDeletion], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun signalsGetDeletionWithRawResponse(
         clientConfig: ClientConfig,
         deletionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletionJob> {
         return SdkClient.request<DeletionJob>(
             SdkClient.RequestSpec(
@@ -833,15 +896,15 @@ object Signals {
                 config = clientConfig,
                 operationId = "signalsGetDeletion",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

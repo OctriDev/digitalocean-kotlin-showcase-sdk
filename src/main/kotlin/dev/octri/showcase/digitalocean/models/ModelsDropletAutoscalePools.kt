@@ -16,59 +16,53 @@ import java.time.OffsetDateTime
 data class AllAutoscalePools(
     val meta: MetaMeta,
     @JsonProperty("autoscale_pools") val autoscalePools: List<AutoscalePool>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AllMembers(
     val meta: MetaMeta,
     val droplets: List<Member>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AutoscalePool(
     /**
-     * A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool
-     * creation.
+     * A unique identifier for each autoscale pool instance. This is automatically generated upon
+     * autoscale pool creation.
      */
     val id: String,
-    /**
-     * The human-readable name set for the autoscale pool.
-     */
+    /** The human-readable name set for the autoscale pool. */
     val name: String,
     /**
-     * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource
-     * utilization or static configuration).
+     * The scaling configuration for an autoscale pool, which is how the pool scales up and down
+     * (either by resource utilization or static configuration).
      */
     val config: AutoscalePoolConfig,
     @JsonProperty("droplet_template") val dropletTemplate: AutoscalePoolDropletTemplate,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * autoscale pool was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the autoscale pool was last
-     * updated.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * autoscale pool was last updated.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The current status of the autoscale pool.
-     */
+    /** The current status of the autoscale pool. */
     val status: AutoscalePoolStatusEnum,
-    /**
-     * The number of active Droplets in the autoscale pool.
-     */
+    /** The number of active Droplets in the autoscale pool. */
     @JsonProperty("active_resources_count") val activeResourcesCount: Long,
-    @JsonProperty("current_utilization") val currentUtilization: CurrentUtilization? = null
+    @JsonProperty("current_utilization") val currentUtilization: CurrentUtilization? = null,
 ) : SdkResource()
 
-/**
- * The current status of the autoscale pool.
- */
-class AutoscalePoolStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutoscalePoolStatusEnum && value == other.value
+/** The current status of the autoscale pool. */
+class AutoscalePoolStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutoscalePoolStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,42 +72,41 @@ class AutoscalePoolStatusEnum private constructor(
         @JvmField val ERROR = AutoscalePoolStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutoscalePoolStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutoscalePoolStatusEnum(value)
     }
 }
 
 /**
- * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource
- * utilization or static configuration).
+ * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either
+ * by resource utilization or static configuration).
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutoscalePoolStaticConfig::class),
-    JsonSubTypes.Type(value = AutoscalePoolDynamicConfig::class)
+    JsonSubTypes.Type(value = AutoscalePoolDynamicConfig::class),
 )
 sealed interface AutoscalePoolConfig
 
 data class AutoscalePoolCreate(
-    /**
-     * The human-readable name of the autoscale pool. This field cannot be updated
-     */
+    /** The human-readable name of the autoscale pool. This field cannot be updated */
     val name: String,
     /**
-     * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource
-     * utilization or static configuration).
+     * The scaling configuration for an autoscale pool, which is how the pool scales up and down
+     * (either by resource utilization or static configuration).
      */
     val config: AutoscalePoolCreateConfig,
-    @JsonProperty("droplet_template") val dropletTemplate: AutoscalePoolDropletTemplate
+    @JsonProperty("droplet_template") val dropletTemplate: AutoscalePoolDropletTemplate,
 ) : SdkResource()
 
 /**
- * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource
- * utilization or static configuration).
+ * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either
+ * by resource utilization or static configuration).
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutoscalePoolStaticConfig::class),
-    JsonSubTypes.Type(value = AutoscalePoolDynamicConfig::class)
+    JsonSubTypes.Type(value = AutoscalePoolDynamicConfig::class),
 )
 sealed interface AutoscalePoolCreateConfig
 
@@ -122,71 +115,67 @@ data class AutoscalePoolCreateResponse(
 ) : SdkResource()
 
 data class AutoscalePoolDropletTemplate(
-    /**
-     * The datacenter in which all of the Droplets will be created.
-     */
+    /** The datacenter in which all of the Droplets will be created. */
     val region: AutoscalePoolDropletTemplateRegionEnum,
-    /**
-     * The Droplet size to be used for all Droplets in the autoscale pool.
-     */
+    /** The Droplet size to be used for all Droplets in the autoscale pool. */
     val size: String,
     /**
-     * The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+     * The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug
+     * or the image ID.
      */
     val image: String,
     /**
-     * The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the
-     * fingerprint. Requires `ssh_key:read` scope.
+     * The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify
+     * the key ID or the fingerprint. Requires `ssh_key:read` scope.
      */
     @JsonProperty("ssh_keys") val sshKeys: List<String>,
-    /**
-     * The name(s) to be applied to all Droplets in the autoscale pool.
-     */
+    /** The name(s) to be applied to all Droplets in the autoscale pool. */
     val name: String? = null,
     /**
      * The tags to apply to each of the Droplets in the autoscale pool. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to
-     * create the Droplets. Requires `vpc:read` scope.
+     * The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the
+     * region where you want to create the Droplets. Requires `vpc:read` scope.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+     * Installs the Droplet agent. This must be set to true to monitor Droplets for resource
+     * utilization scaling.
      */
     @JsonProperty("with_droplet_agent") val withDropletAgent: Boolean? = null,
     /**
-     * The project that the Droplets in the autoscale pool will belong to. Requires `project:read` scope.
+     * The project that the Droplets in the autoscale pool will belong to. Requires `project:read`
+     * scope.
      */
     @JsonProperty("project_id") val projectId: String? = null,
-    /**
-     * Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
-     */
+    /** Assigns a unique IPv6 address to each of the Droplets in the autoscale pool. */
     val ipv6: Boolean? = null,
     /**
-     * A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a
-     * cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+     * A string containing user data that cloud-init consumes to configure a Droplet on first boot.
+     * User data is often a cloud-config file or Bash script. It must be plain text and may not
+     * exceed 64 KiB in size.
      */
     @JsonProperty("user_data") val userData: String? = null,
     /**
-     * An optional boolean indicating whether the Droplets should be created with public networking or not. By default,
-     * all Droplets are created with public networking available. If explicitly set to `false`, only private networking
-     * will be enabled, and public networking will be disabled; currently this means that it will not have any public
-     * static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must
-     * also be `false`.
+     * An optional boolean indicating whether the Droplets should be created with public networking
+     * or not. By default, all Droplets are created with public networking available. If explicitly
+     * set to `false`, only private networking will be enabled, and public networking will be
+     * disabled; currently this means that it will not have any public static or Reserved IPv4 or
+     * IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also
+     * be `false`.
      */
-    @JsonProperty("public_networking") val publicNetworking: Boolean? = null
+    @JsonProperty("public_networking") val publicNetworking: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The datacenter in which all of the Droplets will be created.
- */
-class AutoscalePoolDropletTemplateRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutoscalePoolDropletTemplateRegionEnum && value == other.value
+/** The datacenter in which all of the Droplets will be created. */
+class AutoscalePoolDropletTemplateRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutoscalePoolDropletTemplateRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -207,51 +196,41 @@ class AutoscalePoolDropletTemplateRegionEnum private constructor(
         @JvmField val SYD1 = AutoscalePoolDropletTemplateRegionEnum("syd1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutoscalePoolDropletTemplateRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutoscalePoolDropletTemplateRegionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutoscalePoolDynamicConfig(
-    /**
-     * The minimum number of Droplets in an autoscale pool.
-     */
+    /** The minimum number of Droplets in an autoscale pool. */
     @JsonProperty("min_instances") val minInstances: Long,
-    /**
-     * The maximum number of Droplets in an autoscale pool.
-     */
+    /** The maximum number of Droplets in an autoscale pool. */
     @JsonProperty("max_instances") val maxInstances: Long,
-    /**
-     * Target CPU utilization as a decimal.
-     */
+    /** Target CPU utilization as a decimal. */
     @JsonProperty("target_cpu_utilization") val targetCpuUtilization: Double? = null,
-    /**
-     * Target memory utilization as a decimal.
-     */
+    /** Target memory utilization as a decimal. */
     @JsonProperty("target_memory_utilization") val targetMemoryUtilization: Double? = null,
     /**
-     * The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+     * The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10
+     * minutes.
      */
-    @JsonProperty("cooldown_minutes") val cooldownMinutes: Long? = null
+    @JsonProperty("cooldown_minutes") val cooldownMinutes: Long? = null,
 ) : SdkResource(), AutoscalePoolConfig, AutoscalePoolCreateConfig
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutoscalePoolStaticConfig(
-    /**
-     * Fixed number of instances in an autoscale pool.
-     */
+    /** Fixed number of instances in an autoscale pool. */
     @JsonProperty("target_number_instances") val targetNumberInstances: Long
 ) : SdkResource(), AutoscalePoolConfig, AutoscalePoolCreateConfig
 
 data class CurrentUtilization(
-    /**
-     * The average memory utilization of the autoscale pool.
-     */
+    /** The average memory utilization of the autoscale pool. */
     val memory: Double? = null,
-    /**
-     * The average CPU utilization of the autoscale pool.
-     */
-    val cpu: Double? = null
+    /** The average CPU utilization of the autoscale pool. */
+    val cpu: Double? = null,
 ) : SdkResource()
 
 data class ExistingAutoscalePool(
@@ -259,44 +238,28 @@ data class ExistingAutoscalePool(
 ) : SdkResource()
 
 data class History(
-    /**
-     * The unique identifier of the history event.
-     */
+    /** The unique identifier of the history event. */
     @JsonProperty("history_event_id") val historyEventId: String,
-    /**
-     * The current number of Droplets in the autoscale pool.
-     */
+    /** The current number of Droplets in the autoscale pool. */
     @JsonProperty("current_instance_count") val currentInstanceCount: Long,
-    /**
-     * The target number of Droplets for the autoscale pool after the scaling event.
-     */
+    /** The target number of Droplets for the autoscale pool after the scaling event. */
     @JsonProperty("desired_instance_count") val desiredInstanceCount: Long,
-    /**
-     * The reason for the scaling event.
-     */
+    /** The reason for the scaling event. */
     val reason: HistoryReasonEnum,
-    /**
-     * The status of the scaling event.
-     */
+    /** The status of the scaling event. */
     val status: HistoryStatusEnum,
-    /**
-     * The creation time of the history event in ISO8601 combined date and time format.
-     */
+    /** The creation time of the history event in ISO8601 combined date and time format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The last updated time of the history event in ISO8601 combined date and time format.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** The last updated time of the history event in ISO8601 combined date and time format. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * The reason for the scaling event.
- */
-class HistoryReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reason for the scaling event. */
+class HistoryReasonEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is HistoryReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -306,18 +269,17 @@ class HistoryReasonEnum private constructor(
         @JvmField val SCALE_DOWN = HistoryReasonEnum("SCALE_DOWN")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HistoryReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HistoryReasonEnum(value)
     }
 }
 
-/**
- * The status of the scaling event.
- */
-class HistoryStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the scaling event. */
+class HistoryStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is HistoryStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -327,52 +289,43 @@ class HistoryStatusEnum private constructor(
         @JvmField val ERROR = HistoryStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HistoryStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HistoryStatusEnum(value)
     }
 }
 
 data class HistoryEvents(
     val meta: MetaMeta,
     val history: List<History>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class Member(
-    /**
-     * The unique identifier of the Droplet.
-     */
+    /** The unique identifier of the Droplet. */
     @JsonProperty("droplet_id") val dropletId: Long,
-    /**
-     * The creation time of the Droplet in ISO8601 combined date and time format.
-     */
+    /** The creation time of the Droplet in ISO8601 combined date and time format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The last updated time of the Droplet in ISO8601 combined date and time format.
-     */
+    /** The last updated time of the Droplet in ISO8601 combined date and time format. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The health status of the Droplet.
-     */
+    /** The health status of the Droplet. */
     @JsonProperty("health_status") val healthStatus: MemberHealthStatusEnum,
-    /**
-     * The power status of the Droplet.
-     */
+    /** The power status of the Droplet. */
     val status: MemberStatusEnum,
     @JsonProperty("current_utilization") val currentUtilization: MemberCurrentUtilization,
     /**
-     * A human-readable description of why the Droplet is unhealthy. Only present when `health_status` is `unhealthy`.
+     * A human-readable description of why the Droplet is unhealthy. Only present when
+     * `health_status` is `unhealthy`.
      */
-    @JsonProperty("unhealthy_reason") val unhealthyReason: String? = null
+    @JsonProperty("unhealthy_reason") val unhealthyReason: String? = null,
 ) : SdkResource()
 
-/**
- * The health status of the Droplet.
- */
-class MemberHealthStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MemberHealthStatusEnum && value == other.value
+/** The health status of the Droplet. */
+class MemberHealthStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MemberHealthStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -381,18 +334,17 @@ class MemberHealthStatusEnum private constructor(
         @JvmField val UNHEALTHY = MemberHealthStatusEnum("unhealthy")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MemberHealthStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MemberHealthStatusEnum(value)
     }
 }
 
-/**
- * The power status of the Droplet.
- */
-class MemberStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The power status of the Droplet. */
+class MemberStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MemberStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -403,17 +355,14 @@ class MemberStatusEnum private constructor(
         @JvmField val OFF = MemberStatusEnum("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MemberStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MemberStatusEnum(value)
     }
 }
 
 data class MemberCurrentUtilization(
-    /**
-     * The memory utilization average of the individual Droplet.
-     */
+    /** The memory utilization average of the individual Droplet. */
     val memory: Double? = null,
-    /**
-     * The CPU utilization average of the individual Droplet.
-     */
-    val cpu: Double? = null
+    /** The CPU utilization average of the individual Droplet. */
+    val cpu: Double? = null,
 ) : SdkResource()

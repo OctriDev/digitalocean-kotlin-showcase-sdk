@@ -11,38 +11,34 @@ import java.time.OffsetDateTime
 
 data class WorkspacePartUploadUrl(
     @JsonProperty("part_number") val partNumber: Int? = null,
-    /**
-     * Presigned PUT URL for this part. PUT the part bytes here directly.
-     */
-    @JsonProperty("upload_url") val uploadUrl: String? = null
+    /** Presigned PUT URL for this part. PUT the part bytes here directly. */
+    @JsonProperty("upload_url") val uploadUrl: String? = null,
 ) : SdkResource()
 
 data class WorkspacePartUploadUrls(
     @JsonProperty("transfer_id") val transferId: String? = null,
-    /**
-     * One presigned PUT URL per requested part number, in request order.
-     */
+    /** One presigned PUT URL per requested part number, in request order. */
     @JsonProperty("part_urls") val partUrls: List<WorkspacePartUploadUrl>? = null,
-    /**
-     * Shared expiry for all URLs in this batch.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    /** Shared expiry for all URLs in this batch. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class WorkspaceTransferCancelled(
     @JsonProperty("transfer_id") val transferId: String? = null,
     /**
-     * True if this call transitioned an active transfer to terminal; false if it was already terminal.
+     * True if this call transitioned an active transfer to terminal; false if it was already
+     * terminal.
      */
     val aborted: Boolean? = null,
-    val status: WorkspaceTransferCancelledStatusEnum? = null
+    val status: WorkspaceTransferCancelledStatusEnum? = null,
 ) : SdkResource()
 
-class WorkspaceTransferCancelledStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkspaceTransferCancelledStatusEnum && value == other.value
+class WorkspaceTransferCancelledStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkspaceTransferCancelledStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,40 +49,34 @@ class WorkspaceTransferCancelledStatusEnum private constructor(
         @JvmField val FAILED = WorkspaceTransferCancelledStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkspaceTransferCancelledStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkspaceTransferCancelledStatusEnum(value)
     }
 }
 
 /**
- * Response to CreateWorkspaceTransfer. Upload responses carry `upload_id`, `part_size`, and `expires_at`; download
- * responses carry only `transfer_id`, `direction`, and `status`.
+ * Response to CreateWorkspaceTransfer. Upload responses carry `upload_id`, `part_size`, and
+ * `expires_at`; download responses carry only `transfer_id`, `direction`, and `status`.
  */
 data class WorkspaceTransferCreated(
-    /**
-     * Opaque id used on all subsequent calls.
-     */
+    /** Opaque id used on all subsequent calls. */
     @JsonProperty("transfer_id") val transferId: String? = null,
     val direction: WorkspaceTransferCreatedDirectionEnum? = null,
     val status: WorkspaceTransferCreatedStatusEnum? = null,
-    /**
-     * Upload only. Multipart upload id (informational).
-     */
+    /** Upload only. Multipart upload id (informational). */
     @JsonProperty("upload_id") val uploadId: String? = null,
-    /**
-     * Upload only. Split the payload into parts of this size; the last part may be smaller.
-     */
+    /** Upload only. Split the payload into parts of this size; the last part may be smaller. */
     @JsonProperty("part_size") val partSize: Long? = null,
-    /**
-     * Transfer credential window.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    /** Transfer credential window. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-class WorkspaceTransferCreatedDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkspaceTransferCreatedDirectionEnum && value == other.value
+class WorkspaceTransferCreatedDirectionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkspaceTransferCreatedDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,15 +85,17 @@ class WorkspaceTransferCreatedDirectionEnum private constructor(
         @JvmField val DOWNLOAD = WorkspaceTransferCreatedDirectionEnum("download")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkspaceTransferCreatedDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkspaceTransferCreatedDirectionEnum(value)
     }
 }
 
-class WorkspaceTransferCreatedStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkspaceTransferCreatedStatusEnum && value == other.value
+class WorkspaceTransferCreatedStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkspaceTransferCreatedStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,7 +106,8 @@ class WorkspaceTransferCreatedStatusEnum private constructor(
         @JvmField val FAILED = WorkspaceTransferCreatedStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkspaceTransferCreatedStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkspaceTransferCreatedStatusEnum(value)
     }
 }
 
@@ -127,25 +120,20 @@ data class WorkspaceTransferStatus(
      * Lowercase hex SHA-256 of the payload, when known. Verify the downloaded object against this.
      */
     val sha256: String? = null,
-    /**
-     * Download + completed only. Presigned GET URL; fetch the object directly.
-     */
+    /** Download + completed only. Presigned GET URL; fetch the object directly. */
     @JsonProperty("download_url") val downloadUrl: String? = null,
-    /**
-     * Expiry of download_url when present.
-     */
+    /** Expiry of download_url when present. */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
-    /**
-     * Populated when status is failed.
-     */
-    @JsonProperty("error_message") val errorMessage: String? = null
+    /** Populated when status is failed. */
+    @JsonProperty("error_message") val errorMessage: String? = null,
 ) : SdkResource()
 
-class WorkspaceTransferStatusDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkspaceTransferStatusDirectionEnum && value == other.value
+class WorkspaceTransferStatusDirectionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkspaceTransferStatusDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,15 +142,17 @@ class WorkspaceTransferStatusDirectionEnum private constructor(
         @JvmField val DOWNLOAD = WorkspaceTransferStatusDirectionEnum("download")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkspaceTransferStatusDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkspaceTransferStatusDirectionEnum(value)
     }
 }
 
-class WorkspaceTransferStatusStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkspaceTransferStatusStatusEnum && value == other.value
+class WorkspaceTransferStatusStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkspaceTransferStatusStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -173,24 +163,24 @@ class WorkspaceTransferStatusStatusEnum private constructor(
         @JvmField val FAILED = WorkspaceTransferStatusStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkspaceTransferStatusStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkspaceTransferStatusStatusEnum(value)
     }
 }
 
 data class WorkspaceUploadCommitted(
     @JsonProperty("transfer_id") val transferId: String? = null,
     val status: WorkspaceUploadCommittedStatusEnum? = null,
-    /**
-     * Size of the completed staging object, when known.
-     */
-    @JsonProperty("size_bytes") val sizeBytes: Long? = null
+    /** Size of the completed staging object, when known. */
+    @JsonProperty("size_bytes") val sizeBytes: Long? = null,
 ) : SdkResource()
 
-class WorkspaceUploadCommittedStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkspaceUploadCommittedStatusEnum && value == other.value
+class WorkspaceUploadCommittedStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkspaceUploadCommittedStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,17 +191,14 @@ class WorkspaceUploadCommittedStatusEnum private constructor(
         @JvmField val FAILED = WorkspaceUploadCommittedStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkspaceUploadCommittedStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkspaceUploadCommittedStatusEnum(value)
     }
 }
 
 data class WorkspaceUploadResponse(
-    /**
-     * Absolute guest path the payload was written to.
-     */
+    /** Absolute guest path the payload was written to. */
     val path: String? = null,
-    /**
-     * Number of bytes committed to the workspace.
-     */
-    @JsonProperty("bytes_written") val bytesWritten: Long? = null
+    /** Number of bytes committed to the workspace. */
+    @JsonProperty("bytes_written") val bytesWritten: Long? = null,
 ) : SdkResource()

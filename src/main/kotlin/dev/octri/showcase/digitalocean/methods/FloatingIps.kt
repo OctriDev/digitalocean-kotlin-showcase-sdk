@@ -22,7 +22,8 @@ import kotlinx.coroutines.flow.Flow
 object FloatingIps {
 
     /**
-     * To list all of the floating IPs available on your account, send a GET request to `/v2/floating_ips`.
+     * To list all of the floating IPs available on your account, send a GET request to
+     * `/v2/floating_ips`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -31,20 +32,27 @@ object FloatingIps {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FloatingIpList {
         return floatingIpsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [floatingIpsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun floatingIpsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FloatingIpList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -56,21 +64,27 @@ object FloatingIps {
                 "GET",
                 "/v2/floating_ips",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "floatingIpsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the floating IPs available on your account, send a GET request to `/v2/floating_ips`.
+     * To list all of the floating IPs available on your account, send a GET request to
+     * `/v2/floating_ips`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -79,49 +93,52 @@ object FloatingIps {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<FloatingIp> =
-        sdkItems(floatingIpsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<FloatingIp> = sdkItems(floatingIpsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [floatingIpsListPaginated], each with the answer it came in. */
     fun floatingIpsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<FloatingIpList, FloatingIp>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = floatingIpsList(clientConfig, perPage, count, options)
-        val found = answer.floatingIps.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<FloatingIpList, FloatingIp>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = floatingIpsList(clientConfig, perPage, count, options)
+            val found = answer.floatingIps.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a floating IP assigned to a Droplet or reserved to a region. Supply `droplet_id` to assign it to a
-     * Droplet, or supply `region` to reserve it; `project_id` can associate a region-reserved floating IP with a
-     * project. A 202 response returns the floating IP object and, when assigning it to a Droplet, links to the Droplet
-     * and assignment action.
+     * Creates a floating IP assigned to a Droplet or reserved to a region. Supply `droplet_id` to
+     * assign it to a Droplet, or supply `region` to reserve it; `project_id` can associate a
+     * region-reserved floating IP with a project. A 202 response returns the floating IP object
+     * and, when assigning it to a Droplet, links to the Droplet and assignment action.
      *
-     * On creation, a floating IP must be either assigned to a Droplet or reserved to a region. * To create a new
-     * floating IP assigned to a Droplet, send a POST request to `/v2/floating_ips` with the `droplet_id` attribute. *
-     * To create a new floating IP reserved to a region, send a POST request to `/v2/floating_ips` with the `region`
-     * attribute.
+     * On creation, a floating IP must be either assigned to a Droplet or reserved to a region. * To
+     * create a new floating IP assigned to a Droplet, send a POST request to `/v2/floating_ips`
+     * with the `droplet_id` attribute. * To create a new floating IP reserved to a region, send a
+     * POST request to `/v2/floating_ips` with the `region` attribute.
      */
     suspend fun floatingIpsCreate(
         clientConfig: ClientConfig,
         body: FloatingIpCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FloatingIpCreated {
         return floatingIpsCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [floatingIpsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun floatingIpsCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: FloatingIpCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FloatingIpCreated> {
         return SdkClient.request<FloatingIpCreated>(
             SdkClient.RequestSpec(
@@ -131,34 +148,39 @@ object FloatingIps {
                 body = body,
                 operationId = "floatingIpsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
+     * To show information about a floating IP, send a GET request to
+     * `/v2/floating_ips/$FLOATING_IP_ADDR`.
      *
      * @param floatingIp A floating IP address.
      */
     suspend fun floatingIpsGet(
         clientConfig: ClientConfig,
         floatingIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FloatingIpResponse {
         return floatingIpsGetWithRawResponse(clientConfig, floatingIp, options).data
     }
 
-    /** [floatingIpsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun floatingIpsGetWithRawResponse(
         clientConfig: ClientConfig,
         floatingIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FloatingIpResponse> {
         return SdkClient.request<FloatingIpResponse>(
             SdkClient.RequestSpec(
@@ -168,37 +190,41 @@ object FloatingIps {
                 config = clientConfig,
                 operationId = "floatingIpsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To delete a floating IP and remove it from your account, send a DELETE request to
-     * `/v2/floating_ips/$FLOATING_IP_ADDR`. A successful request will receive a 204 status code with no body in
-     * response. This indicates that the request was processed successfully.
+     * `/v2/floating_ips/$FLOATING_IP_ADDR`. A successful request will receive a 204 status code
+     * with no body in response. This indicates that the request was processed successfully.
      *
      * @param floatingIp A floating IP address.
      */
     suspend fun floatingIpsDelete(
         clientConfig: ClientConfig,
         floatingIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return floatingIpsDeleteWithRawResponse(clientConfig, floatingIp, options).data
     }
 
-    /** [floatingIpsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun floatingIpsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         floatingIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -209,15 +235,15 @@ object FloatingIps {
                 operationId = "floatingIpsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

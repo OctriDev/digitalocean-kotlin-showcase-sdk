@@ -14,24 +14,27 @@ import dev.octri.showcase.digitalocean.models.SqlMode
 internal object DatabasesMethodsDatabasesGetSqlModeOperation {
     /**
      * To retrieve the configured SQL modes for an existing MySQL cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/sql_mode`. The response will be a JSON object with a `sql_mode` key. This will be set
-     * to a string representing the configured SQL modes.
+     * `/v2/databases/$DATABASE_ID/sql_mode`. The response will be a JSON object with a `sql_mode`
+     * key. This will be set to a string representing the configured SQL modes.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesGetSqlMode(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SqlMode {
         return databasesGetSqlModeWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesGetSqlMode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetSqlMode], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesGetSqlModeWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SqlMode> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -44,13 +47,14 @@ internal object DatabasesMethodsDatabasesGetSqlModeOperation {
                 config = clientConfig,
                 operationId = "databasesGetSqlMode",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -59,29 +63,37 @@ internal object DatabasesMethodsDatabasesGetSqlModeOperation {
 internal object DatabasesMethodsDatabasesUpdateSqlModeOperation {
     /**
      * To configure the SQL modes for an existing MySQL cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/sql_mode` specifying the desired modes. See the official MySQL 8 documentation for a
-     * full list of supported SQL modes. A successful request will receive a 204 No Content status code with no body in
-     * response.
+     * `/v2/databases/$DATABASE_ID/sql_mode` specifying the desired modes. See the official MySQL 8
+     * documentation for a full list of supported SQL modes. A successful request will receive a 204
+     * No Content status code with no body in response.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
-     * @param sqlMode A string specifying the configured SQL modes for the MySQL
-     *   cluster.
+     * @param sqlMode A string specifying the configured SQL modes for the MySQL cluster.
      */
     suspend fun databasesUpdateSqlMode(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         sqlMode: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateSqlModeWithRawResponse(clientConfig, databaseClusterUuid, sqlMode, options).data
+        return databasesUpdateSqlModeWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                sqlMode,
+                options,
+            )
+            .data
     }
 
-    /** [databasesUpdateSqlMode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesUpdateSqlMode], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesUpdateSqlModeWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         sqlMode: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -96,13 +108,14 @@ internal object DatabasesMethodsDatabasesUpdateSqlModeOperation {
                 operationId = "databasesUpdateSqlMode",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

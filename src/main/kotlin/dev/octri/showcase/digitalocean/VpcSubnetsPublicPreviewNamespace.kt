@@ -12,88 +12,88 @@ import dev.octri.showcase.digitalocean.models.VpcSubnetsListMembersResourceType
 import kotlinx.coroutines.flow.Flow
 
 class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
-     */
+    /** To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`. */
     suspend fun vpcSubnetsList(
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcSubnets {
         return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsList(
             clientConfig,
             vpcUuid,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
-     */
+    /** To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`. */
     fun vpcSubnetsListPaginated(
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcSubnet> {
-        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListPaginated(
-            clientConfig,
-            vpcUuid,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+            .vpcSubnetsListPaginated(
+                clientConfig,
+                vpcUuid,
+                perPage,
+                page,
+                options,
+            )
     }
 
-    /**
-     * To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
-     */
+    /** To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`. */
     fun vpcSubnetsListPages(
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllVpcSubnets, VpcSubnet>> {
         return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListPages(
             clientConfig,
             vpcUuid,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a name and, optionally,
-     * an IP range.
+     * To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a
+     * name and, optionally, an IP range.
      */
     suspend fun vpcSubnetsCreate(
         vpcUuid: String,
         name: String,
         ipRange: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleVpcSubnet {
         return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsCreate(
             clientConfig,
             vpcUuid,
             name,
             ipRange,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
+     * To retrieve a specific subnet within a VPC, send a GET request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
      */
-    suspend fun vpcSubnetsGet(vpcUuid: String, subnetUuid: String, options: RequestOptions? = null): SingleVpcSubnet {
+    suspend fun vpcSubnetsGet(
+        vpcUuid: String,
+        subnetUuid: String,
+        options: RequestOptions? = null,
+    ): SingleVpcSubnet {
         return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsGet(
             clientConfig,
             vpcUuid,
             subnetUuid,
-            options
+            options,
         )
     }
 
@@ -105,35 +105,40 @@ class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
         vpcUuid: String,
         subnetUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleVpcSubnet {
         return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsUpdate(
             clientConfig,
             vpcUuid,
             subnetUuid,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
-     * successful request returns a 204 status code with no response body.
+     * To delete a specific subnet from a VPC, send a DELETE request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A successful request returns a 204 status code
+     * with no response body.
      */
-    suspend fun vpcSubnetsDelete(vpcUuid: String, subnetUuid: String, options: RequestOptions? = null): Unit {
+    suspend fun vpcSubnetsDelete(
+        vpcUuid: String,
+        subnetUuid: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsDelete(
             clientConfig,
             vpcUuid,
             subnetUuid,
-            options
+            options,
         )
     }
 
     /**
      * To list all resources that are members of a VPC subnet, send a GET request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-     * `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
-     * viewing Droplets requires the `droplet:read` scope.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type,
+     * include the `resource_type` query parameter. Only resources that you are authorized to view
+     * are returned. For example, viewing Droplets requires the `droplet:read` scope.
      */
     suspend fun vpcSubnetsListMembers(
         vpcUuid: String,
@@ -141,24 +146,25 @@ class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcSubnetMembers {
-        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListMembers(
-            clientConfig,
-            vpcUuid,
-            subnetUuid,
-            resourceType,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+            .vpcSubnetsListMembers(
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                resourceType,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
      * To list all resources that are members of a VPC subnet, send a GET request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-     * `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
-     * viewing Droplets requires the `droplet:read` scope.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type,
+     * include the `resource_type` query parameter. Only resources that you are authorized to view
+     * are returned. For example, viewing Droplets requires the `droplet:read` scope.
      */
     fun vpcSubnetsListMembersPaginated(
         vpcUuid: String,
@@ -166,24 +172,25 @@ class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcMember> {
-        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListMembersPaginated(
-            clientConfig,
-            vpcUuid,
-            subnetUuid,
-            resourceType,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+            .vpcSubnetsListMembersPaginated(
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                resourceType,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
      * To list all resources that are members of a VPC subnet, send a GET request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-     * `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
-     * viewing Droplets requires the `droplet:read` scope.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type,
+     * include the `resource_type` query parameter. Only resources that you are authorized to view
+     * are returned. For example, viewing Droplets requires the `droplet:read` scope.
      */
     fun vpcSubnetsListMembersPages(
         vpcUuid: String,
@@ -191,77 +198,84 @@ class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
         resourceType: VpcSubnetsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VpcSubnetMembers, VpcMember>> {
-        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListMembersPages(
-            clientConfig,
-            vpcUuid,
-            subnetUuid,
-            resourceType,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+            .vpcSubnetsListMembersPages(
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                resourceType,
+                perPage,
+                page,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [VpcSubnetsPublicPreviewNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [VpcSubnetsPublicPreviewNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
-         */
+        /** To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`. */
         suspend fun vpcSubnetsList(
             vpcUuid: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllVpcSubnets> {
-            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListWithRawResponse(
-                clientConfig,
-                vpcUuid,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+                .vpcSubnetsListWithRawResponse(
+                    clientConfig,
+                    vpcUuid,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a name and,
-         * optionally, an IP range.
+         * To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with
+         * a name and, optionally, an IP range.
          */
         suspend fun vpcSubnetsCreate(
             vpcUuid: String,
             name: String,
             ipRange: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SingleVpcSubnet> {
-            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsCreateWithRawResponse(
-                clientConfig,
-                vpcUuid,
-                name,
-                ipRange,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+                .vpcSubnetsCreateWithRawResponse(
+                    clientConfig,
+                    vpcUuid,
+                    name,
+                    ipRange,
+                    options,
+                )
         }
 
         /**
-         * To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
+         * To retrieve a specific subnet within a VPC, send a GET request to
+         * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
          */
         suspend fun vpcSubnetsGet(
             vpcUuid: String,
             subnetUuid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SingleVpcSubnet> {
-            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsGetWithRawResponse(
-                clientConfig,
-                vpcUuid,
-                subnetUuid,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+                .vpcSubnetsGetWithRawResponse(
+                    clientConfig,
+                    vpcUuid,
+                    subnetUuid,
+                    options,
+                )
         }
 
         /**
@@ -272,39 +286,42 @@ class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
             vpcUuid: String,
             subnetUuid: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SingleVpcSubnet> {
-            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsUpdateWithRawResponse(
-                clientConfig,
-                vpcUuid,
-                subnetUuid,
-                name,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+                .vpcSubnetsUpdateWithRawResponse(
+                    clientConfig,
+                    vpcUuid,
+                    subnetUuid,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
-         * successful request returns a 204 status code with no response body.
+         * To delete a specific subnet from a VPC, send a DELETE request to
+         * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A successful request returns a 204 status code
+         * with no response body.
          */
         suspend fun vpcSubnetsDelete(
             vpcUuid: String,
             subnetUuid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsDeleteWithRawResponse(
-                clientConfig,
-                vpcUuid,
-                subnetUuid,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+                .vpcSubnetsDeleteWithRawResponse(
+                    clientConfig,
+                    vpcUuid,
+                    subnetUuid,
+                    options,
+                )
         }
 
         /**
          * To list all resources that are members of a VPC subnet, send a GET request to
-         * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-         * `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
-         * viewing Droplets requires the `droplet:read` scope.
+         * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific
+         * type, include the `resource_type` query parameter. Only resources that you are authorized
+         * to view are returned. For example, viewing Droplets requires the `droplet:read` scope.
          */
         suspend fun vpcSubnetsListMembers(
             vpcUuid: String,
@@ -312,18 +329,18 @@ class VpcSubnetsPublicPreviewNamespace(private val clientConfig: ClientConfig) {
             resourceType: VpcSubnetsListMembersResourceType? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VpcSubnetMembers> {
-            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview.vpcSubnetsListMembersWithRawResponse(
-                clientConfig,
-                vpcUuid,
-                subnetUuid,
-                resourceType,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcSubnetsPublicPreview
+                .vpcSubnetsListMembersWithRawResponse(
+                    clientConfig,
+                    vpcUuid,
+                    subnetUuid,
+                    resourceType,
+                    perPage,
+                    page,
+                    options,
+                )
         }
-
     }
 }

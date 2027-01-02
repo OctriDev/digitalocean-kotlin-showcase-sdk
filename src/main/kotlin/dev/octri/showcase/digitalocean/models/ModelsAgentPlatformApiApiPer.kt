@@ -7,21 +7,19 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 /**
- * One epoch's standalone score, computed the same way overall_score_percent is computed today (flat pass rate over that
- * epoch's rows).
+ * One epoch's standalone score, computed the same way overall_score_percent is computed today (flat
+ * pass rate over that epoch's rows).
  */
 data class ApiPerEpochResultSummary(
-    /**
-     * 1-indexed epoch number (1 = first pass).
-     */
+    /** 1-indexed epoch number (1 = first pass). */
     val epoch: Long? = null,
     @JsonProperty("overall_score_percent") val overallScorePercent: Double? = null,
-    @JsonProperty("rows_scored") val rowsScored: Long? = null
+    @JsonProperty("rows_scored") val rowsScored: Long? = null,
 ) : SdkResource()
 
 /**
- * Per-model breakdown of an evaluation run. Set on router evaluations to show how each underlying model performed
- * across the prompts that were routed to it.
+ * Per-model breakdown of an evaluation run. Set on router evaluations to show how each underlying
+ * model performed across the prompts that were routed to it.
  */
 data class ApiPerModelResultSummaries(
     /**
@@ -30,57 +28,41 @@ data class ApiPerModelResultSummaries(
     val summaries: List<ApiPerModelResultSummary>? = null
 ) : SdkResource()
 
-/**
- * Aggregated evaluation results for a single underlying model in a router evaluation run.
- */
+/** Aggregated evaluation results for a single underlying model in a router evaluation run. */
 data class ApiPerModelResultSummary(
-    /**
-     * Pass/fail rate for each metric, computed over only the prompts routed to this model.
-     */
+    /** Pass/fail rate for each metric, computed over only the prompts routed to this model. */
     @JsonProperty("metric_summaries") val metricSummaries: List<ApiMetricResultSummary>? = null,
-    /**
-     * The underlying model these results are for, such as `Llama 3.3 Instruct (70B)`.
-     */
+    /** The underlying model these results are for, such as `Llama 3.3 Instruct (70B)`. */
     @JsonProperty("model_name") val modelName: String? = null,
-    /**
-     * All performance metrics are for the candidate model unless noted otherwise.
-     */
+    /** All performance metrics are for the candidate model unless noted otherwise. */
     @JsonProperty("performance_metrics") val performanceMetrics: ApiPerformanceMetrics? = null,
-    /**
-     * Number of prompts in the run that were routed to this model.
-     */
-    @JsonProperty("prompt_count") val promptCount: Long? = null
+    /** Number of prompts in the run that were routed to this model. */
+    @JsonProperty("prompt_count") val promptCount: Long? = null,
 ) : SdkResource()
 
 /**
- * Per-task breakdown of an evaluation run. Set on router evaluations to show how each routing task category performed
- * across the prompts that were classified into it.
+ * Per-task breakdown of an evaluation run. Set on router evaluations to show how each routing task
+ * category performed across the prompts that were classified into it.
  */
 data class ApiPerTaskResultSummaries(
     /**
-     * One entry per routing task category that received at least one prompt during the evaluation run.
+     * One entry per routing task category that received at least one prompt during the evaluation
+     * run.
      */
     val summaries: List<ApiPerTaskResultSummary>? = null
 ) : SdkResource()
 
-/**
- * Aggregated evaluation results for a single routing task category in a router evaluation run.
- */
+/** Aggregated evaluation results for a single routing task category in a router evaluation run. */
 data class ApiPerTaskResultSummary(
-    /**
-     * Pass/fail rate for each metric, computed over only the prompts in this task category.
-     */
+    /** Pass/fail rate for each metric, computed over only the prompts in this task category. */
     @JsonProperty("metric_summaries") val metricSummaries: List<ApiMetricResultSummary>? = null,
-    /**
-     * All performance metrics are for the candidate model unless noted otherwise.
-     */
+    /** All performance metrics are for the candidate model unless noted otherwise. */
     @JsonProperty("performance_metrics") val performanceMetrics: ApiPerformanceMetrics? = null,
-    /**
-     * Number of prompts in the run that were classified into this task category.
-     */
+    /** Number of prompts in the run that were classified into this task category. */
     @JsonProperty("prompt_count") val promptCount: Long? = null,
     /**
-     * The routing task category these results are for, such as `Coding & brainstorming` or `Summarization`.
+     * The routing task category these results are for, such as `Coding & brainstorming` or
+     * `Summarization`.
      */
-    @JsonProperty("task_name") val taskName: String? = null
+    @JsonProperty("task_name") val taskName: String? = null,
 ) : SdkResource()

@@ -9,147 +9,85 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Agent API Key
- */
+/** Agent API Key */
 data class ApiAgentAPIKey(
-    /**
-     * Api key
-     */
+    /** Api key */
     @JsonProperty("api_key") val apiKey: String? = null
 ) : SdkResource()
 
-/**
- * Agent API Key Info
- */
+/** Agent API Key Info */
 data class ApiAgentAPIKeyInfo(
-    /**
-     * Creation date
-     */
+    /** Creation date */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Created by
-     */
+    /** Created by */
     @JsonProperty("created_by") val createdBy: String? = null,
-    /**
-     * Deleted date
-     */
+    /** Deleted date */
     @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
-    /**
-     * Name
-     */
+    /** Name */
     val name: String? = null,
     @JsonProperty("secret_key") val secretKey: String? = null,
-    /**
-     * Uuid
-     */
-    val uuid: String? = null
+    /** Uuid */
+    val uuid: String? = null,
 ) : SdkResource()
 
-/**
- * Agent Chatbot Identifier
- */
+/** Agent Chatbot Identifier */
 data class ApiAgentChatbotIdentifier(
-    /**
-     * Agent chatbot identifier
-     */
+    /** Agent chatbot identifier */
     @JsonProperty("agent_chatbot_identifier") val agentChatbotIdentifier: String? = null
 ) : SdkResource()
 
 data class ApiAgentChildRelationshipVerion(
-    /**
-     * Name of the child agent
-     */
+    /** Name of the child agent */
     @JsonProperty("agent_name") val agentName: String? = null,
-    /**
-     * Child agent unique identifier
-     */
+    /** Child agent unique identifier */
     @JsonProperty("child_agent_uuid") val childAgentUuid: String? = null,
-    /**
-     * If case
-     */
+    /** If case */
     @JsonProperty("if_case") val ifCase: String? = null,
-    /**
-     * Child agent is deleted
-     */
+    /** Child agent is deleted */
     @JsonProperty("is_deleted") val isDeleted: Boolean? = null,
-    /**
-     * Route name
-     */
-    @JsonProperty("route_name") val routeName: String? = null
+    /** Route name */
+    @JsonProperty("route_name") val routeName: String? = null,
 ) : SdkResource()
 
-/**
- * Description missing
- */
+/** Description missing */
 data class ApiAgentFunction(
-    /**
-     * Api key
-     */
+    /** Api key */
     @JsonProperty("api_key") val apiKey: String? = null,
-    /**
-     * Creation date / time
-     */
+    /** Creation date / time */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Created by user id from DO
-     */
+    /** Created by user id from DO */
     @JsonProperty("created_by") val createdBy: String? = null,
-    /**
-     * Agent description
-     */
+    /** Agent description */
     val description: String? = null,
     @JsonProperty("faas_name") val faasName: String? = null,
     @JsonProperty("faas_namespace") val faasNamespace: String? = null,
     @JsonProperty("input_schema") val inputSchema: Map<String, Any>? = null,
-    /**
-     * Name
-     */
+    /** Name */
     val name: String? = null,
     @JsonProperty("output_schema") val outputSchema: Map<String, Any>? = null,
-    /**
-     * Last modified
-     */
+    /** Last modified */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Download your agent here
-     */
+    /** Download your agent here */
     val url: String? = null,
-    /**
-     * Unique id
-     */
-    val uuid: String? = null
+    /** Unique id */
+    val uuid: String? = null,
 ) : SdkResource()
 
-/**
- * Function represents a function configuration for an agent
- */
+/** Function represents a function configuration for an agent */
 data class ApiAgentFunctionVersion(
-    /**
-     * Description of the function
-     */
+    /** Description of the function */
     val description: String? = null,
-    /**
-     * FaaS name of the function
-     */
+    /** FaaS name of the function */
     @JsonProperty("faas_name") val faasName: String? = null,
-    /**
-     * FaaS namespace of the function
-     */
+    /** FaaS namespace of the function */
     @JsonProperty("faas_namespace") val faasNamespace: String? = null,
-    /**
-     * Whether the function is deleted
-     */
+    /** Whether the function is deleted */
     @JsonProperty("is_deleted") val isDeleted: Boolean? = null,
-    /**
-     * Name of the function
-     */
-    val name: String? = null
+    /** Name of the function */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * A Agent Guardrail
- */
+/** A Agent Guardrail */
 data class ApiAgentGuardrail(
     @JsonProperty("agent_uuid") val agentUuid: String? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
@@ -163,458 +101,303 @@ data class ApiAgentGuardrail(
     val priority: Int? = null,
     val type: ApiGuardrailType? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    val uuid: String? = null
+    val uuid: String? = null,
 ) : SdkResource()
 
-class ApiGuardrailType private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApiGuardrailType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ApiGuardrailType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val GUARDRAIL_TYPE_UNKNOWN = ApiGuardrailType("GUARDRAIL_TYPE_UNKNOWN")
         @JvmField val GUARDRAIL_TYPE_JAILBREAK = ApiGuardrailType("GUARDRAIL_TYPE_JAILBREAK")
-        @JvmField val GUARDRAIL_TYPE_SENSITIVE_DATA = ApiGuardrailType("GUARDRAIL_TYPE_SENSITIVE_DATA")
-        @JvmField val GUARDRAIL_TYPE_CONTENT_MODERATION = ApiGuardrailType("GUARDRAIL_TYPE_CONTENT_MODERATION")
+        @JvmField
+        val GUARDRAIL_TYPE_SENSITIVE_DATA = ApiGuardrailType("GUARDRAIL_TYPE_SENSITIVE_DATA")
+        @JvmField
+        val GUARDRAIL_TYPE_CONTENT_MODERATION =
+            ApiGuardrailType("GUARDRAIL_TYPE_CONTENT_MODERATION")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiGuardrailType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiGuardrailType(value)
     }
 }
 
 data class ApiAgentGuardrailInput(
-    /**
-     * Guardrail uuid
-     */
+    /** Guardrail uuid */
     @JsonProperty("guardrail_uuid") val guardrailUuid: String? = null,
-    /**
-     * Priority of the guardrail
-     */
-    val priority: Long? = null
+    /** Priority of the guardrail */
+    val priority: Long? = null,
 ) : SdkResource()
 
-/**
- * Agent Guardrail version
- */
+/** Agent Guardrail version */
 data class ApiAgentGuardrailVersion(
-    /**
-     * Whether the guardrail is deleted
-     */
+    /** Whether the guardrail is deleted */
     @JsonProperty("is_deleted") val isDeleted: Boolean? = null,
-    /**
-     * Guardrail Name
-     */
+    /** Guardrail Name */
     val name: String? = null,
-    /**
-     * Guardrail Priority
-     */
+    /** Guardrail Priority */
     val priority: Long? = null,
-    /**
-     * Guardrail UUID
-     */
-    val uuid: String? = null
+    /** Guardrail UUID */
+    val uuid: String? = null,
 ) : SdkResource()
 
 data class ApiAgentKnowledgeBaseVersion(
-    /**
-     * Deletet at date / time
-     */
+    /** Deletet at date / time */
     @JsonProperty("is_deleted") val isDeleted: Boolean? = null,
-    /**
-     * Name of the knowledge base
-     */
+    /** Name of the knowledge base */
     val name: String? = null,
-    /**
-     * Unique id of the knowledge base
-     */
-    val uuid: String? = null
+    /** Unique id of the knowledge base */
+    val uuid: String? = null,
 ) : SdkResource()
 
 data class ApiAgentLoggingConfig(
-    /**
-     * Galileo project identifier
-     */
+    /** Galileo project identifier */
     @JsonProperty("galileo_project_id") val galileoProjectId: String? = null,
-    /**
-     * Name of the Galileo project
-     */
+    /** Name of the Galileo project */
     @JsonProperty("galileo_project_name") val galileoProjectName: String? = null,
-    /**
-     * Whether insights are enabled
-     */
+    /** Whether insights are enabled */
     @JsonProperty("insights_enabled") val insightsEnabled: Boolean? = null,
-    /**
-     * Timestamp when insights were enabled
-     */
+    /** Timestamp when insights were enabled */
     @JsonProperty("insights_enabled_at") val insightsEnabledAt: OffsetDateTime? = null,
-    /**
-     * Identifier for the log stream
-     */
+    /** Identifier for the log stream */
     @JsonProperty("log_stream_id") val logStreamId: String? = null,
-    /**
-     * Name of the log stream
-     */
-    @JsonProperty("log_stream_name") val logStreamName: String? = null
+    /** Name of the log stream */
+    @JsonProperty("log_stream_name") val logStreamName: String? = null,
 ) : SdkResource()
 
-/**
- * A GenAI Agent's configuration
- */
+/** A GenAI Agent's configuration */
 class ApiAgentPublic(
-    /**
-     * A Chatbot
-     */
+    /** A Chatbot */
     val chatbot: ApiChatbot? = null,
-    /**
-     * Chatbot identifiers
-     */
-    @JsonProperty("chatbot_identifiers") val chatbotIdentifiers: List<ApiAgentChatbotIdentifier>? = null,
-    /**
-     * Creation date / time
-     */
+    /** Chatbot identifiers */
+    @JsonProperty("chatbot_identifiers")
+    val chatbotIdentifiers: List<ApiAgentChatbotIdentifier>? = null,
+    /** Creation date / time */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Description of deployment
-     */
+    /** Description of deployment */
     val deployment: ApiDeployment? = null,
-    /**
-     * Description of agent
-     */
+    /** Description of agent */
     val description: String? = null,
-    /**
-     * Instructions to the agent on how to use the route
-     */
+    /** Instructions to the agent on how to use the route */
     @JsonProperty("if_case") val ifCase: String? = null,
     /**
-     * Agent instruction. Instructions help your agent to perform its job effectively. See Write Effective Agent
-     * Instructions for best practices.
+     * Agent instruction. Instructions help your agent to perform its job effectively. See Write
+     * Effective Agent Instructions for best practices.
      */
     val instruction: String? = null,
-    /**
-     * How many results should be considered from an attached knowledge base
-     */
+    /** How many results should be considered from an attached knowledge base */
     val k: Long? = null,
     /**
-     * Specifies the maximum number of tokens the model can process in a single input or output, set as a number between
-     * 1 and 512. This determines the length of each response.
+     * Specifies the maximum number of tokens the model can process in a single input or output, set
+     * as a number between 1 and 512. This determines the length of each response.
      */
     @JsonProperty("max_tokens") val maxTokens: Long? = null,
-    /**
-     * MCP (Model Context Protocol) servers attached to this agent
-     */
+    /** MCP (Model Context Protocol) servers attached to this agent */
     @JsonProperty("mcp_servers") val mcpServers: List<ApiMcpServer>? = null,
-    /**
-     * Description of a Model
-     */
+    /** Description of a Model */
     val model: ApiModel? = null,
-    /**
-     * Model router
-     */
+    /** Model router */
     @JsonProperty("model_router") val modelRouter: ApiModelRouter? = null,
-    /**
-     * Agent name
-     */
+    /** Agent name */
     val name: String? = null,
-    /**
-     * The DigitalOcean project ID associated with the agent
-     */
+    /** The DigitalOcean project ID associated with the agent */
     @JsonProperty("project_id") val projectId: String? = null,
-    /**
-     * Whether the agent should provide in-response citations
-     */
+    /** Whether the agent should provide in-response citations */
     @JsonProperty("provide_citations") val provideCitations: Boolean? = null,
-    /**
-     * The reasoning effort for the agent
-     */
+    /** The reasoning effort for the agent */
     @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
-    /**
-     * Region code
-     */
+    /** Region code */
     val region: String? = null,
     /**
-     * - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown - RETRIEVAL_METHOD_REWRITE: The retrieval method is
-     *   rewrite - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back - RETRIEVAL_METHOD_SUB_QUERIES: The
-     *   retrieval method is sub queries - RETRIEVAL_METHOD_NONE: The retrieval method is none
+     * - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown - RETRIEVAL_METHOD_REWRITE: The
+     *   retrieval method is rewrite - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step
+     *   back - RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries -
+     *   RETRIEVAL_METHOD_NONE: The retrieval method is none
      */
     @JsonProperty("retrieval_method") val retrievalMethod: ApiRetrievalMethod? = null,
-    /**
-     * Creation of route date / time
-     */
+    /** Creation of route date / time */
     @JsonProperty("route_created_at") val routeCreatedAt: OffsetDateTime? = null,
-    /**
-     * Id of user that created the route
-     */
+    /** Id of user that created the route */
     @JsonProperty("route_created_by") val routeCreatedBy: String? = null,
-    /**
-     * Route name
-     */
+    /** Route name */
     @JsonProperty("route_name") val routeName: String? = null,
-    /**
-     * Route uuid
-     */
+    /** Route uuid */
     @JsonProperty("route_uuid") val routeUuid: String? = null,
-    /**
-     * A set of abitrary tags to organize your agent
-     */
+    /** A set of abitrary tags to organize your agent */
     val tags: List<String>? = null,
     /**
-     * Controls the model’s creativity, specified as a number between 0 and 1. Lower values produce more predictable and
-     * conservative responses, while higher values encourage creativity and variation.
+     * Controls the model’s creativity, specified as a number between 0 and 1. Lower values produce
+     * more predictable and conservative responses, while higher values encourage creativity and
+     * variation.
      */
     val temperature: Double? = null,
-    /**
-     * Represents an AgentTemplate entity
-     */
+    /** Represents an AgentTemplate entity */
     val template: ApiAgentTemplate? = null,
-    /**
-     * The thinking token budget for Anthropic extended thinking (0 = disabled)
-     */
+    /** The thinking token budget for Anthropic extended thinking (0 = disabled) */
     @JsonProperty("thinking_token_budget") val thinkingTokenBudget: Long? = null,
     /**
-     * Defines the cumulative probability threshold for word selection, specified as a number between 0 and 1. Higher
-     * values allow for more diverse outputs, while lower values ensure focused and coherent responses.
+     * Defines the cumulative probability threshold for word selection, specified as a number
+     * between 0 and 1. Higher values allow for more diverse outputs, while lower values ensure
+     * focused and coherent responses.
      */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * Last modified
-     */
+    /** Last modified */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Access your agent under this url
-     */
+    /** Access your agent under this url */
     val url: String? = null,
-    /**
-     * Id of user that created the agent
-     */
+    /** Id of user that created the agent */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * Unique agent id
-     */
+    /** Unique agent id */
     val uuid: String? = null,
-    /**
-     * The latest version of the agent
-     */
+    /** The latest version of the agent */
     @JsonProperty("version_hash") val versionHash: String? = null,
     /**
-     * Whether this agent can use the built-in web_fetch tool to retrieve content from public web pages.
+     * Whether this agent can use the built-in web_fetch tool to retrieve content from public web
+     * pages.
      */
     @JsonProperty("web_fetch_enabled") val webFetchEnabled: Boolean? = null,
     /**
-     * Whether this agent can use the built-in web_search tool to search the public web for current information.
+     * Whether this agent can use the built-in web_search tool to search the public web for current
+     * information.
      */
-    @JsonProperty("web_search_enabled") val webSearchEnabled: Boolean? = null
+    @JsonProperty("web_search_enabled") val webSearchEnabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Represents an AgentTemplate entity
- */
+/** Represents an AgentTemplate entity */
 data class ApiAgentTemplate(
-    /**
-     * The agent template's creation date
-     */
+    /** The agent template's creation date */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Deprecated - Use summary instead
-     */
+    /** Deprecated - Use summary instead */
     val description: String? = null,
-    /**
-     * List of guardrails associated with the agent template
-     */
+    /** List of guardrails associated with the agent template */
     val guardrails: List<ApiAgentTemplateGuardrail>? = null,
-    /**
-     * Instructions for the agent template
-     */
+    /** Instructions for the agent template */
     val instruction: String? = null,
-    /**
-     * The 'k' value for the agent template
-     */
+    /** The 'k' value for the agent template */
     val k: Long? = null,
-    /**
-     * List of knowledge bases associated with the agent template
-     */
+    /** List of knowledge bases associated with the agent template */
     @JsonProperty("knowledge_bases") val knowledgeBases: List<ApiKnowledgeBase>? = null,
-    /**
-     * The long description of the agent template
-     */
+    /** The long description of the agent template */
     @JsonProperty("long_description") val longDescription: String? = null,
-    /**
-     * The max_tokens setting for the agent template
-     */
+    /** The max_tokens setting for the agent template */
     @JsonProperty("max_tokens") val maxTokens: Long? = null,
-    /**
-     * Description of a Model
-     */
+    /** Description of a Model */
     val model: ApiModel? = null,
-    /**
-     * Name of the agent template
-     */
+    /** Name of the agent template */
     val name: String? = null,
-    /**
-     * The short description of the agent template
-     */
+    /** The short description of the agent template */
     @JsonProperty("short_description") val shortDescription: String? = null,
-    /**
-     * The summary of the agent template
-     */
+    /** The summary of the agent template */
     val summary: String? = null,
-    /**
-     * List of tags associated with the agent template
-     */
+    /** List of tags associated with the agent template */
     val tags: List<String>? = null,
-    /**
-     * The temperature setting for the agent template
-     */
+    /** The temperature setting for the agent template */
     val temperature: Double? = null,
     /**
-     * - AGENT_TEMPLATE_TYPE_STANDARD: The standard agent template - AGENT_TEMPLATE_TYPE_ONE_CLICK: The one click
-     *   agent template
+     * - AGENT_TEMPLATE_TYPE_STANDARD: The standard agent template - AGENT_TEMPLATE_TYPE_ONE_CLICK:
+     *   The one click agent template
      */
     @JsonProperty("template_type") val templateType: ApiAgentTemplateType? = null,
-    /**
-     * The top_p setting for the agent template
-     */
+    /** The top_p setting for the agent template */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * The agent template's last updated date
-     */
+    /** The agent template's last updated date */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Unique id
-     */
-    val uuid: String? = null
+    /** Unique id */
+    val uuid: String? = null,
 ) : SdkResource()
 
 /**
- * - AGENT_TEMPLATE_TYPE_STANDARD: The standard agent template - AGENT_TEMPLATE_TYPE_ONE_CLICK: The one click agent
- *   template
+ * - AGENT_TEMPLATE_TYPE_STANDARD: The standard agent template - AGENT_TEMPLATE_TYPE_ONE_CLICK: The
+ *   one click agent template
  */
-class ApiAgentTemplateType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiAgentTemplateType && value == other.value
+class ApiAgentTemplateType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiAgentTemplateType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val AGENT_TEMPLATE_TYPE_STANDARD = ApiAgentTemplateType("AGENT_TEMPLATE_TYPE_STANDARD")
-        @JvmField val AGENT_TEMPLATE_TYPE_ONE_CLICK = ApiAgentTemplateType("AGENT_TEMPLATE_TYPE_ONE_CLICK")
+        @JvmField
+        val AGENT_TEMPLATE_TYPE_STANDARD = ApiAgentTemplateType("AGENT_TEMPLATE_TYPE_STANDARD")
+        @JvmField
+        val AGENT_TEMPLATE_TYPE_ONE_CLICK = ApiAgentTemplateType("AGENT_TEMPLATE_TYPE_ONE_CLICK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiAgentTemplateType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiAgentTemplateType(value)
     }
 }
 
 data class ApiAgentTemplateGuardrail(
-    /**
-     * Priority of the guardrail
-     */
+    /** Priority of the guardrail */
     val priority: Int? = null,
-    /**
-     * Uuid of the guardrail
-     */
-    val uuid: String? = null
+    /** Uuid of the guardrail */
+    val uuid: String? = null,
 ) : SdkResource()
 
-/**
- * Represents an AgentVersion entity
- */
+/** Represents an AgentVersion entity */
 data class ApiAgentVersion(
-    /**
-     * Uuid of the agent this version belongs to
-     */
+    /** Uuid of the agent this version belongs to */
     @JsonProperty("agent_uuid") val agentUuid: String? = null,
-    /**
-     * List of child agent relationships
-     */
-    @JsonProperty("attached_child_agents") val attachedChildAgents: List<ApiAgentChildRelationshipVerion>? = null,
-    /**
-     * List of function versions
-     */
-    @JsonProperty("attached_functions") val attachedFunctions: List<ApiAgentFunctionVersion>? = null,
-    /**
-     * List of guardrail version
-     */
-    @JsonProperty("attached_guardrails") val attachedGuardrails: List<ApiAgentGuardrailVersion>? = null,
-    /**
-     * List of knowledge base agent versions
-     */
-    @JsonProperty("attached_knowledgebases") val attachedKnowledgebases: List<ApiAgentKnowledgeBaseVersion>? = null,
-    /**
-     * Whether the version is able to be rolled back to
-     */
+    /** List of child agent relationships */
+    @JsonProperty("attached_child_agents")
+    val attachedChildAgents: List<ApiAgentChildRelationshipVerion>? = null,
+    /** List of function versions */
+    @JsonProperty("attached_functions")
+    val attachedFunctions: List<ApiAgentFunctionVersion>? = null,
+    /** List of guardrail version */
+    @JsonProperty("attached_guardrails")
+    val attachedGuardrails: List<ApiAgentGuardrailVersion>? = null,
+    /** List of knowledge base agent versions */
+    @JsonProperty("attached_knowledgebases")
+    val attachedKnowledgebases: List<ApiAgentKnowledgeBaseVersion>? = null,
+    /** Whether the version is able to be rolled back to */
     @JsonProperty("can_rollback") val canRollback: Boolean? = null,
-    /**
-     * Creation date
-     */
+    /** Creation date */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * User who created this version
-     */
+    /** User who created this version */
     @JsonProperty("created_by_email") val createdByEmail: String? = null,
-    /**
-     * Whether this is the currently applied configuration
-     */
+    /** Whether this is the currently applied configuration */
     @JsonProperty("currently_applied") val currentlyApplied: Boolean? = null,
-    /**
-     * Description of the agent
-     */
+    /** Description of the agent */
     val description: String? = null,
-    /**
-     * Unique identifier
-     */
+    /** Unique identifier */
     val id: String? = null,
-    /**
-     * Instruction for the agent
-     */
+    /** Instruction for the agent */
     val instruction: String? = null,
-    /**
-     * K value for the agent's configuration
-     */
+    /** K value for the agent's configuration */
     val k: Long? = null,
-    /**
-     * Max tokens setting for the agent
-     */
+    /** Max tokens setting for the agent */
     @JsonProperty("max_tokens") val maxTokens: Long? = null,
-    /**
-     * Name of model associated to the agent version
-     */
+    /** Name of model associated to the agent version */
     @JsonProperty("model_name") val modelName: String? = null,
-    /**
-     * Name of the agent
-     */
+    /** Name of the agent */
     val name: String? = null,
-    /**
-     * Whether the agent should provide in-response citations
-     */
+    /** Whether the agent should provide in-response citations */
     @JsonProperty("provide_citations") val provideCitations: Boolean? = null,
     /**
-     * - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown - RETRIEVAL_METHOD_REWRITE: The retrieval method is
-     *   rewrite - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back - RETRIEVAL_METHOD_SUB_QUERIES: The
-     *   retrieval method is sub queries - RETRIEVAL_METHOD_NONE: The retrieval method is none
+     * - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown - RETRIEVAL_METHOD_REWRITE: The
+     *   retrieval method is rewrite - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step
+     *   back - RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries -
+     *   RETRIEVAL_METHOD_NONE: The retrieval method is none
      */
     @JsonProperty("retrieval_method") val retrievalMethod: ApiRetrievalMethod? = null,
-    /**
-     * Tags associated with the agent
-     */
+    /** Tags associated with the agent */
     val tags: List<String>? = null,
-    /**
-     * Temperature setting for the agent
-     */
+    /** Temperature setting for the agent */
     val temperature: Double? = null,
-    /**
-     * Top_p setting for the agent
-     */
+    /** Top_p setting for the agent */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * Action triggering the configuration update
-     */
+    /** Action triggering the configuration update */
     @JsonProperty("trigger_action") val triggerAction: String? = null,
-    /**
-     * Version hash
-     */
-    @JsonProperty("version_hash") val versionHash: String? = null
+    /** Version hash */
+    @JsonProperty("version_hash") val versionHash: String? = null,
 ) : SdkResource()

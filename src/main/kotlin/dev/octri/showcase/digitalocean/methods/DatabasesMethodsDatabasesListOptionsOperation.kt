@@ -15,14 +15,20 @@ internal object DatabasesMethodsDatabasesListOptionsOperation {
      * To list all of the options available for the offered database engines, send a GET request to
      * `/v2/databases/options`. The result will be a JSON object with an `options` key.
      */
-    suspend fun databasesListOptions(clientConfig: ClientConfig, options: RequestOptions? = null): Options {
+    suspend fun databasesListOptions(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Options {
         return databasesListOptionsWithRawResponse(clientConfig, options).data
     }
 
-    /** [databasesListOptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesListOptions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesListOptionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Options> {
         return SdkClient.request<Options>(
             SdkClient.RequestSpec(
@@ -31,13 +37,14 @@ internal object DatabasesMethodsDatabasesListOptionsOperation {
                 config = clientConfig,
                 operationId = "databasesListOptions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

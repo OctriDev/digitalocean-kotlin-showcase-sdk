@@ -6,12 +6,8 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Output for listing evaluation datasets.
- */
+/** Output for listing evaluation datasets. */
 data class ApiListEvaluationDatasetsOutput(
-    /**
-     * The list of evaluation datasets.
-     */
+    /** The list of evaluation datasets. */
     @JsonProperty("evaluation_datasets") val evaluationDatasets: List<ApiEvaluationDataset>? = null
 ) : SdkResource()

@@ -16,44 +16,50 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.digitalocean.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class SshKeyFingerprint @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(@get:JsonValue val value: String) : SshKeysGetSshKeyIdentifier
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class SshKeyFingerprint
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: String) : SshKeysGetSshKeyIdentifier
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class SshKeyId @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(@get:JsonValue val value: Long) : SshKeysGetSshKeyIdentifier
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class SshKeyId
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: Long) : SshKeysGetSshKeyIdentifier
 
 typealias SshKeyName = String
 
 data class SshKeys(
     /**
-     * The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
-     * include this key during Droplet creation.
+     * The entire public key string that was uploaded. Embedded into the root user's
+     * `authorized_keys` file if you include this key during Droplet creation.
      */
     @JsonProperty("public_key") val publicKey: String,
     /**
-     * A human-readable display name for this key, used to easily identify the SSH keys when they are displayed.
+     * A human-readable display name for this key, used to easily identify the SSH keys when they
+     * are displayed.
      */
     val name: SshKeyName,
     /**
-     * A unique identification number for this key. Can be used to embed a specific SSH key into a Droplet.
+     * A unique identification number for this key. Can be used to embed a specific SSH key into a
+     * Droplet.
      */
     val id: SshKeyId? = null,
     /**
-     * A unique identifier that differentiates this key from other keys using a format that SSH recognizes. The
-     * fingerprint is created when the key is added to your account.
+     * A unique identifier that differentiates this key from other keys using a format that SSH
+     * recognizes. The fingerprint is created when the key is added to your account.
      */
-    val fingerprint: SshKeyFingerprint? = null
+    val fingerprint: SshKeyFingerprint? = null,
 ) : SdkResource()
 
 data class SshKeysAll(
     val meta: MetaMeta,
     @JsonProperty("ssh_keys") val sshKeys: List<SshKeys>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class SshKeysExisting(
-    @JsonProperty("ssh_key") val sshKey: SshKeys? = null
-) : SdkResource()
+data class SshKeysExisting(@JsonProperty("ssh_key") val sshKey: SshKeys? = null) : SdkResource()
 
 @JsonDeserialize(using = SshKeysGetSshKeyIdentifier.Deserializer::class)
 sealed interface SshKeysGetSshKeyIdentifier {
@@ -65,33 +71,37 @@ sealed interface SshKeysGetSshKeyIdentifier {
         ): SshKeysGetSshKeyIdentifier {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out SshKeysGetSshKeyIdentifier>> = listOf(
-                SshKeyId::class.java,
-                SshKeyFingerprint::class.java
-            )
-            dev.octri.showcase.digitalocean.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out SshKeysGetSshKeyIdentifier>> =
+                listOf(
+                    SshKeyId::class.java,
+                    SshKeyFingerprint::class.java,
+                )
+            dev.octri.showcase.digitalocean.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SshKeysGetSshKeyIdentifier::class.java,
-                    "no SshKeysGetSshKeyIdentifier branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SshKeysGetSshKeyIdentifier::class.java,
+                        "no SshKeysGetSshKeyIdentifier branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-data class SshKeysNew(
-    @JsonProperty("ssh_key") val sshKey: SshKeys? = null
-) : SdkResource()
+data class SshKeysNew(@JsonProperty("ssh_key") val sshKey: SshKeys? = null) : SdkResource()
 
 data class SshKeysRequest(
     /**
-     * The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
-     * include this key during Droplet creation.
+     * The entire public key string that was uploaded. Embedded into the root user's
+     * `authorized_keys` file if you include this key during Droplet creation.
      */
     @JsonProperty("public_key") val publicKey: String,
     /**
-     * A human-readable display name for this key, used to easily identify the SSH keys when they are displayed.
+     * A human-readable display name for this key, used to easily identify the SSH keys when they
+     * are displayed.
      */
-    val name: SshKeyName
+    val name: SshKeyName,
 ) : SdkResource()

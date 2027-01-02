@@ -12,60 +12,39 @@ import java.time.OffsetDateTime
 data class AllVpcSubnets(
     val meta: MetaMeta,
     @JsonProperty("vpc_subnet") val vpcSubnet: List<VpcSubnet>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class SingleVpcSubnet(
-    @JsonProperty("vpc_subnet") val vpcSubnet: VpcSubnet? = null
-) : SdkResource()
+data class SingleVpcSubnet(@JsonProperty("vpc_subnet") val vpcSubnet: VpcSubnet? = null) :
+    SdkResource()
 
 data class VpcSubnet(
-    /**
-     * The unique identifier of the VPC subnet.
-     */
+    /** The unique identifier of the VPC subnet. */
     val id: String,
-    /**
-     * The uniform resource name of the VPC subnet.
-     */
+    /** The uniform resource name of the VPC subnet. */
     val urn: String,
-    /**
-     * The human-readable name of the VPC subnet.
-     */
+    /** The human-readable name of the VPC subnet. */
     val name: String,
-    /**
-     * The IPv4 range assigned to the subnet in CIDR notation.
-     */
+    /** The IPv4 range assigned to the subnet in CIDR notation. */
     @JsonProperty("ip_range") val ipRange: String,
-    /**
-     * The type of the VPC subnet.
-     */
+    /** The type of the VPC subnet. */
     val type: VpcSubnetTypeEnum,
-    /**
-     * The slug of the region containing the VPC subnet.
-     */
+    /** The slug of the region containing the VPC subnet. */
     val region: String,
-    /**
-     * The time when the VPC subnet was created.
-     */
+    /** The time when the VPC subnet was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Whether this is the default subnet for the VPC.
-     */
+    /** Whether this is the default subnet for the VPC. */
     val default: Boolean? = null,
-    /**
-     * Additional information about the VPC subnet.
-     */
-    val meta: VpcSubnetMeta? = null
+    /** Additional information about the VPC subnet. */
+    val meta: VpcSubnetMeta? = null,
 ) : SdkResource()
 
-/**
- * The type of the VPC subnet.
- */
-class VpcSubnetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the VPC subnet. */
+class VpcSubnetTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VpcSubnetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,54 +54,41 @@ class VpcSubnetTypeEnum private constructor(
         @JvmField val OVERLAY = VpcSubnetTypeEnum("OVERLAY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcSubnetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcSubnetTypeEnum(value)
     }
 }
 
 data class VpcSubnetCreate(
-    /**
-     * The human-readable name of the VPC subnet.
-     */
+    /** The human-readable name of the VPC subnet. */
     val name: String,
     /**
      * An RFC1918 CIDR range between /16 and /24 that does not overlap another team or VPC network.
      */
-    @JsonProperty("ip_range") val ipRange: String? = null
+    @JsonProperty("ip_range") val ipRange: String? = null,
 ) : SdkResource()
 
 data class VpcSubnetMembers(
     val meta: MetaMeta,
     val members: List<VpcMember>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-/**
- * Additional information about the VPC subnet.
- */
+/** Additional information about the VPC subnet. */
 data class VpcSubnetMeta(
-    /**
-     * Member statistics, excluding resources the caller is not permitted to read.
-     */
+    /** Member statistics, excluding resources the caller is not permitted to read. */
     val stats: VpcSubnetStatistics? = null
 ) : SdkResource()
 
-/**
- * Member statistics, excluding resources the caller is not permitted to read.
- */
+/** Member statistics, excluding resources the caller is not permitted to read. */
 data class VpcSubnetStatistics(
-    /**
-     * The number of members in the VPC subnet.
-     */
+    /** The number of members in the VPC subnet. */
     val members: Int? = null,
-    /**
-     * The number of members grouped by resource type.
-     */
-    val resources: Map<String, Int>? = null
+    /** The number of members grouped by resource type. */
+    val resources: Map<String, Int>? = null,
 ) : SdkResource()
 
 data class VpcSubnetUpdate(
-    /**
-     * The new human-readable name of the VPC subnet.
-     */
+    /** The new human-readable name of the VPC subnet. */
     val name: String
 ) : SdkResource()

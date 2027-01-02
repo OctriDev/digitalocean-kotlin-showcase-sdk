@@ -21,32 +21,26 @@ import dev.octri.showcase.digitalocean.SdkResource
  * Extended thinking configuration. Executors that do not support thinking may ignore this field.
  */
 data class MessagesThinkingConfigParam(
-    /**
-     * Thinking mode discriminator (for example enabled or disabled).
-     */
+    /** Thinking mode discriminator (for example enabled or disabled). */
     val type: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessagesToolChoiceParamObject(
-    /**
-     * Tool selection mode.
-     */
+    /** Tool selection mode. */
     val type: MessagesToolChoiceParamObjectTypeEnum,
-    /**
-     * When `type` is `tool`, the tool name to use.
-     */
-    val name: String? = null
+    /** When `type` is `tool`, the tool name to use. */
+    val name: String? = null,
 ) : SdkResource(), MessagesToolChoiceParam
 
-/**
- * Tool selection mode.
- */
-class MessagesToolChoiceParamObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessagesToolChoiceParamObjectTypeEnum && value == other.value
+/** Tool selection mode. */
+class MessagesToolChoiceParamObjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessagesToolChoiceParamObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,13 +50,14 @@ class MessagesToolChoiceParamObjectTypeEnum private constructor(
         @JvmField val TOOL = MessagesToolChoiceParamObjectTypeEnum("tool")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessagesToolChoiceParamObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessagesToolChoiceParamObjectTypeEnum(value)
     }
 }
 
 /**
- * Controls how the model uses tools: automatic selection, require any tool, force a specific tool, or a string form
- * accepted by the service.
+ * Controls how the model uses tools: automatic selection, require any tool, force a specific tool,
+ * or a string form accepted by the service.
  */
 @JsonDeserialize(using = MessagesToolChoiceParam.Deserializer::class)
 sealed interface MessagesToolChoiceParam {
@@ -74,9 +69,8 @@ sealed interface MessagesToolChoiceParam {
         ): MessagesToolChoiceParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out MessagesToolChoiceParam>> = listOf(
-                MessagesToolChoiceParamObject::class.java
-            )
+            val objectTypes: List<Class<out MessagesToolChoiceParam>> =
+                listOf(MessagesToolChoiceParamObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -85,16 +79,20 @@ sealed interface MessagesToolChoiceParam {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    MessagesToolChoiceParam::class.java,
-                    "no MessagesToolChoiceParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MessagesToolChoiceParam::class.java,
+                        "no MessagesToolChoiceParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : MessagesToolChoiceParam
 
     companion object {
@@ -102,35 +100,24 @@ sealed interface MessagesToolChoiceParam {
     }
 }
 
-/**
- * Tool definition the model may call (`name`, JSON Schema for `input`).
- */
+/** Tool definition the model may call (`name`, JSON Schema for `input`). */
 data class MessagesToolDefinitionParam(
-    /**
-     * Tool name referenced in `tool_use` blocks.
-     */
+    /** Tool name referenced in `tool_use` blocks. */
     val name: String,
-    /**
-     * JSON Schema (draft 2020-12 style) describing the tool input object.
-     */
+    /** JSON Schema (draft 2020-12 style) describing the tool input object. */
     @JsonProperty("input_schema") val inputSchema: Map<String, Any>,
-    /**
-     * Human-readable description of what the tool does.
-     */
-    val description: String? = null
+    /** Human-readable description of what the tool does. */
+    val description: String? = null,
 ) : SdkResource()
 
-/**
- * Result for a prior `tool_use` block, returned to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Result for a prior `tool_use` block, returned to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessagesToolResultBlockParam(
     val type: MessagesToolResultBlockParamTypeEnum,
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Tool output as plain text or structured objects.
-     */
-    val content: MessagesToolResultBlockParamContent
+    /** Tool output as plain text or structured objects. */
+    val content: MessagesToolResultBlockParamContent,
 ) : SdkResource(), MessagesRequestContentBlockParam
 
 enum class MessagesToolResultBlockParamTypeEnum(@JsonValue val value: String) {
@@ -141,14 +128,13 @@ enum class MessagesToolResultBlockParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Tool output as plain text or structured objects.
- */
+/** Tool output as plain text or structured objects. */
 @JsonDeserialize(using = MessagesToolResultBlockParamContent.Deserializer::class)
 sealed interface MessagesToolResultBlockParamContent {
     /** Chooses the branch this payload is shaped like. */
@@ -160,42 +146,51 @@ sealed interface MessagesToolResultBlockParamContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    MessagesToolResultBlockParamContent::class.java,
-                    "no MessagesToolResultBlockParamContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MessagesToolResultBlockParamContent::class.java,
+                        "no MessagesToolResultBlockParamContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : MessagesToolResultBlockParamContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : MessagesToolResultBlockParamContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        MessagesToolResultBlockParamContent
 
     companion object {
         fun of(value: String): MessagesToolResultBlockParamContent = StringValue(value)
-        fun of(value: List<Map<String, Any>>): MessagesToolResultBlockParamContent = ListValue(value)
+
+        fun of(value: List<Map<String, Any>>): MessagesToolResultBlockParamContent =
+            ListValue(value)
     }
 }
 
-/**
- * Tool invocation block in a request message (from the model or a prior turn).
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Tool invocation block in a request message (from the model or a prior turn). */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessagesToolUseBlockParam(
     val type: MessagesToolUseBlockParamTypeEnum,
     val id: String,
     val name: String,
-    /**
-     * JSON object matching the tool's `input_schema`.
-     */
-    val input: Map<String, Any>
+    /** JSON object matching the tool's `input_schema`. */
+    val input: Map<String, Any>,
 ) : SdkResource(), MessagesRequestContentBlockParam
 
 enum class MessagesToolUseBlockParamTypeEnum(@JsonValue val value: String) {
@@ -206,45 +201,33 @@ enum class MessagesToolUseBlockParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Token usage for a non-streaming `POST /v1/messages` response.
- */
+/** Token usage for a non-streaming `POST /v1/messages` response. */
 data class MessagesUsage(
-    /**
-     * Number of input tokens billed for this request.
-     */
+    /** Number of input tokens billed for this request. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * Number of output tokens generated.
-     */
+    /** Number of output tokens generated. */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * Input tokens used to create a prompt cache entry, if applicable.
-     */
+    /** Input tokens used to create a prompt cache entry, if applicable. */
     @JsonProperty("cache_creation_input_tokens") val cacheCreationInputTokens: Long? = null,
-    /**
-     * Input tokens read from a prompt cache, if applicable.
-     */
+    /** Input tokens read from a prompt cache, if applicable. */
     @JsonProperty("cache_read_input_tokens") val cacheReadInputTokens: Long? = null,
-    /**
-     * Inference speed tier reflected in billing or routing.
-     */
-    val speed: MessagesUsageSpeedEnum? = null
+    /** Inference speed tier reflected in billing or routing. */
+    val speed: MessagesUsageSpeedEnum? = null,
 ) : SdkResource()
 
-/**
- * Inference speed tier reflected in billing or routing.
- */
-class MessagesUsageSpeedEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessagesUsageSpeedEnum && value == other.value
+/** Inference speed tier reflected in billing or routing. */
+class MessagesUsageSpeedEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessagesUsageSpeedEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,6 +236,7 @@ class MessagesUsageSpeedEnum private constructor(
         @JvmField val FAST = MessagesUsageSpeedEnum("fast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessagesUsageSpeedEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessagesUsageSpeedEnum(value)
     }
 }

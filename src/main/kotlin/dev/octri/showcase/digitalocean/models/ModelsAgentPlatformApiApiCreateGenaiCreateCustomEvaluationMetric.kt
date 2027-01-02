@@ -8,14 +8,13 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiCreateCustomEvaluationMetricInputPublic(
     /**
-     * Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model response are always
-     * included in the judge context.
+     * Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model
+     * response are always included in the judge context.
      */
     val config: ApiCustomEvaluationMetricConfig? = null,
     val description: String? = null,
-    @JsonProperty("metric_name") val metricName: String? = null
+    @JsonProperty("metric_name") val metricName: String? = null,
 ) : SdkResource()
 
-data class ApiCreateCustomEvaluationMetricOutput(
-    val metric: ApiEvaluationMetric? = null
-) : SdkResource()
+data class ApiCreateCustomEvaluationMetricOutput(val metric: ApiEvaluationMetric? = null) :
+    SdkResource()

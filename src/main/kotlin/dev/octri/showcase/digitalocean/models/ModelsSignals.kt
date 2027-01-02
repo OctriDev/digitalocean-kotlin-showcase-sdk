@@ -9,44 +9,38 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Consent details for a specific environment.
- */
+/** Consent details for a specific environment. */
 data class AgentConsent(
-    /**
-     * The team ID that owns this consent record.
-     */
+    /** The team ID that owns this consent record. */
     @JsonProperty("team_id") val teamId: Long,
     /**
-     * The source this consent applies to. Always `agent` for per-environment records returned by this endpoint.
+     * The source this consent applies to. Always `agent` for per-environment records returned by
+     * this endpoint.
      */
     val source: AgentConsentSourceEnum,
     /**
-     * The unique identifier of the environment. For Harness Runtime, this is the Environment Config ID.
+     * The unique identifier of the environment. For Harness Runtime, this is the Environment Config
+     * ID.
      */
     @JsonProperty("agent_id") val agentId: String,
-    /**
-     * Whether signals collection is enabled for this environment.
-     */
+    /** Whether signals collection is enabled for this environment. */
     val enabled: Boolean,
-    /**
-     * The unique numeric identifier for the consent record.
-     */
+    /** The unique numeric identifier for the consent record. */
     val id: Long? = null,
-    /**
-     * A time value given in ISO8601 combined date and time format.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** A time value given in ISO8601 combined date and time format. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 /**
- * The source this consent applies to. Always `agent` for per-environment records returned by this endpoint.
+ * The source this consent applies to. Always `agent` for per-environment records returned by this
+ * endpoint.
  */
-class AgentConsentSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentConsentSourceEnum && value == other.value
+class AgentConsentSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentConsentSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,52 +48,47 @@ class AgentConsentSourceEnum private constructor(
         @JvmField val AGENT = AgentConsentSourceEnum("agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentConsentSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentConsentSourceEnum(value)
     }
 }
 
 /**
- * A consent record indicating whether signals collection is enabled for a source. Records with `source: agent` apply to
- * one environment; the record with `source: inference` applies to the whole team.
+ * A consent record indicating whether signals collection is enabled for a source. Records with
+ * `source: agent` apply to one environment; the record with `source: inference` applies to the
+ * whole team.
  */
 data class ConsentRecord(
-    /**
-     * The unique numeric identifier for the consent record.
-     */
+    /** The unique numeric identifier for the consent record. */
     val id: Long,
-    /**
-     * The team ID that owns this consent record.
-     */
+    /** The team ID that owns this consent record. */
     @JsonProperty("team_id") val teamId: Long,
     /**
-     * The source this consent applies to. `agent` is per-environment consent for Harness Runtime; `inference` is
-     * team-level consent for Serverless Inference chat completions.
+     * The source this consent applies to. `agent` is per-environment consent for Harness Runtime;
+     * `inference` is team-level consent for Serverless Inference chat completions.
      */
     val source: ConsentRecordSourceEnum,
     /**
-     * The unique identifier of the environment. For Harness Runtime, this is the Environment Config ID. Empty for
-     * team-level records (`source: inference`), which are not tied to an environment.
+     * The unique identifier of the environment. For Harness Runtime, this is the Environment Config
+     * ID. Empty for team-level records (`source: inference`), which are not tied to an environment.
      */
     @JsonProperty("agent_id") val agentId: String,
-    /**
-     * Whether signals collection is enabled for this source.
-     */
+    /** Whether signals collection is enabled for this source. */
     val enabled: Boolean,
-    /**
-     * A time value given in ISO8601 combined date and time format.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** A time value given in ISO8601 combined date and time format. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
 /**
- * The source this consent applies to. `agent` is per-environment consent for Harness Runtime; `inference` is team-level
- * consent for Serverless Inference chat completions.
+ * The source this consent applies to. `agent` is per-environment consent for Harness Runtime;
+ * `inference` is team-level consent for Serverless Inference chat completions.
  */
-class ConsentRecordSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConsentRecordSourceEnum && value == other.value
+class ConsentRecordSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConsentRecordSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,41 +97,40 @@ class ConsentRecordSourceEnum private constructor(
         @JvmField val INFERENCE = ConsentRecordSourceEnum("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConsentRecordSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConsentRecordSourceEnum(value)
     }
 }
 
-/**
- * Request body to create a new signals data deletion job.
- */
+/** Request body to create a new signals data deletion job. */
 data class CreateDeletionRequest(
     /**
-     * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment and requires
-     * `agent_id`. `inference` deletes Serverless Inference Signals conversations for the whole team (team-wide; omit
-     * `agent_id`).
+     * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime
+     * environment and requires `agent_id`. `inference` deletes Serverless Inference Signals
+     * conversations for the whole team (team-wide; omit `agent_id`).
      */
     val type: CreateDeletionRequestTypeEnum,
-    /**
-     * The team whose data should be deleted. Must match the authenticated team.
-     */
+    /** The team whose data should be deleted. Must match the authenticated team. */
     @JsonProperty("team_id") val teamId: Long,
     /**
-     * The Harness Runtime Environment Config ID of the environment whose conversations should be deleted. This is the
-     * environment's `agent_id`. Required when `type` is `agent`; must be omitted when `type` is `inference`.
+     * The Harness Runtime Environment Config ID of the environment whose conversations should be
+     * deleted. This is the environment's `agent_id`. Required when `type` is `agent`; must be
+     * omitted when `type` is `inference`.
      */
-    @JsonProperty("agent_id") val agentId: String? = null
+    @JsonProperty("agent_id") val agentId: String? = null,
 ) : SdkResource()
 
 /**
- * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment and requires
- * `agent_id`. `inference` deletes Serverless Inference Signals conversations for the whole team (team-wide; omit
- * `agent_id`).
+ * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime
+ * environment and requires `agent_id`. `inference` deletes Serverless Inference Signals
+ * conversations for the whole team (team-wide; omit `agent_id`).
  */
-class CreateDeletionRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDeletionRequestTypeEnum && value == other.value
+class CreateDeletionRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDeletionRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -151,54 +139,50 @@ class CreateDeletionRequestTypeEnum private constructor(
         @JvmField val INFERENCE = CreateDeletionRequestTypeEnum("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeletionRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeletionRequestTypeEnum(value)
     }
 }
 
-/**
- * Request body to create a new signals data export.
- */
+/** Request body to create a new signals data export. */
 data class CreateExportRequest(
     /**
-     * The scope of the export. `agent` exports Signals conversations for one Harness Runtime environment and requires
-     * `agent_id`. `inference` exports Serverless Inference Signals conversations for the whole team (team-wide; omit
-     * `agent_id`). Defaults to `agent` when `agent_id` is provided and to `inference` when it is omitted.
+     * The scope of the export. `agent` exports Signals conversations for one Harness Runtime
+     * environment and requires `agent_id`. `inference` exports Serverless Inference Signals
+     * conversations for the whole team (team-wide; omit `agent_id`). Defaults to `agent` when
+     * `agent_id` is provided and to `inference` when it is omitted.
      */
     val type: CreateExportRequestTypeEnum? = null,
     /**
-     * The environment whose data should be exported. For Harness Runtime, this is the Environment Config ID. Required
-     * when `type` is `agent`; must be omitted when `type` is `inference`.
+     * The environment whose data should be exported. For Harness Runtime, this is the Environment
+     * Config ID. Required when `type` is `agent`; must be omitted when `type` is `inference`.
      */
     @JsonProperty("agent_id") val agentId: String? = null,
     /**
-     * Filter the export to only include the specified signal types. Use the export options endpoint to list available
-     * values.
+     * Filter the export to only include the specified signal types. Use the export options endpoint
+     * to list available values.
      */
     @JsonProperty("signal_type") val signalType: List<String>? = null,
-    /**
-     * Optional list of specific session IDs to include in the export.
-     */
+    /** Optional list of specific session IDs to include in the export. */
     @JsonProperty("session_ids") val sessionIds: List<String>? = null,
-    /**
-     * Include only sessions that started at or after this timestamp.
-     */
+    /** Include only sessions that started at or after this timestamp. */
     @JsonProperty("start_time") val startTime: OffsetDateTime? = null,
-    /**
-     * Include only sessions that started at or before this timestamp.
-     */
-    @JsonProperty("end_time") val endTime: OffsetDateTime? = null
+    /** Include only sessions that started at or before this timestamp. */
+    @JsonProperty("end_time") val endTime: OffsetDateTime? = null,
 ) : SdkResource()
 
 /**
- * The scope of the export. `agent` exports Signals conversations for one Harness Runtime environment and requires
- * `agent_id`. `inference` exports Serverless Inference Signals conversations for the whole team (team-wide; omit
- * `agent_id`). Defaults to `agent` when `agent_id` is provided and to `inference` when it is omitted.
+ * The scope of the export. `agent` exports Signals conversations for one Harness Runtime
+ * environment and requires `agent_id`. `inference` exports Serverless Inference Signals
+ * conversations for the whole team (team-wide; omit `agent_id`). Defaults to `agent` when
+ * `agent_id` is provided and to `inference` when it is omitted.
  */
-class CreateExportRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateExportRequestTypeEnum && value == other.value
+class CreateExportRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateExportRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -207,64 +191,53 @@ class CreateExportRequestTypeEnum private constructor(
         @JvmField val INFERENCE = CreateExportRequestTypeEnum("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateExportRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateExportRequestTypeEnum(value)
     }
 }
 
 /**
- * A deletion job that permanently removes Signals conversations for one Harness Runtime environment, or Serverless
- * Inference Signals conversations for a whole team. Aggregated Insights or metrics summaries may still remain.
+ * A deletion job that permanently removes Signals conversations for one Harness Runtime
+ * environment, or Serverless Inference Signals conversations for a whole team. Aggregated Insights
+ * or metrics summaries may still remain.
  */
 data class DeletionJob(
-    /**
-     * The team that owns the deletion job.
-     */
+    /** The team that owns the deletion job. */
     @JsonProperty("team_id") val teamId: Long,
-    /**
-     * The unique identifier for the deletion job (ULID).
-     */
+    /** The unique identifier for the deletion job (ULID). */
     @JsonProperty("deletion_id") val deletionId: String,
     /**
-     * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment. `inference`
-     * deletes Serverless Inference Signals conversations for the whole team.
+     * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime
+     * environment. `inference` deletes Serverless Inference Signals conversations for the whole
+     * team.
      */
     val type: DeletionJobTypeEnum,
-    /**
-     * The current status of the deletion job.
-     */
+    /** The current status of the deletion job. */
     val status: DeletionJobStatusEnum,
-    /**
-     * Unix timestamp when the deletion job was created.
-     */
+    /** Unix timestamp when the deletion job was created. */
     @JsonProperty("created_at") val createdAt: Long,
     /**
-     * The Harness Runtime Environment Config ID (agent UUID) whose conversations are being deleted. Only present for
-     * `agent` deletions.
+     * The Harness Runtime Environment Config ID (agent UUID) whose conversations are being deleted.
+     * Only present for `agent` deletions.
      */
     @JsonProperty("agent_id") val agentId: String? = null,
-    /**
-     * Error message if the deletion failed, or null otherwise.
-     */
+    /** Error message if the deletion failed, or null otherwise. */
     @JsonProperty("error_message") val errorMessage: String? = null,
-    /**
-     * Unix timestamp when processing started, or null if still queued.
-     */
+    /** Unix timestamp when processing started, or null if still queued. */
     @JsonProperty("started_at") val startedAt: Long? = null,
-    /**
-     * Unix timestamp when the deletion finished, or null if still in progress.
-     */
-    @JsonProperty("completed_at") val completedAt: Long? = null
+    /** Unix timestamp when the deletion finished, or null if still in progress. */
+    @JsonProperty("completed_at") val completedAt: Long? = null,
 ) : SdkResource()
 
 /**
- * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment. `inference`
- * deletes Serverless Inference Signals conversations for the whole team.
+ * The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime
+ * environment. `inference` deletes Serverless Inference Signals conversations for the whole team.
  */
-class DeletionJobTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeletionJobTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DeletionJobTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -273,18 +246,18 @@ class DeletionJobTypeEnum private constructor(
         @JvmField val INFERENCE = DeletionJobTypeEnum("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletionJobTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletionJobTypeEnum(value)
     }
 }
 
-/**
- * The current status of the deletion job.
- */
-class DeletionJobStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletionJobStatusEnum && value == other.value
+/** The current status of the deletion job. */
+class DeletionJobStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletionJobStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -295,90 +268,62 @@ class DeletionJobStatusEnum private constructor(
         @JvmField val FAILED = DeletionJobStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletionJobStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletionJobStatusEnum(value)
     }
 }
 
-/**
- * A pre-signed download URL for a completed export.
- */
+/** A pre-signed download URL for a completed export. */
 data class ExportDownload(
-    /**
-     * A temporary pre-signed URL to download the export archive.
-     */
+    /** A temporary pre-signed URL to download the export archive. */
     @JsonProperty("download_url") val downloadUrl: String,
-    /**
-     * Unix timestamp when the download URL expires. The URL is valid for 15 minutes.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long
+    /** Unix timestamp when the download URL expires. The URL is valid for 15 minutes. */
+    @JsonProperty("expires_at") val expiresAt: Long,
 ) : SdkResource()
 
-/**
- * The filters applied to this export.
- */
+/** The filters applied to this export. */
 data class ExportJobFilters(
-    /**
-     * Signal types included in the export.
-     */
+    /** Signal types included in the export. */
     @JsonProperty("signal_type") val signalType: List<String>? = null,
-    /**
-     * Specific session IDs included in the export.
-     */
-    @JsonProperty("session_ids") val sessionIds: List<String>? = null
+    /** Specific session IDs included in the export. */
+    @JsonProperty("session_ids") val sessionIds: List<String>? = null,
 ) : SdkResource()
 
-/**
- * An export job that produces a downloadable archive of signals data.
- */
+/** An export job that produces a downloadable archive of signals data. */
 data class ExportJob(
-    /**
-     * The unique identifier for the export job.
-     */
+    /** The unique identifier for the export job. */
     @JsonProperty("export_id") val exportId: String,
     /**
-     * The environment whose data is being exported. For Harness Runtime, this is the Environment Config ID. Not
-     * meaningful for `inference` exports; use `type` to distinguish the export scope.
+     * The environment whose data is being exported. For Harness Runtime, this is the Environment
+     * Config ID. Not meaningful for `inference` exports; use `type` to distinguish the export
+     * scope.
      */
     @JsonProperty("agent_id") val agentId: String,
-    /**
-     * The current status of the export job.
-     */
+    /** The current status of the export job. */
     val status: ExportJobStatusEnum,
-    /**
-     * Unix timestamp when the export was created.
-     */
+    /** Unix timestamp when the export was created. */
     @JsonProperty("created_at") val createdAt: Long,
     /**
-     * The scope of the export. `agent` covers one Harness Runtime environment; `inference` covers the team's Serverless
-     * Inference Signals conversations.
+     * The scope of the export. `agent` covers one Harness Runtime environment; `inference` covers
+     * the team's Serverless Inference Signals conversations.
      */
     val type: ExportJobTypeEnum? = null,
-    /**
-     * The filters applied to this export.
-     */
+    /** The filters applied to this export. */
     val filters: ExportJobFilters? = null,
-    /**
-     * Unix timestamp when the export completed, or null if still in progress.
-     */
+    /** Unix timestamp when the export completed, or null if still in progress. */
     @JsonProperty("completed_at") val completedAt: Long? = null,
-    /**
-     * Unix timestamp when the export download link expires.
-     */
+    /** Unix timestamp when the export download link expires. */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
-    /**
-     * Error message if the export failed, or null on success.
-     */
-    @JsonProperty("error_message") val errorMessage: String? = null
+    /** Error message if the export failed, or null on success. */
+    @JsonProperty("error_message") val errorMessage: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the export job.
- */
-class ExportJobStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status of the export job. */
+class ExportJobStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ExportJobStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,19 +334,20 @@ class ExportJobStatusEnum private constructor(
         @JvmField val FAILED = ExportJobStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ExportJobStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ExportJobStatusEnum(value)
     }
 }
 
 /**
- * The scope of the export. `agent` covers one Harness Runtime environment; `inference` covers the team's Serverless
- * Inference Signals conversations.
+ * The scope of the export. `agent` covers one Harness Runtime environment; `inference` covers the
+ * team's Serverless Inference Signals conversations.
  */
-class ExportJobTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ExportJobTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ExportJobTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -410,47 +356,43 @@ class ExportJobTypeEnum private constructor(
         @JvmField val INFERENCE = ExportJobTypeEnum("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ExportJobTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ExportJobTypeEnum(value)
     }
 }
 
 data class ExportOptionsFilters(
-    /**
-     * The list of valid signal type values that can be used when creating an export.
-     */
+    /** The list of valid signal type values that can be used when creating an export. */
     @JsonProperty("signal_type") val signalType: List<String>
 ) : SdkResource()
 
-/**
- * Available filter options for creating exports.
- */
-data class ExportOptions(
-    val filters: ExportOptionsFilters
-) : SdkResource()
+/** Available filter options for creating exports. */
+data class ExportOptions(val filters: ExportOptionsFilters) : SdkResource()
 
-/**
- * A wrapper for a list of consent records.
- */
+/** A wrapper for a list of consent records. */
 data class ListConsents(
     /**
-     * A list of consent records for the team. Includes per-environment records (`source: agent`) and, when set, the
-     * team-level inference record (`source: inference`).
+     * A list of consent records for the team. Includes per-environment records (`source: agent`)
+     * and, when set, the team-level inference record (`source: inference`).
      */
     val consents: List<ConsentRecord>,
     /**
-     * Echoes the `source` filter when the request was filtered by source. Omitted when the list was not filtered.
+     * Echoes the `source` filter when the request was filtered by source. Omitted when the list was
+     * not filtered.
      */
-    val source: ListConsentsSourceEnum? = null
+    val source: ListConsentsSourceEnum? = null,
 ) : SdkResource()
 
 /**
- * Echoes the `source` filter when the request was filtered by source. Omitted when the list was not filtered.
+ * Echoes the `source` filter when the request was filtered by source. Omitted when the list was not
+ * filtered.
  */
-class ListConsentsSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListConsentsSourceEnum && value == other.value
+class ListConsentsSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListConsentsSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -459,173 +401,136 @@ class ListConsentsSourceEnum private constructor(
         @JvmField val INFERENCE = ListConsentsSourceEnum("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListConsentsSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListConsentsSourceEnum(value)
     }
 }
 
 data class ListDeletionsResponseEdgesItem(
-    /**
-     * An opaque cursor for pagination.
-     */
+    /** An opaque cursor for pagination. */
     val cursor: String? = null,
     /**
-     * A deletion job that permanently removes Signals conversations for one Harness Runtime environment, or Serverless
-     * Inference Signals conversations for a whole team. Aggregated Insights or metrics summaries may still remain.
+     * A deletion job that permanently removes Signals conversations for one Harness Runtime
+     * environment, or Serverless Inference Signals conversations for a whole team. Aggregated
+     * Insights or metrics summaries may still remain.
      */
-    val node: DeletionJob? = null
+    val node: DeletionJob? = null,
 ) : SdkResource()
 
 data class ListDeletionsResponsePageInfo(
-    /**
-     * Whether there are more results after this page.
-     */
+    /** Whether there are more results after this page. */
     @JsonProperty("has_next_page") val hasNextPage: Boolean? = null,
     /**
-     * Cursor of the last item. Pass as `after` to fetch the next page. Present only when there are more results.
+     * Cursor of the last item. Pass as `after` to fetch the next page. Present only when there are
+     * more results.
      */
-    @JsonProperty("end_cursor") val endCursor: String? = null
+    @JsonProperty("end_cursor") val endCursor: String? = null,
 ) : SdkResource()
 
 data class ListDeletionsResponse(
     val edges: List<ListDeletionsResponseEdgesItem>? = null,
-    @JsonProperty("page_info") val pageInfo: ListDeletionsResponsePageInfo? = null
+    @JsonProperty("page_info") val pageInfo: ListDeletionsResponsePageInfo? = null,
 ) : SdkResource()
 
 data class ListDialoguesResponseEdgesItem(
-    /**
-     * An opaque cursor for pagination.
-     */
+    /** An opaque cursor for pagination. */
     val cursor: String? = null,
-    /**
-     * A dialogue entry within a session, representing a single turn of conversation.
-     */
-    val node: SessionDialogue? = null
+    /** A dialogue entry within a session, representing a single turn of conversation. */
+    val node: SessionDialogue? = null,
 ) : SdkResource()
 
 data class ListDialoguesResponsePageInfo(
-    /**
-     * Whether there are more results after this page.
-     */
+    /** Whether there are more results after this page. */
     @JsonProperty("has_next_page") val hasNextPage: Boolean? = null
 ) : SdkResource()
 
 data class ListDialoguesResponse(
     val edges: List<ListDialoguesResponseEdgesItem>? = null,
-    @JsonProperty("page_info") val pageInfo: ListDialoguesResponsePageInfo? = null
+    @JsonProperty("page_info") val pageInfo: ListDialoguesResponsePageInfo? = null,
 ) : SdkResource()
 
 data class ListExportsResponseEdgesItem(
-    /**
-     * An opaque cursor for pagination.
-     */
+    /** An opaque cursor for pagination. */
     val cursor: String? = null,
-    /**
-     * An export job that produces a downloadable archive of signals data.
-     */
-    val node: ExportJob? = null
+    /** An export job that produces a downloadable archive of signals data. */
+    val node: ExportJob? = null,
 ) : SdkResource()
 
 data class ListExportsResponsePageInfo(
-    /**
-     * Whether there are more results after this page.
-     */
+    /** Whether there are more results after this page. */
     @JsonProperty("has_next_page") val hasNextPage: Boolean? = null
 ) : SdkResource()
 
 data class ListExportsResponse(
     val edges: List<ListExportsResponseEdgesItem>? = null,
-    @JsonProperty("page_info") val pageInfo: ListExportsResponsePageInfo? = null
+    @JsonProperty("page_info") val pageInfo: ListExportsResponsePageInfo? = null,
 ) : SdkResource()
 
 data class ListSessionsResponseResponseEdgesItem(
-    /**
-     * An opaque cursor for pagination.
-     */
+    /** An opaque cursor for pagination. */
     val cursor: String? = null,
     /**
-     * A session represents a conversation monitored by Signals, such as a Harness Runtime environment session or a
-     * Serverless Inference chat completion.
+     * A session represents a conversation monitored by Signals, such as a Harness Runtime
+     * environment session or a Serverless Inference chat completion.
      */
-    val node: Session2? = null
+    val node: Session2? = null,
 ) : SdkResource()
 
 data class ListSessionsResponseResponsePageInfo(
-    /**
-     * Whether there are more results after this page.
-     */
+    /** Whether there are more results after this page. */
     @JsonProperty("has_next_page") val hasNextPage: Boolean? = null
 ) : SdkResource()
 
 data class ListSessionsResponseResponse(
     val edges: List<ListSessionsResponseResponseEdgesItem>? = null,
-    @JsonProperty("page_info") val pageInfo: ListSessionsResponseResponsePageInfo? = null
+    @JsonProperty("page_info") val pageInfo: ListSessionsResponseResponsePageInfo? = null,
 ) : SdkResource()
 
 /**
- * A session represents a conversation monitored by Signals, such as a Harness Runtime environment session or a
- * Serverless Inference chat completion.
+ * A session represents a conversation monitored by Signals, such as a Harness Runtime environment
+ * session or a Serverless Inference chat completion.
  */
 data class Session2(
-    /**
-     * The unique identifier for the session.
-     */
+    /** The unique identifier for the session. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The total number of conversation turns in this session.
-     */
+    /** The total number of conversation turns in this session. */
     @JsonProperty("total_turns") val totalTurns: Long? = null,
-    /**
-     * When the session started.
-     */
+    /** When the session started. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    /**
-     * The duration of the session in seconds.
-     */
+    /** The duration of the session in seconds. */
     @JsonProperty("duration_seconds") val durationSeconds: Double? = null,
-    /**
-     * The number of signals detected in this session.
-     */
-    @JsonProperty("signal_count") val signalCount: Long? = null
+    /** The number of signals detected in this session. */
+    @JsonProperty("signal_count") val signalCount: Long? = null,
 ) : SdkResource()
 
-/**
- * A dialogue entry within a session, representing a single turn of conversation.
- */
+/** A dialogue entry within a session, representing a single turn of conversation. */
 data class SessionDialogue(
-    /**
-     * The unique identifier for the dialogue.
-     */
+    /** The unique identifier for the dialogue. */
     val id: String,
-    /**
-     * The sequence number of this dialogue within the session.
-     */
+    /** The sequence number of this dialogue within the session. */
     val sequence: Long? = null,
-    /**
-     * The execution status of this dialogue turn.
-     */
+    /** The execution status of this dialogue turn. */
     @JsonProperty("run_status") val runStatus: String? = null,
-    /**
-     * The user's message in this dialogue turn.
-     */
+    /** The user's message in this dialogue turn. */
     @JsonProperty("user_message") val userMessage: String? = null,
-    /**
-     * A list of signal types detected in this dialogue.
-     */
-    val signals: List<String>? = null
+    /** A list of signal types detected in this dialogue. */
+    val signals: List<String>? = null,
 ) : SdkResource()
 
 data class UpdateConsentResponse(
     /**
-     * A consent record indicating whether signals collection is enabled for a source. Records with `source: agent`
-     * apply to one environment; the record with `source: inference` applies to the whole team.
+     * A consent record indicating whether signals collection is enabled for a source. Records with
+     * `source: agent` apply to one environment; the record with `source: inference` applies to the
+     * whole team.
      */
     val consent: ConsentRecord
 ) : SdkResource()
 
 data class UpdateTeamConsentResponse(
     /**
-     * A consent record indicating whether signals collection is enabled for a source. Records with `source: agent`
-     * apply to one environment; the record with `source: inference` applies to the whole team.
+     * A consent record indicating whether signals collection is enabled for a source. Records with
+     * `source: agent` apply to one environment; the record with `source: inference` applies to the
+     * whole team.
      */
     val consent: ConsentRecord
 ) : SdkResource()

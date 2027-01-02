@@ -7,23 +7,15 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiRollbackToAgentVersionInputPublic(
-    /**
-     * Agent unique identifier
-     */
+    /** Agent unique identifier */
     val uuid: String? = null,
-    /**
-     * Unique identifier
-     */
-    @JsonProperty("version_hash") val versionHash: String? = null
+    /** Unique identifier */
+    @JsonProperty("version_hash") val versionHash: String? = null,
 ) : SdkResource()
 
 data class ApiRollbackToAgentVersionOutput(
-    /**
-     * An alternative way to provide auth information. for internal use only.
-     */
+    /** An alternative way to provide auth information. for internal use only. */
     @JsonProperty("audit_header") val auditHeader: ApiAuditHeader? = null,
-    /**
-     * Unique identifier
-     */
-    @JsonProperty("version_hash") val versionHash: String? = null
+    /** Unique identifier */
+    @JsonProperty("version_hash") val versionHash: String? = null,
 ) : SdkResource()

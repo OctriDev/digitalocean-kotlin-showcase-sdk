@@ -15,24 +15,27 @@ import dev.octri.showcase.digitalocean.models.AppsListAlertsResponse
 
 internal object AppsListAlertsOperation {
     /**
-     * List alerts associated to the app and any components. This includes configuration information about the alerts
-     * including emails, slack webhooks, and triggering events or conditions.
+     * List alerts associated to the app and any components. This includes configuration information
+     * about the alerts including emails, slack webhooks, and triggering events or conditions.
      *
      * @param appId The app ID
      */
     suspend fun appsListAlerts(
         clientConfig: ClientConfig,
         appId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsListAlertsResponse {
         return appsListAlertsWithRawResponse(clientConfig, appId, options).data
     }
 
-    /** [appsListAlerts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListAlerts], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsListAlertsWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsListAlertsResponse> {
         return SdkClient.request<AppsListAlertsResponse>(
             SdkClient.RequestSpec(
@@ -41,13 +44,14 @@ internal object AppsListAlertsOperation {
                 config = clientConfig,
                 operationId = "appsListAlerts",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -55,12 +59,12 @@ internal object AppsListAlertsOperation {
 
 internal object AppsAssignAlertDestinationsOperation {
     /**
-     * Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
-     * `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The
-     * response includes the updated alert object.
+     * Updates the email and Slack webhook destinations for an app alert. Supply destination details
+     * in `emails`, `slack_webhooks`, or both; each email address must be associated with a user who
+     * has access to the app. The response includes the updated alert object.
      *
-     * Updates the emails and slack webhook destinations for app alerts. Emails must be associated to a user with access
-     * to the app.
+     * Updates the emails and slack webhook destinations for app alerts. Emails must be associated
+     * to a user with access to the app.
      *
      * @param appId The app ID
      * @param alertId The alert ID
@@ -71,21 +75,22 @@ internal object AppsAssignAlertDestinationsOperation {
         alertId: String,
         emails: List<AppAlertEmail>? = null,
         slackWebhooks: List<AppAlertSlackWebhook>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsAlertResponse {
         return appsAssignAlertDestinationsWithRawResponse(
-            clientConfig,
-            appId,
-            alertId,
-            emails,
-            slackWebhooks,
-            options
-        ).data
+                clientConfig,
+                appId,
+                alertId,
+                emails,
+                slackWebhooks,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsAssignAlertDestinations], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsAssignAlertDestinations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsAssignAlertDestinationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -93,7 +98,7 @@ internal object AppsAssignAlertDestinationsOperation {
         alertId: String,
         emails: List<AppAlertEmail>? = null,
         slackWebhooks: List<AppAlertSlackWebhook>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsAlertResponse> {
         return SdkClient.request<AppsAlertResponse>(
             SdkClient.RequestSpec(
@@ -101,19 +106,21 @@ internal object AppsAssignAlertDestinationsOperation {
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/alerts" +
                     "/${SdkClient.encodePathSegment(alertId, name = "alert_id")}/destinations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "emails" to SdkClient.omitIfNull(emails),
-                    "slack_webhooks" to SdkClient.omitIfNull(slackWebhooks)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "emails" to SdkClient.omitIfNull(emails),
+                        "slack_webhooks" to SdkClient.omitIfNull(slackWebhooks),
+                    ),
                 operationId = "appsAssignAlertDestinations",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

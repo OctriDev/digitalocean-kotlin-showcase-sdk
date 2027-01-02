@@ -28,61 +28,71 @@ import kotlinx.coroutines.flow.Flow
 object VectorDatabases {
 
     /**
-     * Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the results. The
-     * response includes the `vector_dbs` array and the overall count in `total`.
+     * Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the
+     * results. The response includes the `vector_dbs` array and the overall count in `total`.
      *
-     * To list all of the vector databases on your account, send a GET request to `/v2/vector-databases`. Use the `page`
-     * and `per_page` query parameters to paginate the results. The response body contains a `vector_dbs` array of
-     * vector database objects and a `total` field with the overall count.
+     * To list all of the vector databases on your account, send a GET request to
+     * `/v2/vector-databases`. Use the `page` and `per_page` query parameters to paginate the
+     * results. The response body contains a `vector_dbs` array of vector database objects and a
+     * `total` field with the overall count.
      */
     suspend fun vectorDatabasesList(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbListVectorDBsResponse {
         return vectorDatabasesListWithRawResponse(clientConfig, page, perPage, options).data
     }
 
-    /** [vectorDatabasesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vectorDatabasesList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vectorDatabasesListWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbListVectorDBsResponse> {
         return SdkClient.request<VectordbListVectorDBsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/vector-databases",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "vectorDatabasesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the results. The
-     * response includes the `vector_dbs` array and the overall count in `total`.
+     * Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the
+     * results. The response includes the `vector_dbs` array and the overall count in `total`.
      *
-     * To list all of the vector databases on your account, send a GET request to `/v2/vector-databases`. Use the `page`
-     * and `per_page` query parameters to paginate the results. The response body contains a `vector_dbs` array of
-     * vector database objects and a `total` field with the overall count.
+     * To list all of the vector databases on your account, send a GET request to
+     * `/v2/vector-databases`. Use the `page` and `per_page` query parameters to paginate the
+     * results. The response body contains a `vector_dbs` array of vector database objects and a
+     * `total` field with the overall count.
      */
     fun vectorDatabasesListPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectordbVectorDB> =
         sdkItems(vectorDatabasesListPages(clientConfig, page, perPage, options))
 
@@ -91,20 +101,21 @@ object VectorDatabases {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VectordbListVectorDBsResponse, VectordbVectorDB>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vectorDatabasesList(clientConfig, count, perPage, options)
-        val found = answer.vectorDbs.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VectordbListVectorDBsResponse, VectordbVectorDB>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vectorDatabasesList(clientConfig, count, perPage, options)
+            val found = answer.vectorDbs.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a vector database, send a POST request to `/v2/vector-databases`. The response body contains a JSON
-     * object with a `vector_db` key holding the newly created database. Its initial `status` is `creating` and changes
-     * to `active` once the database is ready to receive traffic.
+     * To create a vector database, send a POST request to `/v2/vector-databases`. The response body
+     * contains a JSON object with a `vector_db` key holding the newly created database. Its initial
+     * `status` is `creating` and changes to `active` once the database is ready to receive traffic.
      *
      * @param name Required. Human-readable name for the database.
      * @param projectId Required. ID of the project to create the vector database in.
@@ -119,12 +130,24 @@ object VectorDatabases {
         region: String? = null,
         size: String? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbCreateVectorDBResponse {
-        return vectorDatabasesCreateWithRawResponse(clientConfig, name, projectId, region, size, tags, options).data
+        return vectorDatabasesCreateWithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                region,
+                size,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [vectorDatabasesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vectorDatabasesCreate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vectorDatabasesCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
@@ -132,53 +155,59 @@ object VectorDatabases {
         region: String? = null,
         size: String? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbCreateVectorDBResponse> {
         return SdkClient.request<VectordbCreateVectorDBResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/vector-databases",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "project_id" to SdkClient.omitIfNull(projectId),
-                    "region" to SdkClient.omitIfNull(region),
-                    "size" to SdkClient.omitIfNull(size),
-                    "tags" to SdkClient.omitIfNull(tags)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "project_id" to SdkClient.omitIfNull(projectId),
+                        "region" to SdkClient.omitIfNull(region),
+                        "size" to SdkClient.omitIfNull(size),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "vectorDatabasesCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing vector database, send a GET request to `/v2/vector-databases/{id}`. The
-     * response body contains a JSON object with a `vector_db` key holding the standard vector database attributes,
-     * including an embedded `endpoints` object with the connection information needed to access the database.
+     * To show information about an existing vector database, send a GET request to
+     * `/v2/vector-databases/{id}`. The response body contains a JSON object with a `vector_db` key
+     * holding the standard vector database attributes, including an embedded `endpoints` object
+     * with the connection information needed to access the database.
      *
      * @param id ID of the vector database.
      */
     suspend fun vectorDatabasesGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbGetVectorDBResponse {
         return vectorDatabasesGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [vectorDatabasesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vectorDatabasesGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vectorDatabasesGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbGetVectorDBResponse> {
         return SdkClient.request<VectordbGetVectorDBResponse>(
             SdkClient.RequestSpec(
@@ -187,20 +216,22 @@ object VectorDatabases {
                 config = clientConfig,
                 operationId = "vectorDatabasesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The response body
-     * contains a JSON object with a `vector_db` key holding the updated vector database.
+     * To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The
+     * response body contains a JSON object with a `vector_db` key holding the updated vector
+     * database.
      *
      * @param id ID of the vector database.
      * @param config VectorDBConfig holds optional, advanced cluster settings.
@@ -213,58 +244,78 @@ object VectorDatabases {
         config: VectordbVectorDBConfig? = null,
         id2: String? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbUpdateVectorDBResponse {
-        return vectorDatabasesUpdateWithRawResponse(clientConfig, id, config, id2, projectId, options).data
+        return vectorDatabasesUpdateWithRawResponse(
+                clientConfig,
+                id,
+                config,
+                id2,
+                projectId,
+                options,
+            )
+            .data
     }
 
-    /** [vectorDatabasesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vectorDatabasesUpdate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vectorDatabasesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         config: VectordbVectorDBConfig? = null,
         id2: String? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbUpdateVectorDBResponse> {
         return SdkClient.request<VectordbUpdateVectorDBResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/vector-databases/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "config" to SdkClient.omitIfNull(config),
-                    "id" to SdkClient.omitIfNull(id2),
-                    "project_id" to SdkClient.omitIfNull(projectId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "config" to SdkClient.omitIfNull(config),
+                        "id" to SdkClient.omitIfNull(id2),
+                        "project_id" to SdkClient.omitIfNull(projectId),
+                    ),
                 operationId = "vectorDatabasesUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a vector database, send a DELETE request to `/v2/vector-databases/{id}`. Deleting a vector database is
-     * irreversible and destroys the underlying instance along with its data.
+     * To delete a vector database, send a DELETE request to `/v2/vector-databases/{id}`. Deleting a
+     * vector database is irreversible and destroys the underlying instance along with its data.
      *
      * @param id ID of the vector database.
      */
-    suspend fun vectorDatabasesDelete(clientConfig: ClientConfig, id: String, options: RequestOptions? = null): Unit {
+    suspend fun vectorDatabasesDelete(
+        clientConfig: ClientConfig,
+        id: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return vectorDatabasesDeleteWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [vectorDatabasesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vectorDatabasesDelete], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vectorDatabasesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -274,38 +325,40 @@ object VectorDatabases {
                 operationId = "vectorDatabasesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`.
-     * Only backups with a status of `SUCCESS` are returned.
+     * To list the available backups for a vector database, send a GET request to
+     * `/v2/vector-databases/{id}/backups`. Only backups with a status of `SUCCESS` are returned.
      *
      * @param id Required. ID of the vector database.
      */
     suspend fun vectorDatabasesListBackups(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbListBackupsResponse {
         return vectorDatabasesListBackupsWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [vectorDatabasesListBackups], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [vectorDatabasesListBackups], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun vectorDatabasesListBackupsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbListBackupsResponse> {
         return SdkClient.request<VectordbListBackupsResponse>(
             SdkClient.RequestSpec(
@@ -314,21 +367,22 @@ object VectorDatabases {
                 config = clientConfig,
                 operationId = "vectorDatabasesListBackups",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To check the status of a restore operation, send a GET request to
-     * `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The response body contains the current status of the
-     * restore.
+     * `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The response body contains the
+     * current status of the restore.
      *
      * @param id Required. ID of the vector database.
      * @param backupId Required. ID of the backup being restored.
@@ -337,20 +391,21 @@ object VectorDatabases {
         clientConfig: ClientConfig,
         id: String,
         backupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbGetRestoreStatusResponse {
-        return vectorDatabasesGetRestoreStatusWithRawResponse(clientConfig, id, backupId, options).data
+        return vectorDatabasesGetRestoreStatusWithRawResponse(clientConfig, id, backupId, options)
+            .data
     }
 
     /**
-     * [vectorDatabasesGetRestoreStatus], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [vectorDatabasesGetRestoreStatus], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun vectorDatabasesGetRestoreStatusWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         backupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbGetRestoreStatusResponse> {
         return SdkClient.request<VectordbGetRestoreStatusResponse>(
             SdkClient.RequestSpec(
@@ -360,21 +415,22 @@ object VectorDatabases {
                 config = clientConfig,
                 operationId = "vectorDatabasesGetRestoreStatus",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To restore a vector database from a backup, send a POST request to
-     * `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use the restore-status
-     * endpoint to monitor its progress.
+     * `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use
+     * the restore-status endpoint to monitor its progress.
      *
      * @param id Required. ID of the vector database.
      * @param backupId Required. ID of the backup to restore from.
@@ -387,14 +443,22 @@ object VectorDatabases {
         backupId: String,
         backupId2: String? = null,
         id2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbRestoreBackupResponse {
-        return vectorDatabasesPostRestoreBackupWithRawResponse(clientConfig, id, backupId, backupId2, id2, options).data
+        return vectorDatabasesPostRestoreBackupWithRawResponse(
+                clientConfig,
+                id,
+                backupId,
+                backupId2,
+                id2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [vectorDatabasesPostRestoreBackup], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [vectorDatabasesPostRestoreBackup], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun vectorDatabasesPostRestoreBackupWithRawResponse(
         clientConfig: ClientConfig,
@@ -402,7 +466,7 @@ object VectorDatabases {
         backupId: String,
         backupId2: String? = null,
         id2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbRestoreBackupResponse> {
         return SdkClient.request<VectordbRestoreBackupResponse>(
             SdkClient.RequestSpec(
@@ -410,46 +474,48 @@ object VectorDatabases {
                 "/v2/vector-databases/${SdkClient.encodePathSegment(id, name = "id")}/backups" +
                     "/${SdkClient.encodePathSegment(backupId, name = "backup_id")}/restore",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "backup_id" to SdkClient.omitIfNull(backupId2),
-                    "id" to SdkClient.omitIfNull(id2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "backup_id" to SdkClient.omitIfNull(backupId2),
+                        "id" to SdkClient.omitIfNull(id2),
+                    ),
                 operationId = "vectorDatabasesPostRestoreBackup",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To retrieve the admin credentials for a vector database, send a GET request to
-     * `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and `api_token` for the admin
-     * user provisioned on the cluster.
+     * `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and
+     * `api_token` for the admin user provisioned on the cluster.
      *
      * @param id ID of the vector database.
      */
     suspend fun vectorDatabasesGetCredentials(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbGetVectorDBAdminCredentialsResponse {
         return vectorDatabasesGetCredentialsWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [vectorDatabasesGetCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [vectorDatabasesGetCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun vectorDatabasesGetCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbGetVectorDBAdminCredentialsResponse> {
         return SdkClient.request<VectordbGetVectorDBAdminCredentialsResponse>(
             SdkClient.RequestSpec(
@@ -458,20 +524,22 @@ object VectorDatabases {
                 config = clientConfig,
                 operationId = "vectorDatabasesGetCredentials",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the
-     * database's resource tier. The response body contains a JSON object with the updated vector database.
+     * To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This
+     * changes the database's resource tier. The response body contains a JSON object with the
+     * updated vector database.
      *
      * @param id Required. ID of the vector database to resize.
      * @param id2 Required. ID of the vector database to resize.
@@ -482,43 +550,50 @@ object VectorDatabases {
         id: String,
         id2: String? = null,
         size: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbResizeVectorDBResponse {
         return vectorDatabasesPostResizeWithRawResponse(clientConfig, id, id2, size, options).data
     }
 
     /**
-     * [vectorDatabasesPostResize], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [vectorDatabasesPostResize], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun vectorDatabasesPostResizeWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         id2: String? = null,
         size: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbResizeVectorDBResponse> {
         return SdkClient.request<VectordbResizeVectorDBResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/vector-databases/${SdkClient.encodePathSegment(id, name = "id")}/resize",
                 config = clientConfig,
-                body = SdkClient.bodyMap("id" to SdkClient.omitIfNull(id2), "size" to SdkClient.omitIfNull(size)),
+                body =
+                    SdkClient.bodyMap(
+                        "id" to SdkClient.omitIfNull(id2),
+                        "size" to SdkClient.omitIfNull(size),
+                    ),
                 operationId = "vectorDatabasesPostResize",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update the tags on a vector database, send a PUT request to `/v2/vector-databases/{id}/tags`. The supplied set
-     * of tags replaces the database's existing tags.
+     * To update the tags on a vector database, send a PUT request to
+     * `/v2/vector-databases/{id}/tags`. The supplied set of tags replaces the database's existing
+     * tags.
      *
      * @param id Required. ID of the vector database to update tags for.
      * @param id2 Required. ID of the vector database to update tags for.
@@ -529,38 +604,43 @@ object VectorDatabases {
         id: String,
         id2: String? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectordbUpdateVectorDBTagsResponse {
         return vectorDatabasesUpdateTagsWithRawResponse(clientConfig, id, id2, tags, options).data
     }
 
     /**
-     * [vectorDatabasesUpdateTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [vectorDatabasesUpdateTags], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun vectorDatabasesUpdateTagsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         id2: String? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectordbUpdateVectorDBTagsResponse> {
         return SdkClient.request<VectordbUpdateVectorDBTagsResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/vector-databases/${SdkClient.encodePathSegment(id, name = "id")}/tags",
                 config = clientConfig,
-                body = SdkClient.bodyMap("id" to SdkClient.omitIfNull(id2), "tags" to SdkClient.omitIfNull(tags)),
+                body =
+                    SdkClient.bodyMap(
+                        "id" to SdkClient.omitIfNull(id2),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "vectorDatabasesUpdateTags",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -21,26 +21,23 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ReservedIpRegion(
     /**
-     * The display name of the region. This will be a full name that is used in the control panel and other interfaces.
+     * The display name of the region. This will be a full name that is used in the control panel
+     * and other interfaces.
      */
     val name: String,
-    /**
-     * A human-readable string that is used as a unique identifier for each region.
-     */
+    /** A human-readable string that is used as a unique identifier for each region. */
     val slug: String,
-    /**
-     * This attribute is set to an array which contains features available in this region
-     */
+    /** This attribute is set to an array which contains features available in this region */
     val features: List<String>,
     /**
      * This is a boolean value that represents whether new Droplets can be created in this region.
      */
     val available: Boolean,
     /**
-     * This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
-     * sizes:read is required to view.
+     * This attribute is set to an array which contains the identifying slugs for the sizes
+     * available in this region. sizes:read is required to view.
      */
-    val sizes: List<String>
+    val sizes: List<String>,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -48,69 +45,64 @@ data class ReservedIpRegion(
 }
 
 data class ReservedIp(
-    /**
-     * The public IP address of the reserved IP. It also serves as its identifier.
-     */
+    /** The public IP address of the reserved IP. It also serves as its identifier. */
     val ip: String? = null,
     val region: ReservedIpRegion? = null,
     /**
-     * The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is assigned to a
-     * Droplet, the entire Droplet object will be returned. If it is not assigned, the value will be null. Requires
-     * `droplet:read` scope.
+     * The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is
+     * assigned to a Droplet, the entire Droplet object will be returned. If it is not assigned, the
+     * value will be null. Requires `droplet:read` scope.
      */
     val droplet: ReservedIpDroplet? = null,
     /**
-     * A boolean value indicating whether or not the reserved IP has pending actions preventing new ones from being
-     * submitted.
+     * A boolean value indicating whether or not the reserved IP has pending actions preventing new
+     * ones from being submitted.
      */
     val locked: Boolean? = null,
     /**
-     * The UUID of the project to which the reserved IP currently belongs. Requires `project:read` scope.
+     * The UUID of the project to which the reserved IP currently belongs. Requires `project:read`
+     * scope.
      */
-    @JsonProperty("project_id") val projectId: String? = null
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReservedIpCreateAssignToDroplet(
-    /**
-     * The ID of the Droplet that the reserved IP will be assigned to.
-     */
+    /** The ID of the Droplet that the reserved IP will be assigned to. */
     @JsonProperty("droplet_id") val dropletId: Long
 ) : SdkResource(), ReservedIpCreate
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReservedIpCreateReserveToRegion(
-    /**
-     * The slug identifier for the region the reserved IP will be reserved to.
-     */
+    /** The slug identifier for the region the reserved IP will be reserved to. */
     val region: String,
-    /**
-     * The UUID of the project to which the reserved IP will be assigned.
-     */
-    @JsonProperty("project_id") val projectId: String? = null
+    /** The UUID of the project to which the reserved IP will be assigned. */
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource(), ReservedIpCreate
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ReservedIpCreateAssignToDroplet::class),
-    JsonSubTypes.Type(value = ReservedIpCreateReserveToRegion::class)
+    JsonSubTypes.Type(value = ReservedIpCreateReserveToRegion::class),
 )
 sealed interface ReservedIpCreate
 
 data class ReservedIpCreatedLinks(
     val droplets: List<ActionLink>? = null,
-    val actions: List<ActionLink>? = null
+    val actions: List<ActionLink>? = null,
 ) : SdkResource()
 
 data class ReservedIpCreated(
     @JsonProperty("reserved_ip") val reservedIp: ReservedIp? = null,
-    val links: ReservedIpCreatedLinks? = null
+    val links: ReservedIpCreatedLinks? = null,
 ) : SdkResource()
 
 /**
- * The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is assigned to a Droplet,
- * the entire Droplet object will be returned. If it is not assigned, the value will be null. Requires `droplet:read`
- * scope.
+ * The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is
+ * assigned to a Droplet, the entire Droplet object will be returned. If it is not assigned, the
+ * value will be null. Requires `droplet:read` scope.
  */
 @JsonDeserialize(using = ReservedIpDroplet.Deserializer::class)
 sealed interface ReservedIpDroplet {
@@ -131,14 +123,22 @@ sealed interface ReservedIpDroplet {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ReservedIpDroplet::class.java, "no ReservedIpDroplet branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReservedIpDroplet::class.java,
+                        "no ReservedIpDroplet branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ReservedIpDroplet
 
     companion object {
@@ -149,9 +149,8 @@ sealed interface ReservedIpDroplet {
 data class ReservedIpList(
     val meta: MetaMeta,
     @JsonProperty("reserved_ips") val reservedIps: List<ReservedIp>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class ReservedIpResponse(
-    @JsonProperty("reserved_ip") val reservedIp: ReservedIp? = null
-) : SdkResource()
+data class ReservedIpResponse(@JsonProperty("reserved_ip") val reservedIp: ReservedIp? = null) :
+    SdkResource()

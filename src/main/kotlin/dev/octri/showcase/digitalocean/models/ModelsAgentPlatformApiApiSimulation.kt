@@ -9,315 +9,215 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * One independent execution within a simulation run, including its trajectory and verdict.
- */
+/** One independent execution within a simulation run, including its trajectory and verdict. */
 data class ApiSimulationEpisode(
-    /**
-     * Time created at.
-     */
+    /** Time created at. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Wall-clock time taken for the episode to complete, in seconds.
-     */
+    /** Wall-clock time taken for the episode to complete, in seconds. */
     @JsonProperty("duration_sec") val durationSec: String? = null,
-    /**
-     * Human-readable explanation of a terminal FAILED status. Empty otherwise.
-     */
+    /** Human-readable explanation of a terminal FAILED status. Empty otherwise. */
     @JsonProperty("failure_reason") val failureReason: String? = null,
-    /**
-     * Zero-based index of this episode within its scenario's exploration budget.
-     */
+    /** Zero-based index of this episode within its scenario's exploration budget. */
     @JsonProperty("episode_index") val episodeIndex: Long? = null,
-    /**
-     * UUID of the episode.
-     */
+    /** UUID of the episode. */
     @JsonProperty("episode_uuid") val episodeUuid: String? = null,
-    /**
-     * Optional judge reasoning for the verdict.
-     */
+    /** Optional judge reasoning for the verdict. */
     @JsonProperty("judge_reasoning") val judgeReasoning: String? = null,
-    /**
-     * UUID of the run this episode belongs to.
-     */
+    /** UUID of the run this episode belongs to. */
     @JsonProperty("run_uuid") val runUuid: String? = null,
-    /**
-     * UUID of the scenario this episode executed.
-     */
+    /** UUID of the scenario this episode executed. */
     @JsonProperty("scenario_uuid") val scenarioUuid: String? = null,
-    /**
-     * Session identifier for this episode.
-     */
+    /** Session identifier for this episode. */
     @JsonProperty("session_id") val sessionId: String? = null,
     /**
-     * Lifecycle status of a single episode. - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a
-     * trajectory is available to retrieve. - SIMULATION_EPISODE_STATUS_FINISHED: The episode reached a stop condition
-     * and produced a verdict. - SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel, timeout, or
-     * error. - SIMULATION_EPISODE_STATUS_PREPARING: The episode is allocated but its trajectory is not available yet.
+     * Lifecycle status of a single episode. - SIMULATION_EPISODE_STATUS_RUNNING: The episode is
+     * executing and a trajectory is available to retrieve. - SIMULATION_EPISODE_STATUS_FINISHED:
+     * The episode reached a stop condition and produced a verdict. -
+     * SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel, timeout, or
+     * error. - SIMULATION_EPISODE_STATUS_PREPARING: The episode is allocated but its trajectory is
+     * not available yet.
      */
     val status: ApiSimulationEpisodeStatus? = null,
-    /**
-     * Per-actor token accounting for a run or episode.
-     */
+    /** Per-actor token accounting for a run or episode. */
     @JsonProperty("token_usage") val tokenUsage: ApiSimulationTokenUsage? = null,
-    /**
-     * Object storage bucket holding the trajectory JSON. Set when the episode finishes.
-     */
+    /** Object storage bucket holding the trajectory JSON. Set when the episode finishes. */
     @JsonProperty("trajectory_bucket_name") val trajectoryBucketName: String? = null,
-    /**
-     * Object storage bucket region for the trajectory JSON. Set when the episode finishes.
-     */
+    /** Object storage bucket region for the trajectory JSON. Set when the episode finishes. */
     @JsonProperty("trajectory_bucket_region") val trajectoryBucketRegion: String? = null,
-    /**
-     * Object storage key for the trajectory JSON. Set when the episode finishes.
-     */
+    /** Object storage key for the trajectory JSON. Set when the episode finishes. */
     @JsonProperty("trajectory_spaces_key") val trajectorySpacesKey: String? = null,
-    /**
-     * Time last updated at.
-     */
+    /** Time last updated at. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
     /**
-     * The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
-     * scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the
-     * stopping criteria. - SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached
+     * The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent
+     * satisfied the scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The
+     * candidate agent did not satisfy the stopping criteria. -
+     * SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached
      * without the judge finishing).
      */
-    val verdict: ApiSimulationEpisodeVerdict? = null
+    val verdict: ApiSimulationEpisodeVerdict? = null,
 ) : SdkResource()
 
 /**
- * Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure / inconclusive tally is reported
- * (run row, result summary, per-scenario rollup).
+ * Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure /
+ * inconclusive tally is reported (run row, result summary, per-scenario rollup).
  */
 data class ApiSimulationEpisodeCounts(
-    /**
-     * Number of episodes with a FAILURE verdict.
-     */
+    /** Number of episodes with a FAILURE verdict. */
     @JsonProperty("failure_count") val failureCount: Long? = null,
-    /**
-     * Number of episodes with an INCONCLUSIVE verdict.
-     */
+    /** Number of episodes with an INCONCLUSIVE verdict. */
     @JsonProperty("inconclusive_count") val inconclusiveCount: Long? = null,
-    /**
-     * Number of episodes with a SUCCESS verdict.
-     */
-    @JsonProperty("success_count") val successCount: Long? = null
+    /** Number of episodes with a SUCCESS verdict. */
+    @JsonProperty("success_count") val successCount: Long? = null,
 ) : SdkResource()
 
 /**
- * Optional configuration that opts a simulation run into an evaluation. When included on the create-run request, the
- * platform reserves a model_evaluation_run linked to this simulation run and dispatches the evaluation automatically
- * after the simulation finishes. The evaluation reuses the simulation run's judge_model_uuid.
+ * Optional configuration that opts a simulation run into an evaluation. When included on the
+ * create-run request, the platform reserves a model_evaluation_run linked to this simulation run
+ * and dispatches the evaluation automatically after the simulation finishes. The evaluation reuses
+ * the simulation run's judge_model_uuid.
  */
 data class ApiSimulationEvaluationConfig(
     /**
-     * Evaluation metric UUIDs (from the evaluation metrics catalog). Must be simulation-eligible (multi-turn) metrics;
-     * the create request is rejected if any UUID is unknown or ineligible.
+     * Evaluation metric UUIDs (from the evaluation metrics catalog). Must be simulation-eligible
+     * (multi-turn) metrics; the create request is rejected if any UUID is unknown or ineligible.
      */
     @JsonProperty("metric_uuids") val metricUuids: List<String>? = null,
-    @JsonProperty("star_metric") val starMetric: ApiStarMetric? = null
+    @JsonProperty("star_metric") val starMetric: ApiStarMetric? = null,
 ) : SdkResource()
 
-/**
- * One execution of a scenario set against a candidate agent.
- */
+/** One execution of a scenario set against a candidate agent. */
 data class ApiSimulationRun(
-    /**
-     * Configuration of the candidate agent under test for a simulation run.
-     */
+    /** Configuration of the candidate agent under test for a simulation run. */
     @JsonProperty("agent_config") val agentConfig: ApiCandidateAgentConfig? = null,
-    /**
-     * Time created at.
-     */
+    /** Time created at. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Email of the user who triggered this run.
-     */
+    /** Email of the user who triggered this run. */
     @JsonProperty("created_by_user_email") val createdByUserEmail: String? = null,
-    /**
-     * User id of the actor who triggered this run.
-     */
+    /** User id of the actor who triggered this run. */
     @JsonProperty("created_by_user_id") val createdByUserId: String? = null,
-    /**
-     * Time deleted at. Unset unless the run has been deleted.
-     */
+    /** Time deleted at. Unset unless the run has been deleted. */
     @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
     /**
-     * UUID of the evaluation run reserved for this simulation, when the create request included evaluation_config.
-     * Empty when no evaluation is attached.
+     * UUID of the evaluation run reserved for this simulation, when the create request included
+     * evaluation_config. Empty when no evaluation is attached.
      */
     @JsonProperty("evaluation_run_uuid") val evaluationRunUuid: String? = null,
     /**
-     * Optional run-level episodes-per-scenario override. When set, overrides each scenario's exploration_budget.
+     * Optional run-level episodes-per-scenario override. When set, overrides each scenario's
+     * exploration_budget.
      */
     @JsonProperty("exploration_budget") val explorationBudget: Long? = null,
-    /**
-     * Human-readable explanation of a terminal FAILED status. Empty otherwise.
-     */
+    /** Human-readable explanation of a terminal FAILED status. Empty otherwise. */
     @JsonProperty("failure_reason") val failureReason: String? = null,
-    /**
-     * Number of episodes that have finished (successfully or not).
-     */
+    /** Number of episodes that have finished (successfully or not). */
     @JsonProperty("episodes_finished") val episodesFinished: Long? = null,
-    /**
-     * Display name of the judge model (from the model catalog).
-     */
+    /** Display name of the judge model (from the model catalog). */
     @JsonProperty("judge_model_name") val judgeModelName: String? = null,
-    /**
-     * Model used by the judge.
-     */
+    /** Model used by the judge. */
     @JsonProperty("judge_model_uuid") val judgeModelUuid: String? = null,
-    /**
-     * Optional run-level turn budget. When set, overrides each scenario's max_turns.
-     */
+    /** Optional run-level turn budget. When set, overrides each scenario's max_turns. */
     @JsonProperty("max_turns") val maxTurns: Long? = null,
-    /**
-     * Optional run name.
-     */
+    /** Optional run name. */
     val name: String? = null,
     /**
      * Aggregated final result of a simulation run: verdict counts plus token and duration totals.
      */
     @JsonProperty("result_summary") val resultSummary: ApiSimulationRunResultSummary? = null,
-    /**
-     * UUID of the run.
-     */
+    /** UUID of the run. */
     @JsonProperty("run_uuid") val runUuid: String? = null,
-    /**
-     * Number of scenarios in the scenario set for this run.
-     */
+    /** Number of scenarios in the scenario set for this run. */
     @JsonProperty("scenario_count") val scenarioCount: Long? = null,
-    /**
-     * UUID of the scenario set being executed (must exist at run create).
-     */
+    /** UUID of the scenario set being executed (must exist at run create). */
     @JsonProperty("scenario_set_uuid") val scenarioSetUuid: String? = null,
     /**
-     * Lifecycle status of a simulation run. - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing. -
-     * SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. - SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished
-     * successfully. - SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout or workflow error. -
-     * SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. - SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and
-     * an attached evaluation…
+     * Lifecycle status of a simulation run. - SIMULATION_RUN_STATUS_PENDING: Accepted and queued,
+     * not yet executing. - SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. -
+     * SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished successfully. -
+     * SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout or workflow
+     * error. - SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. -
+     * SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and an attached evaluation…
      */
     val status: ApiSimulationRunStatus? = null,
-    /**
-     * Total number of episodes (sum of exploration budgets).
-     */
+    /** Total number of episodes (sum of exploration budgets). */
     @JsonProperty("total_episodes") val totalEpisodes: Long? = null,
-    /**
-     * Time last updated at.
-     */
+    /** Time last updated at. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Optional user simulator model settings such as temperature and max_tokens.
-     */
+    /** Optional user simulator model settings such as temperature and max_tokens. */
     @JsonProperty("user_simulator_config") val userSimulatorConfig: Map<String, Any>? = null,
-    /**
-     * Display name of the user simulator model (from the model catalog).
-     */
+    /** Display name of the user simulator model (from the model catalog). */
     @JsonProperty("user_simulator_model_name") val userSimulatorModelName: String? = null,
-    /**
-     * Model used by the user simulator.
-     */
+    /** Model used by the user simulator. */
     @JsonProperty("user_simulator_model_uuid") val userSimulatorModelUuid: String? = null,
-    /**
-     * Identifier of the workflow executing this run.
-     */
-    @JsonProperty("workflow_uuid") val workflowUuid: String? = null
+    /** Identifier of the workflow executing this run. */
+    @JsonProperty("workflow_uuid") val workflowUuid: String? = null,
 ) : SdkResource()
 
-/**
- * Aggregated final result of a simulation run: verdict counts plus token and duration totals.
- */
+/** Aggregated final result of a simulation run: verdict counts plus token and duration totals. */
 data class ApiSimulationRunResultSummary(
-    /**
-     * Per-actor token accounting for a run or episode.
-     */
+    /** Per-actor token accounting for a run or episode. */
     @JsonProperty("token_usage") val tokenUsage: ApiSimulationTokenUsage? = null,
-    /**
-     * Total wall-clock duration across the run, in seconds.
-     */
+    /** Total wall-clock duration across the run, in seconds. */
     @JsonProperty("total_duration_sec") val totalDurationSec: String? = null,
     /**
-     * Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure / inconclusive tally is
-     * reported (run row, result summary, per-scenario rollup).
+     * Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure /
+     * inconclusive tally is reported (run row, result summary, per-scenario rollup).
      */
-    @JsonProperty("verdict_counts") val verdictCounts: ApiSimulationEpisodeCounts? = null
+    @JsonProperty("verdict_counts") val verdictCounts: ApiSimulationEpisodeCounts? = null,
 ) : SdkResource()
 
-/**
- * Per-scenario rollup of episode outcomes within a run, aggregated from the run's episode rows.
- */
+/** Per-scenario rollup of episode outcomes within a run, aggregated from the run's episode rows. */
 data class ApiSimulationScenarioResult(
-    /**
-     * Episodes that have finished (successfully or not).
-     */
+    /** Episodes that have finished (successfully or not). */
     @JsonProperty("episodes_finished") val episodesFinished: Long? = null,
-    /**
-     * UUID of the scenario.
-     */
+    /** UUID of the scenario. */
     @JsonProperty("scenario_uuid") val scenarioUuid: String? = null,
-    /**
-     * Total episodes for this scenario (its exploration budget).
-     */
+    /** Total episodes for this scenario (its exploration budget). */
     @JsonProperty("total_episodes") val totalEpisodes: Long? = null,
     /**
-     * Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure / inconclusive tally is
-     * reported (run row, result summary, per-scenario rollup).
+     * Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure /
+     * inconclusive tally is reported (run row, result summary, per-scenario rollup).
      */
-    @JsonProperty("verdict_counts") val verdictCounts: ApiSimulationEpisodeCounts? = null
+    @JsonProperty("verdict_counts") val verdictCounts: ApiSimulationEpisodeCounts? = null,
 ) : SdkResource()
 
-/**
- * Per-actor token accounting for a run or episode.
- */
+/** Per-actor token accounting for a run or episode. */
 data class ApiSimulationTokenUsage(
-    /**
-     * Tokens consumed by the candidate agent.
-     */
+    /** Tokens consumed by the candidate agent. */
     @JsonProperty("candidate_agent_tokens") val candidateAgentTokens: String? = null,
-    /**
-     * Tokens consumed by the scenario generator.
-     */
+    /** Tokens consumed by the scenario generator. */
     @JsonProperty("generator_tokens") val generatorTokens: String? = null,
-    /**
-     * Tokens consumed by the judge.
-     */
+    /** Tokens consumed by the judge. */
     @JsonProperty("judge_tokens") val judgeTokens: String? = null,
-    /**
-     * Tokens consumed by the user simulator.
-     */
+    /** Tokens consumed by the user simulator. */
     @JsonProperty("simulator_tokens") val simulatorTokens: String? = null,
-    /**
-     * Total tokens across all actors.
-     */
-    @JsonProperty("total_tokens") val totalTokens: String? = null
+    /** Total tokens across all actors. */
+    @JsonProperty("total_tokens") val totalTokens: String? = null,
 ) : SdkResource()
 
 /**
- * Turn-by-turn trajectory for one episode. Poll this resource while the episode is running to watch live progress.
+ * Turn-by-turn trajectory for one episode. Poll this resource while the episode is running to watch
+ * live progress.
  */
 data class ApiSimulationTrajectory(
-    /**
-     * Identifier of the candidate agent under test for this episode.
-     */
+    /** Identifier of the candidate agent under test for this episode. */
     @JsonProperty("agent_id") val agentId: String? = null,
     @JsonProperty("completed_at") val completedAt: String? = null,
     @JsonProperty("duration_sec") val durationSec: String? = null,
     /**
-     * Per-metric scores and judge reasoning for this trajectory. Empty when the simulation run has no associated
-     * evaluation.
+     * Per-metric scores and judge reasoning for this trajectory. Empty when the simulation run has
+     * no associated evaluation.
      */
-    @JsonProperty("evaluation_metrics") val evaluationMetrics: List<ApiEvaluationMetricResult>? = null,
+    @JsonProperty("evaluation_metrics")
+    val evaluationMetrics: List<ApiEvaluationMetricResult>? = null,
     @JsonProperty("failure_reason") val failureReason: String? = null,
     @JsonProperty("episode_index") val episodeIndex: Long? = null,
     @JsonProperty("episode_uuid") val episodeUuid: String? = null,
-    /**
-     * Judge output embedded in the trajectory JSON.
-     */
+    /** Judge output embedded in the trajectory JSON. */
     val judge: ApiSimulationTrajectoryJudgeResult? = null,
     /**
-     * Turn budget configured for this episode (per-scenario max_turns, after any run-level override). Compare with
-     * turn_count to see how many of the budgeted turns actually ran.
+     * Turn budget configured for this episode (per-scenario max_turns, after any run-level
+     * override). Compare with turn_count to see how many of the budgeted turns actually ran.
      */
     @JsonProperty("max_turns") val maxTurns: Long? = null,
     val messages: List<ApiSimulationTrajectoryMessage>? = null,
@@ -326,137 +226,118 @@ data class ApiSimulationTrajectory(
     @JsonProperty("session_id") val sessionId: String? = null,
     @JsonProperty("started_at") val startedAt: String? = null,
     /**
-     * Lifecycle status of the trajectory. Distinct from episode status: the trajectory is updated on every turn while
-     * the episode is executing. - SIMULATION_TRAJECTORY_STATUS_RUNNING: The episode loop is in progress; messages may
-     * grow on each poll. - SIMULATION_TRAJECTORY_STATUS_COMPLETED: The episode reached a stop condition and the
-     * trajectory is complete. - SIMULATION_TRAJECTORY_STATUS_FAILED: The episode failed before or during execution. -…
+     * Lifecycle status of the trajectory. Distinct from episode status: the trajectory is updated
+     * on every turn while the episode is executing. - SIMULATION_TRAJECTORY_STATUS_RUNNING: The
+     * episode loop is in progress; messages may grow on each poll. -
+     * SIMULATION_TRAJECTORY_STATUS_COMPLETED: The episode reached a stop condition and the
+     * trajectory is complete. - SIMULATION_TRAJECTORY_STATUS_FAILED: The episode failed before or
+     * during execution. -…
      */
     val status: ApiSimulationTrajectoryStatus? = null,
-    /**
-     * Per-actor token accounting for a run or episode.
-     */
+    /** Per-actor token accounting for a run or episode. */
     @JsonProperty("token_usage") val tokenUsage: ApiSimulationTokenUsage? = null,
     @JsonProperty("turn_count") val turnCount: Long? = null,
     /**
-     * The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
-     * scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the
-     * stopping criteria. - SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached
+     * The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent
+     * satisfied the scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The
+     * candidate agent did not satisfy the stopping criteria. -
+     * SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached
      * without the judge finishing).
      */
-    val verdict: ApiSimulationEpisodeVerdict? = null
+    val verdict: ApiSimulationEpisodeVerdict? = null,
 ) : SdkResource()
 
 /**
- * Lifecycle status of the trajectory. Distinct from episode status: the trajectory is updated on every turn while the
- * episode is executing. - SIMULATION_TRAJECTORY_STATUS_RUNNING: The episode loop is in progress; messages may grow on
- * each poll. - SIMULATION_TRAJECTORY_STATUS_COMPLETED: The episode reached a stop condition and the trajectory is
- * complete. - SIMULATION_TRAJECTORY_STATUS_FAILED: The episode failed before or during execution. -…
+ * Lifecycle status of the trajectory. Distinct from episode status: the trajectory is updated on
+ * every turn while the episode is executing. - SIMULATION_TRAJECTORY_STATUS_RUNNING: The episode
+ * loop is in progress; messages may grow on each poll. - SIMULATION_TRAJECTORY_STATUS_COMPLETED:
+ * The episode reached a stop condition and the trajectory is complete. -
+ * SIMULATION_TRAJECTORY_STATUS_FAILED: The episode failed before or during execution. -…
  */
-class ApiSimulationTrajectoryStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiSimulationTrajectoryStatus && value == other.value
+class ApiSimulationTrajectoryStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiSimulationTrajectoryStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SIMULATION_TRAJECTORY_STATUS_UNSPECIFIED = ApiSimulationTrajectoryStatus(
-            "SIMULATION_TRAJECTORY_STATUS_UNSPECIFIED"
-        )
+        val SIMULATION_TRAJECTORY_STATUS_UNSPECIFIED =
+            ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_UNSPECIFIED")
         @JvmField
-        val SIMULATION_TRAJECTORY_STATUS_RUNNING = ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_RUNNING")
+        val SIMULATION_TRAJECTORY_STATUS_RUNNING =
+            ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_RUNNING")
         @JvmField
-        val SIMULATION_TRAJECTORY_STATUS_COMPLETED = ApiSimulationTrajectoryStatus(
-            "SIMULATION_TRAJECTORY_STATUS_COMPLETED"
-        )
+        val SIMULATION_TRAJECTORY_STATUS_COMPLETED =
+            ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_COMPLETED")
         @JvmField
-        val SIMULATION_TRAJECTORY_STATUS_FAILED = ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_FAILED")
+        val SIMULATION_TRAJECTORY_STATUS_FAILED =
+            ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_FAILED")
         @JvmField
-        val SIMULATION_TRAJECTORY_STATUS_CANCELLED = ApiSimulationTrajectoryStatus(
-            "SIMULATION_TRAJECTORY_STATUS_CANCELLED"
-        )
+        val SIMULATION_TRAJECTORY_STATUS_CANCELLED =
+            ApiSimulationTrajectoryStatus("SIMULATION_TRAJECTORY_STATUS_CANCELLED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiSimulationTrajectoryStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiSimulationTrajectoryStatus(value)
     }
 }
 
-/**
- * Per-criterion judge evaluation recorded in the trajectory JSON.
- */
+/** Per-criterion judge evaluation recorded in the trajectory JSON. */
 data class ApiSimulationTrajectoryJudgeCriterion(
     val criterion: String? = null,
     val passed: Boolean? = null,
-    val reasoning: String? = null
+    val reasoning: String? = null,
 ) : SdkResource()
 
-/**
- * Judge output embedded in the trajectory JSON.
- */
+/** Judge output embedded in the trajectory JSON. */
 data class ApiSimulationTrajectoryJudgeResult(
-    @JsonProperty("criteria_pass_fail") val criteriaPassFail: List<ApiSimulationTrajectoryJudgeCriterion>? = null,
+    @JsonProperty("criteria_pass_fail")
+    val criteriaPassFail: List<ApiSimulationTrajectoryJudgeCriterion>? = null,
     val reasoning: String? = null,
     /**
-     * The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
-     * scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the
-     * stopping criteria. - SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached
+     * The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent
+     * satisfied the scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The
+     * candidate agent did not satisfy the stopping criteria. -
+     * SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached
      * without the judge finishing).
      */
-    val verdict: ApiSimulationEpisodeVerdict? = null
+    val verdict: ApiSimulationEpisodeVerdict? = null,
 ) : SdkResource()
 
-/**
- * One user or assistant message in the turn-by-turn conversation view.
- */
+/** One user or assistant message in the turn-by-turn conversation view. */
 data class ApiSimulationTrajectoryMessage(
-    /**
-     * ISO-8601 timestamp when the message completed.
-     */
+    /** ISO-8601 timestamp when the message completed. */
     @JsonProperty("completed_at") val completedAt: String? = null,
-    /**
-     * Message body text.
-     */
+    /** Message body text. */
     val content: String? = null,
-    /**
-     * Message role: "user" or "assistant".
-     */
+    /** Message role: "user" or "assistant". */
     val role: String? = null,
-    /**
-     * ISO-8601 timestamp when the message started.
-     */
+    /** ISO-8601 timestamp when the message started. */
     @JsonProperty("started_at") val startedAt: String? = null,
-    /**
-     * Token usage for a single assistant message in the trajectory JSON.
-     */
+    /** Token usage for a single assistant message in the trajectory JSON. */
     val tokens: ApiSimulationTrajectoryMessageTokens? = null,
-    /**
-     * Tool calls on assistant turns.
-     */
+    /** Tool calls on assistant turns. */
     @JsonProperty("tool_calls") val toolCalls: List<ApiSimulationTrajectoryToolCall>? = null,
-    /**
-     * Zero-based turn index shared by the user and assistant messages in one exchange.
-     */
-    @JsonProperty("turn_index") val turnIndex: Long? = null
+    /** Zero-based turn index shared by the user and assistant messages in one exchange. */
+    @JsonProperty("turn_index") val turnIndex: Long? = null,
 ) : SdkResource()
 
-/**
- * Token usage for a single assistant message in the trajectory JSON.
- */
+/** Token usage for a single assistant message in the trajectory JSON. */
 data class ApiSimulationTrajectoryMessageTokens(
     val input: Long? = null,
-    val output: Long? = null
+    val output: Long? = null,
 ) : SdkResource()
 
-/**
- * A tool call recorded on an assistant turn in the trajectory JSON.
- */
+/** A tool call recorded on an assistant turn in the trajectory JSON. */
 data class ApiSimulationTrajectoryToolCall(
     val description: String? = null,
     @JsonProperty("input_parameters") val inputParameters: Map<String, Any>? = null,
     val name: String? = null,
     val ok: Boolean? = null,
     val output: Map<String, Any>? = null,
-    @JsonProperty("tool_call_id") val toolCallId: String? = null
+    @JsonProperty("tool_call_id") val toolCallId: String? = null,
 ) : SdkResource()

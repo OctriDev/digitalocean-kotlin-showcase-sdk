@@ -24,16 +24,19 @@ object ReservedIpActionsMethods {
     suspend fun reservedIpsActionsList(
         clientConfig: ClientConfig,
         reservedIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpActions {
         return reservedIpsActionsListWithRawResponse(clientConfig, reservedIp, options).data
     }
 
-    /** [reservedIpsActionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsActionsList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reservedIpsActionsListWithRawResponse(
         clientConfig: ClientConfig,
         reservedIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpActions> {
         return SdkClient.request<ReservedIpActions>(
             SdkClient.RequestSpec(
@@ -43,25 +46,28 @@ object ReservedIpActionsMethods {
                 config = clientConfig,
                 operationId = "reservedIpsActionsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Submits an action to assign or unassign a reserved IP. Set `type` to `assign` or `unassign`, and include
-     * `droplet_id` when assigning the address to a Droplet. The response contains the action object for the requested
-     * operation.
+     * Submits an action to assign or unassign a reserved IP. Set `type` to `assign` or `unassign`,
+     * and include `droplet_id` when assigning the address to a Droplet. The response contains the
+     * action object for the requested operation.
      *
-     * To initiate an action on a reserved IP send a POST request to `/v2/reserved_ips/$RESERVED_IP/actions`. In the
-     * JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
-     * `assign` | Assigns a reserved IP to a Droplet | `unassign` | Unassign a reserved IP from a Droplet
+     * To initiate an action on a reserved IP send a POST request to
+     * `/v2/reserved_ips/$RESERVED_IP/actions`. In the JSON body to the request, set the `type`
+     * attribute to on of the supported action types: | Action | Details |------------|-------- |
+     * `assign` | Assigns a reserved IP to a Droplet | `unassign` | Unassign a reserved IP from a
+     * Droplet
      *
      * @param reservedIp A reserved IP address.
      */
@@ -69,17 +75,20 @@ object ReservedIpActionsMethods {
         clientConfig: ClientConfig,
         reservedIp: String,
         body: ReservedIPsActionsPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpAction {
         return reservedIpsActionsPostWithRawResponse(clientConfig, reservedIp, body, options).data
     }
 
-    /** [reservedIpsActionsPost], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsActionsPost], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reservedIpsActionsPostWithRawResponse(
         clientConfig: ClientConfig,
         reservedIp: String,
         body: ReservedIPsActionsPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpAction> {
         return SdkClient.request<ReservedIpAction>(
             SdkClient.RequestSpec(
@@ -90,13 +99,14 @@ object ReservedIpActionsMethods {
                 body = body,
                 operationId = "reservedIpsActionsPost",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -106,24 +116,27 @@ object ReservedIpActionsMethods {
      * `/v2/reserved_ips/$RESERVED_IP/actions/$ACTION_ID`.
      *
      * @param reservedIp A reserved IP address.
-     * @param actionId A unique numeric ID that can be used to identify and reference
-     *   an action.
+     * @param actionId A unique numeric ID that can be used to identify and reference an action.
      */
     suspend fun reservedIpsActionsGet(
         clientConfig: ClientConfig,
         reservedIp: String,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpAction {
-        return reservedIpsActionsGetWithRawResponse(clientConfig, reservedIp, actionId, options).data
+        return reservedIpsActionsGetWithRawResponse(clientConfig, reservedIp, actionId, options)
+            .data
     }
 
-    /** [reservedIpsActionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsActionsGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reservedIpsActionsGetWithRawResponse(
         clientConfig: ClientConfig,
         reservedIp: String,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpAction> {
         Validation.validateRange("action_id", actionId, Validation.RangeOpts(min = 1.0))
 
@@ -136,15 +149,15 @@ object ReservedIpActionsMethods {
                 config = clientConfig,
                 operationId = "reservedIpsActionsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

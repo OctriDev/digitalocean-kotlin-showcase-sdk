@@ -23,9 +23,9 @@ import kotlinx.coroutines.flow.Flow
 object SshKeysMethods {
 
     /**
-     * To list all of the keys in your account, send a GET request to `/v2/account/keys`. The response will be a JSON
-     * object with a key set to `ssh_keys`. The value of this will be an array of ssh_key objects, each of which
-     * contains the standard ssh_key attributes.
+     * To list all of the keys in your account, send a GET request to `/v2/account/keys`. The
+     * response will be a JSON object with a key set to `ssh_keys`. The value of this will be an
+     * array of ssh_key objects, each of which contains the standard ssh_key attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -34,20 +34,27 @@ object SshKeysMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SshKeysAll {
         return sshKeysListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [sshKeysList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sshKeysList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sshKeysListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SshKeysAll> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -59,23 +66,28 @@ object SshKeysMethods {
                 "GET",
                 "/v2/account/keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "sshKeysList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the keys in your account, send a GET request to `/v2/account/keys`. The response will be a JSON
-     * object with a key set to `ssh_keys`. The value of this will be an array of ssh_key objects, each of which
-     * contains the standard ssh_key attributes.
+     * To list all of the keys in your account, send a GET request to `/v2/account/keys`. The
+     * response will be a JSON object with a key set to `ssh_keys`. The value of this will be an
+     * array of ssh_key objects, each of which contains the standard ssh_key attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -84,51 +96,53 @@ object SshKeysMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SshKeys> =
-        sdkItems(sshKeysListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<SshKeys> = sdkItems(sshKeysListPages(clientConfig, perPage, page, options))
 
     /** The pages of [sshKeysListPaginated], each with the answer it came in. */
     fun sshKeysListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SshKeysAll, SshKeys>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = sshKeysList(clientConfig, perPage, count, options)
-        val found = answer.sshKeys.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SshKeysAll, SshKeys>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = sshKeysList(clientConfig, perPage, count, options)
+            val found = answer.sshKeys.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To add a new SSH public key to your DigitalOcean account, send a POST request to `/v2/account/keys`. Set the
-     * `name` attribute to the name you wish to use and the `public_key` attribute to the full public key you are
-     * adding.
+     * To add a new SSH public key to your DigitalOcean account, send a POST request to
+     * `/v2/account/keys`. Set the `name` attribute to the name you wish to use and the `public_key`
+     * attribute to the full public key you are adding.
      *
-     * @param publicKey The entire public key string that was uploaded. Embedded into
-     *   the root user's `authorized_keys` file if you include this key during Droplet
-     *   creation.
-     * @param name A human-readable display name for this key, used to easily
-     *   identify the SSH keys when they are displayed.
+     * @param publicKey The entire public key string that was uploaded. Embedded into the root
+     *   user's `authorized_keys` file if you include this key during Droplet creation.
+     * @param name A human-readable display name for this key, used to easily identify the SSH keys
+     *   when they are displayed.
      */
     suspend fun sshKeysCreate(
         clientConfig: ClientConfig,
         publicKey: String,
         name: SshKeyName,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SshKeysNew {
         return sshKeysCreateWithRawResponse(clientConfig, publicKey, name, options).data
     }
 
-    /** [sshKeysCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sshKeysCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sshKeysCreateWithRawResponse(
         clientConfig: ClientConfig,
         publicKey: String,
         name: SshKeyName,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SshKeysNew> {
         return SdkClient.request<SshKeysNew>(
             SdkClient.RequestSpec(
@@ -138,37 +152,40 @@ object SshKeysMethods {
                 body = SdkClient.bodyMap("public_key" to publicKey, "name" to name),
                 operationId = "sshKeysCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To get information about a key, send a GET request to `/v2/account/keys/$KEY_ID` or
-     * `/v2/account/keys/$KEY_FINGERPRINT`. The response will be a JSON object with the key `ssh_key` and value an
-     * ssh_key object which contains the standard ssh_key attributes.
+     * `/v2/account/keys/$KEY_FINGERPRINT`. The response will be a JSON object with the key
+     * `ssh_key` and value an ssh_key object which contains the standard ssh_key attributes.
      *
-     * @param sshKeyIdentifier Either the ID or the fingerprint of an existing SSH
-     *   key.
+     * @param sshKeyIdentifier Either the ID or the fingerprint of an existing SSH key.
      */
     suspend fun sshKeysGet(
         clientConfig: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SshKeysExisting {
         return sshKeysGetWithRawResponse(clientConfig, sshKeyIdentifier, options).data
     }
 
-    /** [sshKeysGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sshKeysGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sshKeysGetWithRawResponse(
         clientConfig: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SshKeysExisting> {
         return SdkClient.request<SshKeysExisting>(
             SdkClient.RequestSpec(
@@ -178,41 +195,45 @@ object SshKeysMethods {
                 config = clientConfig,
                 operationId = "sshKeysGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update the name of an SSH key, send a PUT request to either `/v2/account/keys/$SSH_KEY_ID` or
-     * `/v2/account/keys/$SSH_KEY_FINGERPRINT`. Set the `name` attribute to the new name you want to use.
+     * To update the name of an SSH key, send a PUT request to either `/v2/account/keys/$SSH_KEY_ID`
+     * or `/v2/account/keys/$SSH_KEY_FINGERPRINT`. Set the `name` attribute to the new name you want
+     * to use.
      *
-     * @param sshKeyIdentifier Either the ID or the fingerprint of an existing SSH
-     *   key.
-     * @param name A human-readable display name for this key, used to easily
-     *   identify the SSH keys when they are displayed.
+     * @param sshKeyIdentifier Either the ID or the fingerprint of an existing SSH key.
+     * @param name A human-readable display name for this key, used to easily identify the SSH keys
+     *   when they are displayed.
      */
     suspend fun sshKeysUpdate(
         clientConfig: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         name: SshKeyName? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SshKeysExisting {
         return sshKeysUpdateWithRawResponse(clientConfig, sshKeyIdentifier, name, options).data
     }
 
-    /** [sshKeysUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sshKeysUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sshKeysUpdateWithRawResponse(
         clientConfig: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         name: SshKeyName? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SshKeysExisting> {
         return SdkClient.request<SshKeysExisting>(
             SdkClient.RequestSpec(
@@ -223,38 +244,41 @@ object SshKeysMethods {
                 body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
                 operationId = "sshKeysUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To destroy a public SSH key that you have in your account, send a DELETE request to `/v2/account/keys/$KEY_ID` or
-     * `/v2/account/keys/$KEY_FINGERPRINT`. A 204 status will be returned, indicating that the action was successful and
-     * that the response body is empty.
+     * To destroy a public SSH key that you have in your account, send a DELETE request to
+     * `/v2/account/keys/$KEY_ID` or `/v2/account/keys/$KEY_FINGERPRINT`. A 204 status will be
+     * returned, indicating that the action was successful and that the response body is empty.
      *
-     * @param sshKeyIdentifier Either the ID or the fingerprint of an existing SSH
-     *   key.
+     * @param sshKeyIdentifier Either the ID or the fingerprint of an existing SSH key.
      */
     suspend fun sshKeysDelete(
         clientConfig: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return sshKeysDeleteWithRawResponse(clientConfig, sshKeyIdentifier, options).data
     }
 
-    /** [sshKeysDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sshKeysDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sshKeysDeleteWithRawResponse(
         clientConfig: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -265,15 +289,15 @@ object SshKeysMethods {
                 operationId = "sshKeysDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

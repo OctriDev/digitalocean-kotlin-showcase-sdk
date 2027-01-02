@@ -65,33 +65,41 @@ internal object AgentPlatformApiGenaiListModelRoutersOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelRoutersOutput {
         return genaiListModelRoutersWithRawResponse(clientConfig, page, perPage, options).data
     }
 
-    /** [genaiListModelRouters], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListModelRouters], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiListModelRoutersWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelRoutersOutput> {
         return SdkClient.request<ApiListModelRoutersOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/models/routers",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListModelRouters",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -106,7 +114,7 @@ internal object AgentPlatformApiGenaiListModelRoutersOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelRouter> =
         sdkItems(genaiListModelRoutersPages(clientConfig, page, perPage, options))
 
@@ -115,15 +123,16 @@ internal object AgentPlatformApiGenaiListModelRoutersOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListModelRoutersOutput, ApiModelRouter>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListModelRouters(clientConfig, count, perPage, options)
-        val found = answer.modelRouters.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListModelRoutersOutput, ApiModelRouter>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListModelRouters(clientConfig, count, perPage, options)
+            val found = answer.modelRouters.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateModelRouterOperation {
@@ -131,13 +140,12 @@ internal object AgentPlatformApiGenaiCreateModelRouterOperation {
      * To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
      *
      * @param description Model router description
-     * @param fallbackModels At least one fallback model is required; order defines
-     *   failover priority
-     * @param name Model router name: lowercase, at most 255 characters, only a-z,
-     *   0-9, and hyphens
+     * @param fallbackModels At least one fallback model is required; order defines failover
+     *   priority
+     * @param name Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
      * @param policies Router policies
-     * @param regions DEPRECATED: this field does not affect deployment and model
-     *   routers are always deployed to all regions. Must be omitted or set to \["all"\].
+     * @param regions DEPRECATED: this field does not affect deployment and model routers are always
+     *   deployed to all regions. Must be omitted or set to \["all"\].
      */
     suspend fun genaiCreateModelRouter(
         clientConfig: ClientConfig,
@@ -146,20 +154,24 @@ internal object AgentPlatformApiGenaiCreateModelRouterOperation {
         name: String? = null,
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateModelRouterOutput {
         return genaiCreateModelRouterWithRawResponse(
-            clientConfig,
-            description,
-            fallbackModels,
-            name,
-            policies,
-            regions,
-            options
-        ).data
+                clientConfig,
+                description,
+                fallbackModels,
+                name,
+                policies,
+                regions,
+                options,
+            )
+            .data
     }
 
-    /** [genaiCreateModelRouter], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiCreateModelRouter], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiCreateModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         description: String? = null,
@@ -167,29 +179,31 @@ internal object AgentPlatformApiGenaiCreateModelRouterOperation {
         name: String? = null,
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateModelRouterOutput> {
         return SdkClient.request<ApiCreateModelRouterOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/models/routers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "description" to SdkClient.omitIfNull(description),
-                    "fallback_models" to SdkClient.omitIfNull(fallbackModels),
-                    "name" to SdkClient.omitIfNull(name),
-                    "policies" to SdkClient.omitIfNull(policies),
-                    "regions" to SdkClient.omitIfNull(regions)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "description" to SdkClient.omitIfNull(description),
+                        "fallback_models" to SdkClient.omitIfNull(fallbackModels),
+                        "name" to SdkClient.omitIfNull(name),
+                        "policies" to SdkClient.omitIfNull(policies),
+                        "regions" to SdkClient.omitIfNull(regions),
+                    ),
                 operationId = "genaiCreateModelRouter",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -206,36 +220,41 @@ internal object AgentPlatformApiGenaiListModelRouterPresetsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelRouterPresetsOutput {
         return genaiListModelRouterPresetsWithRawResponse(clientConfig, page, perPage, options).data
     }
 
     /**
-     * [genaiListModelRouterPresets], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListModelRouterPresets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListModelRouterPresetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelRouterPresetsOutput> {
         return SdkClient.request<ApiListModelRouterPresetsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/models/routers/presets",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListModelRouterPresets",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -250,7 +269,7 @@ internal object AgentPlatformApiGenaiListModelRouterPresetsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelRouterPreset> =
         sdkItems(genaiListModelRouterPresetsPages(clientConfig, page, perPage, options))
 
@@ -259,20 +278,22 @@ internal object AgentPlatformApiGenaiListModelRouterPresetsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListModelRouterPresetsOutput, ApiModelRouterPreset>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListModelRouterPresets(clientConfig, count, perPage, options)
-        val found = answer.presets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListModelRouterPresetsOutput, ApiModelRouterPreset>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListModelRouterPresets(clientConfig, count, perPage, options)
+            val found = answer.presets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiListModelRouterTaskPresetsOperation {
     /**
-     * To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
+     * To list model router task presets, send a GET request to
+     * `/v2/gen-ai/models/routers/tasks/presets`.
      *
      * @param page Page number.
      * @param perPage Items per page.
@@ -281,42 +302,49 @@ internal object AgentPlatformApiGenaiListModelRouterTaskPresetsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListModelRouterTaskPresetsOutput {
-        return genaiListModelRouterTaskPresetsWithRawResponse(clientConfig, page, perPage, options).data
+        return genaiListModelRouterTaskPresetsWithRawResponse(clientConfig, page, perPage, options)
+            .data
     }
 
     /**
-     * [genaiListModelRouterTaskPresets], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListModelRouterTaskPresets], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListModelRouterTaskPresetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListModelRouterTaskPresetsOutput> {
         return SdkClient.request<ApiListModelRouterTaskPresetsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/models/routers/tasks/presets",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListModelRouterTaskPresets",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
+     * To list model router task presets, send a GET request to
+     * `/v2/gen-ai/models/routers/tasks/presets`.
      *
      * @param page Page number.
      * @param perPage Items per page.
@@ -325,7 +353,7 @@ internal object AgentPlatformApiGenaiListModelRouterTaskPresetsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiModelRouterTaskPreset> =
         sdkItems(genaiListModelRouterTaskPresetsPages(clientConfig, page, perPage, options))
 
@@ -334,36 +362,41 @@ internal object AgentPlatformApiGenaiListModelRouterTaskPresetsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListModelRouterTaskPresetsOutput, ApiModelRouterTaskPreset>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListModelRouterTaskPresets(clientConfig, count, perPage, options)
-        val found = answer.tasks.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListModelRouterTaskPresetsOutput, ApiModelRouterTaskPreset>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListModelRouterTaskPresets(clientConfig, count, perPage, options)
+            val found = answer.tasks.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiGetModelRouterOperation {
     /**
-     * To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
+     * To retrieve details of a model router, send a GET request to
+     * `/v2/gen-ai/models/routers/{uuid}`.
      *
      * @param uuid Model router id
      */
     suspend fun genaiGetModelRouter(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetModelRouterOutput {
         return genaiGetModelRouterWithRawResponse(clientConfig, uuid, options).data
     }
 
-    /** [genaiGetModelRouter], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetModelRouter], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetModelRouterOutput> {
         return SdkClient.request<ApiGetModelRouterOutput>(
             SdkClient.RequestSpec(
@@ -372,13 +405,14 @@ internal object AgentPlatformApiGenaiGetModelRouterOperation {
                 config = clientConfig,
                 operationId = "genaiGetModelRouter",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -386,19 +420,18 @@ internal object AgentPlatformApiGenaiGetModelRouterOperation {
 
 internal object AgentPlatformApiGenaiUpdateModelRouterOperation {
     /**
-     * Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update, such
-     * as `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it or
-     * set it to `["all"]`.
+     * Replaces the configuration of a model router identified by its UUID. Supply any settings you
+     * want to update, such as `name`, `description`, or `policies`. The deprecated `regions` field
+     * does not affect deployment; omit it or set it to `["all"]`.
      *
      * To update a model router, send a PUT request to `/v2/gen-ai/models/routers/{uuid}`.
      *
      * @param uuid Model router id
      * @param description Model router description
-     * @param name Model router name: lowercase, at most 255 characters, only a-z,
-     *   0-9, and hyphens
+     * @param name Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
      * @param policies Router policies
-     * @param regions DEPRECATED: this field does not affect deployment and model
-     *   routers are always deployed to all regions. Must be omitted or set to \["all"\].
+     * @param regions DEPRECATED: this field does not affect deployment and model routers are always
+     *   deployed to all regions. Must be omitted or set to \["all"\].
      * @param uuid2 Model router id
      */
     suspend fun genaiUpdateModelRouter(
@@ -410,22 +443,26 @@ internal object AgentPlatformApiGenaiUpdateModelRouterOperation {
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateModelRouterOutput {
         return genaiUpdateModelRouterWithRawResponse(
-            clientConfig,
-            uuid,
-            description,
-            fallbackModels,
-            name,
-            policies,
-            regions,
-            uuid2,
-            options
-        ).data
+                clientConfig,
+                uuid,
+                description,
+                fallbackModels,
+                name,
+                policies,
+                regions,
+                uuid2,
+                options,
+            )
+            .data
     }
 
-    /** [genaiUpdateModelRouter], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiUpdateModelRouter], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiUpdateModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
@@ -435,30 +472,32 @@ internal object AgentPlatformApiGenaiUpdateModelRouterOperation {
         policies: List<ApiModelRouterTaskPolicy>? = null,
         regions: List<String>? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateModelRouterOutput> {
         return SdkClient.request<ApiUpdateModelRouterOutput>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/gen-ai/models/routers/${SdkClient.encodePathSegment(uuid, name = "uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "description" to SdkClient.omitIfNull(description),
-                    "fallback_models" to SdkClient.omitIfNull(fallbackModels),
-                    "name" to SdkClient.omitIfNull(name),
-                    "policies" to SdkClient.omitIfNull(policies),
-                    "regions" to SdkClient.omitIfNull(regions),
-                    "uuid" to SdkClient.omitIfNull(uuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "description" to SdkClient.omitIfNull(description),
+                        "fallback_models" to SdkClient.omitIfNull(fallbackModels),
+                        "name" to SdkClient.omitIfNull(name),
+                        "policies" to SdkClient.omitIfNull(policies),
+                        "regions" to SdkClient.omitIfNull(regions),
+                        "uuid" to SdkClient.omitIfNull(uuid2),
+                    ),
                 operationId = "genaiUpdateModelRouter",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -473,16 +512,19 @@ internal object AgentPlatformApiGenaiDeleteModelRouterOperation {
     suspend fun genaiDeleteModelRouter(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteModelRouterOutput {
         return genaiDeleteModelRouterWithRawResponse(clientConfig, uuid, options).data
     }
 
-    /** [genaiDeleteModelRouter], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiDeleteModelRouter], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiDeleteModelRouterWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteModelRouterOutput> {
         return SdkClient.request<ApiDeleteModelRouterOutput>(
             SdkClient.RequestSpec(
@@ -491,13 +533,14 @@ internal object AgentPlatformApiGenaiDeleteModelRouterOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteModelRouter",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -506,7 +549,8 @@ internal object AgentPlatformApiGenaiDeleteModelRouterOperation {
 internal object AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation {
     /**
      * To obtain the refresh token, needed for creation of data sources, send a GET request to
-     * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
+     * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the
+     * field 'code'
      *
      * @param code The oauth2 code from google
      * @param redirectUrl Redirect url
@@ -515,39 +559,47 @@ internal object AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation {
         clientConfig: ClientConfig,
         code: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDropboxOauth2GetTokensOutput {
-        return genaiCreateOauth2DropboxTokensWithRawResponse(clientConfig, code, redirectUrl, options).data
+        return genaiCreateOauth2DropboxTokensWithRawResponse(
+                clientConfig,
+                code,
+                redirectUrl,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateOauth2DropboxTokens], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateOauth2DropboxTokens], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateOauth2DropboxTokensWithRawResponse(
         clientConfig: ClientConfig,
         code: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDropboxOauth2GetTokensOutput> {
         return SdkClient.request<ApiDropboxOauth2GetTokensOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/oauth2/dropbox/tokens",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "code" to SdkClient.omitIfNull(code),
-                    "redirect_url" to SdkClient.omitIfNull(redirectUrl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "code" to SdkClient.omitIfNull(code),
+                        "redirect_url" to SdkClient.omitIfNull(redirectUrl),
+                    ),
                 operationId = "genaiCreateOauth2DropboxTokens",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -555,8 +607,8 @@ internal object AgentPlatformApiGenaiCreateOauth2DropboxTokensOperation {
 
 internal object AgentPlatformApiGenaiGetOauth2UrlOperation {
     /**
-     * To generate an Oauth2-URL for use with your localhost, send a GET request to `/v2/gen-ai/oauth2/url`. Pass
-     * 'localhost:3000 as redirect_url
+     * To generate an Oauth2-URL for use with your localhost, send a GET request to
+     * `/v2/gen-ai/oauth2/url`. Pass 'localhost:3000 as redirect_url
      *
      * @param type Type "google" / "dropbox".
      * @param redirectUrl The redirect url.
@@ -565,36 +617,41 @@ internal object AgentPlatformApiGenaiGetOauth2UrlOperation {
         clientConfig: ClientConfig,
         type: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGenerateOauth2URLOutput {
         return genaiGetOauth2UrlWithRawResponse(clientConfig, type, redirectUrl, options).data
     }
 
-    /** [genaiGetOauth2Url], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetOauth2Url], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetOauth2UrlWithRawResponse(
         clientConfig: ClientConfig,
         type: String? = null,
         redirectUrl: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGenerateOauth2URLOutput> {
         return SdkClient.request<ApiGenerateOauth2URLOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/oauth2/url",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "redirect_url" to SdkClient.queryValue(redirectUrl)
-                ),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "redirect_url" to SdkClient.queryValue(redirectUrl),
+                    ),
                 operationId = "genaiGetOauth2Url",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -611,33 +668,41 @@ internal object AgentPlatformApiGenaiListOpenaiApiKeysOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListOpenAIAPIKeysOutput {
         return genaiListOpenaiApiKeysWithRawResponse(clientConfig, page, perPage, options).data
     }
 
-    /** [genaiListOpenaiApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListOpenaiApiKeys], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiListOpenaiApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListOpenAIAPIKeysOutput> {
         return SdkClient.request<ApiListOpenAIAPIKeysOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/openai/keys",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListOpenaiApiKeys",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -652,7 +717,7 @@ internal object AgentPlatformApiGenaiListOpenaiApiKeysOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiOpenAIAPIKeyInfo> =
         sdkItems(genaiListOpenaiApiKeysPages(clientConfig, page, perPage, options))
 
@@ -661,15 +726,16 @@ internal object AgentPlatformApiGenaiListOpenaiApiKeysOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListOpenAIAPIKeysOutput, ApiOpenAIAPIKeyInfo>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListOpenaiApiKeys(clientConfig, count, perPage, options)
-        val found = answer.apiKeyInfos.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListOpenAIAPIKeysOutput, ApiOpenAIAPIKeyInfo>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListOpenaiApiKeys(clientConfig, count, perPage, options)
+            val found = answer.apiKeyInfos.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateOpenaiApiKeyOperation {
@@ -683,38 +749,41 @@ internal object AgentPlatformApiGenaiCreateOpenaiApiKeyOperation {
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateOpenAIAPIKeyOutput {
         return genaiCreateOpenaiApiKeyWithRawResponse(clientConfig, apiKey, name, options).data
     }
 
     /**
-     * [genaiCreateOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiCreateOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateOpenAIAPIKeyOutput> {
         return SdkClient.request<ApiCreateOpenAIAPIKeyOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/openai/keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "api_key" to SdkClient.omitIfNull(apiKey),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "api_key" to SdkClient.omitIfNull(apiKey),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiCreateOpenaiApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -722,23 +791,27 @@ internal object AgentPlatformApiGenaiCreateOpenaiApiKeyOperation {
 
 internal object AgentPlatformApiGenaiGetOpenaiApiKeyOperation {
     /**
-     * To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+     * To retrieve details of an OpenAI API key, send a GET request to
+     * `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      *
      * @param apiKeyUuid API key ID
      */
     suspend fun genaiGetOpenaiApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetOpenAIAPIKeyOutput {
         return genaiGetOpenaiApiKeyWithRawResponse(clientConfig, apiKeyUuid, options).data
     }
 
-    /** [genaiGetOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiGetOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetOpenAIAPIKeyOutput> {
         return SdkClient.request<ApiGetOpenAIAPIKeyOutput>(
             SdkClient.RequestSpec(
@@ -748,13 +821,14 @@ internal object AgentPlatformApiGenaiGetOpenaiApiKeyOperation {
                 config = clientConfig,
                 operationId = "genaiGetOpenaiApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -775,13 +849,22 @@ internal object AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateOpenAIAPIKeyOutput {
-        return genaiUpdateOpenaiApiKeyWithRawResponse(clientConfig, apiKeyUuid, apiKey, apiKeyUuid2, name, options).data
+        return genaiUpdateOpenaiApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyUuid,
+                apiKey,
+                apiKeyUuid2,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiUpdateOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
@@ -789,7 +872,7 @@ internal object AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateOpenAIAPIKeyOutput> {
         return SdkClient.request<ApiUpdateOpenAIAPIKeyOutput>(
             SdkClient.RequestSpec(
@@ -797,20 +880,22 @@ internal object AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation {
                 "/v2/gen-ai/openai/keys" +
                     "/${SdkClient.encodePathSegment(apiKeyUuid, name = "api_key_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "api_key" to SdkClient.omitIfNull(apiKey),
-                    "api_key_uuid" to SdkClient.omitIfNull(apiKeyUuid2),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "api_key" to SdkClient.omitIfNull(apiKey),
+                        "api_key_uuid" to SdkClient.omitIfNull(apiKeyUuid2),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiUpdateOpenaiApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -818,25 +903,27 @@ internal object AgentPlatformApiGenaiUpdateOpenaiApiKeyOperation {
 
 internal object AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation {
     /**
-     * To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+     * To delete an OpenAI API key, send a DELETE request to
+     * `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      *
      * @param apiKeyUuid API key ID
      */
     suspend fun genaiDeleteOpenaiApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteOpenAIAPIKeyOutput {
         return genaiDeleteOpenaiApiKeyWithRawResponse(clientConfig, apiKeyUuid, options).data
     }
 
     /**
-     * [genaiDeleteOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiDeleteOpenaiApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiDeleteOpenaiApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteOpenAIAPIKeyOutput> {
         return SdkClient.request<ApiDeleteOpenAIAPIKeyOutput>(
             SdkClient.RequestSpec(
@@ -846,13 +933,14 @@ internal object AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteOpenaiApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -860,8 +948,8 @@ internal object AgentPlatformApiGenaiDeleteOpenaiApiKeyOperation {
 
 internal object AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation {
     /**
-     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
-     * includes pagination metadata and links to other pages.
+     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the
+     * results. The response includes pagination metadata and links to other pages.
      *
      * List Agents by OpenAI Key.
      *
@@ -874,20 +962,22 @@ internal object AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsByOpenAIKeyOutput {
-        return genaiListAgentsByOpenaiKeyWithRawResponse(clientConfig, uuid, page, perPage, options).data
+        return genaiListAgentsByOpenaiKeyWithRawResponse(clientConfig, uuid, page, perPage, options)
+            .data
     }
 
     /**
-     * [genaiListAgentsByOpenaiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListAgentsByOpenaiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListAgentsByOpenaiKeyWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsByOpenAIKeyOutput> {
         return SdkClient.request<ApiListAgentsByOpenAIKeyOutput>(
             SdkClient.RequestSpec(
@@ -895,23 +985,28 @@ internal object AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation {
                 "/v2/gen-ai/openai/keys/${SdkClient.encodePathSegment(uuid, name = "uuid")}" +
                     "/agents",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListAgentsByOpenaiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
-     * includes pagination metadata and links to other pages.
+     * Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the
+     * results. The response includes pagination metadata and links to other pages.
      *
      * List Agents by OpenAI Key.
      *
@@ -924,7 +1019,7 @@ internal object AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgent> =
         sdkItems(genaiListAgentsByOpenaiKeyPages(clientConfig, uuid, page, perPage, options))
 
@@ -934,15 +1029,16 @@ internal object AgentPlatformApiGenaiListAgentsByOpenaiKeyOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListAgentsByOpenAIKeyOutput, ApiAgent>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListAgentsByOpenaiKey(clientConfig, uuid, count, perPage, options)
-        val found = answer.agents.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListAgentsByOpenAIKeyOutput, ApiAgent>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListAgentsByOpenaiKey(clientConfig, uuid, count, perPage, options)
+            val found = answer.agents.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiListDatacenterRegionsOperation {
@@ -956,38 +1052,47 @@ internal object AgentPlatformApiGenaiListDatacenterRegionsOperation {
         clientConfig: ClientConfig,
         servesInference: Boolean? = null,
         servesBatch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListRegionsOutput {
-        return genaiListDatacenterRegionsWithRawResponse(clientConfig, servesInference, servesBatch, options).data
+        return genaiListDatacenterRegionsWithRawResponse(
+                clientConfig,
+                servesInference,
+                servesBatch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListDatacenterRegions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListDatacenterRegions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListDatacenterRegionsWithRawResponse(
         clientConfig: ClientConfig,
         servesInference: Boolean? = null,
         servesBatch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListRegionsOutput> {
         return SdkClient.request<ApiListRegionsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/regions",
                 config = clientConfig,
-                query = mapOf(
-                    "serves_inference" to SdkClient.queryValue(servesInference),
-                    "serves_batch" to SdkClient.queryValue(servesBatch)
-                ),
+                query =
+                    mapOf(
+                        "serves_inference" to SdkClient.queryValue(servesInference),
+                        "serves_batch" to SdkClient.queryValue(servesBatch),
+                    ),
                 operationId = "genaiListDatacenterRegions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -995,18 +1100,17 @@ internal object AgentPlatformApiGenaiListDatacenterRegionsOperation {
 
 internal object AgentPlatformApiGenaiListScenarioLibraryOperation {
     /**
-     * To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
+     * To list the platform-curated Common Scenario & Goal Library, send a GET request to
+     * `/v2/gen-ai/scenario_library`.
      *
      * @param page Page number.
      * @param perPage Items per page.
-     * @param category Filter by category (exact match). Empty means no category
-     *   filter.
+     * @param category Filter by category (exact match). Empty means no category filter.
      * @param search Free-text search across name, description, and goal_description
      *   (case-insensitive substring match). Empty means no search.
      * @param sortBy Field to sort by. Defaults to name when unspecified. -
-     *   SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name
-     *   (case-insensitive). Default. - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by
-     *   creation date.
+     *   SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name (case-insensitive).
+     *   Default. - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by creation date.
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     suspend fun genaiListScenarioLibrary(
@@ -1017,22 +1121,24 @@ internal object AgentPlatformApiGenaiListScenarioLibraryOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenarioLibraryOutput {
         return genaiListScenarioLibraryWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            category,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        ).data
+                clientConfig,
+                page,
+                perPage,
+                category,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListScenarioLibrary], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListScenarioLibrary], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListScenarioLibraryWithRawResponse(
         clientConfig: ClientConfig,
@@ -1042,47 +1148,48 @@ internal object AgentPlatformApiGenaiListScenarioLibraryOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenarioLibraryOutput> {
         return SdkClient.request<ApiListScenarioLibraryOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/scenario_library",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "category" to SdkClient.queryValue(category),
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_direction" to SdkClient.queryValue(sortDirection)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "category" to SdkClient.queryValue(category),
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                    ),
                 operationId = "genaiListScenarioLibrary",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
+     * To list the platform-curated Common Scenario & Goal Library, send a GET request to
+     * `/v2/gen-ai/scenario_library`.
      *
      * @param page Page number.
      * @param perPage Items per page.
-     * @param category Filter by category (exact match). Empty means no category
-     *   filter.
+     * @param category Filter by category (exact match). Empty means no category filter.
      * @param search Free-text search across name, description, and goal_description
      *   (case-insensitive substring match). Empty means no search.
      * @param sortBy Field to sort by. Defaults to name when unspecified. -
-     *   SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name
-     *   (case-insensitive). Default. - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by
-     *   creation date.
+     *   SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name (case-insensitive).
+     *   Default. - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by creation date.
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     fun genaiListScenarioLibraryPaginated(
@@ -1093,10 +1200,19 @@ internal object AgentPlatformApiGenaiListScenarioLibraryOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenarioLibraryEntry> =
         sdkItems(
-            genaiListScenarioLibraryPages(clientConfig, page, perPage, category, search, sortBy, sortDirection, options)
+            genaiListScenarioLibraryPages(
+                clientConfig,
+                page,
+                perPage,
+                category,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
         )
 
     /** The pages of [genaiListScenarioLibraryPaginated], each with the answer it came in. */
@@ -1108,63 +1224,67 @@ internal object AgentPlatformApiGenaiListScenarioLibraryOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibrarySortBy? = null,
         sortDirection: GenaiListScenarioLibrarySortDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListScenarioLibraryOutput, ApiScenarioLibraryEntry>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListScenarioLibrary(
-            clientConfig,
-            count,
-            perPage,
-            category,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        )
-        val found = answer.scenarios.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListScenarioLibraryOutput, ApiScenarioLibraryEntry>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListScenarioLibrary(
+                    clientConfig,
+                    count,
+                    perPage,
+                    category,
+                    search,
+                    sortBy,
+                    sortDirection,
+                    options,
+                )
+            val found = answer.scenarios.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation {
     /**
      * To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
-     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into
-     * a new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library
+     * scenarios are copied into a new scenario set owned by the calling team. The new set is ready
+     * to use when creating a simulation run.
      *
      * @param libraryScenarioUuid UUID of the library entry to copy.
      * @param libraryScenarioUuid2 UUID of the library entry to copy.
-     * @param name Optional name for the new scenario set. Defaults to the library
-     *   entry's name when unset.
+     * @param name Optional name for the new scenario set. Defaults to the library entry's name when
+     *   unset.
      */
     suspend fun genaiCreateScenarioSetFromLibrary(
         clientConfig: ClientConfig,
         libraryScenarioUuid: String,
         libraryScenarioUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateScenarioSetFromLibraryOutput {
         return genaiCreateScenarioSetFromLibraryWithRawResponse(
-            clientConfig,
-            libraryScenarioUuid,
-            libraryScenarioUuid2,
-            name,
-            options
-        ).data
+                clientConfig,
+                libraryScenarioUuid,
+                libraryScenarioUuid2,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateScenarioSetFromLibrary], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateScenarioSetFromLibrary], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiCreateScenarioSetFromLibraryWithRawResponse(
         clientConfig: ClientConfig,
         libraryScenarioUuid: String,
         libraryScenarioUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateScenarioSetFromLibraryOutput> {
         return SdkClient.request<ApiCreateScenarioSetFromLibraryOutput>(
             SdkClient.RequestSpec(
@@ -1173,17 +1293,21 @@ internal object AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation {
                     "/${SdkClient.encodePathSegment(libraryScenarioUuid, name = "library_scenario_uuid")}" +
                     "/create_scenario_set",
                 config = clientConfig,
-                body = SdkClient.bodyMap("library_scenario_uuid" to
-                        SdkClient.omitIfNull(libraryScenarioUuid2), "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "library_scenario_uuid" to SdkClient.omitIfNull(libraryScenarioUuid2),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiCreateScenarioSetFromLibrary",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1191,19 +1315,19 @@ internal object AgentPlatformApiGenaiCreateScenarioSetFromLibraryOperation {
 
 internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
     /**
-     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
-     * send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a
+     * team-owned scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
      *
      * @param libraryScenarioUuid UUID of the library entry to read.
      * @param page Page number.
      * @param perPage Items per page.
-     * @param search Free-text search across name, description, and user_persona
-     *   (case-insensitive substring match). Empty means no search.
-     * @param sortBy Field to sort by. Defaults to original file order when
-     *   unspecified. - SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order.
-     *   Default. - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive).
-     *   Empty names sort last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario
-     *   description (case-insensitive).
+     * @param search Free-text search across name, description, and user_persona (case-insensitive
+     *   substring match). Empty means no search.
+     * @param sortBy Field to sort by. Defaults to original file order when unspecified. -
+     *   SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order. Default. -
+     *   SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort
+     *   last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     suspend fun genaiListScenarioLibraryScenarios(
@@ -1214,23 +1338,24 @@ internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenariosOutput {
         return genaiListScenarioLibraryScenariosWithRawResponse(
-            clientConfig,
-            libraryScenarioUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        ).data
+                clientConfig,
+                libraryScenarioUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListScenarioLibraryScenarios], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListScenarioLibraryScenarios], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListScenarioLibraryScenariosWithRawResponse(
         clientConfig: ClientConfig,
@@ -1240,7 +1365,7 @@ internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenariosOutput> {
         return SdkClient.request<ApiListScenariosOutput>(
             SdkClient.RequestSpec(
@@ -1249,40 +1374,42 @@ internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
                     "/${SdkClient.encodePathSegment(libraryScenarioUuid, name = "library_scenario_uuid")}" +
                     "/scenarios",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_direction" to SdkClient.queryValue(sortDirection)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                    ),
                 operationId = "genaiListScenarioLibraryScenarios",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
-     * send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+     * To list the scenarios inside a Common Scenario & Goal Library entry without creating a
+     * team-owned scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
      *
      * @param libraryScenarioUuid UUID of the library entry to read.
      * @param page Page number.
      * @param perPage Items per page.
-     * @param search Free-text search across name, description, and user_persona
-     *   (case-insensitive substring match). Empty means no search.
-     * @param sortBy Field to sort by. Defaults to original file order when
-     *   unspecified. - SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order.
-     *   Default. - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive).
-     *   Empty names sort last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario
-     *   description (case-insensitive).
+     * @param search Free-text search across name, description, and user_persona (case-insensitive
+     *   substring match). Empty means no search.
+     * @param sortBy Field to sort by. Defaults to original file order when unspecified. -
+     *   SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order. Default. -
+     *   SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort
+     *   last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     fun genaiListScenarioLibraryScenariosPaginated(
@@ -1293,7 +1420,7 @@ internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenario> =
         sdkItems(
             genaiListScenarioLibraryScenariosPages(
@@ -1304,11 +1431,13 @@ internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
                 search,
                 sortBy,
                 sortDirection,
-                options
+                options,
             )
         )
 
-    /** The pages of [genaiListScenarioLibraryScenariosPaginated], each with the answer it came in. */
+    /**
+     * The pages of [genaiListScenarioLibraryScenariosPaginated], each with the answer it came in.
+     */
     fun genaiListScenarioLibraryScenariosPages(
         clientConfig: ClientConfig,
         libraryScenarioUuid: String,
@@ -1317,24 +1446,26 @@ internal object AgentPlatformApiGenaiListScenarioLibraryScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenarioLibraryScenariosSortBy? = null,
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListScenariosOutput, ApiScenario>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListScenarioLibraryScenarios(
-            clientConfig,
-            libraryScenarioUuid,
-            count,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        )
-        val found = answer.scenarios.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListScenariosOutput, ApiScenario>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListScenarioLibraryScenarios(
+                    clientConfig,
+                    libraryScenarioUuid,
+                    count,
+                    perPage,
+                    search,
+                    sortBy,
+                    sortDirection,
+                    options,
+                )
+            val found = answer.scenarios.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiListScenarioSetsOperation {
@@ -1344,26 +1475,23 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
      * @param page Page number.
      * @param perPage Items per page.
      * @param statuses Filter by one or more statuses. Empty means no status filter.
-     *   - SCENARIO_SET_STATUS_GENERATING: Generation is in progress. The scenarios are
-     *   not ready yet. - SCENARIO_SET_STATUS_READY: The scenario set is ready to use.
-     *   - SCENARIO_SET_STATUS_FAILED: Generation failed. The scenario set has no
-     *   readable scenarios. - SCENARIO_SET_STATUS_CANCELLED: Generation was cancelled
-     *   before completion.
-     * @param sourceKinds Filter by one or more source kinds. Empty means no
-     *   source-kind filter. - SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from
-     *   uploaded or inline scenarios. - SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED:
-     *   Produced by goal-driven generation. - SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied
-     *   from a platform-curated library entry. -
-     *   SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals
-     *   export.
-     * @param search Free-text search across name and description (case-insensitive
-     *   substring match). Empty means no search.
+     *     - SCENARIO_SET_STATUS_GENERATING: Generation is in progress. The scenarios are not ready
+     *       yet. - SCENARIO_SET_STATUS_READY: The scenario set is ready to use.
+     *     - SCENARIO_SET_STATUS_FAILED: Generation failed. The scenario set has no readable
+     *       scenarios. - SCENARIO_SET_STATUS_CANCELLED: Generation was cancelled before completion.
+     *
+     * @param sourceKinds Filter by one or more source kinds. Empty means no source-kind filter. -
+     *   SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from uploaded or inline scenarios. -
+     *   SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED: Produced by goal-driven generation. -
+     *   SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied from a platform-curated library entry. -
+     *   SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals export.
+     * @param search Free-text search across name and description (case-insensitive substring
+     *   match). Empty means no search.
      * @param sortBy Field to sort by. Defaults to creation date when unspecified. -
      *   SCENARIO_SET_SORT_FIELD_CREATED_AT: Sort by creation date. Default. -
-     *   SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name
-     *   (case-insensitive). - SCENARIO_SET_SORT_FIELD_STATUS: Sort by status using
-     *   lifecycle order (generating → ready → terminal). -
-     *   SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count. -
+     *   SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name (case-insensitive). -
+     *   SCENARIO_SET_SORT_FIELD_STATUS: Sort by status using lifecycle order (generating → ready →
+     *   terminal). - SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count. -
      *   SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
      * @param sortDirection Sort direction. Defaults to descending when unspecified.
      */
@@ -1376,22 +1504,26 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenarioSetsOutput {
         return genaiListScenarioSetsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            statuses,
-            sourceKinds,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        ).data
+                clientConfig,
+                page,
+                perPage,
+                statuses,
+                sourceKinds,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
+            .data
     }
 
-    /** [genaiListScenarioSets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListScenarioSets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiListScenarioSetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
@@ -1401,31 +1533,33 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenarioSetsOutput> {
         return SdkClient.request<ApiListScenarioSetsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/scenario_sets",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "statuses" to SdkClient.queryValue(statuses),
-                    "source_kinds" to SdkClient.queryValue(sourceKinds),
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_direction" to SdkClient.queryValue(sortDirection)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "statuses" to SdkClient.queryValue(statuses),
+                        "source_kinds" to SdkClient.queryValue(sourceKinds),
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                    ),
                 operationId = "genaiListScenarioSets",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1436,26 +1570,23 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
      * @param page Page number.
      * @param perPage Items per page.
      * @param statuses Filter by one or more statuses. Empty means no status filter.
-     *   - SCENARIO_SET_STATUS_GENERATING: Generation is in progress. The scenarios are
-     *   not ready yet. - SCENARIO_SET_STATUS_READY: The scenario set is ready to use.
-     *   - SCENARIO_SET_STATUS_FAILED: Generation failed. The scenario set has no
-     *   readable scenarios. - SCENARIO_SET_STATUS_CANCELLED: Generation was cancelled
-     *   before completion.
-     * @param sourceKinds Filter by one or more source kinds. Empty means no
-     *   source-kind filter. - SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from
-     *   uploaded or inline scenarios. - SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED:
-     *   Produced by goal-driven generation. - SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied
-     *   from a platform-curated library entry. -
-     *   SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals
-     *   export.
-     * @param search Free-text search across name and description (case-insensitive
-     *   substring match). Empty means no search.
+     *     - SCENARIO_SET_STATUS_GENERATING: Generation is in progress. The scenarios are not ready
+     *       yet. - SCENARIO_SET_STATUS_READY: The scenario set is ready to use.
+     *     - SCENARIO_SET_STATUS_FAILED: Generation failed. The scenario set has no readable
+     *       scenarios. - SCENARIO_SET_STATUS_CANCELLED: Generation was cancelled before completion.
+     *
+     * @param sourceKinds Filter by one or more source kinds. Empty means no source-kind filter. -
+     *   SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from uploaded or inline scenarios. -
+     *   SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED: Produced by goal-driven generation. -
+     *   SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied from a platform-curated library entry. -
+     *   SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals export.
+     * @param search Free-text search across name and description (case-insensitive substring
+     *   match). Empty means no search.
      * @param sortBy Field to sort by. Defaults to creation date when unspecified. -
      *   SCENARIO_SET_SORT_FIELD_CREATED_AT: Sort by creation date. Default. -
-     *   SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name
-     *   (case-insensitive). - SCENARIO_SET_SORT_FIELD_STATUS: Sort by status using
-     *   lifecycle order (generating → ready → terminal). -
-     *   SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count. -
+     *   SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name (case-insensitive). -
+     *   SCENARIO_SET_SORT_FIELD_STATUS: Sort by status using lifecycle order (generating → ready →
+     *   terminal). - SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count. -
      *   SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
      * @param sortDirection Sort direction. Defaults to descending when unspecified.
      */
@@ -1468,7 +1599,7 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenarioSet> =
         sdkItems(
             genaiListScenarioSetsPages(
@@ -1480,7 +1611,7 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
                 search,
                 sortBy,
                 sortDirection,
-                options
+                options,
             )
         )
 
@@ -1494,74 +1625,88 @@ internal object AgentPlatformApiGenaiListScenarioSetsOperation {
         search: String? = null,
         sortBy: GenaiListScenarioSetsSortBy? = null,
         sortDirection: GenaiListScenarioSetsSortDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListScenarioSetsOutput, ApiScenarioSet>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListScenarioSets(
-            clientConfig,
-            count,
-            perPage,
-            statuses,
-            sourceKinds,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        )
-        val found = answer.scenarioSets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListScenarioSetsOutput, ApiScenarioSet>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListScenarioSets(
+                    clientConfig,
+                    count,
+                    perPage,
+                    statuses,
+                    sourceKinds,
+                    search,
+                    sortBy,
+                    sortDirection,
+                    options,
+                )
+            val found = answer.scenarioSets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateScenarioSetOperation {
     /**
-     * To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios`
-     * or `file_upload_scenario_set`. The set is created in the ready state.
+     * To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly
+     * one of `scenarios` or `file_upload_scenario_set`. The set is created in the ready state.
      *
-     * @param fileUploadScenarioSet Uploaded scenario file to ingest. Provide this or
-     *   `scenarios`, not both.
-     * @param name The name of the scenario set.
-     * @param scenarios Inline scenarios. Provide this or `file_upload_scenario_set`,
+     * @param fileUploadScenarioSet Uploaded scenario file to ingest. Provide this or `scenarios`,
      *   not both.
+     * @param name The name of the scenario set.
+     * @param scenarios Inline scenarios. Provide this or `file_upload_scenario_set`, not both.
      */
     suspend fun genaiCreateScenarioSet(
         clientConfig: ClientConfig,
         fileUploadScenarioSet: ApiFileUploadDataSource? = null,
         name: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateScenarioSetOutput {
-        return genaiCreateScenarioSetWithRawResponse(clientConfig, fileUploadScenarioSet, name, scenarios, options).data
+        return genaiCreateScenarioSetWithRawResponse(
+                clientConfig,
+                fileUploadScenarioSet,
+                name,
+                scenarios,
+                options,
+            )
+            .data
     }
 
-    /** [genaiCreateScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiCreateScenarioSet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiCreateScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         fileUploadScenarioSet: ApiFileUploadDataSource? = null,
         name: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateScenarioSetOutput> {
         return SdkClient.request<ApiCreateScenarioSetOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/scenario_sets",
                 config = clientConfig,
-                body = SdkClient.bodyMap("file_upload_scenario_set" to
-                        SdkClient.omitIfNull(fileUploadScenarioSet),
+                body =
+                    SdkClient.bodyMap(
+                        "file_upload_scenario_set" to SdkClient.omitIfNull(fileUploadScenarioSet),
                         "name" to SdkClient.omitIfNull(name),
-                        "scenarios" to SdkClient.omitIfNull(scenarios)),
+                        "scenarios" to SdkClient.omitIfNull(scenarios),
+                    ),
                 operationId = "genaiCreateScenarioSet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1570,27 +1715,32 @@ internal object AgentPlatformApiGenaiCreateScenarioSetOperation {
 internal object AgentPlatformApiGenaiCreateScenarioSetUploadPresignedUrlsOperation {
     /**
      * To create presigned URLs for uploading a scenario set file, send a POST request to
-     * `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored object in Create Scenario
-     * Set as `file_upload_scenario_set`.
+     * `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored
+     * object in Create Scenario Set as `file_upload_scenario_set`.
      *
      * @param files A list of files to generate presigned URLs for.
      */
     suspend fun genaiCreateScenarioSetUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-        return genaiCreateScenarioSetUploadPresignedUrlsWithRawResponse(clientConfig, files, options).data
+        return genaiCreateScenarioSetUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateScenarioSetUploadPresignedUrls], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [genaiCreateScenarioSetUploadPresignedUrls], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun genaiCreateScenarioSetUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> {
         return SdkClient.request<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
             SdkClient.RequestSpec(
@@ -1600,13 +1750,14 @@ internal object AgentPlatformApiGenaiCreateScenarioSetUploadPresignedUrlsOperati
                 body = SdkClient.bodyMap("files" to SdkClient.omitIfNull(files)),
                 operationId = "genaiCreateScenarioSetUploadPresignedUrls",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

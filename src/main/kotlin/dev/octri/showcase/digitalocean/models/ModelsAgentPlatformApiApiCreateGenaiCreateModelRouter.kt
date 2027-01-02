@@ -6,39 +6,25 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Create a model router
- */
+/** Create a model router */
 data class ApiCreateModelRouterInputPublic(
-    /**
-     * Model router description
-     */
+    /** Model router description */
     val description: String? = null,
-    /**
-     * At least one fallback model is required; order defines failover priority
-     */
+    /** At least one fallback model is required; order defines failover priority */
     @JsonProperty("fallback_models") val fallbackModels: List<String>? = null,
-    /**
-     * Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
-     */
+    /** Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens */
     val name: String? = null,
-    /**
-     * Router policies
-     */
+    /** Router policies */
     val policies: List<ApiModelRouterTaskPolicy>? = null,
     /**
-     * DEPRECATED: this field does not affect deployment and model routers are always deployed to all regions. Must be
-     * omitted or set to \["all"\].
+     * DEPRECATED: this field does not affect deployment and model routers are always deployed to
+     * all regions. Must be omitted or set to \["all"\].
      */
-    val regions: List<String>? = null
+    val regions: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Information about a newly created model router
- */
+/** Information about a newly created model router */
 data class ApiCreateModelRouterOutput(
-    /**
-     * Model router
-     */
+    /** Model router */
     @JsonProperty("model_router") val modelRouter: ApiModelRouter? = null
 ) : SdkResource()

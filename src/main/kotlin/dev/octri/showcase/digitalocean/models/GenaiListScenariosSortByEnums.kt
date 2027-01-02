@@ -6,64 +6,75 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GenaiListScenariosSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListScenariosSortBy && value == other.value
+class GenaiListScenariosSortBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListScenariosSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SCENARIO_SORT_FIELD_UNSPECIFIED = GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_UNSPECIFIED")
-        @JvmField val SCENARIO_SORT_FIELD_FILE_ORDER = GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_FILE_ORDER")
-        @JvmField val SCENARIO_SORT_FIELD_NAME = GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_NAME")
-        @JvmField val SCENARIO_SORT_FIELD_DESCRIPTION = GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_DESCRIPTION")
+        @JvmField
+        val SCENARIO_SORT_FIELD_UNSPECIFIED =
+            GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_UNSPECIFIED")
+        @JvmField
+        val SCENARIO_SORT_FIELD_FILE_ORDER =
+            GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_FILE_ORDER")
+        @JvmField
+        val SCENARIO_SORT_FIELD_NAME = GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_NAME")
+        @JvmField
+        val SCENARIO_SORT_FIELD_DESCRIPTION =
+            GenaiListScenariosSortBy("SCENARIO_SORT_FIELD_DESCRIPTION")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListScenariosSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListScenariosSortBy(value)
     }
 }
 
-class GenaiListScenariosSortDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListScenariosSortDirection && value == other.value
+class GenaiListScenariosSortDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListScenariosSortDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SORT_DIRECTION_UNSPECIFIED = GenaiListScenariosSortDirection("SORT_DIRECTION_UNSPECIFIED")
+        @JvmField
+        val SORT_DIRECTION_UNSPECIFIED =
+            GenaiListScenariosSortDirection("SORT_DIRECTION_UNSPECIFIED")
         @JvmField val SORT_DIRECTION_ASC = GenaiListScenariosSortDirection("SORT_DIRECTION_ASC")
         @JvmField val SORT_DIRECTION_DESC = GenaiListScenariosSortDirection("SORT_DIRECTION_DESC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListScenariosSortDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListScenariosSortDirection(value)
     }
 }
 
-class GenaiListSimulationEpisodesSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListSimulationEpisodesSortBy && value == other.value
+class GenaiListSimulationEpisodesSortBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListSimulationEpisodesSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED = GenaiListSimulationEpisodesSortBy(
-            "SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED"
-        )
+        val SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED =
+            GenaiListSimulationEpisodesSortBy("SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED")
         @JvmField
-        val SIMULATION_EPISODE_SORT_FIELD_SCENARIO = GenaiListSimulationEpisodesSortBy(
-            "SIMULATION_EPISODE_SORT_FIELD_SCENARIO"
-        )
+        val SIMULATION_EPISODE_SORT_FIELD_SCENARIO =
+            GenaiListSimulationEpisodesSortBy("SIMULATION_EPISODE_SORT_FIELD_SCENARIO")
         @JvmField
-        val SIMULATION_EPISODE_SORT_FIELD_CREATED_AT = GenaiListSimulationEpisodesSortBy(
-            "SIMULATION_EPISODE_SORT_FIELD_CREATED_AT"
-        )
+        val SIMULATION_EPISODE_SORT_FIELD_CREATED_AT =
+            GenaiListSimulationEpisodesSortBy("SIMULATION_EPISODE_SORT_FIELD_CREATED_AT")
         @JvmField
         val SIMULATION_EPISODE_SORT_FIELD_STATUS =
             GenaiListSimulationEpisodesSortBy("SIMULATION_EPISODE_SORT_FIELD_STATUS")
@@ -72,35 +83,42 @@ class GenaiListSimulationEpisodesSortBy private constructor(
             GenaiListSimulationEpisodesSortBy("SIMULATION_EPISODE_SORT_FIELD_VERDICT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationEpisodesSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationEpisodesSortBy(value)
     }
 }
 
-class GenaiListSimulationEpisodesSortDirection private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenaiListSimulationEpisodesSortDirection
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenaiListSimulationEpisodesSortDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SORT_DIRECTION_UNSPECIFIED = GenaiListSimulationEpisodesSortDirection("SORT_DIRECTION_UNSPECIFIED")
-        @JvmField val SORT_DIRECTION_ASC = GenaiListSimulationEpisodesSortDirection("SORT_DIRECTION_ASC")
-        @JvmField val SORT_DIRECTION_DESC = GenaiListSimulationEpisodesSortDirection("SORT_DIRECTION_DESC")
+        val SORT_DIRECTION_UNSPECIFIED =
+            GenaiListSimulationEpisodesSortDirection("SORT_DIRECTION_UNSPECIFIED")
+        @JvmField
+        val SORT_DIRECTION_ASC = GenaiListSimulationEpisodesSortDirection("SORT_DIRECTION_ASC")
+        @JvmField
+        val SORT_DIRECTION_DESC = GenaiListSimulationEpisodesSortDirection("SORT_DIRECTION_DESC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationEpisodesSortDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationEpisodesSortDirection(value)
     }
 }
 
-class GenaiListSimulationEpisodesStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListSimulationEpisodesStatus && value == other.value
+class GenaiListSimulationEpisodesStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListSimulationEpisodesStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,33 +127,37 @@ class GenaiListSimulationEpisodesStatus private constructor(
         val SIMULATION_EPISODE_STATUS_UNSPECIFIED =
             GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_UNSPECIFIED")
         @JvmField
-        val SIMULATION_EPISODE_STATUS_RUNNING = GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_RUNNING")
+        val SIMULATION_EPISODE_STATUS_RUNNING =
+            GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_RUNNING")
         @JvmField
-        val SIMULATION_EPISODE_STATUS_FINISHED = GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_FINISHED")
+        val SIMULATION_EPISODE_STATUS_FINISHED =
+            GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_FINISHED")
         @JvmField
-        val SIMULATION_EPISODE_STATUS_FAILED = GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_FAILED")
+        val SIMULATION_EPISODE_STATUS_FAILED =
+            GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_FAILED")
         @JvmField
         val SIMULATION_EPISODE_STATUS_PREPARING =
             GenaiListSimulationEpisodesStatus("SIMULATION_EPISODE_STATUS_PREPARING")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationEpisodesStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationEpisodesStatus(value)
     }
 }
 
-class GenaiListSimulationEpisodesVerdict private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListSimulationEpisodesVerdict && value == other.value
+class GenaiListSimulationEpisodesVerdict private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListSimulationEpisodesVerdict && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SIMULATION_EPISODE_VERDICT_UNSPECIFIED = GenaiListSimulationEpisodesVerdict(
-            "SIMULATION_EPISODE_VERDICT_UNSPECIFIED"
-        )
+        val SIMULATION_EPISODE_VERDICT_UNSPECIFIED =
+            GenaiListSimulationEpisodesVerdict("SIMULATION_EPISODE_VERDICT_UNSPECIFIED")
         @JvmField
         val SIMULATION_EPISODE_VERDICT_SUCCESS =
             GenaiListSimulationEpisodesVerdict("SIMULATION_EPISODE_VERDICT_SUCCESS")
@@ -143,20 +165,21 @@ class GenaiListSimulationEpisodesVerdict private constructor(
         val SIMULATION_EPISODE_VERDICT_FAILURE =
             GenaiListSimulationEpisodesVerdict("SIMULATION_EPISODE_VERDICT_FAILURE")
         @JvmField
-        val SIMULATION_EPISODE_VERDICT_INCONCLUSIVE = GenaiListSimulationEpisodesVerdict(
-            "SIMULATION_EPISODE_VERDICT_INCONCLUSIVE"
-        )
+        val SIMULATION_EPISODE_VERDICT_INCONCLUSIVE =
+            GenaiListSimulationEpisodesVerdict("SIMULATION_EPISODE_VERDICT_INCONCLUSIVE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationEpisodesVerdict(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationEpisodesVerdict(value)
     }
 }
 
-class GenaiListSimulationRunsSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListSimulationRunsSortBy && value == other.value
+class GenaiListSimulationRunsSortBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListSimulationRunsSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,93 +188,129 @@ class GenaiListSimulationRunsSortBy private constructor(
         val SIMULATION_RUN_SORT_FIELD_UNSPECIFIED =
             GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_UNSPECIFIED")
         @JvmField
-        val SIMULATION_RUN_SORT_FIELD_CREATED_AT = GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_CREATED_AT")
-        @JvmField val SIMULATION_RUN_SORT_FIELD_NAME = GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_NAME")
+        val SIMULATION_RUN_SORT_FIELD_CREATED_AT =
+            GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_CREATED_AT")
         @JvmField
-        val SIMULATION_RUN_SORT_FIELD_STATUS = GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_STATUS")
+        val SIMULATION_RUN_SORT_FIELD_NAME =
+            GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_NAME")
         @JvmField
-        val SIMULATION_RUN_SORT_FIELD_UPDATED_AT = GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_UPDATED_AT")
+        val SIMULATION_RUN_SORT_FIELD_STATUS =
+            GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_STATUS")
+        @JvmField
+        val SIMULATION_RUN_SORT_FIELD_UPDATED_AT =
+            GenaiListSimulationRunsSortBy("SIMULATION_RUN_SORT_FIELD_UPDATED_AT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationRunsSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationRunsSortBy(value)
     }
 }
 
-class GenaiListSimulationRunsSortDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListSimulationRunsSortDirection && value == other.value
+class GenaiListSimulationRunsSortDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListSimulationRunsSortDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val SORT_DIRECTION_UNSPECIFIED = GenaiListSimulationRunsSortDirection("SORT_DIRECTION_UNSPECIFIED")
-        @JvmField val SORT_DIRECTION_ASC = GenaiListSimulationRunsSortDirection("SORT_DIRECTION_ASC")
-        @JvmField val SORT_DIRECTION_DESC = GenaiListSimulationRunsSortDirection("SORT_DIRECTION_DESC")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationRunsSortDirection(value)
-    }
-}
-
-class GenaiListSimulationRunsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GenaiListSimulationRunsStatus && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SIMULATION_RUN_STATUS_UNSPECIFIED = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_UNSPECIFIED")
-        @JvmField val SIMULATION_RUN_STATUS_PENDING = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_PENDING")
-        @JvmField val SIMULATION_RUN_STATUS_RUNNING = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_RUNNING")
-        @JvmField val SIMULATION_RUN_STATUS_SUCCEEDED = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_SUCCEEDED")
-        @JvmField val SIMULATION_RUN_STATUS_FAILED = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_FAILED")
-        @JvmField val SIMULATION_RUN_STATUS_CANCELLED = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_CANCELLED")
+        val SORT_DIRECTION_UNSPECIFIED =
+            GenaiListSimulationRunsSortDirection("SORT_DIRECTION_UNSPECIFIED")
         @JvmField
-        val SIMULATION_RUN_STATUS_EVALUATING = GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_EVALUATING")
+        val SORT_DIRECTION_ASC = GenaiListSimulationRunsSortDirection("SORT_DIRECTION_ASC")
         @JvmField
-        val SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL = GenaiListSimulationRunsStatus(
-            "SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL"
-        )
+        val SORT_DIRECTION_DESC = GenaiListSimulationRunsSortDirection("SORT_DIRECTION_DESC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenaiListSimulationRunsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationRunsSortDirection(value)
     }
 }
 
-class HarnessListConfigSessionsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HarnessListConfigSessionsStatus && value == other.value
+class GenaiListSimulationRunsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GenaiListSimulationRunsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SESSION_STATUS_UNSPECIFIED = HarnessListConfigSessionsStatus("SESSION_STATUS_UNSPECIFIED")
-        @JvmField val SESSION_STATUS_PROVISIONING = HarnessListConfigSessionsStatus("SESSION_STATUS_PROVISIONING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_UNSPECIFIED =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_UNSPECIFIED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_PENDING =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_PENDING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_RUNNING =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_RUNNING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_SUCCEEDED =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_SUCCEEDED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_FAILED =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_FAILED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_CANCELLED =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_CANCELLED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_EVALUATING =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_EVALUATING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL =
+            GenaiListSimulationRunsStatus("SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) = GenaiListSimulationRunsStatus(value)
+    }
+}
+
+class HarnessListConfigSessionsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HarnessListConfigSessionsStatus && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SESSION_STATUS_UNSPECIFIED =
+            HarnessListConfigSessionsStatus("SESSION_STATUS_UNSPECIFIED")
+        @JvmField
+        val SESSION_STATUS_PROVISIONING =
+            HarnessListConfigSessionsStatus("SESSION_STATUS_PROVISIONING")
         @JvmField val SESSION_STATUS_READY = HarnessListConfigSessionsStatus("SESSION_STATUS_READY")
-        @JvmField val SESSION_STATUS_DETACHED = HarnessListConfigSessionsStatus("SESSION_STATUS_DETACHED")
-        @JvmField val SESSION_STATUS_DESTROYING = HarnessListConfigSessionsStatus("SESSION_STATUS_DESTROYING")
-        @JvmField val SESSION_STATUS_DESTROYED = HarnessListConfigSessionsStatus("SESSION_STATUS_DESTROYED")
-        @JvmField val SESSION_STATUS_FAILED = HarnessListConfigSessionsStatus("SESSION_STATUS_FAILED")
-        @JvmField val SESSION_STATUS_PAUSED = HarnessListConfigSessionsStatus("SESSION_STATUS_PAUSED")
+        @JvmField
+        val SESSION_STATUS_DETACHED = HarnessListConfigSessionsStatus("SESSION_STATUS_DETACHED")
+        @JvmField
+        val SESSION_STATUS_DESTROYING = HarnessListConfigSessionsStatus("SESSION_STATUS_DESTROYING")
+        @JvmField
+        val SESSION_STATUS_DESTROYED = HarnessListConfigSessionsStatus("SESSION_STATUS_DESTROYED")
+        @JvmField
+        val SESSION_STATUS_FAILED = HarnessListConfigSessionsStatus("SESSION_STATUS_FAILED")
+        @JvmField
+        val SESSION_STATUS_PAUSED = HarnessListConfigSessionsStatus("SESSION_STATUS_PAUSED")
         @JvmField val SESSION_STATUS_ALL = HarnessListConfigSessionsStatus("SESSION_STATUS_ALL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HarnessListConfigSessionsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = HarnessListConfigSessionsStatus(value)
     }
 }
 
-class ImagesListType private constructor(
-    @get:JsonValue val value: String,
-) {
+class ImagesListType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ImagesListType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -260,15 +319,17 @@ class ImagesListType private constructor(
         @JvmField val DISTRIBUTION = ImagesListType("distribution")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImagesListType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImagesListType(value)
     }
 }
 
-class InferenceListBatchesStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InferenceListBatchesStatus && value == other.value
+class InferenceListBatchesStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InferenceListBatchesStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -283,15 +344,17 @@ class InferenceListBatchesStatus private constructor(
         @JvmField val CANCELLED = InferenceListBatchesStatus("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InferenceListBatchesStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = InferenceListBatchesStatus(value)
     }
 }
 
-class InsightsListAlertInstancesStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InsightsListAlertInstancesStatus && value == other.value
+class InsightsListAlertInstancesStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InsightsListAlertInstancesStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,15 +363,17 @@ class InsightsListAlertInstancesStatus private constructor(
         @JvmField val RESOLVED = InsightsListAlertInstancesStatus("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InsightsListAlertInstancesStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = InsightsListAlertInstancesStatus(value)
     }
 }
 
-class KubernetesGetKubeconfigType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KubernetesGetKubeconfigType && value == other.value
+class KubernetesGetKubeconfigType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KubernetesGetKubeconfigType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -317,16 +382,18 @@ class KubernetesGetKubeconfigType private constructor(
         @JvmField val SSO = KubernetesGetKubeconfigType("sso")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KubernetesGetKubeconfigType(value)
+        @JvmStatic
+        fun fromValue(value: String) = KubernetesGetKubeconfigType(value)
     }
 }
 
-class MonitoringGetDatabaseMysqlCpuUsageAggregate private constructor(
-    @get:JsonValue val value: String,
-) {
+class MonitoringGetDatabaseMysqlCpuUsageAggregate
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MonitoringGetDatabaseMysqlCpuUsageAggregate && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -336,15 +403,18 @@ class MonitoringGetDatabaseMysqlCpuUsageAggregate private constructor(
         @JvmField val MIN = MonitoringGetDatabaseMysqlCpuUsageAggregate("min")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDatabaseMysqlCpuUsageAggregate(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDatabaseMysqlCpuUsageAggregate(value)
     }
 }
 
-class MonitoringGetDatabaseMysqlLoadAggregate private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MonitoringGetDatabaseMysqlLoadAggregate && value == other.value
+class MonitoringGetDatabaseMysqlLoadAggregate
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MonitoringGetDatabaseMysqlLoadAggregate && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -353,15 +423,17 @@ class MonitoringGetDatabaseMysqlLoadAggregate private constructor(
         @JvmField val MAX = MonitoringGetDatabaseMysqlLoadAggregate("max")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDatabaseMysqlLoadAggregate(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDatabaseMysqlLoadAggregate(value)
     }
 }
 
-class MonitoringGetDatabaseMysqlLoadMetric private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MonitoringGetDatabaseMysqlLoadMetric && value == other.value
+class MonitoringGetDatabaseMysqlLoadMetric private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MonitoringGetDatabaseMysqlLoadMetric && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -371,15 +443,18 @@ class MonitoringGetDatabaseMysqlLoadMetric private constructor(
         @JvmField val LOAD15 = MonitoringGetDatabaseMysqlLoadMetric("load15")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDatabaseMysqlLoadMetric(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDatabaseMysqlLoadMetric(value)
     }
 }
 
-class MonitoringGetDatabaseMysqlOpRatesMetric private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MonitoringGetDatabaseMysqlOpRatesMetric && value == other.value
+class MonitoringGetDatabaseMysqlOpRatesMetric
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MonitoringGetDatabaseMysqlOpRatesMetric && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -390,16 +465,18 @@ class MonitoringGetDatabaseMysqlOpRatesMetric private constructor(
         @JvmField val DELETE = MonitoringGetDatabaseMysqlOpRatesMetric("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDatabaseMysqlOpRatesMetric(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDatabaseMysqlOpRatesMetric(value)
     }
 }
 
-class MonitoringGetDatabaseMysqlSchemaThroughputMetric private constructor(
-    @get:JsonValue val value: String,
-) {
+class MonitoringGetDatabaseMysqlSchemaThroughputMetric
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MonitoringGetDatabaseMysqlSchemaThroughputMetric && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -410,16 +487,18 @@ class MonitoringGetDatabaseMysqlSchemaThroughputMetric private constructor(
         @JvmField val DELETE = MonitoringGetDatabaseMysqlSchemaThroughputMetric("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDatabaseMysqlSchemaThroughputMetric(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDatabaseMysqlSchemaThroughputMetric(value)
     }
 }
 
-class MonitoringGetDropletBandwidthMetricsDirection private constructor(
-    @get:JsonValue val value: String,
-) {
+class MonitoringGetDropletBandwidthMetricsDirection
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MonitoringGetDropletBandwidthMetricsDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -428,16 +507,18 @@ class MonitoringGetDropletBandwidthMetricsDirection private constructor(
         @JvmField val OUTBOUND = MonitoringGetDropletBandwidthMetricsDirection("outbound")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDropletBandwidthMetricsDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDropletBandwidthMetricsDirection(value)
     }
 }
 
-class MonitoringGetDropletBandwidthMetricsInterface private constructor(
-    @get:JsonValue val value: String,
-) {
+class MonitoringGetDropletBandwidthMetricsInterface
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MonitoringGetDropletBandwidthMetricsInterface && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -446,15 +527,17 @@ class MonitoringGetDropletBandwidthMetricsInterface private constructor(
         @JvmField val PUBLIC = MonitoringGetDropletBandwidthMetricsInterface("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MonitoringGetDropletBandwidthMetricsInterface(value)
+        @JvmStatic
+        fun fromValue(value: String) = MonitoringGetDropletBandwidthMetricsInterface(value)
     }
 }
 
-class NfsListAccessPointsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NfsListAccessPointsStatus && value == other.value
+class NfsListAccessPointsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NfsListAccessPointsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -465,15 +548,16 @@ class NfsListAccessPointsStatus private constructor(
         @JvmField val ACCESS_POINT_DELETED = NfsListAccessPointsStatus("ACCESS_POINT_DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NfsListAccessPointsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = NfsListAccessPointsStatus(value)
     }
 }
 
-class OneClicksListType private constructor(
-    @get:JsonValue val value: String,
-) {
+class OneClicksListType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is OneClicksListType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -482,19 +566,19 @@ class OneClicksListType private constructor(
         @JvmField val KUBERNETES = OneClicksListType("kubernetes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OneClicksListType(value)
+        @JvmStatic
+        fun fromValue(value: String) = OneClicksListType(value)
     }
 }
 
-/**
- * Bandwidth (in Mbps) of the connection.
- */
-class PartnerAttachmentWritableConnectionBandwidthInMbpsEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
+/** Bandwidth (in Mbps) of the connection. */
+class PartnerAttachmentWritableConnectionBandwidthInMbpsEnum
+private constructor(@get:JsonValue val value: Long) {
     override fun equals(other: Any?): Boolean =
         other is PartnerAttachmentWritableConnectionBandwidthInMbpsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -505,15 +589,17 @@ class PartnerAttachmentWritableConnectionBandwidthInMbpsEnum private constructor
         @JvmField val V10000 = PartnerAttachmentWritableConnectionBandwidthInMbpsEnum(10000)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = PartnerAttachmentWritableConnectionBandwidthInMbpsEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = PartnerAttachmentWritableConnectionBandwidthInMbpsEnum(value)
     }
 }
 
-class SecurityGetScanSeverity private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SecurityGetScanSeverity && value == other.value
+class SecurityGetScanSeverity private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SecurityGetScanSeverity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -524,15 +610,17 @@ class SecurityGetScanSeverity private constructor(
         @JvmField val CRITICAL = SecurityGetScanSeverity("CRITICAL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityGetScanSeverity(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityGetScanSeverity(value)
     }
 }
 
-class SignalsListConsentsSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SignalsListConsentsSource && value == other.value
+class SignalsListConsentsSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SignalsListConsentsSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -541,15 +629,17 @@ class SignalsListConsentsSource private constructor(
         @JvmField val INFERENCE = SignalsListConsentsSource("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignalsListConsentsSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignalsListConsentsSource(value)
     }
 }
 
-class SignalsUpdateTeamConsentSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SignalsUpdateTeamConsentSource && value == other.value
+class SignalsUpdateTeamConsentSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SignalsUpdateTeamConsentSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -557,15 +647,17 @@ class SignalsUpdateTeamConsentSource private constructor(
         @JvmField val INFERENCE = SignalsUpdateTeamConsentSource("inference")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignalsUpdateTeamConsentSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignalsUpdateTeamConsentSource(value)
     }
 }
 
-class SnapshotsListResourceType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SnapshotsListResourceType && value == other.value
+class SnapshotsListResourceType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SnapshotsListResourceType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -574,15 +666,16 @@ class SnapshotsListResourceType private constructor(
         @JvmField val VOLUME = SnapshotsListResourceType("volume")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SnapshotsListResourceType(value)
+        @JvmStatic
+        fun fromValue(value: String) = SnapshotsListResourceType(value)
     }
 }
 
-class ToolbeltsListStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class ToolbeltsListStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ToolbeltsListStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -592,38 +685,44 @@ class ToolbeltsListStatus private constructor(
         @JvmField val ALL = ToolbeltsListStatus("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToolbeltsListStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToolbeltsListStatus(value)
     }
 }
 
-class ToolsListHealthWindow private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ToolsListHealthWindow && value == other.value
+class ToolsListHealthWindow private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ToolsListHealthWindow && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val HEALTH_WINDOW_ONE_HOUR = ToolsListHealthWindow("HEALTH_WINDOW_ONE_HOUR")
-        @JvmField val HEALTH_WINDOW_TWENTY_FOUR_HOURS = ToolsListHealthWindow("HEALTH_WINDOW_TWENTY_FOUR_HOURS")
+        @JvmField
+        val HEALTH_WINDOW_TWENTY_FOUR_HOURS =
+            ToolsListHealthWindow("HEALTH_WINDOW_TWENTY_FOUR_HOURS")
         @JvmField val HEALTH_WINDOW_SEVEN_DAYS = ToolsListHealthWindow("HEALTH_WINDOW_SEVEN_DAYS")
         @JvmField val HEALTH_WINDOW_THIRTY_DAYS = ToolsListHealthWindow("HEALTH_WINDOW_THIRTY_DAYS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToolsListHealthWindow(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToolsListHealthWindow(value)
     }
 }
 
 /**
- * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
- * 86400, or 604800. Defaults to 3600 (one hour) when excluded.
+ * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of
+ * 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
  */
-class UpdateEndpointTtlEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateEndpointTtlEnum && value == other.value
+class UpdateEndpointTtlEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateEndpointTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -635,6 +734,7 @@ class UpdateEndpointTtlEnum private constructor(
         @JvmField val V604800 = UpdateEndpointTtlEnum(604800)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = UpdateEndpointTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = UpdateEndpointTtlEnum(value)
     }
 }

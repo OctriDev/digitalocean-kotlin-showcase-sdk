@@ -9,57 +9,35 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Represents a span within a trace (e.g., LLM call, tool call, etc.)
- */
+/** Represents a span within a trace (e.g., LLM call, tool call, etc.) */
 data class ApiTraceSpan(
     val agent: ApiAgentSpan? = null,
-    /**
-     * When the span was created
-     */
+    /** When the span was created */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Input data for the span (flexible structure - can be messages array, string, etc.)
-     */
+    /** Input data for the span (flexible structure - can be messages array, string, etc.) */
     val input: Map<String, Any>? = null,
-    /**
-     * LLM span
-     */
+    /** LLM span */
     val llm: ApiLLMSpan? = null,
-    /**
-     * Name/identifier for the span
-     */
+    /** Name/identifier for the span */
     val name: String? = null,
-    /**
-     * Output data from the span (flexible structure - can be message, string, etc.)
-     */
+    /** Output data from the span (flexible structure - can be message, string, etc.) */
     val output: Map<String, Any>? = null,
-    /**
-     * Retriever span
-     */
+    /** Retriever span */
     val retriever: ApiRetrieverSpan? = null,
-    /**
-     * Tool span
-     */
+    /** Tool span */
     val tool: ApiToolSpan? = null,
-    /**
-     * Types of spans in a trace
-     */
+    /** Types of spans in a trace */
     val type: ApiTraceSpanType? = null,
-    /**
-     * Workflow span - can contain child spans (agent, llm, tool, retriever)
-     */
-    val workflow: ApiWorkflowSpan? = null
+    /** Workflow span - can contain child spans (agent, llm, tool, retriever) */
+    val workflow: ApiWorkflowSpan? = null,
 ) : SdkResource()
 
-/**
- * Types of spans in a trace
- */
-class ApiTraceSpanType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Types of spans in a trace */
+class ApiTraceSpanType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ApiTraceSpanType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,46 +50,41 @@ class ApiTraceSpanType private constructor(
         @JvmField val TRACE_SPAN_TYPE_WORKFLOW = ApiTraceSpanType("TRACE_SPAN_TYPE_WORKFLOW")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiTraceSpanType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiTraceSpanType(value)
     }
 }
 
-/**
- * WebCrawlerDataSource
- */
+/** WebCrawlerDataSource */
 data class ApiWebCrawlerDataSource(
-    /**
-     * The base url to crawl.
-     */
+    /** The base url to crawl. */
     @JsonProperty("base_url") val baseUrl: String? = null,
     /**
-     * Options for specifying how URLs found on pages should be handled. - UNKNOWN: Default unknown value - SCOPED: Only
-     * include the base URL. - PATH: Crawl the base URL and linked pages within the URL path. - DOMAIN: Crawl the base
-     * URL and linked pages within the same domain. - SUBDOMAINS: Crawl the base URL and linked pages for any subdomain. -
-     * SITEMAP: Crawl URLs discovered in the sitemap.
+     * Options for specifying how URLs found on pages should be handled. - UNKNOWN: Default unknown
+     * value - SCOPED: Only include the base URL. - PATH: Crawl the base URL and linked pages within
+     * the URL path. - DOMAIN: Crawl the base URL and linked pages within the same domain. -
+     * SUBDOMAINS: Crawl the base URL and linked pages for any subdomain. - SITEMAP: Crawl URLs
+     * discovered in the sitemap.
      */
     @JsonProperty("crawling_option") val crawlingOption: ApiCrawlingOption? = null,
-    /**
-     * Whether to ingest and index media (images, etc.) on web pages.
-     */
+    /** Whether to ingest and index media (images, etc.) on web pages. */
     @JsonProperty("embed_media") val embedMedia: Boolean? = null,
-    /**
-     * Declaring which tags to exclude in web pages while webcrawling
-     */
-    @JsonProperty("exclude_tags") val excludeTags: List<String>? = null
+    /** Declaring which tags to exclude in web pages while webcrawling */
+    @JsonProperty("exclude_tags") val excludeTags: List<String>? = null,
 ) : SdkResource()
 
 /**
- * Options for specifying how URLs found on pages should be handled. - UNKNOWN: Default unknown value - SCOPED: Only
- * include the base URL. - PATH: Crawl the base URL and linked pages within the URL path. - DOMAIN: Crawl the base URL
- * and linked pages within the same domain. - SUBDOMAINS: Crawl the base URL and linked pages for any subdomain. -
- * SITEMAP: Crawl URLs discovered in the sitemap.
+ * Options for specifying how URLs found on pages should be handled. - UNKNOWN: Default unknown
+ * value - SCOPED: Only include the base URL. - PATH: Crawl the base URL and linked pages within the
+ * URL path. - DOMAIN: Crawl the base URL and linked pages within the same domain. - SUBDOMAINS:
+ * Crawl the base URL and linked pages for any subdomain. - SITEMAP: Crawl URLs discovered in the
+ * sitemap.
  */
-class ApiCrawlingOption private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApiCrawlingOption private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ApiCrawlingOption && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -124,63 +97,42 @@ class ApiCrawlingOption private constructor(
         @JvmField val SITEMAP = ApiCrawlingOption("SITEMAP")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiCrawlingOption(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiCrawlingOption(value)
     }
 }
 
-/**
- * Workflow span - can contain child spans (agent, llm, tool, retriever)
- */
+/** Workflow span - can contain child spans (agent, llm, tool, retriever) */
 data class ApiWorkflowSpan(
-    /**
-     * Common optional fields shared by all span types
-     */
+    /** Common optional fields shared by all span types */
     val common: ApiSpanCommon? = null,
     /**
-     * Child spans - must contain between 1 and 999 spans Allowed types: agent, llm, tool, retriever (not workflow)
+     * Child spans - must contain between 1 and 999 spans Allowed types: agent, llm, tool, retriever
+     * (not workflow)
      */
-    val spans: List<ApiTraceSpan>? = null
+    val spans: List<ApiTraceSpan>? = null,
 ) : SdkResource()
 
 data class ApiWorkspace(
-    /**
-     * Agents
-     */
+    /** Agents */
     val agents: List<ApiAgent>? = null,
-    /**
-     * Creation date
-     */
+    /** Creation date */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The id of user who created this workspace
-     */
+    /** The id of user who created this workspace */
     @JsonProperty("created_by") val createdBy: String? = null,
-    /**
-     * The email of the user who created this workspace
-     */
+    /** The email of the user who created this workspace */
     @JsonProperty("created_by_email") val createdByEmail: String? = null,
-    /**
-     * Deleted date
-     */
+    /** Deleted date */
     @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
-    /**
-     * Description of the workspace
-     */
+    /** Description of the workspace */
     val description: String? = null,
-    /**
-     * Evaluations
-     */
-    @JsonProperty("evaluation_test_cases") val evaluationTestCases: List<ApiEvaluationTestCase>? = null,
-    /**
-     * Name of the workspace
-     */
+    /** Evaluations */
+    @JsonProperty("evaluation_test_cases")
+    val evaluationTestCases: List<ApiEvaluationTestCase>? = null,
+    /** Name of the workspace */
     val name: String? = null,
-    /**
-     * Update date
-     */
+    /** Update date */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Unique id
-     */
-    val uuid: String? = null
+    /** Unique id */
+    val uuid: String? = null,
 ) : SdkResource()

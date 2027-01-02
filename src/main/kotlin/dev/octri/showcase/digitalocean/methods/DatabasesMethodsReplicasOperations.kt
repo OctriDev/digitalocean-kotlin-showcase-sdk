@@ -17,26 +17,30 @@ import dev.octri.showcase.digitalocean.models.DoSettings
 
 internal object DatabasesMethodsDatabasesListReplicasOperation {
     /**
-     * To list all of the read-only replicas associated with a database cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/replicas`. **Note**: Read-only replicas are not supported for Caching or Valkey
-     * clusters. The result will be a JSON object with a `replicas` key. This will be set to an array of database
-     * replica objects, each of which will contain the standard database replica attributes.
+     * To list all of the read-only replicas associated with a database cluster, send a GET request
+     * to `/v2/databases/$DATABASE_ID/replicas`. **Note**: Read-only replicas are not supported for
+     * Caching or Valkey clusters. The result will be a JSON object with a `replicas` key. This will
+     * be set to an array of database replica objects, each of which will contain the standard
+     * database replica attributes.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListReplicas(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseReplicas {
         return databasesListReplicasWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesListReplicas], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesListReplicas], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesListReplicasWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseReplicas> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -49,13 +53,14 @@ internal object DatabasesMethodsDatabasesListReplicasOperation {
                 config = clientConfig,
                 operationId = "databasesListReplicas",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -63,35 +68,35 @@ internal object DatabasesMethodsDatabasesListReplicasOperation {
 
 internal object DatabasesMethodsDatabasesCreateReplicaOperation {
     /**
-     * Creates a read-only replica for a PostgreSQL or MySQL database cluster. Supply `name` and `size`; `size` must be
-     * at least as large as the source cluster's node size, and `region` defaults to the cluster's region when omitted.
-     * The replica starts with a `status` of `forking` and transitions to `active` when it is ready to receive traffic.
+     * Creates a read-only replica for a PostgreSQL or MySQL database cluster. Supply `name` and
+     * `size`; `size` must be at least as large as the source cluster's node size, and `region`
+     * defaults to the cluster's region when omitted. The replica starts with a `status` of
+     * `forking` and transitions to `active` when it is ready to receive traffic.
      *
-     * To create a read-only replica for a PostgreSQL or MySQL database cluster, send a POST request to
-     * `/v2/databases/$DATABASE_ID/replicas` specifying the name it should be given, the size of the node to be used,
-     * and the region where it will be located. **Note**: Read-only replicas are not supported for Caching or Valkey
-     * clusters. The response will be a JSON object with a key called `replica`. The value of this will be an object
-     * that contains the standard attributes associated…
+     * To create a read-only replica for a PostgreSQL or MySQL database cluster, send a POST request
+     * to `/v2/databases/$DATABASE_ID/replicas` specifying the name it should be given, the size of
+     * the node to be used, and the region where it will be located. **Note**: Read-only replicas
+     * are not supported for Caching or Valkey clusters. The response will be a JSON object with a
+     * key called `replica`. The value of this will be an object that contains the standard
+     * attributes associated…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param name The name to give the read-only replicating
-     * @param size A slug identifier representing the size of the node for the
-     *   read-only replica. The size of the replica must be at least as large as the
-     *   node size for the database cluster from which it is replicating.
-     * @param region A slug identifier for the region where the read-only replica
-     *   will be located. If excluded, the replica will be placed in the same region as
-     *   the cluster.
-     * @param tags A flat array of tag names as strings to apply to the read-only
-     *   replica after it is created. Tag names can either be existing or new tags.
-     *   Requires `tag:create` scope.
-     * @param privateNetworkUuid A string specifying the UUID of the VPC to which the
-     *   read-only replica will be assigned. If excluded, the replica will be assigned
-     *   to your account's default VPC for the region. Requires `vpc:read` scope.
-     * @param storageSizeMib Additional storage added to the cluster, in MiB. If
-     *   null, no additional storage is added to the cluster, beyond what is provided
-     *   as a base amount from the 'size' and any previously added additional storage.
-     * @param doSettings DigitalOcean-specific settings for the read-only replica,
-     *   including custom service CNAMEs.
+     * @param size A slug identifier representing the size of the node for the read-only replica.
+     *   The size of the replica must be at least as large as the node size for the database cluster
+     *   from which it is replicating.
+     * @param region A slug identifier for the region where the read-only replica will be located.
+     *   If excluded, the replica will be placed in the same region as the cluster.
+     * @param tags A flat array of tag names as strings to apply to the read-only replica after it
+     *   is created. Tag names can either be existing or new tags. Requires `tag:create` scope.
+     * @param privateNetworkUuid A string specifying the UUID of the VPC to which the read-only
+     *   replica will be assigned. If excluded, the replica will be assigned to your account's
+     *   default VPC for the region. Requires `vpc:read` scope.
+     * @param storageSizeMib Additional storage added to the cluster, in MiB. If null, no additional
+     *   storage is added to the cluster, beyond what is provided as a base amount from the 'size'
+     *   and any previously added additional storage.
+     * @param doSettings DigitalOcean-specific settings for the read-only replica, including custom
+     *   service CNAMEs.
      */
     suspend fun databasesCreateReplica(
         clientConfig: ClientConfig,
@@ -105,25 +110,29 @@ internal object DatabasesMethodsDatabasesCreateReplicaOperation {
         privateConnection: DatabaseConnection? = null,
         storageSizeMib: Long? = null,
         doSettings: DoSettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseReplicaResponse {
         return databasesCreateReplicaWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            name,
-            size,
-            region,
-            tags,
-            privateNetworkUuid,
-            connection,
-            privateConnection,
-            storageSizeMib,
-            doSettings,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                name,
+                size,
+                region,
+                tags,
+                privateNetworkUuid,
+                connection,
+                privateConnection,
+                storageSizeMib,
+                doSettings,
+                options,
+            )
+            .data
     }
 
-    /** [databasesCreateReplica], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesCreateReplica], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesCreateReplicaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
@@ -136,7 +145,7 @@ internal object DatabasesMethodsDatabasesCreateReplicaOperation {
         privateConnection: DatabaseConnection? = null,
         storageSizeMib: Long? = null,
         doSettings: DoSettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseReplicaResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -147,27 +156,28 @@ internal object DatabasesMethodsDatabasesCreateReplicaOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/replicas",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "size" to size,
-                    "region" to SdkClient.omitIfNull(region),
-                    "tags" to SdkClient.omitIfNull(tags),
-                    "private_network_uuid" to
-                            SdkClient.omitIfNull(privateNetworkUuid),
-                            "connection" to SdkClient.omitIfNull(connection),
-                            "private_connection" to
-                            SdkClient.omitIfNull(privateConnection),
-                            "storage_size_mib" to SdkClient.omitIfNull(storageSizeMib),
-                            "do_settings" to SdkClient.omitIfNull(doSettings)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "size" to size,
+                        "region" to SdkClient.omitIfNull(region),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "private_network_uuid" to SdkClient.omitIfNull(privateNetworkUuid),
+                        "connection" to SdkClient.omitIfNull(connection),
+                        "private_connection" to SdkClient.omitIfNull(privateConnection),
+                        "storage_size_mib" to SdkClient.omitIfNull(storageSizeMib),
+                        "do_settings" to SdkClient.omitIfNull(doSettings),
+                    ),
                 operationId = "databasesCreateReplica",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -176,9 +186,9 @@ internal object DatabasesMethodsDatabasesCreateReplicaOperation {
 internal object DatabasesMethodsDatabasesGetReplicaOperation {
     /**
      * To show information about an existing database replica, send a GET request to
-     * `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching
-     * or Valkey clusters. The response will be a JSON object with a `replica key`. This will be set to an object
-     * containing the standard database replica attributes.
+     * `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not
+     * supported for Caching or Valkey clusters. The response will be a JSON object with a `replica
+     * key`. This will be set to an object containing the standard database replica attributes.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param replicaName The name of the database replica.
@@ -187,17 +197,26 @@ internal object DatabasesMethodsDatabasesGetReplicaOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseReplicaResponse {
-        return databasesGetReplicaWithRawResponse(clientConfig, databaseClusterUuid, replicaName, options).data
+        return databasesGetReplicaWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                replicaName,
+                options,
+            )
+            .data
     }
 
-    /** [databasesGetReplica], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetReplica], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesGetReplicaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseReplicaResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -210,13 +229,14 @@ internal object DatabasesMethodsDatabasesGetReplicaOperation {
                 config = clientConfig,
                 operationId = "databasesGetReplica",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -225,9 +245,9 @@ internal object DatabasesMethodsDatabasesGetReplicaOperation {
 internal object DatabasesMethodsDatabasesDestroyReplicaOperation {
     /**
      * To destroy a specific read-only replica, send a DELETE request to
-     * `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching
-     * or Valkey clusters. A status of 204 will be given. This indicates that the request was processed successfully,
-     * but that no response body is needed.
+     * `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not
+     * supported for Caching or Valkey clusters. A status of 204 will be given. This indicates that
+     * the request was processed successfully, but that no response body is needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param replicaName The name of the database replica.
@@ -236,19 +256,26 @@ internal object DatabasesMethodsDatabasesDestroyReplicaOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDestroyReplicaWithRawResponse(clientConfig, databaseClusterUuid, replicaName, options).data
+        return databasesDestroyReplicaWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                replicaName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesDestroyReplica], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesDestroyReplica], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDestroyReplicaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -262,13 +289,14 @@ internal object DatabasesMethodsDatabasesDestroyReplicaOperation {
                 operationId = "databasesDestroyReplica",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -277,9 +305,9 @@ internal object DatabasesMethodsDatabasesDestroyReplicaOperation {
 internal object DatabasesMethodsDatabasesPromoteReplicaOperation {
     /**
      * To promote a specific read-only replica, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`. **Note**: Read-only replicas are not supported for
-     * Caching or Valkey clusters. A status of 204 will be given. This indicates that the request was processed
-     * successfully, but that no response body is needed.
+     * `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`. **Note**: Read-only replicas are
+     * not supported for Caching or Valkey clusters. A status of 204 will be given. This indicates
+     * that the request was processed successfully, but that no response body is needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param replicaName The name of the database replica.
@@ -288,19 +316,26 @@ internal object DatabasesMethodsDatabasesPromoteReplicaOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesPromoteReplicaWithRawResponse(clientConfig, databaseClusterUuid, replicaName, options).data
+        return databasesPromoteReplicaWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                replicaName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesPromoteReplica], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesPromoteReplica], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesPromoteReplicaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -315,13 +350,14 @@ internal object DatabasesMethodsDatabasesPromoteReplicaOperation {
                 operationId = "databasesPromoteReplica",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

@@ -26,15 +26,15 @@ import kotlinx.coroutines.flow.Flow
 object BlockStorage {
 
     /**
-     * To list all of the block storage volumes available on your account, send a GET request to `/v2/volumes`. ##
-     * Filtering Results ### By Region The `region` may be provided as query parameter in order to restrict results to
-     * volumes available in a specific region. For example: `/v2/volumes?region=nyc1` ### By Name It is also possible to
-     * list volumes on your account that match a specified name. To do so, send a GET request with the volume's name as
-     * a query parameter to…
+     * To list all of the block storage volumes available on your account, send a GET request to
+     * `/v2/volumes`. ## Filtering Results ### By Region The `region` may be provided as query
+     * parameter in order to restrict results to volumes available in a specific region. For
+     * example: `/v2/volumes?region=nyc1` ### By Name It is also possible to list volumes on your
+     * account that match a specified name. To do so, send a GET request with the volume's name as a
+     * query parameter to…
      *
      * @param name The block storage volume's name.
-     * @param region The slug identifier for the region where the resource is
-     *   available.
+     * @param region The slug identifier for the region where the resource is available.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -44,22 +44,29 @@ object BlockStorage {
         region: RegionSlug? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Volumes {
         return volumesListWithRawResponse(clientConfig, name, region, perPage, page, options).data
     }
 
-    /** [volumesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun volumesListWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         region: RegionSlug? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Volumes> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -71,34 +78,36 @@ object BlockStorage {
                 "GET",
                 "/v2/volumes",
                 config = clientConfig,
-                query = mapOf(
-                    "name" to SdkClient.queryValue(name),
-                    "region" to SdkClient.queryValue(region),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "name" to SdkClient.queryValue(name),
+                        "region" to SdkClient.queryValue(region),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "volumesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the block storage volumes available on your account, send a GET request to `/v2/volumes`. ##
-     * Filtering Results ### By Region The `region` may be provided as query parameter in order to restrict results to
-     * volumes available in a specific region. For example: `/v2/volumes?region=nyc1` ### By Name It is also possible to
-     * list volumes on your account that match a specified name. To do so, send a GET request with the volume's name as
-     * a query parameter to…
+     * To list all of the block storage volumes available on your account, send a GET request to
+     * `/v2/volumes`. ## Filtering Results ### By Region The `region` may be provided as query
+     * parameter in order to restrict results to volumes available in a specific region. For
+     * example: `/v2/volumes?region=nyc1` ### By Name It is also possible to list volumes on your
+     * account that match a specified name. To do so, send a GET request with the volume's name as a
+     * query parameter to…
      *
      * @param name The block storage volume's name.
-     * @param region The slug identifier for the region where the resource is
-     *   available.
+     * @param region The slug identifier for the region where the resource is available.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -108,7 +117,7 @@ object BlockStorage {
         region: RegionSlug? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VolumeFull> =
         sdkItems(volumesListPages(clientConfig, name, region, perPage, page, options))
 
@@ -119,39 +128,45 @@ object BlockStorage {
         region: RegionSlug? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Volumes, VolumeFull>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = volumesList(clientConfig, name, region, perPage, count, options)
-        val found = answer.volumes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Volumes, VolumeFull>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = volumesList(clientConfig, name, region, perPage, count, options)
+            val found = answer.volumes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a block storage volume, optionally from a snapshot. Set `filesystem_type` to format the volume
-     * automatically, and provide `snapshot_id` when creating from a snapshot. Pre-formatted volumes auto-mount only on
-     * supported Droplets created on or after April 26, 2018; attaching them to unsupported Droplets is not recommended.
+     * Creates a block storage volume, optionally from a snapshot. Set `filesystem_type` to format
+     * the volume automatically, and provide `snapshot_id` when creating from a snapshot.
+     * Pre-formatted volumes auto-mount only on supported Droplets created on or after April 26,
+     * 2018; attaching them to unsupported Droplets is not recommended.
      *
-     * To create a new volume, send a POST request to `/v2/volumes`. Optionally, a `filesystem_type` attribute may be
-     * provided in order to automatically format the volume's filesystem. Pre-formatted volumes are automatically
-     * mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April 26, 2018.
-     * Attaching pre-formatted volumes to Droplets without support for auto-mounting is not recommended.
+     * To create a new volume, send a POST request to `/v2/volumes`. Optionally, a `filesystem_type`
+     * attribute may be provided in order to automatically format the volume's filesystem.
+     * Pre-formatted volumes are automatically mounted when attached to Ubuntu, Debian, Fedora,
+     * Fedora Atomic, and CentOS Droplets created on or after April 26, 2018. Attaching
+     * pre-formatted volumes to Droplets without support for auto-mounting is not recommended.
      */
     suspend fun volumesCreate(
         clientConfig: ClientConfig,
         body: VolumesCreateBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Volume {
         return volumesCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [volumesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun volumesCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: VolumesCreateBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Volume> {
         return SdkClient.request<Volume>(
             SdkClient.RequestSpec(
@@ -161,84 +176,95 @@ object BlockStorage {
                 body = body,
                 operationId = "volumesCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Block storage volumes may also be deleted by name by sending a DELETE request with the volume's **name** and the
-     * **region slug** for the region it is located in as query parameters to
-     * `/v2/volumes?name=$VOLUME_NAME&region=nyc1`. No response body will be sent back, but the response code will
-     * indicate success. Specifically, the response code will be a 204, which means that the action was successful with
-     * no returned body data.
+     * Block storage volumes may also be deleted by name by sending a DELETE request with the
+     * volume's **name** and the **region slug** for the region it is located in as query parameters
+     * to `/v2/volumes?name=$VOLUME_NAME&region=nyc1`. No response body will be sent back, but the
+     * response code will indicate success. Specifically, the response code will be a 204, which
+     * means that the action was successful with no returned body data.
      *
      * @param name The block storage volume's name.
-     * @param region The slug identifier for the region where the resource is
-     *   available.
+     * @param region The slug identifier for the region where the resource is available.
      */
     suspend fun volumesDeleteByName(
         clientConfig: ClientConfig,
         name: String? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return volumesDeleteByNameWithRawResponse(clientConfig, name, region, options).data
     }
 
-    /** [volumesDeleteByName], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumesDeleteByName], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun volumesDeleteByNameWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v2/volumes",
                 config = clientConfig,
-                query = mapOf("name" to SdkClient.queryValue(name), "region" to SdkClient.queryValue(region)),
+                query =
+                    mapOf(
+                        "name" to SdkClient.queryValue(name),
+                        "region" to SdkClient.queryValue(region),
+                    ),
                 operationId = "volumesDeleteByName",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the details of a snapshot that has been created from a volume, send a GET request to
-     * `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`.
+     * To retrieve the details of a snapshot that has been created from a volume, send a GET request
+     * to `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`.
      *
      * @param snapshotId The unique identifier for the snapshot.
      */
     suspend fun volumeSnapshotsGetById(
         clientConfig: ClientConfig,
         snapshotId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeSnapshot {
         return volumeSnapshotsGetByIdWithRawResponse(clientConfig, snapshotId, options).data
     }
 
-    /** [volumeSnapshotsGetById], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeSnapshotsGetById], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun volumeSnapshotsGetByIdWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeSnapshot> {
         return SdkClient.request<VolumeSnapshot>(
             SdkClient.RequestSpec(
@@ -248,39 +274,41 @@ object BlockStorage {
                 config = clientConfig,
                 operationId = "volumeSnapshotsGetById",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a volume snapshot, send a DELETE request to `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`. A status of
-     * 204 will be given. This indicates that the request was processed successfully, but that no response body is
-     * needed.
+     * To delete a volume snapshot, send a DELETE request to
+     * `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`. A status of 204 will be given. This indicates
+     * that the request was processed successfully, but that no response body is needed.
      *
      * @param snapshotId The unique identifier for the snapshot.
      */
     suspend fun volumeSnapshotsDeleteById(
         clientConfig: ClientConfig,
         snapshotId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return volumeSnapshotsDeleteByIdWithRawResponse(clientConfig, snapshotId, options).data
     }
 
     /**
-     * [volumeSnapshotsDeleteById], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [volumeSnapshotsDeleteById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun volumeSnapshotsDeleteByIdWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -291,31 +319,40 @@ object BlockStorage {
                 operationId = "volumeSnapshotsDeleteById",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
+     * To show information about a block storage volume, send a GET request to
+     * `/v2/volumes/$VOLUME_ID`.
      *
      * @param volumeId The ID of the block storage volume.
      */
-    suspend fun volumesGet(clientConfig: ClientConfig, volumeId: String, options: RequestOptions? = null): Volume {
+    suspend fun volumesGet(
+        clientConfig: ClientConfig,
+        volumeId: String,
+        options: RequestOptions? = null,
+    ): Volume {
         return volumesGetWithRawResponse(clientConfig, volumeId, options).data
     }
 
-    /** [volumesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumesGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun volumesGetWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Volume> {
         Validation.validateUuid("volume_id", volumeId)
 
@@ -326,34 +363,42 @@ object BlockStorage {
                 config = clientConfig,
                 operationId = "volumesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a block storage volume, destroying all data and removing it from your account, send a DELETE request to
-     * `/v2/volumes/$VOLUME_ID`. No response body will be sent back, but the response code will indicate success.
-     * Specifically, the response code will be a 204, which means that the action was successful with no returned body
-     * data.
+     * To delete a block storage volume, destroying all data and removing it from your account, send
+     * a DELETE request to `/v2/volumes/$VOLUME_ID`. No response body will be sent back, but the
+     * response code will indicate success. Specifically, the response code will be a 204, which
+     * means that the action was successful with no returned body data.
      *
      * @param volumeId The ID of the block storage volume.
      */
-    suspend fun volumesDelete(clientConfig: ClientConfig, volumeId: String, options: RequestOptions? = null): Unit {
+    suspend fun volumesDelete(
+        clientConfig: ClientConfig,
+        volumeId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return volumesDeleteWithRawResponse(clientConfig, volumeId, options).data
     }
 
-    /** [volumesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun volumesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("volume_id", volumeId)
 
@@ -365,13 +410,14 @@ object BlockStorage {
                 operationId = "volumesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -389,23 +435,31 @@ object BlockStorage {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeSnapshots {
-        return volumeSnapshotsListWithRawResponse(clientConfig, volumeId, perPage, page, options).data
+        return volumeSnapshotsListWithRawResponse(clientConfig, volumeId, perPage, page, options)
+            .data
     }
 
-    /** [volumeSnapshotsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeSnapshotsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun volumeSnapshotsListWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeSnapshots> {
         Validation.validateUuid("volume_id", volumeId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -418,16 +472,21 @@ object BlockStorage {
                 "/v2/volumes/${SdkClient.encodePathSegment(volumeId, name = "volume_id")}" +
                     "/snapshots",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "volumeSnapshotsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -445,7 +504,7 @@ object BlockStorage {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Snapshots> =
         sdkItems(volumeSnapshotsListPages(clientConfig, volumeId, perPage, page, options))
 
@@ -455,42 +514,47 @@ object BlockStorage {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VolumeSnapshots, Snapshots>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = volumeSnapshotsList(clientConfig, volumeId, perPage, count, options)
-        val found = answer.snapshots.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VolumeSnapshots, Snapshots>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = volumeSnapshotsList(clientConfig, volumeId, perPage, count, options)
+            val found = answer.snapshots.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a snapshot from a volume, sent a POST request to `/v2/volumes/$VOLUME_ID/snapshots`.
+     * To create a snapshot from a volume, sent a POST request to
+     * `/v2/volumes/$VOLUME_ID/snapshots`.
      *
      * @param volumeId The ID of the block storage volume.
      * @param name A human-readable name for the volume snapshot.
-     * @param tags A flat array of tag names as strings to be applied to the
-     *   resource. Tag names may be for either existing or new tags. Requires
-     *   `tag:create` scope.
+     * @param tags A flat array of tag names as strings to be applied to the resource. Tag names may
+     *   be for either existing or new tags. Requires `tag:create` scope.
      */
     suspend fun volumeSnapshotsCreate(
         clientConfig: ClientConfig,
         volumeId: String,
         name: String,
         tags: TagsArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeSnapshot {
-        return volumeSnapshotsCreateWithRawResponse(clientConfig, volumeId, name, tags, options).data
+        return volumeSnapshotsCreateWithRawResponse(clientConfig, volumeId, name, tags, options)
+            .data
     }
 
-    /** [volumeSnapshotsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeSnapshotsCreate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun volumeSnapshotsCreateWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
         name: String,
         tags: TagsArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeSnapshot> {
         Validation.validateUuid("volume_id", volumeId)
 
@@ -503,16 +567,16 @@ object BlockStorage {
                 body = SdkClient.bodyMap("name" to name, "tags" to SdkClient.omitIfNull(tags)),
                 operationId = "volumeSnapshotsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

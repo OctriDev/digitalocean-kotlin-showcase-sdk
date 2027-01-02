@@ -21,8 +21,9 @@ import kotlinx.coroutines.flow.Flow
 object VpcRoutesPublicPreview {
 
     /**
-     * To list the read-only VPC-scoped routes for a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped
-     * routes cannot be created, updated, or deleted through the public API.
+     * To list the read-only VPC-scoped routes for a VPC, send a GET request to
+     * `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped routes cannot be created, updated, or deleted through
+     * the public API.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param perPage Number of items returned per page
@@ -33,23 +34,30 @@ object VpcRoutesPublicPreview {
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcRoutes {
         return vpcRoutesListWithRawResponse(clientConfig, vpcUuid, perPage, page, options).data
     }
 
-    /** [vpcRoutesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcRoutesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcRoutesListWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllVpcRoutes> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -61,23 +69,29 @@ object VpcRoutesPublicPreview {
                 "GET",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcUuid, name = "vpc_uuid")}/routes",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcRoutesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list the read-only VPC-scoped routes for a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped
-     * routes cannot be created, updated, or deleted through the public API.
+     * To list the read-only VPC-scoped routes for a VPC, send a GET request to
+     * `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped routes cannot be created, updated, or deleted through
+     * the public API.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param perPage Number of items returned per page
@@ -88,9 +102,8 @@ object VpcRoutesPublicPreview {
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Route> =
-        sdkItems(vpcRoutesListPages(clientConfig, vpcUuid, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Route> = sdkItems(vpcRoutesListPages(clientConfig, vpcUuid, perPage, page, options))
 
     /** The pages of [vpcRoutesListPaginated], each with the answer it came in. */
     fun vpcRoutesListPages(
@@ -98,19 +111,21 @@ object VpcRoutesPublicPreview {
         vpcUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllVpcRoutes, Route>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcRoutesList(clientConfig, vpcUuid, perPage, count, options)
-        val found = answer.routes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllVpcRoutes, Route>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vpcRoutesList(clientConfig, vpcUuid, perPage, count, options)
+            val found = answer.routes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To list routes for a VPC subnet, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The
-     * response includes VPC-scoped routes propagated into the subnet and subnet-scoped routes.
+     * To list routes for a VPC subnet, send a GET request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The response includes VPC-scoped routes
+     * propagated into the subnet and subnet-scoped routes.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param subnetUuid The unique identifier of the VPC subnet.
@@ -123,26 +138,41 @@ object VpcRoutesPublicPreview {
         subnetUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcSubnetRoutes {
-        return vpcSubnetRoutesListWithRawResponse(clientConfig, vpcUuid, subnetUuid, perPage, page, options).data
+        return vpcSubnetRoutesListWithRawResponse(
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [vpcSubnetRoutesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetRoutesList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcSubnetRoutesListWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllVpcSubnetRoutes> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
         Validation.validateUuid("subnet_uuid", subnetUuid)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -155,23 +185,29 @@ object VpcRoutesPublicPreview {
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcUuid, name = "vpc_uuid")}/subnets" +
                     "/${SdkClient.encodePathSegment(subnetUuid, name = "subnet_uuid")}/routes",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcSubnetRoutesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list routes for a VPC subnet, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The
-     * response includes VPC-scoped routes propagated into the subnet and subnet-scoped routes.
+     * To list routes for a VPC subnet, send a GET request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The response includes VPC-scoped routes
+     * propagated into the subnet and subnet-scoped routes.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param subnetUuid The unique identifier of the VPC subnet.
@@ -184,9 +220,11 @@ object VpcRoutesPublicPreview {
         subnetUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Route> =
-        sdkItems(vpcSubnetRoutesListPages(clientConfig, vpcUuid, subnetUuid, perPage, page, options))
+        sdkItems(
+            vpcSubnetRoutesListPages(clientConfig, vpcUuid, subnetUuid, perPage, page, options)
+        )
 
     /** The pages of [vpcSubnetRoutesListPaginated], each with the answer it came in. */
     fun vpcSubnetRoutesListPages(
@@ -195,28 +233,31 @@ object VpcRoutesPublicPreview {
         subnetUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllVpcSubnetRoutes, Route>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcSubnetRoutesList(clientConfig, vpcUuid, subnetUuid, perPage, count, options)
-        val found = answer.routes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllVpcSubnetRoutes, Route>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                vpcSubnetRoutesList(clientConfig, vpcUuid, subnetUuid, perPage, count, options)
+            val found = answer.routes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To add a static route to a VPC subnet, send a POST request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`.
-     * This route is additional to the routes the VPC already propagates to the subnet. The server assigns the route's
-     * `id` and `type`. Droplet targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value
-     * returns a 422 response.
+     * To add a static route to a VPC subnet, send a POST request to
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. This route is additional to the routes the
+     * VPC already propagates to the subnet. The server assigns the route's `id` and `type`. Droplet
+     * targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns
+     * a 422 response.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param subnetUuid The unique identifier of the VPC subnet.
      * @param destinationCidr A valid IPv4 CIDR accepted by the VPC routing product.
-     * @param targetUrns The URNs of supported next-hop resources. Droplet targets
-     *   must use a numeric ID in the format `do:droplet:<id>`. VPC NAT Gateway targets
-     *   use a UUID in the format `do:nat_gateway:<uuid>`.
+     * @param targetUrns The URNs of supported next-hop resources. Droplet targets must use a
+     *   numeric ID in the format `do:droplet:<id>`. VPC NAT Gateway targets use a UUID in the
+     *   format `do:nat_gateway:<uuid>`.
      */
     suspend fun vpcSubnetRoutesCreate(
         clientConfig: ClientConfig,
@@ -224,26 +265,30 @@ object VpcRoutesPublicPreview {
         subnetUuid: String,
         destinationCidr: String,
         targetUrns: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleRoute {
         return vpcSubnetRoutesCreateWithRawResponse(
-            clientConfig,
-            vpcUuid,
-            subnetUuid,
-            destinationCidr,
-            targetUrns,
-            options
-        ).data
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                destinationCidr,
+                targetUrns,
+                options,
+            )
+            .data
     }
 
-    /** [vpcSubnetRoutesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetRoutesCreate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcSubnetRoutesCreateWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
         destinationCidr: String,
         targetUrns: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SingleRoute> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -255,33 +300,39 @@ object VpcRoutesPublicPreview {
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcUuid, name = "vpc_uuid")}/subnets" +
                     "/${SdkClient.encodePathSegment(subnetUuid, name = "subnet_uuid")}/routes",
                 config = clientConfig,
-                body = SdkClient.bodyMap("destination_cidr" to destinationCidr, "target_urns" to targetUrns),
+                body =
+                    SdkClient.bodyMap(
+                        "destination_cidr" to destinationCidr,
+                        "target_urns" to targetUrns,
+                    ),
                 operationId = "vpcSubnetRoutesCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To update the next hop for a user-defined VPC subnet route, send a PATCH request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. The `destination_cidr` cannot be changed. Droplet
-     * targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns a 422 response.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. The `destination_cidr` cannot
+     * be changed. Droplet targets must use a numeric ID. A Droplet UUID or another invalid
+     * `target_urns` value returns a 422 response.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param subnetUuid The unique identifier of the VPC subnet.
      * @param routeUuid The unique identifier of the route.
-     * @param targetUrns The URNs of supported next-hop resources. Droplet targets
-     *   must use a numeric ID in the format `do:droplet:<id>`. VPC NAT Gateway targets
-     *   use a UUID in the format `do:nat_gateway:<uuid>`.
+     * @param targetUrns The URNs of supported next-hop resources. Droplet targets must use a
+     *   numeric ID in the format `do:droplet:<id>`. VPC NAT Gateway targets use a UUID in the
+     *   format `do:nat_gateway:<uuid>`.
      */
     suspend fun vpcSubnetRoutesUpdate(
         clientConfig: ClientConfig,
@@ -289,26 +340,30 @@ object VpcRoutesPublicPreview {
         subnetUuid: String,
         routeUuid: String,
         targetUrns: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SingleRoute {
         return vpcSubnetRoutesUpdateWithRawResponse(
-            clientConfig,
-            vpcUuid,
-            subnetUuid,
-            routeUuid,
-            targetUrns,
-            options
-        ).data
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                routeUuid,
+                targetUrns,
+                options,
+            )
+            .data
     }
 
-    /** [vpcSubnetRoutesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetRoutesUpdate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcSubnetRoutesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
         routeUuid: String,
         targetUrns: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SingleRoute> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -326,23 +381,24 @@ object VpcRoutesPublicPreview {
                 body = SdkClient.bodyMap("target_urns" to targetUrns),
                 operationId = "vpcSubnetRoutesUpdate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To delete a user-defined VPC subnet route, send a DELETE request to
-     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. Managed routes cannot be deleted. A successful
-     * request returns a 204 status code with no response body.
+     * `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. Managed routes cannot be
+     * deleted. A successful request returns a 204 status code with no response body.
      *
      * @param vpcUuid The unique identifier of the VPC.
      * @param subnetUuid The unique identifier of the VPC subnet.
@@ -353,18 +409,28 @@ object VpcRoutesPublicPreview {
         vpcUuid: String,
         subnetUuid: String,
         routeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return vpcSubnetRoutesDeleteWithRawResponse(clientConfig, vpcUuid, subnetUuid, routeUuid, options).data
+        return vpcSubnetRoutesDeleteWithRawResponse(
+                clientConfig,
+                vpcUuid,
+                subnetUuid,
+                routeUuid,
+                options,
+            )
+            .data
     }
 
-    /** [vpcSubnetRoutesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcSubnetRoutesDelete], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcSubnetRoutesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
         routeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("vpc_uuid", vpcUuid)
 
@@ -382,15 +448,15 @@ object VpcRoutesPublicPreview {
                 operationId = "vpcSubnetRoutesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

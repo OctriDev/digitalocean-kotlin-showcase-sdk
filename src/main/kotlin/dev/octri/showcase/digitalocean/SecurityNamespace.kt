@@ -15,58 +15,64 @@ import dev.octri.showcase.digitalocean.models.TierCoverage
 import kotlinx.coroutines.flow.Flow
 
 class SecurityNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * To list all CSPM scans, send a GET request to `/v2/security/scans`.
-     */
-    suspend fun listScans(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Scans {
-        return dev.octri.showcase.digitalocean.methods.Security.securityListScans(clientConfig, perPage, page, options)
+    /** To list all CSPM scans, send a GET request to `/v2/security/scans`. */
+    suspend fun listScans(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Scans {
+        return dev.octri.showcase.digitalocean.methods.Security.securityListScans(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
-    /**
-     * To list all CSPM scans, send a GET request to `/v2/security/scans`.
-     */
-    fun listScansPaginated(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Flow<Scan> {
+    /** To list all CSPM scans, send a GET request to `/v2/security/scans`. */
+    fun listScansPaginated(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Scan> {
         return dev.octri.showcase.digitalocean.methods.Security.securityListScansPaginated(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * To list all CSPM scans, send a GET request to `/v2/security/scans`.
-     */
+    /** To list all CSPM scans, send a GET request to `/v2/security/scans`. */
     fun listScansPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Scans, Scan>> {
         return dev.octri.showcase.digitalocean.methods.Security.securityListScansPages(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * To create a CSPM scan, send a POST request to `/v2/security/scans`.
-     */
+    /** To create a CSPM scan, send a POST request to `/v2/security/scans`. */
     suspend fun createScan(options: RequestOptions? = null): ScanResponse {
-        return dev.octri.showcase.digitalocean.methods.Security.securityCreateScan(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Security.securityCreateScan(
+            clientConfig,
+            options,
+        )
     }
 
-    /**
-     * To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`.
-     */
+    /** To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`. */
     suspend fun getScan(
         scanId: String,
         severity: SecurityGetScanSeverity? = null,
         perPage: Long? = null,
         page: Long? = null,
         type: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ScanResponse {
         return dev.octri.showcase.digitalocean.methods.Security.securityGetScan(
             clientConfig,
@@ -75,19 +81,17 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             type,
-            options
+            options,
         )
     }
 
-    /**
-     * To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`.
-     */
+    /** To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`. */
     suspend fun getLatestScan(
         perPage: Long? = null,
         page: Long? = null,
         severity: SecurityGetScanSeverity? = null,
         type: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ScanResponse {
         return dev.octri.showcase.digitalocean.methods.Security.securityGetLatestScan(
             clientConfig,
@@ -95,16 +99,20 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             page,
             severity,
             type,
-            options
+            options,
         )
     }
 
     /**
-     * To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules` to create a new
-     * scan rule.
+     * To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules`
+     * to create a new scan rule.
      */
     suspend fun createScanRule(resource: String? = null, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Security.securityCreateScanRule(clientConfig, resource, options)
+        return dev.octri.showcase.digitalocean.methods.Security.securityCreateScanRule(
+            clientConfig,
+            resource,
+            options,
+        )
     }
 
     /**
@@ -116,16 +124,17 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AffectedResources {
-        return dev.octri.showcase.digitalocean.methods.Security.securityListScanFindingAffectedResources(
-            clientConfig,
-            scanId,
-            findingUuid,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.Security
+            .securityListScanFindingAffectedResources(
+                clientConfig,
+                scanId,
+                findingUuid,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -137,16 +146,17 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AffectedResource> {
-        return dev.octri.showcase.digitalocean.methods.Security.securityListScanFindingAffectedResourcesPaginated(
-            clientConfig,
-            scanId,
-            findingUuid,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.Security
+            .securityListScanFindingAffectedResourcesPaginated(
+                clientConfig,
+                scanId,
+                findingUuid,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -158,112 +168,114 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AffectedResources, AffectedResource>> {
-        return dev.octri.showcase.digitalocean.methods.Security.securityListScanFindingAffectedResourcesPages(
-            clientConfig,
-            scanId,
-            findingUuid,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.Security
+            .securityListScanFindingAffectedResourcesPages(
+                clientConfig,
+                scanId,
+                findingUuid,
+                perPage,
+                page,
+                options,
+            )
     }
 
-    /**
-     * To list CSPM scan settings, send a GET request to `/v2/security/settings`.
-     */
-    suspend fun listSettings(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Settings {
+    /** To list CSPM scan settings, send a GET request to `/v2/security/settings`. */
+    suspend fun listSettings(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Settings {
         return dev.octri.showcase.digitalocean.methods.Security.securityListSettings(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`.
-     */
+    /** To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`. */
     suspend fun updateSettingsPlan(
         tierCoverage: Map<String, Map<String, Any>>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TierCoverage {
         return dev.octri.showcase.digitalocean.methods.Security.securityUpdateSettingsPlan(
             clientConfig,
             tierCoverage,
-            options
+            options,
         )
     }
 
-    /**
-     * To suppress scan findings, send a POST request to `/v2/security/settings/suppressions`.
-     */
+    /** To suppress scan findings, send a POST request to `/v2/security/settings/suppressions`. */
     suspend fun createSuppression(
         ruleUuid: String? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SuppressedResourceRoot {
         return dev.octri.showcase.digitalocean.methods.Security.securityCreateSuppression(
             clientConfig,
             ruleUuid,
             resources,
-            options
+            options,
         )
     }
 
     /**
-     * To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
+     * To remove a suppression, send a DELETE request to
+     * `/v2/security/settings/suppressions/{suppression_uuid}`.
      */
     suspend fun deleteSuppression(suppressionUuid: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.Security.securityDeleteSuppression(
             clientConfig,
             suppressionUuid,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SecurityNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SecurityNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * To list all CSPM scans, send a GET request to `/v2/security/scans`.
-         */
+        /** To list all CSPM scans, send a GET request to `/v2/security/scans`. */
         suspend fun listScans(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Scans> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityListScansWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityListScansWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
-        /**
-         * To create a CSPM scan, send a POST request to `/v2/security/scans`.
-         */
+        /** To create a CSPM scan, send a POST request to `/v2/security/scans`. */
         suspend fun createScan(options: RequestOptions? = null): SdkResponse<ScanResponse> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityCreateScanWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityCreateScanWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
-        /**
-         * To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`.
-         */
+        /** To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`. */
         suspend fun getScan(
             scanId: String,
             severity: SecurityGetScanSeverity? = null,
             perPage: Long? = null,
             page: Long? = null,
             type: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ScanResponse> {
             return dev.octri.showcase.digitalocean.methods.Security.securityGetScanWithRawResponse(
                 clientConfig,
@@ -272,40 +284,43 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 perPage,
                 page,
                 type,
-                options
+                options,
             )
         }
 
-        /**
-         * To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`.
-         */
+        /** To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`. */
         suspend fun getLatestScan(
             perPage: Long? = null,
             page: Long? = null,
             severity: SecurityGetScanSeverity? = null,
             type: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ScanResponse> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityGetLatestScanWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                severity,
-                type,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityGetLatestScanWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    severity,
+                    type,
+                    options,
+                )
         }
 
         /**
-         * To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules` to create a new
-         * scan rule.
+         * To mark a scan finding as a false positive, send a POST request to
+         * `/v2/security/scans/rules` to create a new scan rule.
          */
-        suspend fun createScanRule(resource: String? = null, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityCreateScanRuleWithRawResponse(
-                clientConfig,
-                resource,
-                options
-            )
+        suspend fun createScanRule(
+            resource: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityCreateScanRuleWithRawResponse(
+                    clientConfig,
+                    resource,
+                    options,
+                )
         }
 
         /**
@@ -317,46 +332,45 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             findingUuid: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AffectedResources> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityListScanFindingAffectedResourcesWithRawResponse(
-                clientConfig,
-                scanId,
-                findingUuid,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityListScanFindingAffectedResourcesWithRawResponse(
+                    clientConfig,
+                    scanId,
+                    findingUuid,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
-        /**
-         * To list CSPM scan settings, send a GET request to `/v2/security/settings`.
-         */
+        /** To list CSPM scan settings, send a GET request to `/v2/security/settings`. */
         suspend fun listSettings(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Settings> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityListSettingsWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityListSettingsWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
-        /**
-         * To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`.
-         */
+        /** To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`. */
         suspend fun updateSettingsPlan(
             tierCoverage: Map<String, Map<String, Any>>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TierCoverage> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityUpdateSettingsPlanWithRawResponse(
-                clientConfig,
-                tierCoverage,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityUpdateSettingsPlanWithRawResponse(
+                    clientConfig,
+                    tierCoverage,
+                    options,
+                )
         }
 
         /**
@@ -365,26 +379,31 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         suspend fun createSuppression(
             ruleUuid: String? = null,
             resources: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SuppressedResourceRoot> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityCreateSuppressionWithRawResponse(
-                clientConfig,
-                ruleUuid,
-                resources,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityCreateSuppressionWithRawResponse(
+                    clientConfig,
+                    ruleUuid,
+                    resources,
+                    options,
+                )
         }
 
         /**
-         * To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
+         * To remove a suppression, send a DELETE request to
+         * `/v2/security/settings/suppressions/{suppression_uuid}`.
          */
-        suspend fun deleteSuppression(suppressionUuid: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Security.securityDeleteSuppressionWithRawResponse(
-                clientConfig,
-                suppressionUuid,
-                options
-            )
+        suspend fun deleteSuppression(
+            suppressionUuid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.Security
+                .securityDeleteSuppressionWithRawResponse(
+                    clientConfig,
+                    suppressionUuid,
+                    options,
+                )
         }
-
     }
 }

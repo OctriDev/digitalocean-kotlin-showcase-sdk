@@ -49,12 +49,12 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation {
     /**
-     * To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
-     * scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches a
-     * ready, failed, or cancelled status.
+     * To dispatch goal-driven scenario generation, send a POST request to
+     * `/v2/gen-ai/scenario_sets/generate`. The scenario set is returned in the generating state.
+     * Poll the retrieve scenario set endpoint until the set reaches a ready, failed, or cancelled
+     * status.
      *
-     * @param generatorModelUuid Optional model to use for generation. Platform
-     *   default when unset.
+     * @param generatorModelUuid Optional model to use for generation. Platform default when unset.
      * @param goalDescription The goal that drives scenario generation.
      * @param name The name of the scenario set to create.
      * @param numScenarios Number of scenarios to generate. Defaults to 1 if unset.
@@ -65,21 +65,22 @@ internal object AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation {
         goalDescription: String? = null,
         name: String? = null,
         numScenarios: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGenerateScenarioSetOutput {
         return genaiCreateGeneratedScenarioSetWithRawResponse(
-            clientConfig,
-            generatorModelUuid,
-            goalDescription,
-            name,
-            numScenarios,
-            options
-        ).data
+                clientConfig,
+                generatorModelUuid,
+                goalDescription,
+                name,
+                numScenarios,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateGeneratedScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateGeneratedScenarioSet], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiCreateGeneratedScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
@@ -87,27 +88,30 @@ internal object AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation {
         goalDescription: String? = null,
         name: String? = null,
         numScenarios: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGenerateScenarioSetOutput> {
         return SdkClient.request<ApiGenerateScenarioSetOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/scenario_sets/generate",
                 config = clientConfig,
-                body = SdkClient.bodyMap("generator_model_uuid" to
-                        SdkClient.omitIfNull(generatorModelUuid),
+                body =
+                    SdkClient.bodyMap(
+                        "generator_model_uuid" to SdkClient.omitIfNull(generatorModelUuid),
                         "goal_description" to SdkClient.omitIfNull(goalDescription),
                         "name" to SdkClient.omitIfNull(name),
-                        "num_scenarios" to SdkClient.omitIfNull(numScenarios)),
+                        "num_scenarios" to SdkClient.omitIfNull(numScenarios),
+                    ),
                 operationId = "genaiCreateGeneratedScenarioSet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -115,23 +119,27 @@ internal object AgentPlatformApiGenaiCreateGeneratedScenarioSetOperation {
 
 internal object AgentPlatformApiGenaiGetScenarioSetOperation {
     /**
-     * To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
+     * To retrieve a scenario set, send a GET request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
      *
      * @param scenarioSetUuid UUID of the scenario set.
      */
     suspend fun genaiGetScenarioSet(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetScenarioSetOutput {
         return genaiGetScenarioSetWithRawResponse(clientConfig, scenarioSetUuid, options).data
     }
 
-    /** [genaiGetScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetScenarioSetOutput> {
         return SdkClient.request<ApiGetScenarioSetOutput>(
             SdkClient.RequestSpec(
@@ -141,13 +149,14 @@ internal object AgentPlatformApiGenaiGetScenarioSetOperation {
                 config = clientConfig,
                 operationId = "genaiGetScenarioSet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -155,18 +164,18 @@ internal object AgentPlatformApiGenaiGetScenarioSetOperation {
 
 internal object AgentPlatformApiGenaiUpdateScenarioSetOperation {
     /**
-     * To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide
-     * a new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same scenario
-     * set UUID, remints scenario UUIDs, and is rejected unless the set is ready and no simulation run references it.
-     * There is no file-upload path on update.
+     * To update a scenario set in place, send a PUT request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide a new `name` and/or replacement
+     * `scenarios`. At least one is required. Replacing contents keeps the same scenario set UUID,
+     * remints scenario UUIDs, and is rejected unless the set is ready and no simulation run
+     * references it. There is no file-upload path on update.
      *
-     * @param scenarioSetUuid UUID of the scenario set to update. Returned by
-     *   `CreateScenarioSet` and listed via `ListScenarioSets`.
-     * @param name Optional new name. When set, must be non-empty and at most 255
-     *   characters.
+     * @param scenarioSetUuid UUID of the scenario set to update. Returned by `CreateScenarioSet`
+     *   and listed via `ListScenarioSets`.
+     * @param name Optional new name. When set, must be non-empty and at most 255 characters.
      * @param scenarioSetUuid2 UUID of the scenario set to update.
-     * @param scenarios Optional inline scenarios to replace the set contents. At
-     *   least one of name or scenarios is required.
+     * @param scenarios Optional inline scenarios to replace the set contents. At least one of name
+     *   or scenarios is required.
      */
     suspend fun genaiUpdateScenarioSet(
         clientConfig: ClientConfig,
@@ -174,26 +183,30 @@ internal object AgentPlatformApiGenaiUpdateScenarioSetOperation {
         name: String? = null,
         scenarioSetUuid2: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateScenarioSetOutput {
         return genaiUpdateScenarioSetWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            name,
-            scenarioSetUuid2,
-            scenarios,
-            options
-        ).data
+                clientConfig,
+                scenarioSetUuid,
+                name,
+                scenarioSetUuid2,
+                scenarios,
+                options,
+            )
+            .data
     }
 
-    /** [genaiUpdateScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiUpdateScenarioSet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiUpdateScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
         name: String? = null,
         scenarioSetUuid2: String? = null,
         scenarios: List<ApiScenario>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateScenarioSetOutput> {
         return SdkClient.request<ApiUpdateScenarioSetOutput>(
             SdkClient.RequestSpec(
@@ -201,17 +214,22 @@ internal object AgentPlatformApiGenaiUpdateScenarioSetOperation {
                 "/v2/gen-ai/scenario_sets" +
                     "/${SdkClient.encodePathSegment(scenarioSetUuid, name = "scenario_set_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name), "scenario_set_uuid" to
-                        SdkClient.omitIfNull(scenarioSetUuid2), "scenarios" to SdkClient.omitIfNull(scenarios)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "scenario_set_uuid" to SdkClient.omitIfNull(scenarioSetUuid2),
+                        "scenarios" to SdkClient.omitIfNull(scenarios),
+                    ),
                 operationId = "genaiUpdateScenarioSet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -219,26 +237,30 @@ internal object AgentPlatformApiGenaiUpdateScenarioSetOperation {
 
 internal object AgentPlatformApiGenaiDeleteScenarioSetOperation {
     /**
-     * To delete a scenario set, send a DELETE request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set
-     * that is referenced by a simulation run cannot be deleted.
+     * To delete a scenario set, send a DELETE request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set that is referenced by a
+     * simulation run cannot be deleted.
      *
-     * @param scenarioSetUuid UUID of the scenario set to delete. Returned by
-     *   `CreateScenarioSet` and listed via `ListScenarioSets`. A set still referenced
-     *   by a simulation run cannot be deleted.
+     * @param scenarioSetUuid UUID of the scenario set to delete. Returned by `CreateScenarioSet`
+     *   and listed via `ListScenarioSets`. A set still referenced by a simulation run cannot be
+     *   deleted.
      */
     suspend fun genaiDeleteScenarioSet(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteScenarioSetOutput {
         return genaiDeleteScenarioSetWithRawResponse(clientConfig, scenarioSetUuid, options).data
     }
 
-    /** [genaiDeleteScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiDeleteScenarioSet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiDeleteScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteScenarioSetOutput> {
         return SdkClient.request<ApiDeleteScenarioSetOutput>(
             SdkClient.RequestSpec(
@@ -248,13 +270,14 @@ internal object AgentPlatformApiGenaiDeleteScenarioSetOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteScenarioSet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -270,19 +293,20 @@ internal object AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation {
     suspend fun genaiGetScenarioSetDownloadUrl(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetScenarioSetDownloadURLOutput {
-        return genaiGetScenarioSetDownloadUrlWithRawResponse(clientConfig, scenarioSetUuid, options).data
+        return genaiGetScenarioSetDownloadUrlWithRawResponse(clientConfig, scenarioSetUuid, options)
+            .data
     }
 
     /**
-     * [genaiGetScenarioSetDownloadUrl], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiGetScenarioSetDownloadUrl], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiGetScenarioSetDownloadUrlWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetScenarioSetDownloadURLOutput> {
         return SdkClient.request<ApiGetScenarioSetDownloadURLOutput>(
             SdkClient.RequestSpec(
@@ -293,13 +317,14 @@ internal object AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation {
                 config = clientConfig,
                 operationId = "genaiGetScenarioSetDownloadUrl",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -307,9 +332,9 @@ internal object AgentPlatformApiGenaiGetScenarioSetDownloadUrlOperation {
 
 internal object AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation {
     /**
-     * To duplicate a scenario set, send a POST request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The
-     * source set must be ready. The new set is named `{original name} duplicate` and contains a copy of the source
-     * scenarios.
+     * To duplicate a scenario set, send a POST request to
+     * `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The source set must be ready. The
+     * new set is named `{original name} duplicate` and contains a copy of the source scenarios.
      *
      * @param scenarioSetUuid UUID of the scenario set to duplicate.
      * @param scenarioSetUuid2 UUID of the scenario set to duplicate.
@@ -318,25 +343,26 @@ internal object AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation {
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
         scenarioSetUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDuplicateScenarioSetOutput {
         return genaiCreateDuplicateScenarioSetWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            scenarioSetUuid2,
-            options
-        ).data
+                clientConfig,
+                scenarioSetUuid,
+                scenarioSetUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateDuplicateScenarioSet], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateDuplicateScenarioSet], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiCreateDuplicateScenarioSetWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
         scenarioSetUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDuplicateScenarioSetOutput> {
         return SdkClient.request<ApiDuplicateScenarioSetOutput>(
             SdkClient.RequestSpec(
@@ -345,17 +371,20 @@ internal object AgentPlatformApiGenaiCreateDuplicateScenarioSetOperation {
                     "/${SdkClient.encodePathSegment(scenarioSetUuid, name = "scenario_set_uuid")}" +
                     "/duplicate",
                 config = clientConfig,
-                body = SdkClient.bodyMap("scenario_set_uuid" to
-                        SdkClient.omitIfNull(scenarioSetUuid2)),
+                body =
+                    SdkClient.bodyMap(
+                        "scenario_set_uuid" to SdkClient.omitIfNull(scenarioSetUuid2)
+                    ),
                 operationId = "genaiCreateDuplicateScenarioSet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -369,13 +398,12 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
      * @param scenarioSetUuid UUID of the scenario set to read.
      * @param page Page number.
      * @param perPage Items per page.
-     * @param search Free-text search across name, description, and user_persona
-     *   (case-insensitive substring match). Empty means no search.
-     * @param sortBy Field to sort by. Defaults to original file order when
-     *   unspecified. - SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order.
-     *   Default. - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive).
-     *   Empty names sort last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario
-     *   description (case-insensitive).
+     * @param search Free-text search across name, description, and user_persona (case-insensitive
+     *   substring match). Empty means no search.
+     * @param sortBy Field to sort by. Defaults to original file order when unspecified. -
+     *   SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order. Default. -
+     *   SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort
+     *   last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     suspend fun genaiListScenarios(
@@ -386,21 +414,25 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListScenariosOutput {
         return genaiListScenariosWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        ).data
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
+            .data
     }
 
-    /** [genaiListScenarios], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListScenarios], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiListScenariosWithRawResponse(
         clientConfig: ClientConfig,
         scenarioSetUuid: String,
@@ -409,7 +441,7 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListScenariosOutput> {
         return SdkClient.request<ApiListScenariosOutput>(
             SdkClient.RequestSpec(
@@ -418,22 +450,24 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
                     "/${SdkClient.encodePathSegment(scenarioSetUuid, name = "scenario_set_uuid")}" +
                     "/scenarios",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_direction" to SdkClient.queryValue(sortDirection)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                    ),
                 operationId = "genaiListScenarios",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -445,13 +479,12 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
      * @param scenarioSetUuid UUID of the scenario set to read.
      * @param page Page number.
      * @param perPage Items per page.
-     * @param search Free-text search across name, description, and user_persona
-     *   (case-insensitive substring match). Empty means no search.
-     * @param sortBy Field to sort by. Defaults to original file order when
-     *   unspecified. - SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order.
-     *   Default. - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive).
-     *   Empty names sort last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario
-     *   description (case-insensitive).
+     * @param search Free-text search across name, description, and user_persona (case-insensitive
+     *   substring match). Empty means no search.
+     * @param sortBy Field to sort by. Defaults to original file order when unspecified. -
+     *   SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order. Default. -
+     *   SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort
+     *   last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     fun genaiListScenariosPaginated(
@@ -462,7 +495,7 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiScenario> =
         sdkItems(
             genaiListScenariosPages(
@@ -473,7 +506,7 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
                 search,
                 sortBy,
                 sortDirection,
-                options
+                options,
             )
         )
 
@@ -486,32 +519,35 @@ internal object AgentPlatformApiGenaiListScenariosOperation {
         search: String? = null,
         sortBy: GenaiListScenariosSortBy? = null,
         sortDirection: GenaiListScenariosSortDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListScenariosOutput, ApiScenario>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListScenarios(
-            clientConfig,
-            scenarioSetUuid,
-            count,
-            perPage,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        )
-        val found = answer.scenarios.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListScenariosOutput, ApiScenario>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListScenarios(
+                    clientConfig,
+                    scenarioSetUuid,
+                    count,
+                    perPage,
+                    search,
+                    sortBy,
+                    sortDirection,
+                    options,
+                )
+            val found = answer.scenarios.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateScheduledIndexingOperation {
     /**
-     * To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
+     * To create scheduled indexing for a knowledge base, send a POST request to
+     * `/v2/gen-ai/scheduled-indexing`.
      *
-     * @param days Days for execution (day is represented same as in a cron
-     *   expression, e.g. Monday begins with 1 )
+     * @param days Days for execution (day is represented same as in a cron expression, e.g. Monday
+     *   begins with 1 )
      * @param knowledgeBaseUuid Knowledge base uuid for which the schedule is created
      * @param time Time of execution (HH:MM) UTC
      */
@@ -520,38 +556,50 @@ internal object AgentPlatformApiGenaiCreateScheduledIndexingOperation {
         days: List<Int>? = null,
         knowledgeBaseUuid: String? = null,
         time: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateScheduledIndexingOutput {
-        return genaiCreateScheduledIndexingWithRawResponse(clientConfig, days, knowledgeBaseUuid, time, options).data
+        return genaiCreateScheduledIndexingWithRawResponse(
+                clientConfig,
+                days,
+                knowledgeBaseUuid,
+                time,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateScheduledIndexing], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateScheduledIndexing], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateScheduledIndexingWithRawResponse(
         clientConfig: ClientConfig,
         days: List<Int>? = null,
         knowledgeBaseUuid: String? = null,
         time: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateScheduledIndexingOutput> {
         return SdkClient.request<ApiCreateScheduledIndexingOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/scheduled-indexing",
                 config = clientConfig,
-                body = SdkClient.bodyMap("days" to SdkClient.omitIfNull(days), "knowledge_base_uuid" to
-                        SdkClient.omitIfNull(knowledgeBaseUuid), "time" to SdkClient.omitIfNull(time)),
+                body =
+                    SdkClient.bodyMap(
+                        "days" to SdkClient.omitIfNull(days),
+                        "knowledge_base_uuid" to SdkClient.omitIfNull(knowledgeBaseUuid),
+                        "time" to SdkClient.omitIfNull(time),
+                    ),
                 operationId = "genaiCreateScheduledIndexing",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -567,18 +615,20 @@ internal object AgentPlatformApiGenaiGetScheduledIndexingOperation {
     suspend fun genaiGetScheduledIndexing(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetScheduledIndexingOutput {
-        return genaiGetScheduledIndexingWithRawResponse(clientConfig, knowledgeBaseUuid, options).data
+        return genaiGetScheduledIndexingWithRawResponse(clientConfig, knowledgeBaseUuid, options)
+            .data
     }
 
     /**
-     * [genaiGetScheduledIndexing], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiGetScheduledIndexing], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiGetScheduledIndexingWithRawResponse(
         clientConfig: ClientConfig,
         knowledgeBaseUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetScheduledIndexingOutput> {
         return SdkClient.request<ApiGetScheduledIndexingOutput>(
             SdkClient.RequestSpec(
@@ -588,13 +638,14 @@ internal object AgentPlatformApiGenaiGetScheduledIndexingOperation {
                 config = clientConfig,
                 operationId = "genaiGetScheduledIndexing",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -602,26 +653,27 @@ internal object AgentPlatformApiGenaiGetScheduledIndexingOperation {
 
 internal object AgentPlatformApiGenaiDeleteScheduledIndexingOperation {
     /**
-     * Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
+     * Delete Scheduled Indexing for knowledge base, send a DELETE request to
+     * `/v2/gen-ai/scheduled-indexing/{uuid}`.
      *
      * @param uuid UUID of the scheduled indexing
      */
     suspend fun genaiDeleteScheduledIndexing(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteScheduledIndexingOutput {
         return genaiDeleteScheduledIndexingWithRawResponse(clientConfig, uuid, options).data
     }
 
     /**
-     * [genaiDeleteScheduledIndexing], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiDeleteScheduledIndexing], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiDeleteScheduledIndexingWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteScheduledIndexingOutput> {
         return SdkClient.request<ApiDeleteScheduledIndexingOutput>(
             SdkClient.RequestSpec(
@@ -631,13 +683,14 @@ internal object AgentPlatformApiGenaiDeleteScheduledIndexingOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteScheduledIndexing",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -651,20 +704,20 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
      * @param page Page number.
      * @param perPage Items per page.
      * @param statuses Filter by one or more statuses. Empty means no status filter.
-     *   - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing. -
-     *   SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. -
-     *   SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished successfully. -
-     *   SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout
-     *   or workflow error. - SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. -
-     *   SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and…
-     * @param search Free-text search across the run name and scenario set name
-     *   (case-insensitive substring match). Empty means no search.
+     *     - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing. -
+     *       SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. -
+     *       SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished successfully. -
+     *       SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout or
+     *       workflow error. - SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. -
+     *       SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and…
+     *
+     * @param search Free-text search across the run name and scenario set name (case-insensitive
+     *   substring match). Empty means no search.
      * @param sortBy Field to sort by. Defaults to creation date when unspecified. -
      *   SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by creation date. Default. -
-     *   SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name
-     *   (case-insensitive). - SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using
-     *   lifecycle order (pending → running → terminal). -
-     *   SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
+     *   SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name (case-insensitive). -
+     *   SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order (pending → running →
+     *   terminal). - SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
      * @param sortDirection Sort direction. Defaults to descending when unspecified.
      */
     suspend fun genaiListSimulationRuns(
@@ -676,23 +729,25 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListSimulationRunsOutput {
         return genaiListSimulationRunsWithRawResponse(
-            clientConfig,
-            scenarioSetUuid,
-            page,
-            perPage,
-            statuses,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        ).data
+                clientConfig,
+                scenarioSetUuid,
+                page,
+                perPage,
+                statuses,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListSimulationRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListSimulationRuns], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListSimulationRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -703,31 +758,33 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListSimulationRunsOutput> {
         return SdkClient.request<ApiListSimulationRunsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/simulation_runs",
                 config = clientConfig,
-                query = mapOf(
-                    "scenario_set_uuid" to SdkClient.queryValue(scenarioSetUuid),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "statuses" to SdkClient.queryValue(statuses),
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_direction" to SdkClient.queryValue(sortDirection)
-                ),
+                query =
+                    mapOf(
+                        "scenario_set_uuid" to SdkClient.queryValue(scenarioSetUuid),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "statuses" to SdkClient.queryValue(statuses),
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                    ),
                 operationId = "genaiListSimulationRuns",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -739,20 +796,20 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
      * @param page Page number.
      * @param perPage Items per page.
      * @param statuses Filter by one or more statuses. Empty means no status filter.
-     *   - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing. -
-     *   SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. -
-     *   SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished successfully. -
-     *   SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout
-     *   or workflow error. - SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. -
-     *   SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and…
-     * @param search Free-text search across the run name and scenario set name
-     *   (case-insensitive substring match). Empty means no search.
+     *     - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing. -
+     *       SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. -
+     *       SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished successfully. -
+     *       SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout or
+     *       workflow error. - SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. -
+     *       SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and…
+     *
+     * @param search Free-text search across the run name and scenario set name (case-insensitive
+     *   substring match). Empty means no search.
      * @param sortBy Field to sort by. Defaults to creation date when unspecified. -
      *   SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by creation date. Default. -
-     *   SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name
-     *   (case-insensitive). - SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using
-     *   lifecycle order (pending → running → terminal). -
-     *   SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
+     *   SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name (case-insensitive). -
+     *   SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order (pending → running →
+     *   terminal). - SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
      * @param sortDirection Sort direction. Defaults to descending when unspecified.
      */
     fun genaiListSimulationRunsPaginated(
@@ -764,7 +821,7 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiSimulationRun> =
         sdkItems(
             genaiListSimulationRunsPages(
@@ -776,7 +833,7 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
                 search,
                 sortBy,
                 sortDirection,
-                options
+                options,
             )
         )
 
@@ -790,53 +847,51 @@ internal object AgentPlatformApiGenaiListSimulationRunsOperation {
         search: String? = null,
         sortBy: GenaiListSimulationRunsSortBy? = null,
         sortDirection: GenaiListSimulationRunsSortDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListSimulationRunsOutput, ApiSimulationRun>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListSimulationRuns(
-            clientConfig,
-            scenarioSetUuid,
-            count,
-            perPage,
-            statuses,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        )
-        val found = answer.simulationRuns.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListSimulationRunsOutput, ApiSimulationRun>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListSimulationRuns(
+                    clientConfig,
+                    scenarioSetUuid,
+                    count,
+                    perPage,
+                    statuses,
+                    search,
+                    sortBy,
+                    sortDirection,
+                    options,
+                )
+            val found = answer.simulationRuns.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateSimulationRunOperation {
     /**
-     * To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario set must be ready.
-     * Judge and user simulator models are optional and use platform defaults when omitted. The run is returned in the
-     * pending state.
+     * To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario
+     * set must be ready. Judge and user simulator models are optional and use platform defaults
+     * when omitted. The run is returned in the pending state.
      *
-     * @param agentConfig Configuration of the candidate agent under test for a
-     *   simulation run.
-     * @param evaluationConfig Optional configuration that opts a simulation run into
-     *   an evaluation. When included on the create-run request, the platform reserves
-     *   a model_evaluation_run linked to this simulation run and dispatches the
-     *   evaluation automatically after the simulation finishes. The evaluation reuses
-     *   the simulation run's judge_model_uuid.
-     * @param explorationBudget Optional run-level episodes-per-scenario override.
-     *   When set, overrides each scenario's exploration_budget.
-     * @param judgeModelUuid Optional model override for the judge. Platform default
-     *   when unset.
-     * @param maxTurns Optional run-level turn budget. When set, overrides each
-     *   scenario's max_turns.
+     * @param agentConfig Configuration of the candidate agent under test for a simulation run.
+     * @param evaluationConfig Optional configuration that opts a simulation run into an evaluation.
+     *   When included on the create-run request, the platform reserves a model_evaluation_run
+     *   linked to this simulation run and dispatches the evaluation automatically after the
+     *   simulation finishes. The evaluation reuses the simulation run's judge_model_uuid.
+     * @param explorationBudget Optional run-level episodes-per-scenario override. When set,
+     *   overrides each scenario's exploration_budget.
+     * @param judgeModelUuid Optional model override for the judge. Platform default when unset.
+     * @param maxTurns Optional run-level turn budget. When set, overrides each scenario's
+     *   max_turns.
      * @param name Optional run name.
-     * @param scenarioSetUuid UUID of the existing scenario set to execute. The set
-     *   must be ready.
-     * @param userSimulatorConfig Optional user simulator model settings such as
-     *   temperature and max_tokens.
-     * @param userSimulatorModelUuid Optional model override for the user simulator.
-     *   Platform default when unset.
+     * @param scenarioSetUuid UUID of the existing scenario set to execute. The set must be ready.
+     * @param userSimulatorConfig Optional user simulator model settings such as temperature and
+     *   max_tokens.
+     * @param userSimulatorModelUuid Optional model override for the user simulator. Platform
+     *   default when unset.
      */
     suspend fun genaiCreateSimulationRun(
         clientConfig: ClientConfig,
@@ -849,25 +904,27 @@ internal object AgentPlatformApiGenaiCreateSimulationRunOperation {
         scenarioSetUuid: String? = null,
         userSimulatorConfig: Map<String, Any>? = null,
         userSimulatorModelUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateSimulationRunOutput {
         return genaiCreateSimulationRunWithRawResponse(
-            clientConfig,
-            agentConfig,
-            evaluationConfig,
-            explorationBudget,
-            judgeModelUuid,
-            maxTurns,
-            name,
-            scenarioSetUuid,
-            userSimulatorConfig,
-            userSimulatorModelUuid,
-            options
-        ).data
+                clientConfig,
+                agentConfig,
+                evaluationConfig,
+                explorationBudget,
+                judgeModelUuid,
+                maxTurns,
+                name,
+                scenarioSetUuid,
+                userSimulatorConfig,
+                userSimulatorModelUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateSimulationRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiCreateSimulationRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -880,32 +937,35 @@ internal object AgentPlatformApiGenaiCreateSimulationRunOperation {
         scenarioSetUuid: String? = null,
         userSimulatorConfig: Map<String, Any>? = null,
         userSimulatorModelUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateSimulationRunOutput> {
         return SdkClient.request<ApiCreateSimulationRunOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/simulation_runs",
                 config = clientConfig,
-                body = SdkClient.bodyMap("agent_config" to SdkClient.omitIfNull(agentConfig), "evaluation_config" to
-                        SdkClient.omitIfNull(evaluationConfig), "exploration_budget" to
-                        SdkClient.omitIfNull(explorationBudget),
+                body =
+                    SdkClient.bodyMap(
+                        "agent_config" to SdkClient.omitIfNull(agentConfig),
+                        "evaluation_config" to SdkClient.omitIfNull(evaluationConfig),
+                        "exploration_budget" to SdkClient.omitIfNull(explorationBudget),
                         "judge_model_uuid" to SdkClient.omitIfNull(judgeModelUuid),
                         "max_turns" to SdkClient.omitIfNull(maxTurns),
                         "name" to SdkClient.omitIfNull(name),
                         "scenario_set_uuid" to SdkClient.omitIfNull(scenarioSetUuid),
-                        "user_simulator_config" to
-                        SdkClient.omitIfNull(userSimulatorConfig), "user_simulator_model_uuid" to
-                        SdkClient.omitIfNull(userSimulatorModelUuid)),
+                        "user_simulator_config" to SdkClient.omitIfNull(userSimulatorConfig),
+                        "user_simulator_model_uuid" to SdkClient.omitIfNull(userSimulatorModelUuid),
+                    ),
                 operationId = "genaiCreateSimulationRun",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -920,16 +980,19 @@ internal object AgentPlatformApiGenaiGetSimulationRunOperation {
     suspend fun genaiGetSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationRunOutput {
         return genaiGetSimulationRunWithRawResponse(clientConfig, runUuid, options).data
     }
 
-    /** [genaiGetSimulationRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetSimulationRun], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiGetSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationRunOutput> {
         return SdkClient.request<ApiGetSimulationRunOutput>(
             SdkClient.RequestSpec(
@@ -939,13 +1002,14 @@ internal object AgentPlatformApiGenaiGetSimulationRunOperation {
                 config = clientConfig,
                 operationId = "genaiGetSimulationRun",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -953,11 +1017,12 @@ internal object AgentPlatformApiGenaiGetSimulationRunOperation {
 
 internal object AgentPlatformApiGenaiUpdateSimulationRunOperation {
     /**
-     * To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only
-     * the name is mutable; run configuration and results are immutable.
+     * To update a simulation run's display name, send a PUT request to
+     * `/v2/gen-ai/simulation_runs/{run_uuid}`. Only the name is mutable; run configuration and
+     * results are immutable.
      *
-     * @param runUuid UUID of the simulation run to update. Returned by
-     *   `CreateSimulationRun` and listed via `ListSimulationRuns`.
+     * @param runUuid UUID of the simulation run to update. Returned by `CreateSimulationRun` and
+     *   listed via `ListSimulationRuns`.
      * @param name The new name of the run.
      * @param runUuid2 UUID of the run to update.
      */
@@ -966,20 +1031,28 @@ internal object AgentPlatformApiGenaiUpdateSimulationRunOperation {
         runUuid: String,
         name: String? = null,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateSimulationRunOutput {
-        return genaiUpdateSimulationRunWithRawResponse(clientConfig, runUuid, name, runUuid2, options).data
+        return genaiUpdateSimulationRunWithRawResponse(
+                clientConfig,
+                runUuid,
+                name,
+                runUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateSimulationRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiUpdateSimulationRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         name: String? = null,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateSimulationRunOutput> {
         return SdkClient.request<ApiUpdateSimulationRunOutput>(
             SdkClient.RequestSpec(
@@ -987,19 +1060,21 @@ internal object AgentPlatformApiGenaiUpdateSimulationRunOperation {
                 "/v2/gen-ai/simulation_runs" +
                     "/${SdkClient.encodePathSegment(runUuid, name = "run_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "run_uuid" to SdkClient.omitIfNull(runUuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "run_uuid" to SdkClient.omitIfNull(runUuid2),
+                    ),
                 operationId = "genaiUpdateSimulationRun",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1007,30 +1082,31 @@ internal object AgentPlatformApiGenaiUpdateSimulationRunOperation {
 
 internal object AgentPlatformApiGenaiDeleteSimulationRunOperation {
     /**
-     * To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in
-     * a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
-     * `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run
-     * first, then retry the delete.
+     * To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
+     * The run must be in a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`,
+     * `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`, `SIMULATION_RUN_STATUS_FAILED`, or
+     * `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run first, then
+     * retry the delete.
      *
-     * @param runUuid UUID of the simulation run to delete. The run must be in a
-     *   terminal status. For runs still in progress, cancel the run first, then retry
-     *   the delete.
+     * @param runUuid UUID of the simulation run to delete. The run must be in a terminal status.
+     *   For runs still in progress, cancel the run first, then retry the delete.
      */
     suspend fun genaiDeleteSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteSimulationRunOutput {
         return genaiDeleteSimulationRunWithRawResponse(clientConfig, runUuid, options).data
     }
 
     /**
-     * [genaiDeleteSimulationRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiDeleteSimulationRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiDeleteSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteSimulationRunOutput> {
         return SdkClient.request<ApiDeleteSimulationRunOutput>(
             SdkClient.RequestSpec(
@@ -1040,13 +1116,14 @@ internal object AgentPlatformApiGenaiDeleteSimulationRunOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteSimulationRun",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1054,31 +1131,38 @@ internal object AgentPlatformApiGenaiDeleteSimulationRunOperation {
 
 internal object AgentPlatformApiGenaiPatchCancelSimulationRunOperation {
     /**
-     * To cancel an in-progress simulation run, send a PATCH request to `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
+     * To cancel an in-progress simulation run, send a PATCH request to
+     * `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
      *
-     * @param runUuid UUID of the simulation run to cancel. Returned by
-     *   `CreateSimulationRun` and listed via `ListSimulationRuns`. The run must be in
-     *   a non-terminal status; already-terminal runs return an error.
+     * @param runUuid UUID of the simulation run to cancel. Returned by `CreateSimulationRun` and
+     *   listed via `ListSimulationRuns`. The run must be in a non-terminal status; already-terminal
+     *   runs return an error.
      * @param runUuid2 UUID of the run to cancel.
      */
     suspend fun genaiPatchCancelSimulationRun(
         clientConfig: ClientConfig,
         runUuid: String,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCancelSimulationRunOutput {
-        return genaiPatchCancelSimulationRunWithRawResponse(clientConfig, runUuid, runUuid2, options).data
+        return genaiPatchCancelSimulationRunWithRawResponse(
+                clientConfig,
+                runUuid,
+                runUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiPatchCancelSimulationRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiPatchCancelSimulationRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiPatchCancelSimulationRunWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         runUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCancelSimulationRunOutput> {
         return SdkClient.request<ApiCancelSimulationRunOutput>(
             SdkClient.RequestSpec(
@@ -1089,13 +1173,14 @@ internal object AgentPlatformApiGenaiPatchCancelSimulationRunOperation {
                 body = SdkClient.bodyMap("run_uuid" to SdkClient.omitIfNull(runUuid2)),
                 operationId = "genaiPatchCancelSimulationRun",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1111,26 +1196,25 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
      * @param page Page number.
      * @param perPage Items per page.
      * @param statuses Filter by one or more statuses. Empty means no status filter.
-     *   - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory
-     *   is available to retrieve. - SIMULATION_EPISODE_STATUS_FINISHED: The episode
-     *   reached a stop condition and produced a verdict. -
-     *   SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel,
-     *   timeout, or error. - SIMULATION_EPISODE_STATUS_PREPARING: The episode is
-     *   allocated but its trajectory is not available yet.
+     *     - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory is
+     *       available to retrieve. - SIMULATION_EPISODE_STATUS_FINISHED: The episode reached a stop
+     *       condition and produced a verdict. - SIMULATION_EPISODE_STATUS_FAILED: The episode
+     *       failed because of a cancel, timeout, or error. - SIMULATION_EPISODE_STATUS_PREPARING:
+     *       The episode is allocated but its trajectory is not available yet.
+     *
      * @param verdicts Filter by one or more verdicts. Empty means no verdict filter.
-     *   - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
-     *   scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The
-     *   candidate agent did not satisfy the stopping criteria. -
-     *   SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns
-     *   reached without the judge finishing).
-     * @param search Free-text search across scenario_uuid and session_id
-     *   (case-insensitive substring match). Empty means no search.
-     * @param sortBy Field to sort by. Defaults to scenario ordering when
-     *   unspecified. - SIMULATION_EPISODE_SORT_FIELD_SCENARIO: Sort by scenario_uuid
-     *   then episode_index. Default. - SIMULATION_EPISODE_SORT_FIELD_CREATED_AT: Sort
-     *   by creation date. - SIMULATION_EPISODE_SORT_FIELD_STATUS: Sort by episode
-     *   status using lifecycle order. - SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort by
-     *   verdict (nulls last).
+     *     - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's
+     *       stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not
+     *       satisfy the stopping criteria. - SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive
+     *       verdict (e.g. max_turns reached without the judge finishing).
+     *
+     * @param search Free-text search across scenario_uuid and session_id (case-insensitive
+     *   substring match). Empty means no search.
+     * @param sortBy Field to sort by. Defaults to scenario ordering when unspecified. -
+     *   SIMULATION_EPISODE_SORT_FIELD_SCENARIO: Sort by scenario_uuid then episode_index.
+     *   Default. - SIMULATION_EPISODE_SORT_FIELD_CREATED_AT: Sort by creation date. -
+     *   SIMULATION_EPISODE_SORT_FIELD_STATUS: Sort by episode status using lifecycle order. -
+     *   SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort by verdict (nulls last).
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     suspend fun genaiListSimulationEpisodes(
@@ -1144,26 +1228,27 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListSimulationEpisodesOutput {
         return genaiListSimulationEpisodesWithRawResponse(
-            clientConfig,
-            runUuid,
-            scenarioUuid,
-            page,
-            perPage,
-            statuses,
-            verdicts,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        ).data
+                clientConfig,
+                runUuid,
+                scenarioUuid,
+                page,
+                perPage,
+                statuses,
+                verdicts,
+                search,
+                sortBy,
+                sortDirection,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListSimulationEpisodes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListSimulationEpisodes], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListSimulationEpisodesWithRawResponse(
         clientConfig: ClientConfig,
@@ -1176,7 +1261,7 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListSimulationEpisodesOutput> {
         return SdkClient.request<ApiListSimulationEpisodesOutput>(
             SdkClient.RequestSpec(
@@ -1184,25 +1269,27 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
                 "/v2/gen-ai/simulation_runs" +
                     "/${SdkClient.encodePathSegment(runUuid, name = "run_uuid")}/episodes",
                 config = clientConfig,
-                query = mapOf(
-                    "scenario_uuid" to SdkClient.queryValue(scenarioUuid),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "statuses" to SdkClient.queryValue(statuses),
-                    "verdicts" to SdkClient.queryValue(verdicts),
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_direction" to SdkClient.queryValue(sortDirection)
-                ),
+                query =
+                    mapOf(
+                        "scenario_uuid" to SdkClient.queryValue(scenarioUuid),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "statuses" to SdkClient.queryValue(statuses),
+                        "verdicts" to SdkClient.queryValue(verdicts),
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                    ),
                 operationId = "genaiListSimulationEpisodes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1216,26 +1303,25 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
      * @param page Page number.
      * @param perPage Items per page.
      * @param statuses Filter by one or more statuses. Empty means no status filter.
-     *   - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory
-     *   is available to retrieve. - SIMULATION_EPISODE_STATUS_FINISHED: The episode
-     *   reached a stop condition and produced a verdict. -
-     *   SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel,
-     *   timeout, or error. - SIMULATION_EPISODE_STATUS_PREPARING: The episode is
-     *   allocated but its trajectory is not available yet.
+     *     - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory is
+     *       available to retrieve. - SIMULATION_EPISODE_STATUS_FINISHED: The episode reached a stop
+     *       condition and produced a verdict. - SIMULATION_EPISODE_STATUS_FAILED: The episode
+     *       failed because of a cancel, timeout, or error. - SIMULATION_EPISODE_STATUS_PREPARING:
+     *       The episode is allocated but its trajectory is not available yet.
+     *
      * @param verdicts Filter by one or more verdicts. Empty means no verdict filter.
-     *   - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
-     *   scenario's stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The
-     *   candidate agent did not satisfy the stopping criteria. -
-     *   SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns
-     *   reached without the judge finishing).
-     * @param search Free-text search across scenario_uuid and session_id
-     *   (case-insensitive substring match). Empty means no search.
-     * @param sortBy Field to sort by. Defaults to scenario ordering when
-     *   unspecified. - SIMULATION_EPISODE_SORT_FIELD_SCENARIO: Sort by scenario_uuid
-     *   then episode_index. Default. - SIMULATION_EPISODE_SORT_FIELD_CREATED_AT: Sort
-     *   by creation date. - SIMULATION_EPISODE_SORT_FIELD_STATUS: Sort by episode
-     *   status using lifecycle order. - SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort by
-     *   verdict (nulls last).
+     *     - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's
+     *       stopping criteria. - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not
+     *       satisfy the stopping criteria. - SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive
+     *       verdict (e.g. max_turns reached without the judge finishing).
+     *
+     * @param search Free-text search across scenario_uuid and session_id (case-insensitive
+     *   substring match). Empty means no search.
+     * @param sortBy Field to sort by. Defaults to scenario ordering when unspecified. -
+     *   SIMULATION_EPISODE_SORT_FIELD_SCENARIO: Sort by scenario_uuid then episode_index.
+     *   Default. - SIMULATION_EPISODE_SORT_FIELD_CREATED_AT: Sort by creation date. -
+     *   SIMULATION_EPISODE_SORT_FIELD_STATUS: Sort by episode status using lifecycle order. -
+     *   SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort by verdict (nulls last).
      * @param sortDirection Sort direction. Defaults to ascending when unspecified.
      */
     fun genaiListSimulationEpisodesPaginated(
@@ -1249,7 +1335,7 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiSimulationEpisode> =
         sdkItems(
             genaiListSimulationEpisodesPages(
@@ -1263,7 +1349,7 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
                 search,
                 sortBy,
                 sortDirection,
-                options
+                options,
             )
         )
 
@@ -1279,27 +1365,29 @@ internal object AgentPlatformApiGenaiListSimulationEpisodesOperation {
         search: String? = null,
         sortBy: GenaiListSimulationEpisodesSortBy? = null,
         sortDirection: GenaiListSimulationEpisodesSortDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListSimulationEpisodesOutput, ApiSimulationEpisode>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListSimulationEpisodes(
-            clientConfig,
-            runUuid,
-            scenarioUuid,
-            count,
-            perPage,
-            statuses,
-            verdicts,
-            search,
-            sortBy,
-            sortDirection,
-            options
-        )
-        val found = answer.episodes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListSimulationEpisodesOutput, ApiSimulationEpisode>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListSimulationEpisodes(
+                    clientConfig,
+                    runUuid,
+                    scenarioUuid,
+                    count,
+                    perPage,
+                    statuses,
+                    verdicts,
+                    search,
+                    sortBy,
+                    sortDirection,
+                    options,
+                )
+            val found = answer.episodes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiGetSimulationEpisodeOperation {
@@ -1314,19 +1402,21 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeOperation {
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationEpisodeOutput {
-        return genaiGetSimulationEpisodeWithRawResponse(clientConfig, runUuid, episodeUuid, options).data
+        return genaiGetSimulationEpisodeWithRawResponse(clientConfig, runUuid, episodeUuid, options)
+            .data
     }
 
     /**
-     * [genaiGetSimulationEpisode], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiGetSimulationEpisode], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiGetSimulationEpisodeWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationEpisodeOutput> {
         return SdkClient.request<ApiGetSimulationEpisodeOutput>(
             SdkClient.RequestSpec(
@@ -1337,13 +1427,14 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeOperation {
                 config = clientConfig,
                 operationId = "genaiGetSimulationEpisode",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1352,8 +1443,8 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeOperation {
 internal object AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation {
     /**
      * To retrieve an episode's live trajectory, send a GET request to
-     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the episode is running to
-     * watch turn-by-turn progress.
+     * `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the
+     * episode is running to watch turn-by-turn progress.
      *
      * @param runUuid UUID of the run the episode belongs to.
      * @param episodeUuid UUID of the episode.
@@ -1362,20 +1453,26 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation {
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationEpisodeTrajectoryOutput {
-        return genaiGetSimulationEpisodeTrajectoryWithRawResponse(clientConfig, runUuid, episodeUuid, options).data
+        return genaiGetSimulationEpisodeTrajectoryWithRawResponse(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetSimulationEpisodeTrajectory], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiGetSimulationEpisodeTrajectory], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiGetSimulationEpisodeTrajectoryWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationEpisodeTrajectoryOutput> {
         return SdkClient.request<ApiGetSimulationEpisodeTrajectoryOutput>(
             SdkClient.RequestSpec(
@@ -1386,13 +1483,14 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryOperation {
                 config = clientConfig,
                 operationId = "genaiGetSimulationEpisodeTrajectory",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1410,20 +1508,26 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryUrlOperation 
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetSimulationEpisodeTrajectoryURLOutput {
-        return genaiGetSimulationEpisodeTrajectoryUrlWithRawResponse(clientConfig, runUuid, episodeUuid, options).data
+        return genaiGetSimulationEpisodeTrajectoryUrlWithRawResponse(
+                clientConfig,
+                runUuid,
+                episodeUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetSimulationEpisodeTrajectoryUrl], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [genaiGetSimulationEpisodeTrajectoryUrl], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiGetSimulationEpisodeTrajectoryUrlWithRawResponse(
         clientConfig: ClientConfig,
         runUuid: String,
         episodeUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetSimulationEpisodeTrajectoryURLOutput> {
         return SdkClient.request<ApiGetSimulationEpisodeTrajectoryURLOutput>(
             SdkClient.RequestSpec(
@@ -1435,13 +1539,14 @@ internal object AgentPlatformApiGenaiGetSimulationEpisodeTrajectoryUrlOperation 
                 config = clientConfig,
                 operationId = "genaiGetSimulationEpisodeTrajectoryUrl",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

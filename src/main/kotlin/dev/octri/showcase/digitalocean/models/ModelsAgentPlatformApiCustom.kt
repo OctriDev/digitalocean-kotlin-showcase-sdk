@@ -8,96 +8,58 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * An active dedicated inference deployment using this custom model.
- */
+/** An active dedicated inference deployment using this custom model. */
 data class CustomModelActiveDeployment(
-    /**
-     * RFC 3339 timestamp indicating when the dedicated inference deployment was created
-     */
+    /** RFC 3339 timestamp indicating when the dedicated inference deployment was created */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Endpoint URLs for a dedicated inference deployment associated with a custom model.
-     */
+    /** Endpoint URLs for a dedicated inference deployment associated with a custom model. */
     val endpoints: CustomModelActiveDeploymentEndpoints? = null,
-    /**
-     * Unique identifier (UUID) of the dedicated inference deployment
-     */
+    /** Unique identifier (UUID) of the dedicated inference deployment */
     val id: String? = null,
-    /**
-     * Human-readable name of the dedicated inference deployment
-     */
+    /** Human-readable name of the dedicated inference deployment */
     val name: String? = null,
-    /**
-     * Slug of the region where the dedicated inference deployment is running (e.g. "atl1")
-     */
+    /** Slug of the region where the dedicated inference deployment is running (e.g. "atl1") */
     @JsonProperty("region_slug") val regionSlug: String? = null,
     /**
      * Current lifecycle state of the dedicated inference deployment (e.g. "ACTIVE", "PROVISIONING")
      */
     val state: String? = null,
-    /**
-     * RFC 3339 timestamp indicating when the dedicated inference deployment was last updated
-     */
-    @JsonProperty("updated_at") val updatedAt: String? = null
+    /** RFC 3339 timestamp indicating when the dedicated inference deployment was last updated */
+    @JsonProperty("updated_at") val updatedAt: String? = null,
 ) : SdkResource()
 
-/**
- * Endpoint URLs for a dedicated inference deployment associated with a custom model.
- */
+/** Endpoint URLs for a dedicated inference deployment associated with a custom model. */
 data class CustomModelActiveDeploymentEndpoints(
-    /**
-     * Private FQDN for the deployment
-     */
+    /** Private FQDN for the deployment */
     @JsonProperty("private_endpoint_fqdn") val privateEndpointFqdn: String? = null,
-    /**
-     * Public FQDN for the deployment
-     */
-    @JsonProperty("public_endpoint_fqdn") val publicEndpointFqdn: String? = null
+    /** Public FQDN for the deployment */
+    @JsonProperty("public_endpoint_fqdn") val publicEndpointFqdn: String? = null,
 ) : SdkResource()
 
-/**
- * Reference to the original source of the model
- */
+/** Reference to the original source of the model */
 data class CustomModelSourceRef(
-    /**
-     * Access level required for the model repository
-     */
+    /** Access level required for the model repository */
     @JsonProperty("access_type") val accessType: SourceRefAccessType? = null,
-    /**
-     * Spaces bucket name
-     */
+    /** Spaces bucket name */
     val bucket: String? = null,
-    /**
-     * Git commit SHA of the model version
-     */
+    /** Git commit SHA of the model version */
     @JsonProperty("commit_sha") val commitSha: String? = null,
-    /**
-     * User-provided HuggingFace token for gated/private models (not persisted in source_ref)
-     */
+    /** User-provided HuggingFace token for gated/private models (not persisted in source_ref) */
     @JsonProperty("hf_token") val hfToken: String? = null,
-    /**
-     * Object prefix path in the bucket
-     */
+    /** Object prefix path in the bucket */
     val prefix: String? = null,
-    /**
-     * Spaces bucket region
-     */
+    /** Spaces bucket region */
     val region: String? = null,
-    /**
-     * Huggingface repository identifier
-     */
-    @JsonProperty("repo_id") val repoId: String? = null
+    /** Huggingface repository identifier */
+    @JsonProperty("repo_id") val repoId: String? = null,
 ) : SdkResource()
 
-/**
- * Access level required for the model repository
- */
-class SourceRefAccessType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Access level required for the model repository */
+class SourceRefAccessType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SourceRefAccessType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,16 +70,13 @@ class SourceRefAccessType private constructor(
         @JvmField val ACCESS_TYPE_GATED = SourceRefAccessType("ACCESS_TYPE_GATED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SourceRefAccessType(value)
+        @JvmStatic
+        fun fromValue(value: String) = SourceRefAccessType(value)
     }
 }
 
-/**
- * User-defined tags for organizing models
- */
+/** User-defined tags for organizing models */
 data class CustomModelTags(
-    /**
-     * List of tag strings
-     */
+    /** List of tag strings */
     val tags: List<String>? = null
 ) : SdkResource()

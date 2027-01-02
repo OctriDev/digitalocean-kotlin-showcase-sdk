@@ -18,23 +18,27 @@ import dev.octri.showcase.digitalocean.models.Logsinks
 
 internal object DatabasesMethodsDatabasesListLogsinkOperation {
     /**
-     * To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
+     * To list logsinks for a database cluster, send a GET request to
+     * `/v2/databases/$DATABASE_ID/logsink`.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListLogsink(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Logsinks {
         return databasesListLogsinkWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesListLogsink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesListLogsink], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesListLogsinkWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Logsinks> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -47,13 +51,14 @@ internal object DatabasesMethodsDatabasesListLogsinkOperation {
                 config = clientConfig,
                 operationId = "databasesListLogsink",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -61,19 +66,19 @@ internal object DatabasesMethodsDatabasesListLogsinkOperation {
 
 internal object DatabasesMethodsDatabasesCreateLogsinkOperation {
     /**
-     * Creates a logsink for a database cluster to configure log delivery to an external destination. Provide
-     * `sink_name`, `sink_type`, and `config` to specify the logsink and its destination settings. A 201 response
-     * returns the created logsink.
+     * Creates a logsink for a database cluster to configure log delivery to an external
+     * destination. Provide `sink_name`, `sink_type`, and `config` to specify the logsink and its
+     * destination settings. A 201 response returns the created logsink.
      *
-     * To create logsink for a database cluster, send a POST request to `/v2/databases/$DATABASE_ID/logsink`.
+     * To create logsink for a database cluster, send a POST request to
+     * `/v2/databases/$DATABASE_ID/logsink`.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param sinkName The name of the Logsink
-     * @param sinkType Type of logsink integration. - Use `datadog` for Datadog
-     *   integration **only with MongoDB clusters**. - For non-MongoDB clusters, use
-     *   `rsyslog` for general syslog forwarding. - Other supported types include
-     *   `elasticsearch` and `opensearch`. More details about the configuration can be
-     *   found in the `config` property.
+     * @param sinkType Type of logsink integration. - Use `datadog` for Datadog integration **only
+     *   with MongoDB clusters**. - For non-MongoDB clusters, use `rsyslog` for general syslog
+     *   forwarding. - Other supported types include `elasticsearch` and `opensearch`. More details
+     *   about the configuration can be found in the `config` property.
      */
     suspend fun databasesCreateLogsink(
         clientConfig: ClientConfig,
@@ -81,26 +86,30 @@ internal object DatabasesMethodsDatabasesCreateLogsinkOperation {
         sinkName: String,
         sinkType: DatabasesCreateLogsinkSinkTypeEnum,
         config: LogsinkCreateConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Logsink {
         return databasesCreateLogsinkWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            sinkName,
-            sinkType,
-            config,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                sinkName,
+                sinkType,
+                config,
+                options,
+            )
+            .data
     }
 
-    /** [databasesCreateLogsink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesCreateLogsink], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesCreateLogsinkWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         sinkName: String,
         sinkType: DatabasesCreateLogsinkSinkTypeEnum,
         config: LogsinkCreateConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Logsink> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -111,16 +120,22 @@ internal object DatabasesMethodsDatabasesCreateLogsinkOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/logsink",
                 config = clientConfig,
-                body = SdkClient.bodyMap("sink_name" to sinkName, "sink_type" to sinkType, "config" to config),
+                body =
+                    SdkClient.bodyMap(
+                        "sink_name" to sinkName,
+                        "sink_type" to sinkType,
+                        "config" to config,
+                    ),
                 operationId = "databasesCreateLogsink",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -128,7 +143,8 @@ internal object DatabasesMethodsDatabasesCreateLogsinkOperation {
 
 internal object DatabasesMethodsDatabasesGetLogsinkOperation {
     /**
-     * To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
+     * To get a logsink for a database cluster, send a GET request to
+     * `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param logsinkId A unique identifier for a logsink of a database cluster
@@ -137,17 +153,26 @@ internal object DatabasesMethodsDatabasesGetLogsinkOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): LogsinkSchema {
-        return databasesGetLogsinkWithRawResponse(clientConfig, databaseClusterUuid, logsinkId, options).data
+        return databasesGetLogsinkWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                logsinkId,
+                options,
+            )
+            .data
     }
 
-    /** [databasesGetLogsink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetLogsink], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesGetLogsinkWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<LogsinkSchema> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -160,13 +185,14 @@ internal object DatabasesMethodsDatabasesGetLogsinkOperation {
                 config = clientConfig,
                 operationId = "databasesGetLogsink",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -174,9 +200,9 @@ internal object DatabasesMethodsDatabasesGetLogsinkOperation {
 
 internal object DatabasesMethodsDatabasesUpdateLogsinkOperation {
     /**
-     * Replaces the configuration for a logsink attached to a database cluster. Provide the cluster UUID and logsink ID
-     * in the path, and submit a `config` object matching the selected sink type. A 200 response confirms the update and
-     * has an empty body.
+     * Replaces the configuration for a logsink attached to a database cluster. Provide the cluster
+     * UUID and logsink ID in the path, and submit a `config` object matching the selected sink
+     * type. A 200 response confirms the update and has an empty body.
      *
      * To update a logsink for a database cluster, send a PUT request to
      * `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
@@ -189,18 +215,28 @@ internal object DatabasesMethodsDatabasesUpdateLogsinkOperation {
         databaseClusterUuid: String,
         logsinkId: String,
         config: LogsinkUpdateConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateLogsinkWithRawResponse(clientConfig, databaseClusterUuid, logsinkId, config, options).data
+        return databasesUpdateLogsinkWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                logsinkId,
+                config,
+                options,
+            )
+            .data
     }
 
-    /** [databasesUpdateLogsink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesUpdateLogsink], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesUpdateLogsinkWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
         config: LogsinkUpdateConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -215,13 +251,14 @@ internal object DatabasesMethodsDatabasesUpdateLogsinkOperation {
                 operationId = "databasesUpdateLogsink",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -239,17 +276,26 @@ internal object DatabasesMethodsDatabasesDeleteLogsinkOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteLogsinkWithRawResponse(clientConfig, databaseClusterUuid, logsinkId, options).data
+        return databasesDeleteLogsinkWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                logsinkId,
+                options,
+            )
+            .data
     }
 
-    /** [databasesDeleteLogsink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesDeleteLogsink], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesDeleteLogsinkWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -263,13 +309,14 @@ internal object DatabasesMethodsDatabasesDeleteLogsinkOperation {
                 operationId = "databasesDeleteLogsink",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

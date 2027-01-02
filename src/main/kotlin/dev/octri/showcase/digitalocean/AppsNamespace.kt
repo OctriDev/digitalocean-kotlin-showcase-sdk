@@ -42,125 +42,148 @@ import kotlinx.coroutines.flow.Flow
 
 class AppsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * List all apps on your account. Information about the current active deployment as well as any in progress ones
-     * will also be included for each app.
+     * List all apps on your account. Information about the current active deployment as well as any
+     * in progress ones will also be included for each app.
      */
     suspend fun list(
         page: Long? = null,
         perPage: Long? = null,
         withProjects: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsList(clientConfig, page, perPage, withProjects, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsList(
+            clientConfig,
+            page,
+            perPage,
+            withProjects,
+            options,
+        )
     }
 
     /**
-     * List all apps on your account. Information about the current active deployment as well as any in progress ones
-     * will also be included for each app.
+     * List all apps on your account. Information about the current active deployment as well as any
+     * in progress ones will also be included for each app.
      */
     fun listPaginated(
         page: Long? = null,
         perPage: Long? = null,
         withProjects: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<App> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListPaginated(
             clientConfig,
             page,
             perPage,
             withProjects,
-            options
+            options,
         )
     }
 
     /**
-     * List all apps on your account. Information about the current active deployment as well as any in progress ones
-     * will also be included for each app.
+     * List all apps on your account. Information about the current active deployment as well as any
+     * in progress ones will also be included for each app.
      */
     fun listPages(
         page: Long? = null,
         perPage: Long? = null,
         withProjects: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AppsResponse, App>> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListPages(
             clientConfig,
             page,
             perPage,
             withProjects,
-            options
+            options,
         )
     }
 
     /**
-     * Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec` objects),
-     * please refer to the product documentation.
+     * Create a new app by submitting an app specification. For documentation on app specifications
+     * (`AppSpec` objects), please refer to the product documentation.
      */
     suspend fun create(
         spec: AppSpecRequest,
         accept: AppsCreateAccept? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsCreate(clientConfig, spec, accept, projectId, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsCreate(
+            clientConfig,
+            spec,
+            accept,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted.
-     * If needed, be sure to back up your app specification so that you may re-create it at a later time.
+     * Delete an existing app. Once deleted, all active deployments will be permanently shut down
+     * and the app deleted. If needed, be sure to back up your app specification so that you may
+     * re-create it at a later time.
      */
     suspend fun delete(id: String, options: RequestOptions? = null): AppsDeleteAppResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsDelete(clientConfig, id, options)
     }
 
     /**
-     * Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not include
-     * an ID in the request path. Information about the current active deployment as well as any in progress ones will
-     * also be included in the response.
+     * Retrieve details about an existing app by either its ID or name. To retrieve an app by its
+     * name, do not include an ID in the request path. Information about the current active
+     * deployment as well as any in progress ones will also be included in the response.
      */
-    suspend fun get(id: String, name: String? = null, options: RequestOptions? = null): AppResponse {
+    suspend fun get(
+        id: String,
+        name: String? = null,
+        options: RequestOptions? = null,
+    ): AppResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGet(clientConfig, id, name, options)
     }
 
     /**
-     * Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
-     * objects), please refer to the product documentation.
+     * Update an existing app by submitting a new app specification. For documentation on app
+     * specifications (`AppSpec` objects), please refer to the product documentation.
      */
     suspend fun update(
         id: String,
         spec: AppSpecRequest,
         updateAllSourceVersions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsUpdate(
             clientConfig,
             id,
             spec,
             updateAllSourceVersions,
-            options
+            options,
         )
     }
 
     /**
-     * Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
-     * `components` to limit the restart; omit it to restart all components. A successful response includes the
-     * resulting deployment object.
+     * Triggers a rolling restart of an app, either across all components or only the components you
+     * specify. Pass `components` to limit the restart; omit it to restart all components. A
+     * successful response includes the resulting deployment object.
      *
      * Perform a rolling restart of all or specific components in an app.
      */
     suspend fun restart(
         appId: String,
         components: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsRestart(clientConfig, appId, components, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsRestart(
+            clientConfig,
+            appId,
+            components,
+            options,
+        )
     }
 
     /**
-     * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
-     * logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will
-     * return logs associated with the current active deployment (being served). To view build logs associated with
-     * in-progress build, the query must explicitly reference the deployment id.
+     * Retrieve the logs of the active deployment if one exists. The response will include links to
+     * either real-time logs of an in-progress or active deployment or archived logs of a past
+     * deployment. Note log_type=BUILD logs will return logs associated with the current active
+     * deployment (being served). To view build logs associated with in-progress build, the query
+     * must explicitly reference the deployment id.
      */
     suspend fun getLogsActiveDeployment(
         appId: String,
@@ -168,7 +191,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsActiveDeployment(
             clientConfig,
@@ -177,41 +200,46 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type,
             follow,
             podConnectionTimeout,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a websocket URL that allows sending/receiving console input and output to a component of the active
-     * deployment if one exists.
+     * Returns a websocket URL that allows sending/receiving console input and output to a component
+     * of the active deployment if one exists.
      */
     suspend fun getExecActiveDeployment(
         appId: String,
         componentName: String,
         instanceName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetExecResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetExecActiveDeployment(
             clientConfig,
             appId,
             componentName,
             instanceName,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve the list of running instances for a given application, including instance names and component types.
-     * Please note that these instances are ephemeral and may change over time. It is recommended not to make persistent
-     * changes or develop scripts that rely on their persistence.
+     * Retrieve the list of running instances for a given application, including instance names and
+     * component types. Please note that these instances are ephemeral and may change over time. It
+     * is recommended not to make persistent changes or develop scripts that rely on their
+     * persistence.
      */
     suspend fun getInstances(appId: String, options: RequestOptions? = null): AppInstances {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsGetInstances(clientConfig, appId, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsGetInstances(
+            clientConfig,
+            appId,
+            options,
+        )
     }
 
     /**
-     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-     * results.
+     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page`
+     * to paginate the results.
      *
      * List all deployments of an app.
      */
@@ -220,7 +248,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListDeployments(
             clientConfig,
@@ -228,13 +256,13 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             deploymentTypes,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-     * results.
+     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page`
+     * to paginate the results.
      *
      * List all deployments of an app.
      */
@@ -243,7 +271,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppsDeployment> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListDeploymentsPaginated(
             clientConfig,
@@ -251,13 +279,13 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             deploymentTypes,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-     * results.
+     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page`
+     * to paginate the results.
      *
      * List all deployments of an app.
      */
@@ -266,7 +294,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AppsDeploymentsResponse, AppsDeployment>> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListDeploymentsPages(
             clientConfig,
@@ -274,72 +302,75 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             deploymentTypes,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
-     * deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
-     * response includes the deployment record and its current phase.
+     * Creates a deployment for a specific app by pulling the latest changes from its repository and
+     * scheduling a new deployment. Set `force_build` to build the app from source even when an
+     * existing cached build can be reused. The response includes the deployment record and its
+     * current phase.
      *
-     * Creating an app deployment will pull the latest changes from your repository and schedule a new deployment for
-     * your app.
+     * Creating an app deployment will pull the latest changes from your repository and schedule a
+     * new deployment for your app.
      */
     suspend fun createDeployment(
         appId: String,
         forceBuild: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsCreateDeployment(
             clientConfig,
             appId,
             forceBuild,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and inspect
-     * its phase and progress to check its current state.
+     * Retrieves details for a specific deployment of an app. Use both identifiers to select the
+     * deployment, and inspect its phase and progress to check its current state.
      *
      * Retrieve information about an app deployment.
      */
     suspend fun getDeployment(
         appId: String,
         deploymentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetDeployment(
             clientConfig,
             appId,
             deploymentId,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
-     * deployment to stop. The response contains the deployment after it has been cancelled.
+     * Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers
+     * to select the deployment to stop. The response contains the deployment after it has been
+     * cancelled.
      *
      * Immediately cancel an in-progress deployment.
      */
     suspend fun cancelDeployment(
         appId: String,
         deploymentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsCancelDeployment(
             clientConfig,
             appId,
             deploymentId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either
-     * real-time logs of an in-progress or active deployment or archived logs of a past deployment.
+     * Retrieve the logs of a past, in-progress, or active deployment. The response will include
+     * links to either real-time logs of an in-progress or active deployment or archived logs of a
+     * past deployment.
      */
     suspend fun getLogs(
         appId: String,
@@ -348,7 +379,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogs(
             clientConfig,
@@ -358,14 +389,15 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type,
             follow,
             podConnectionTimeout,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will
-     * be limited to only that component. The response will include links to either real-time logs of an in-progress or
-     * active deployment or archived logs of a past deployment.
+     * Retrieve the logs of a past, in-progress, or active deployment. If a component name is
+     * specified, the logs will be limited to only that component. The response will include links
+     * to either real-time logs of an in-progress or active deployment or archived logs of a past
+     * deployment.
      */
     suspend fun getLogsAggregate(
         appId: String,
@@ -373,7 +405,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsAggregate(
             clientConfig,
@@ -382,22 +414,22 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type,
             follow,
             podConnectionTimeout,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
-     * deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
-     * specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent
-     * changes or such scripting around them.
+     * Returns a websocket URL that allows sending/receiving console input and output to a component
+     * of the specified deployment if one exists. Optionally, the instance_name parameter can be
+     * provided to retrieve the exec URL for a specific instance. Note that instances are ephemeral;
+     * therefore, we recommended to avoid making persistent changes or such scripting around them.
      */
     suspend fun getExec(
         appId: String,
         deploymentId: String,
         componentName: String,
         instanceName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetExecResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetExec(
             clientConfig,
@@ -405,22 +437,23 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             componentName,
             instanceName,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
-     * logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will
-     * return logs associated with the current active deployment (being served). To view build logs associated with
-     * in-progress build, the query must explicitly reference the deployment id.
+     * Retrieve the logs of the active deployment if one exists. The response will include links to
+     * either real-time logs of an in-progress or active deployment or archived logs of a past
+     * deployment. Note log_type=BUILD logs will return logs associated with the current active
+     * deployment (being served). To view build logs associated with in-progress build, the query
+     * must explicitly reference the deployment id.
      */
     suspend fun getLogsActiveDeploymentAggregate(
         appId: String,
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsActiveDeploymentAggregate(
             clientConfig,
@@ -428,13 +461,13 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type,
             follow,
             podConnectionTimeout,
-            options
+            options,
         )
     }
 
     /**
-     * Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-     * `per_page` to paginate the results.
+     * Lists job invocations for a specific app. Filter the results by job names or deployment, and
+     * use `page` and `per_page` to paginate the results.
      *
      * List all job invocations for an app.
      */
@@ -444,7 +477,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppJobInvocations {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListJobInvocations(
             clientConfig,
@@ -453,13 +486,13 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-     * `per_page` to paginate the results.
+     * Lists job invocations for a specific app. Filter the results by job names or deployment, and
+     * use `page` and `per_page` to paginate the results.
      *
      * List all job invocations for an app.
      */
@@ -469,7 +502,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppJobInvocation> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListJobInvocationsPaginated(
             clientConfig,
@@ -478,13 +511,13 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-     * `per_page` to paginate the results.
+     * Lists job invocations for a specific app. Filter the results by job names or deployment, and
+     * use `page` and `per_page` to paginate the results.
      *
      * List all job invocations for an app.
      */
@@ -494,7 +527,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AppJobInvocations, AppJobInvocation>> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListJobInvocationsPages(
             clientConfig,
@@ -503,13 +536,13 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
-     * provide `job_name` to specify the job associated with it.
+     * Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the
+     * invocation and optionally provide `job_name` to specify the job associated with it.
      *
      * Get a specific job invocation for an app.
      */
@@ -517,21 +550,21 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         appId: String,
         jobInvocationId: String,
         jobName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppJobInvocation {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetJobInvocation(
             clientConfig,
             appId,
             jobInvocationId,
             jobName,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the invocation,
-     * and provide `job_name` to identify the associated job when needed. The response includes the invocation's phase
-     * and lifecycle timestamps.
+     * Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to
+     * identify the invocation, and provide `job_name` to identify the associated job when needed.
+     * The response includes the invocation's phase and lifecycle timestamps.
      *
      * Cancel a specific job invocation for an app.
      */
@@ -539,22 +572,22 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         appId: String,
         jobInvocationId: String,
         jobName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppJobInvocation {
         return dev.octri.showcase.digitalocean.methods.Apps.appsCancelJobInvocation(
             clientConfig,
             appId,
             jobInvocationId,
             jobName,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will
-     * be limited to only that component. If deployment is omitted the active deployment will be selected (if
-     * available). The response will include links to either real-time logs of an in-progress or active deployment or
-     * archived logs of a past deployment.
+     * Retrieve the logs of a past, in-progress, or active deployment. If a component name is
+     * specified, the logs will be limited to only that component. If deployment is omitted the
+     * active deployment will be selected (if available). The response will include links to either
+     * real-time logs of an in-progress or active deployment or archived logs of a past deployment.
      */
     suspend fun getJobInvocationLogs(
         appId: String,
@@ -565,7 +598,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
         tailLines: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetJobInvocationLogs(
             clientConfig,
@@ -577,19 +610,17 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             follow,
             podConnectionTimeout,
             tailLines,
-            options
+            options,
         )
     }
 
-    /**
-     * List all events for an app, including deployments and autoscaling events.
-     */
+    /** List all events for an app, including deployments and autoscaling events. */
     suspend fun listEvents(
         appId: String,
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppEvents {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListEvents(
             clientConfig,
@@ -597,19 +628,17 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             eventTypes,
-            options
+            options,
         )
     }
 
-    /**
-     * List all events for an app, including deployments and autoscaling events.
-     */
+    /** List all events for an app, including deployments and autoscaling events. */
     fun listEventsPaginated(
         appId: String,
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppEvent> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListEventsPaginated(
             clientConfig,
@@ -617,19 +646,17 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             eventTypes,
-            options
+            options,
         )
     }
 
-    /**
-     * List all events for an app, including deployments and autoscaling events.
-     */
+    /** List all events for an app, including deployments and autoscaling events. */
     fun listEventsPages(
         appId: String,
         page: Long? = null,
         perPage: Long? = null,
         eventTypes: List<AppsListEventsEventType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AppEvents, AppEvent>> {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListEventsPages(
             clientConfig,
@@ -637,40 +664,57 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             eventTypes,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details you
-     * need.
+     * Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the
+     * event whose details you need.
      *
      * Get a single event for an app.
      */
-    suspend fun getEvent(appId: String, eventId: String, options: RequestOptions? = null): GetEvent {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsGetEvent(clientConfig, appId, eventId, options)
+    suspend fun getEvent(
+        appId: String,
+        eventId: String,
+        options: RequestOptions? = null,
+    ): GetEvent {
+        return dev.octri.showcase.digitalocean.methods.Apps.appsGetEvent(
+            clientConfig,
+            appId,
+            eventId,
+            options,
+        )
     }
 
     /**
-     * Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event
-     * to cancel. The response includes the event details after the cancellation request.
+     * Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to
+     * identify the event to cancel. The response includes the event details after the cancellation
+     * request.
      *
      * Cancel an in-progress autoscaling event.
      */
-    suspend fun cancelEvent(appId: String, eventId: String, options: RequestOptions? = null): CancelEvent {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsCancelEvent(clientConfig, appId, eventId, options)
+    suspend fun cancelEvent(
+        appId: String,
+        eventId: String,
+        options: RequestOptions? = null,
+    ): CancelEvent {
+        return dev.octri.showcase.digitalocean.methods.Apps.appsCancelEvent(
+            clientConfig,
+            appId,
+            eventId,
+            options,
+        )
     }
 
-    /**
-     * Retrieve the logs of an autoscaling event for an app.
-     */
+    /** Retrieve the logs of an autoscaling event for an app. */
     suspend fun getEventLogs(
         appId: String,
         eventId: String,
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetEventLogs(
             clientConfig,
@@ -679,27 +723,36 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type,
             follow,
             podConnectionTimeout,
-            options
+            options,
+        )
+    }
+
+    /** List all instance sizes for `service`, `worker`, and `job` components. */
+    suspend fun listInstanceSizes(options: RequestOptions? = null): AppsListInstanceSizesResponse {
+        return dev.octri.showcase.digitalocean.methods.Apps.appsListInstanceSizes(
+            clientConfig,
+            options,
         )
     }
 
     /**
-     * List all instance sizes for `service`, `worker`, and `job` components.
+     * Retrieve information about a specific instance size for `service`, `worker`, and `job`
+     * components.
      */
-    suspend fun listInstanceSizes(options: RequestOptions? = null): AppsListInstanceSizesResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsListInstanceSizes(clientConfig, options)
+    suspend fun getInstanceSize(
+        slug: String,
+        options: RequestOptions? = null,
+    ): AppsGetInstanceSizeResponse {
+        return dev.octri.showcase.digitalocean.methods.Apps.appsGetInstanceSize(
+            clientConfig,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
-     */
-    suspend fun getInstanceSize(slug: String, options: RequestOptions? = null): AppsGetInstanceSizeResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsGetInstanceSize(clientConfig, slug, options)
-    }
-
-    /**
-     * Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
-     * region when configuring an app.
+     * Lists the regions supported by App Platform. Use the returned region slugs and availability
+     * details to choose a region when configuring an app.
      *
      * List all regions supported by App Platform.
      */
@@ -708,40 +761,50 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose` endpoint.
-     * The request returns some information about the proposed app, including app cost and upgrade cost. If an existing
-     * app ID is specified, the app spec is treated as a proposed update to the existing app.
+     * To propose and validate a spec for a new or existing app, send a POST request to the
+     * `/v2/apps/propose` endpoint. The request returns some information about the proposed app,
+     * including app cost and upgrade cost. If an existing app ID is specified, the app spec is
+     * treated as a proposed update to the existing app.
      */
     suspend fun validateAppSpec(
         spec: AppSpecRequest,
         appId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppProposeResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsValidateAppSpec(clientConfig, spec, appId, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsValidateAppSpec(
+            clientConfig,
+            spec,
+            appId,
+            options,
+        )
     }
 
     /**
-     * List alerts associated to the app and any components. This includes configuration information about the alerts
-     * including emails, slack webhooks, and triggering events or conditions.
+     * List alerts associated to the app and any components. This includes configuration information
+     * about the alerts including emails, slack webhooks, and triggering events or conditions.
      */
     suspend fun listAlerts(appId: String, options: RequestOptions? = null): AppsListAlertsResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsListAlerts(clientConfig, appId, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsListAlerts(
+            clientConfig,
+            appId,
+            options,
+        )
     }
 
     /**
-     * Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
-     * `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The
-     * response includes the updated alert object.
+     * Updates the email and Slack webhook destinations for an app alert. Supply destination details
+     * in `emails`, `slack_webhooks`, or both; each email address must be associated with a user who
+     * has access to the app. The response includes the updated alert object.
      *
-     * Updates the emails and slack webhook destinations for app alerts. Emails must be associated to a user with access
-     * to the app.
+     * Updates the emails and slack webhook destinations for app alerts. Emails must be associated
+     * to a user with access to the app.
      */
     suspend fun assignAlertDestinations(
         appId: String,
         alertId: String,
         emails: List<AppAlertEmail>? = null,
         slackWebhooks: List<AppAlertSlackWebhook>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsAlertResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsAssignAlertDestinations(
             clientConfig,
@@ -749,212 +812,245 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             alertId,
             emails,
             slackWebhooks,
-            options
+            options,
         )
     }
 
     /**
-     * Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app will
-     * be pinned to the rollback deployment preventing any new deployments from being created, either manually or
-     * through Auto Deploy on Push webhooks. To resume deployments, the rollback must be either committed or reverted.
-     * It is recommended to use the Validate App Rollback endpoint to double check if the rollback is valid and if there
-     * are any warnings.
+     * Rollback an app to a previous deployment. A new deployment will be created to perform the
+     * rollback. The app will be pinned to the rollback deployment preventing any new deployments
+     * from being created, either manually or through Auto Deploy on Push webhooks. To resume
+     * deployments, the rollback must be either committed or reverted. It is recommended to use the
+     * Validate App Rollback endpoint to double check if the rollback is valid and if there are any
+     * warnings.
      */
     suspend fun createRollback(
         appId: String,
         deploymentId: String? = null,
         skipPin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return dev.octri.showcase.digitalocean.methods.Apps.appsCreateRollback(
             clientConfig,
             appId,
             deploymentId,
             skipPin,
-            options
+            options,
         )
     }
 
     /**
-     * Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if
-     * there are any warnings or validation conditions that will cause the rollback to proceed under unideal
-     * circumstances. For example, if a component must be rebuilt as part of the rollback causing it to take longer than
-     * usual.
+     * Check whether an app can be rolled back to a specific deployment. This endpoint can also be
+     * used to check if there are any warnings or validation conditions that will cause the rollback
+     * to proceed under unideal circumstances. For example, if a component must be rebuilt as part
+     * of the rollback causing it to take longer than usual.
      */
     suspend fun validateRollback(
         appId: String,
         deploymentId: String? = null,
         skipPin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsValidateRollback {
         return dev.octri.showcase.digitalocean.methods.Apps.appsValidateRollback(
             clientConfig,
             appId,
             deploymentId,
             skipPin,
-            options
+            options,
         )
     }
 
     /**
-     * Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new
-     * deployments.
+     * Commit an app rollback. This action permanently applies the rollback and unpins the app to
+     * resume new deployments.
      */
     suspend fun commitRollback(appId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsCommitRollback(clientConfig, appId, options)
+        return dev.octri.showcase.digitalocean.methods.Apps.appsCommitRollback(
+            clientConfig,
+            appId,
+            options,
+        )
     }
 
     /**
-     * Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
-     * spec prior to the rollback and unpins the app to resume new deployments.
+     * Revert an app rollback. This action reverts the active rollback by creating a new deployment
+     * from the latest app spec prior to the rollback and unpins the app to resume new deployments.
      */
-    suspend fun revertRollback(appId: String, options: RequestOptions? = null): AppsDeploymentResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsRevertRollback(clientConfig, appId, options)
+    suspend fun revertRollback(
+        appId: String,
+        options: RequestOptions? = null,
+    ): AppsDeploymentResponse {
+        return dev.octri.showcase.digitalocean.methods.Apps.appsRevertRollback(
+            clientConfig,
+            appId,
+            options,
+        )
     }
 
-    /**
-     * Retrieve daily bandwidth usage metrics for a single app.
-     */
+    /** Retrieve daily bandwidth usage metrics for a single app. */
     suspend fun getMetricsBandwidthDaily(
         appId: String,
         date: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppMetricsBandwidthUsage {
         return dev.octri.showcase.digitalocean.methods.Apps.appsGetMetricsBandwidthDaily(
             clientConfig,
             appId,
             date,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieve daily bandwidth usage metrics for multiple apps.
-     */
+    /** Retrieve daily bandwidth usage metrics for multiple apps. */
     suspend fun listMetricsBandwidthDaily(
         appIds: List<String>,
         date: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppMetricsBandwidthUsage {
         return dev.octri.showcase.digitalocean.methods.Apps.appsListMetricsBandwidthDaily(
             clientConfig,
             appIds,
             date,
-            options
+            options,
+        )
+    }
+
+    /** Retrieve information like health status, cpu and memory utilization of app components. */
+    suspend fun getHealth(appId: String, options: RequestOptions? = null): AppHealthResponse {
+        return dev.octri.showcase.digitalocean.methods.Apps.appsGetHealth(
+            clientConfig,
+            appId,
+            options,
         )
     }
 
     /**
-     * Retrieve information like health status, cpu and memory utilization of app components.
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
      */
-    suspend fun getHealth(appId: String, options: RequestOptions? = null): AppHealthResponse {
-        return dev.octri.showcase.digitalocean.methods.Apps.appsGetHealth(clientConfig, appId, options)
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AppsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AppsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * List all apps on your account. Information about the current active deployment as well as any in progress
-         * ones will also be included for each app.
+         * List all apps on your account. Information about the current active deployment as well as
+         * any in progress ones will also be included for each app.
          */
         suspend fun list(
             page: Long? = null,
             perPage: Long? = null,
             withProjects: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsListWithRawResponse(
                 clientConfig,
                 page,
                 perPage,
                 withProjects,
-                options
+                options,
             )
         }
 
         /**
-         * Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec`
-         * objects), please refer to the product documentation.
+         * Create a new app by submitting an app specification. For documentation on app
+         * specifications (`AppSpec` objects), please refer to the product documentation.
          */
         suspend fun create(
             spec: AppSpecRequest,
             accept: AppsCreateAccept? = null,
             projectId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsCreateWithRawResponse(
                 clientConfig,
                 spec,
                 accept,
                 projectId,
-                options
+                options,
             )
         }
 
         /**
-         * Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app
-         * deleted. If needed, be sure to back up your app specification so that you may re-create it at a later time.
+         * Delete an existing app. Once deleted, all active deployments will be permanently shut
+         * down and the app deleted. If needed, be sure to back up your app specification so that
+         * you may re-create it at a later time.
          */
-        suspend fun delete(id: String, options: RequestOptions? = null): SdkResponse<AppsDeleteAppResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsDeleteWithRawResponse(clientConfig, id, options)
+        suspend fun delete(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AppsDeleteAppResponse> {
+            return dev.octri.showcase.digitalocean.methods.Apps.appsDeleteWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not
-         * include an ID in the request path. Information about the current active deployment as well as any in progress
-         * ones will also be included in the response.
+         * Retrieve details about an existing app by either its ID or name. To retrieve an app by
+         * its name, do not include an ID in the request path. Information about the current active
+         * deployment as well as any in progress ones will also be included in the response.
          */
-        suspend fun get(id: String, name: String? = null, options: RequestOptions? = null): SdkResponse<AppResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsGetWithRawResponse(clientConfig, id, name, options)
+        suspend fun get(
+            id: String,
+            name: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<AppResponse> {
+            return dev.octri.showcase.digitalocean.methods.Apps.appsGetWithRawResponse(
+                clientConfig,
+                id,
+                name,
+                options,
+            )
         }
 
         /**
-         * Update an existing app by submitting a new app specification. For documentation on app specifications
-         * (`AppSpec` objects), please refer to the product documentation.
+         * Update an existing app by submitting a new app specification. For documentation on app
+         * specifications (`AppSpec` objects), please refer to the product documentation.
          */
         suspend fun update(
             id: String,
             spec: AppSpecRequest,
             updateAllSourceVersions: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsUpdateWithRawResponse(
                 clientConfig,
                 id,
                 spec,
                 updateAllSourceVersions,
-                options
+                options,
             )
         }
 
         /**
-         * Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
-         * `components` to limit the restart; omit it to restart all components. A successful response includes the
-         * resulting deployment object.
+         * Triggers a rolling restart of an app, either across all components or only the components
+         * you specify. Pass `components` to limit the restart; omit it to restart all components. A
+         * successful response includes the resulting deployment object.
          *
          * Perform a rolling restart of all or specific components in an app.
          */
         suspend fun restart(
             appId: String,
             components: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsRestartWithRawResponse(
                 clientConfig,
                 appId,
                 components,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
-         * logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs
-         * will return logs associated with the current active deployment (being served). To view build logs associated
-         * with in-progress build, the query must explicitly reference the deployment id.
+         * Retrieve the logs of the active deployment if one exists. The response will include links
+         * to either real-time logs of an in-progress or active deployment or archived logs of a
+         * past deployment. Note log_type=BUILD logs will return logs associated with the current
+         * active deployment (being served). To view build logs associated with in-progress build,
+         * the query must explicitly reference the deployment id.
          */
         suspend fun getLogsActiveDeployment(
             appId: String,
@@ -962,54 +1058,60 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type: AppsGetLogsActiveDeploymentType,
             follow: Boolean? = null,
             podConnectionTimeout: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetLogsResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsActiveDeploymentWithRawResponse(
-                clientConfig,
-                appId,
-                componentName,
-                type,
-                follow,
-                podConnectionTimeout,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsGetLogsActiveDeploymentWithRawResponse(
+                    clientConfig,
+                    appId,
+                    componentName,
+                    type,
+                    follow,
+                    podConnectionTimeout,
+                    options,
+                )
         }
 
         /**
-         * Returns a websocket URL that allows sending/receiving console input and output to a component of the active
-         * deployment if one exists.
+         * Returns a websocket URL that allows sending/receiving console input and output to a
+         * component of the active deployment if one exists.
          */
         suspend fun getExecActiveDeployment(
             appId: String,
             componentName: String,
             instanceName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetExecResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsGetExecActiveDeploymentWithRawResponse(
-                clientConfig,
-                appId,
-                componentName,
-                instanceName,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsGetExecActiveDeploymentWithRawResponse(
+                    clientConfig,
+                    appId,
+                    componentName,
+                    instanceName,
+                    options,
+                )
         }
 
         /**
-         * Retrieve the list of running instances for a given application, including instance names and component types.
-         * Please note that these instances are ephemeral and may change over time. It is recommended not to make
-         * persistent changes or develop scripts that rely on their persistence.
+         * Retrieve the list of running instances for a given application, including instance names
+         * and component types. Please note that these instances are ephemeral and may change over
+         * time. It is recommended not to make persistent changes or develop scripts that rely on
+         * their persistence.
          */
-        suspend fun getInstances(appId: String, options: RequestOptions? = null): SdkResponse<AppInstances> {
+        suspend fun getInstances(
+            appId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AppInstances> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetInstancesWithRawResponse(
                 clientConfig,
                 appId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-         * results.
+         * Lists deployments for a specific app. Filter by deployment type and use `page` and
+         * `per_page` to paginate the results.
          *
          * List all deployments of an app.
          */
@@ -1018,7 +1120,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             perPage: Long? = null,
             deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentsResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsListDeploymentsWithRawResponse(
                 clientConfig,
@@ -1026,72 +1128,75 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
                 page,
                 perPage,
                 deploymentTypes,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a
-         * new deployment. Set `force_build` to build the app from source even when an existing cached build can be
-         * reused. The response includes the deployment record and its current phase.
+         * Creates a deployment for a specific app by pulling the latest changes from its repository
+         * and scheduling a new deployment. Set `force_build` to build the app from source even when
+         * an existing cached build can be reused. The response includes the deployment record and
+         * its current phase.
          *
-         * Creating an app deployment will pull the latest changes from your repository and schedule a new deployment
-         * for your app.
+         * Creating an app deployment will pull the latest changes from your repository and schedule
+         * a new deployment for your app.
          */
         suspend fun createDeployment(
             appId: String,
             forceBuild: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsCreateDeploymentWithRawResponse(
                 clientConfig,
                 appId,
                 forceBuild,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and
-         * inspect its phase and progress to check its current state.
+         * Retrieves details for a specific deployment of an app. Use both identifiers to select the
+         * deployment, and inspect its phase and progress to check its current state.
          *
          * Retrieve information about an app deployment.
          */
         suspend fun getDeployment(
             appId: String,
             deploymentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetDeploymentWithRawResponse(
                 clientConfig,
                 appId,
                 deploymentId,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
-         * deployment to stop. The response contains the deployment after it has been cancelled.
+         * Cancels an in-progress deployment for a specific app. Use the app and deployment
+         * identifiers to select the deployment to stop. The response contains the deployment after
+         * it has been cancelled.
          *
          * Immediately cancel an in-progress deployment.
          */
         suspend fun cancelDeployment(
             appId: String,
             deploymentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsCancelDeploymentWithRawResponse(
                 clientConfig,
                 appId,
                 deploymentId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either
-         * real-time logs of an in-progress or active deployment or archived logs of a past deployment.
+         * Retrieve the logs of a past, in-progress, or active deployment. The response will include
+         * links to either real-time logs of an in-progress or active deployment or archived logs of
+         * a past deployment.
          */
         suspend fun getLogs(
             appId: String,
@@ -1100,7 +1205,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type: AppsGetLogsActiveDeploymentType,
             follow: Boolean? = null,
             podConnectionTimeout: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetLogsResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsWithRawResponse(
                 clientConfig,
@@ -1110,14 +1215,15 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
                 type,
                 follow,
                 podConnectionTimeout,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs
-         * will be limited to only that component. The response will include links to either real-time logs of an
-         * in-progress or active deployment or archived logs of a past deployment.
+         * Retrieve the logs of a past, in-progress, or active deployment. If a component name is
+         * specified, the logs will be limited to only that component. The response will include
+         * links to either real-time logs of an in-progress or active deployment or archived logs of
+         * a past deployment.
          */
         suspend fun getLogsAggregate(
             appId: String,
@@ -1125,7 +1231,7 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             type: AppsGetLogsActiveDeploymentType,
             follow: Boolean? = null,
             podConnectionTimeout: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetLogsResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsAggregateWithRawResponse(
                 clientConfig,
@@ -1134,22 +1240,23 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
                 type,
                 follow,
                 podConnectionTimeout,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a websocket URL that allows sending/receiving console input and output to a component of the
-         * specified deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the
-         * exec URL for a specific instance. Note that instances are ephemeral; therefore, we recommended to avoid
-         * making persistent changes or such scripting around them.
+         * Returns a websocket URL that allows sending/receiving console input and output to a
+         * component of the specified deployment if one exists. Optionally, the instance_name
+         * parameter can be provided to retrieve the exec URL for a specific instance. Note that
+         * instances are ephemeral; therefore, we recommended to avoid making persistent changes or
+         * such scripting around them.
          */
         suspend fun getExec(
             appId: String,
             deploymentId: String,
             componentName: String,
             instanceName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetExecResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetExecWithRawResponse(
                 clientConfig,
@@ -1157,36 +1264,38 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
                 deploymentId,
                 componentName,
                 instanceName,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
-         * logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs
-         * will return logs associated with the current active deployment (being served). To view build logs associated
-         * with in-progress build, the query must explicitly reference the deployment id.
+         * Retrieve the logs of the active deployment if one exists. The response will include links
+         * to either real-time logs of an in-progress or active deployment or archived logs of a
+         * past deployment. Note log_type=BUILD logs will return logs associated with the current
+         * active deployment (being served). To view build logs associated with in-progress build,
+         * the query must explicitly reference the deployment id.
          */
         suspend fun getLogsActiveDeploymentAggregate(
             appId: String,
             type: AppsGetLogsActiveDeploymentType,
             follow: Boolean? = null,
             podConnectionTimeout: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetLogsResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsGetLogsActiveDeploymentAggregateWithRawResponse(
-                clientConfig,
-                appId,
-                type,
-                follow,
-                podConnectionTimeout,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsGetLogsActiveDeploymentAggregateWithRawResponse(
+                    clientConfig,
+                    appId,
+                    type,
+                    follow,
+                    podConnectionTimeout,
+                    options,
+                )
         }
 
         /**
-         * Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-         * `per_page` to paginate the results.
+         * Lists job invocations for a specific app. Filter the results by job names or deployment,
+         * and use `page` and `per_page` to paginate the results.
          *
          * List all job invocations for an app.
          */
@@ -1196,22 +1305,23 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             deploymentId: String? = null,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppJobInvocations> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsListJobInvocationsWithRawResponse(
-                clientConfig,
-                appId,
-                jobNames,
-                deploymentId,
-                page,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsListJobInvocationsWithRawResponse(
+                    clientConfig,
+                    appId,
+                    jobNames,
+                    deploymentId,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and
-         * optionally provide `job_name` to specify the job associated with it.
+         * Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the
+         * invocation and optionally provide `job_name` to specify the job associated with it.
          *
          * Get a specific job invocation for an app.
          */
@@ -1219,21 +1329,21 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             appId: String,
             jobInvocationId: String,
             jobName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppJobInvocation> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetJobInvocationWithRawResponse(
                 clientConfig,
                 appId,
                 jobInvocationId,
                 jobName,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the
-         * invocation, and provide `job_name` to identify the associated job when needed. The response includes the
-         * invocation's phase and lifecycle timestamps.
+         * Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to
+         * identify the invocation, and provide `job_name` to identify the associated job when
+         * needed. The response includes the invocation's phase and lifecycle timestamps.
          *
          * Cancel a specific job invocation for an app.
          */
@@ -1241,22 +1351,24 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             appId: String,
             jobInvocationId: String,
             jobName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppJobInvocation> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsCancelJobInvocationWithRawResponse(
-                clientConfig,
-                appId,
-                jobInvocationId,
-                jobName,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsCancelJobInvocationWithRawResponse(
+                    clientConfig,
+                    appId,
+                    jobInvocationId,
+                    jobName,
+                    options,
+                )
         }
 
         /**
-         * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs
-         * will be limited to only that component. If deployment is omitted the active deployment will be selected (if
-         * available). The response will include links to either real-time logs of an in-progress or active deployment
-         * or archived logs of a past deployment.
+         * Retrieve the logs of a past, in-progress, or active deployment. If a component name is
+         * specified, the logs will be limited to only that component. If deployment is omitted the
+         * active deployment will be selected (if available). The response will include links to
+         * either real-time logs of an in-progress or active deployment or archived logs of a past
+         * deployment.
          */
         suspend fun getJobInvocationLogs(
             appId: String,
@@ -1267,31 +1379,30 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
             follow: Boolean? = null,
             podConnectionTimeout: String? = null,
             tailLines: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetLogsResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsGetJobInvocationLogsWithRawResponse(
-                clientConfig,
-                appId,
-                jobName,
-                jobInvocationId,
-                type,
-                deploymentId,
-                follow,
-                podConnectionTimeout,
-                tailLines,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsGetJobInvocationLogsWithRawResponse(
+                    clientConfig,
+                    appId,
+                    jobName,
+                    jobInvocationId,
+                    type,
+                    deploymentId,
+                    follow,
+                    podConnectionTimeout,
+                    tailLines,
+                    options,
+                )
         }
 
-        /**
-         * List all events for an app, including deployments and autoscaling events.
-         */
+        /** List all events for an app, including deployments and autoscaling events. */
         suspend fun listEvents(
             appId: String,
             page: Long? = null,
             perPage: Long? = null,
             eventTypes: List<AppsListEventsEventType>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppEvents> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsListEventsWithRawResponse(
                 clientConfig,
@@ -1299,54 +1410,57 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
                 page,
                 perPage,
                 eventTypes,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details
-         * you need.
+         * Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the
+         * event whose details you need.
          *
          * Get a single event for an app.
          */
-        suspend fun getEvent(appId: String, eventId: String, options: RequestOptions? = null): SdkResponse<GetEvent> {
+        suspend fun getEvent(
+            appId: String,
+            eventId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GetEvent> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetEventWithRawResponse(
                 clientConfig,
                 appId,
                 eventId,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the
-         * event to cancel. The response includes the event details after the cancellation request.
+         * Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id`
+         * to identify the event to cancel. The response includes the event details after the
+         * cancellation request.
          *
          * Cancel an in-progress autoscaling event.
          */
         suspend fun cancelEvent(
             appId: String,
             eventId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CancelEvent> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsCancelEventWithRawResponse(
                 clientConfig,
                 appId,
                 eventId,
-                options
+                options,
             )
         }
 
-        /**
-         * Retrieve the logs of an autoscaling event for an app.
-         */
+        /** Retrieve the logs of an autoscaling event for an app. */
         suspend fun getEventLogs(
             appId: String,
             eventId: String,
             type: AppsGetLogsActiveDeploymentType,
             follow: Boolean? = null,
             podConnectionTimeout: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetLogsResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetEventLogsWithRawResponse(
                 clientConfig,
@@ -1355,211 +1469,229 @@ class AppsNamespace(private val clientConfig: ClientConfig) {
                 type,
                 follow,
                 podConnectionTimeout,
-                options
+                options,
             )
         }
 
-        /**
-         * List all instance sizes for `service`, `worker`, and `job` components.
-         */
-        suspend fun listInstanceSizes(options: RequestOptions? = null): SdkResponse<AppsListInstanceSizesResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsListInstanceSizesWithRawResponse(
-                clientConfig,
-                options
-            )
+        /** List all instance sizes for `service`, `worker`, and `job` components. */
+        suspend fun listInstanceSizes(
+            options: RequestOptions? = null
+        ): SdkResponse<AppsListInstanceSizesResponse> {
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsListInstanceSizesWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
+         * Retrieve information about a specific instance size for `service`, `worker`, and `job`
+         * components.
          */
         suspend fun getInstanceSize(
             slug: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsGetInstanceSizeResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetInstanceSizeWithRawResponse(
                 clientConfig,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose
-         * a region when configuring an app.
+         * Lists the regions supported by App Platform. Use the returned region slugs and
+         * availability details to choose a region when configuring an app.
          *
          * List all regions supported by App Platform.
          */
-        suspend fun listRegions(options: RequestOptions? = null): SdkResponse<AppsListRegionsResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsListRegionsWithRawResponse(clientConfig, options)
+        suspend fun listRegions(
+            options: RequestOptions? = null
+        ): SdkResponse<AppsListRegionsResponse> {
+            return dev.octri.showcase.digitalocean.methods.Apps.appsListRegionsWithRawResponse(
+                clientConfig,
+                options,
+            )
         }
 
         /**
-         * To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose`
-         * endpoint. The request returns some information about the proposed app, including app cost and upgrade cost.
-         * If an existing app ID is specified, the app spec is treated as a proposed update to the existing app.
+         * To propose and validate a spec for a new or existing app, send a POST request to the
+         * `/v2/apps/propose` endpoint. The request returns some information about the proposed app,
+         * including app cost and upgrade cost. If an existing app ID is specified, the app spec is
+         * treated as a proposed update to the existing app.
          */
         suspend fun validateAppSpec(
             spec: AppSpecRequest,
             appId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppProposeResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsValidateAppSpecWithRawResponse(
                 clientConfig,
                 spec,
                 appId,
-                options
+                options,
             )
         }
 
         /**
-         * List alerts associated to the app and any components. This includes configuration information about the
-         * alerts including emails, slack webhooks, and triggering events or conditions.
+         * List alerts associated to the app and any components. This includes configuration
+         * information about the alerts including emails, slack webhooks, and triggering events or
+         * conditions.
          */
-        suspend fun listAlerts(appId: String, options: RequestOptions? = null): SdkResponse<AppsListAlertsResponse> {
+        suspend fun listAlerts(
+            appId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AppsListAlertsResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsListAlertsWithRawResponse(
                 clientConfig,
                 appId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
-         * `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The
-         * response includes the updated alert object.
+         * Updates the email and Slack webhook destinations for an app alert. Supply destination
+         * details in `emails`, `slack_webhooks`, or both; each email address must be associated
+         * with a user who has access to the app. The response includes the updated alert object.
          *
-         * Updates the emails and slack webhook destinations for app alerts. Emails must be associated to a user with
-         * access to the app.
+         * Updates the emails and slack webhook destinations for app alerts. Emails must be
+         * associated to a user with access to the app.
          */
         suspend fun assignAlertDestinations(
             appId: String,
             alertId: String,
             emails: List<AppAlertEmail>? = null,
             slackWebhooks: List<AppAlertSlackWebhook>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsAlertResponse> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsAssignAlertDestinationsWithRawResponse(
-                clientConfig,
-                appId,
-                alertId,
-                emails,
-                slackWebhooks,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsAssignAlertDestinationsWithRawResponse(
+                    clientConfig,
+                    appId,
+                    alertId,
+                    emails,
+                    slackWebhooks,
+                    options,
+                )
         }
 
         /**
-         * Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app
-         * will be pinned to the rollback deployment preventing any new deployments from being created, either manually
-         * or through Auto Deploy on Push webhooks. To resume deployments, the rollback must be either committed or
-         * reverted. It is recommended to use the Validate App Rollback endpoint to double check if the rollback is
+         * Rollback an app to a previous deployment. A new deployment will be created to perform the
+         * rollback. The app will be pinned to the rollback deployment preventing any new
+         * deployments from being created, either manually or through Auto Deploy on Push webhooks.
+         * To resume deployments, the rollback must be either committed or reverted. It is
+         * recommended to use the Validate App Rollback endpoint to double check if the rollback is
          * valid and if there are any warnings.
          */
         suspend fun createRollback(
             appId: String,
             deploymentId: String? = null,
             skipPin: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsCreateRollbackWithRawResponse(
                 clientConfig,
                 appId,
                 deploymentId,
                 skipPin,
-                options
+                options,
             )
         }
 
         /**
-         * Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if
-         * there are any warnings or validation conditions that will cause the rollback to proceed under unideal
-         * circumstances. For example, if a component must be rebuilt as part of the rollback causing it to take longer
-         * than usual.
+         * Check whether an app can be rolled back to a specific deployment. This endpoint can also
+         * be used to check if there are any warnings or validation conditions that will cause the
+         * rollback to proceed under unideal circumstances. For example, if a component must be
+         * rebuilt as part of the rollback causing it to take longer than usual.
          */
         suspend fun validateRollback(
             appId: String,
             deploymentId: String? = null,
             skipPin: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsValidateRollback> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsValidateRollbackWithRawResponse(
                 clientConfig,
                 appId,
                 deploymentId,
                 skipPin,
-                options
+                options,
             )
         }
 
         /**
-         * Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new
-         * deployments.
+         * Commit an app rollback. This action permanently applies the rollback and unpins the app
+         * to resume new deployments.
          */
-        suspend fun commitRollback(appId: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun commitRollback(
+            appId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsCommitRollbackWithRawResponse(
                 clientConfig,
                 appId,
-                options
+                options,
             )
         }
 
         /**
-         * Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest
-         * app spec prior to the rollback and unpins the app to resume new deployments.
+         * Revert an app rollback. This action reverts the active rollback by creating a new
+         * deployment from the latest app spec prior to the rollback and unpins the app to resume
+         * new deployments.
          */
         suspend fun revertRollback(
             appId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppsDeploymentResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsRevertRollbackWithRawResponse(
                 clientConfig,
                 appId,
-                options
+                options,
             )
         }
 
-        /**
-         * Retrieve daily bandwidth usage metrics for a single app.
-         */
+        /** Retrieve daily bandwidth usage metrics for a single app. */
         suspend fun getMetricsBandwidthDaily(
             appId: String,
             date: OffsetDateTime? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppMetricsBandwidthUsage> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsGetMetricsBandwidthDailyWithRawResponse(
-                clientConfig,
-                appId,
-                date,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsGetMetricsBandwidthDailyWithRawResponse(
+                    clientConfig,
+                    appId,
+                    date,
+                    options,
+                )
         }
 
-        /**
-         * Retrieve daily bandwidth usage metrics for multiple apps.
-         */
+        /** Retrieve daily bandwidth usage metrics for multiple apps. */
         suspend fun listMetricsBandwidthDaily(
             appIds: List<String>,
             date: OffsetDateTime? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AppMetricsBandwidthUsage> {
-            return dev.octri.showcase.digitalocean.methods.Apps.appsListMetricsBandwidthDailyWithRawResponse(
-                clientConfig,
-                appIds,
-                date,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Apps
+                .appsListMetricsBandwidthDailyWithRawResponse(
+                    clientConfig,
+                    appIds,
+                    date,
+                    options,
+                )
         }
 
         /**
          * Retrieve information like health status, cpu and memory utilization of app components.
          */
-        suspend fun getHealth(appId: String, options: RequestOptions? = null): SdkResponse<AppHealthResponse> {
+        suspend fun getHealth(
+            appId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AppHealthResponse> {
             return dev.octri.showcase.digitalocean.methods.Apps.appsGetHealthWithRawResponse(
                 clientConfig,
                 appId,
-                options
+                options,
             )
         }
-
     }
 }

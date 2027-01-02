@@ -34,78 +34,83 @@ import kotlinx.coroutines.flow.Flow
 
 object Monitoring {
     /**
-     * Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
-     * request to `/v2/monitoring/alerts`.
+     * Returns all alert policies that are configured for the given account. To List all alert
+     * policies, send a GET request to `/v2/monitoring/alerts`.
      */
     suspend fun monitoringListAlertPolicy(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MonitoringListAlertPolicyResponse =
-        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation.monitoringListAlertPolicy(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation
+            .monitoringListAlertPolicy(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
-     * request to `/v2/monitoring/alerts`.
+     * Returns all alert policies that are configured for the given account. To List all alert
+     * policies, send a GET request to `/v2/monitoring/alerts`.
      */
     suspend fun monitoringListAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MonitoringListAlertPolicyResponse> =
-        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation.monitoringListAlertPolicyWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation
+            .monitoringListAlertPolicyWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Returns all alert policies that are configured for the given account. To List all
-     * alert policies, send a GET request to `/v2/monitoring/alerts`.
+     * Iterates through all pages: Returns all alert policies that are configured for the given
+     * account. To List all alert policies, send a GET request to `/v2/monitoring/alerts`.
      */
     fun monitoringListAlertPolicyPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AlertPolicy> =
-        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation.monitoringListAlertPolicyPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation
+            .monitoringListAlertPolicyPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
-     * request to `/v2/monitoring/alerts`.
+     * Returns all alert policies that are configured for the given account. To List all alert
+     * policies, send a GET request to `/v2/monitoring/alerts`.
      */
     fun monitoringListAlertPolicyPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<MonitoringListAlertPolicyResponse, AlertPolicy>> =
-        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation.monitoringListAlertPolicyPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListAlertPolicyOperation
+            .monitoringListAlertPolicyPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale
-     * pools. Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are
-     * empty, it applies to all entities of the selected type in the account. A 200 response returns the alert policy,
-     * including its generated UUID.
+     * Creates an alert policy that monitors a selected metric for droplets, load balancers,
+     * databases, or autoscale pools. Set `type`, `entities`, and `tags` to define what the policy
+     * monitors; when both `entities` and `tags` are empty, it applies to all entities of the
+     * selected type in the account. A 200 response returns the alert policy, including its
+     * generated UUID.
      */
     suspend fun monitoringCreateAlertPolicy(
         clientConfig: ClientConfig,
@@ -118,27 +123,29 @@ object Monitoring {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertPolicyResponse =
-        dev.octri.showcase.digitalocean.methods.MonitoringCreateAlertPolicyOperation.monitoringCreateAlertPolicy(
-            clientConfig,
-            alerts,
-            compare,
-            description,
-            enabled,
-            entities,
-            tags,
-            type,
-            value,
-            window,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringCreateAlertPolicyOperation
+            .monitoringCreateAlertPolicy(
+                clientConfig,
+                alerts,
+                compare,
+                description,
+                enabled,
+                entities,
+                tags,
+                type,
+                value,
+                window,
+                options,
+            )
 
     /**
-     * Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale
-     * pools. Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are
-     * empty, it applies to all entities of the selected type in the account. A 200 response returns the alert policy,
-     * including its generated UUID.
+     * Creates an alert policy that monitors a selected metric for droplets, load balancers,
+     * databases, or autoscale pools. Set `type`, `entities`, and `tags` to define what the policy
+     * monitors; when both `entities` and `tags` are empty, it applies to all entities of the
+     * selected type in the account. A 200 response returns the alert policy, including its
+     * generated UUID.
      */
     suspend fun monitoringCreateAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -151,21 +158,22 @@ object Monitoring {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertPolicyResponse> =
-        dev.octri.showcase.digitalocean.methods.MonitoringCreateAlertPolicyOperation.monitoringCreateAlertPolicyWithRawResponse(
-            clientConfig,
-            alerts,
-            compare,
-            description,
-            enabled,
-            entities,
-            tags,
-            type,
-            value,
-            window,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringCreateAlertPolicyOperation
+            .monitoringCreateAlertPolicyWithRawResponse(
+                clientConfig,
+                alerts,
+                compare,
+                description,
+                enabled,
+                entities,
+                tags,
+                type,
+                value,
+                window,
+                options,
+            )
 
     /**
      * To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
@@ -173,13 +181,14 @@ object Monitoring {
     suspend fun monitoringGetAlertPolicy(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertPolicyResponse =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAlertPolicyOperation.monitoringGetAlertPolicy(
-            clientConfig,
-            alertUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAlertPolicyOperation
+            .monitoringGetAlertPolicy(
+                clientConfig,
+                alertUuid,
+                options,
+            )
 
     /**
      * To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
@@ -187,18 +196,20 @@ object Monitoring {
     suspend fun monitoringGetAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertPolicyResponse> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAlertPolicyOperation.monitoringGetAlertPolicyWithRawResponse(
-            clientConfig,
-            alertUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAlertPolicyOperation
+            .monitoringGetAlertPolicyWithRawResponse(
+                clientConfig,
+                alertUuid,
+                options,
+            )
 
     /**
-     * Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
-     * configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications,
-     * and enabled state. A 200 response returns the updated alert policy.
+     * Replaces the configuration of an existing alert policy identified by its UUID. Provide the
+     * complete policy configuration, including its metric type, threshold, evaluation window,
+     * monitored entities, tags, notifications, and enabled state. A 200 response returns the
+     * updated alert policy.
      */
     suspend fun monitoringUpdateAlertPolicy(
         clientConfig: ClientConfig,
@@ -212,27 +223,29 @@ object Monitoring {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertPolicyResponse =
-        dev.octri.showcase.digitalocean.methods.MonitoringUpdateAlertPolicyOperation.monitoringUpdateAlertPolicy(
-            clientConfig,
-            alertUuid,
-            alerts,
-            compare,
-            description,
-            enabled,
-            entities,
-            tags,
-            type,
-            value,
-            window,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringUpdateAlertPolicyOperation
+            .monitoringUpdateAlertPolicy(
+                clientConfig,
+                alertUuid,
+                alerts,
+                compare,
+                description,
+                enabled,
+                entities,
+                tags,
+                type,
+                value,
+                window,
+                options,
+            )
 
     /**
-     * Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
-     * configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications,
-     * and enabled state. A 200 response returns the updated alert policy.
+     * Replaces the configuration of an existing alert policy identified by its UUID. Provide the
+     * complete policy configuration, including its metric type, threshold, evaluation window,
+     * monitored entities, tags, notifications, and enabled state. A 200 response returns the
+     * updated alert policy.
      */
     suspend fun monitoringUpdateAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -246,57 +259,56 @@ object Monitoring {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertPolicyResponse> =
-        dev.octri.showcase.digitalocean.methods.MonitoringUpdateAlertPolicyOperation.monitoringUpdateAlertPolicyWithRawResponse(
-            clientConfig,
-            alertUuid,
-            alerts,
-            compare,
-            description,
-            enabled,
-            entities,
-            tags,
-            type,
-            value,
-            window,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringUpdateAlertPolicyOperation
+            .monitoringUpdateAlertPolicyWithRawResponse(
+                clientConfig,
+                alertUuid,
+                alerts,
+                compare,
+                description,
+                enabled,
+                entities,
+                tags,
+                type,
+                value,
+                window,
+                options,
+            )
 
-    /**
-     * To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
-     */
+    /** To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}` */
     suspend fun monitoringDeleteAlertPolicy(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.MonitoringDeleteAlertPolicyOperation.monitoringDeleteAlertPolicy(
-            clientConfig,
-            alertUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringDeleteAlertPolicyOperation
+            .monitoringDeleteAlertPolicy(
+                clientConfig,
+                alertUuid,
+                options,
+            )
 
-    /**
-     * To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
-     */
+    /** To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}` */
     suspend fun monitoringDeleteAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.MonitoringDeleteAlertPolicyOperation.monitoringDeleteAlertPolicyWithRawResponse(
-            clientConfig,
-            alertUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringDeleteAlertPolicyOperation
+            .monitoringDeleteAlertPolicyWithRawResponse(
+                clientConfig,
+                alertUuid,
+                options,
+            )
 
     /**
      * To retrieve bandwidth metrics for a given Droplet, send a GET request to
-     * `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if the results should
-     * be for the `private` or `public` interface. Use the `direction` query parameter to specify if the results should
-     * be for `inbound` or `outbound` traffic.
-     * The metrics in the response body are in megabits per second (Mbps).
+     * `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if
+     * the results should be for the `private` or `public` interface. Use the `direction` query
+     * parameter to specify if the results should be for `inbound` or `outbound` traffic. The
+     * metrics in the response body are in megabits per second (Mbps).
      */
     suspend fun monitoringGetDropletBandwidthMetrics(
         clientConfig: ClientConfig,
@@ -305,24 +317,25 @@ object Monitoring {
         direction: MonitoringGetDropletBandwidthMetricsDirection,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletBandwidthMetricsOperation.monitoringGetDropletBandwidthMetrics(
-            clientConfig,
-            hostId,
-            `interface`,
-            direction,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletBandwidthMetricsOperation
+            .monitoringGetDropletBandwidthMetrics(
+                clientConfig,
+                hostId,
+                `interface`,
+                direction,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve bandwidth metrics for a given Droplet, send a GET request to
-     * `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if the results should
-     * be for the `private` or `public` interface. Use the `direction` query parameter to specify if the results should
-     * be for `inbound` or `outbound` traffic.
-     * The metrics in the response body are in megabits per second (Mbps).
+     * `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if
+     * the results should be for the `private` or `public` interface. Use the `direction` query
+     * parameter to specify if the results should be for `inbound` or `outbound` traffic. The
+     * metrics in the response body are in megabits per second (Mbps).
      */
     suspend fun monitoringGetDropletBandwidthMetricsWithRawResponse(
         clientConfig: ClientConfig,
@@ -331,53 +344,58 @@ object Monitoring {
         direction: MonitoringGetDropletBandwidthMetricsDirection,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletBandwidthMetricsOperation.monitoringGetDropletBandwidthMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            `interface`,
-            direction,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletBandwidthMetricsOperation
+            .monitoringGetDropletBandwidthMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                `interface`,
+                direction,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve CPU metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/cpu`.
+     * To retrieve CPU metrics for a given droplet, send a GET request to
+     * `/v2/monitoring/metrics/droplet/cpu`.
      */
     suspend fun monitoringGetDropletCpuMetrics(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletCpuMetricsOperation.monitoringGetDropletCpuMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletCpuMetricsOperation
+            .monitoringGetDropletCpuMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve CPU metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/cpu`.
+     * To retrieve CPU metrics for a given droplet, send a GET request to
+     * `/v2/monitoring/metrics/droplet/cpu`.
      */
     suspend fun monitoringGetDropletCpuMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletCpuMetricsOperation.monitoringGetDropletCpuMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletCpuMetricsOperation
+            .monitoringGetDropletCpuMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve filesystem free metrics for a given droplet, send a GET request to
@@ -388,15 +406,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemFreeMetricsOperation.monitoringGetDropletFilesystemFreeMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemFreeMetricsOperation
+            .monitoringGetDropletFilesystemFreeMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve filesystem free metrics for a given droplet, send a GET request to
@@ -407,15 +426,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemFreeMetricsOperation.monitoringGetDropletFilesystemFreeMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemFreeMetricsOperation
+            .monitoringGetDropletFilesystemFreeMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve filesystem size metrics for a given droplet, send a GET request to
@@ -426,15 +446,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemSizeMetricsOperation.monitoringGetDropletFilesystemSizeMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemSizeMetricsOperation
+            .monitoringGetDropletFilesystemSizeMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve filesystem size metrics for a given droplet, send a GET request to
@@ -445,15 +466,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemSizeMetricsOperation.monitoringGetDropletFilesystemSizeMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletFilesystemSizeMetricsOperation
+            .monitoringGetDropletFilesystemSizeMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve 1 minute load average metrics for a given droplet, send a GET request to
@@ -464,15 +486,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad1MetricsOperation.monitoringGetDropletLoad1Metrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad1MetricsOperation
+            .monitoringGetDropletLoad1Metrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve 1 minute load average metrics for a given droplet, send a GET request to
@@ -483,15 +506,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad1MetricsOperation.monitoringGetDropletLoad1MetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad1MetricsOperation
+            .monitoringGetDropletLoad1MetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve 5 minute load average metrics for a given droplet, send a GET request to
@@ -502,15 +526,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad5MetricsOperation.monitoringGetDropletLoad5Metrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad5MetricsOperation
+            .monitoringGetDropletLoad5Metrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve 5 minute load average metrics for a given droplet, send a GET request to
@@ -521,15 +546,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad5MetricsOperation.monitoringGetDropletLoad5MetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad5MetricsOperation
+            .monitoringGetDropletLoad5MetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve 15 minute load average metrics for a given droplet, send a GET request to
@@ -540,15 +566,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad15MetricsOperation.monitoringGetDropletLoad15Metrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad15MetricsOperation
+            .monitoringGetDropletLoad15Metrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve 15 minute load average metrics for a given droplet, send a GET request to
@@ -559,15 +586,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad15MetricsOperation.monitoringGetDropletLoad15MetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletLoad15MetricsOperation
+            .monitoringGetDropletLoad15MetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve cached memory metrics for a given droplet, send a GET request to
@@ -578,15 +606,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryCachedMetricsOperation.monitoringGetDropletMemoryCachedMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryCachedMetricsOperation
+            .monitoringGetDropletMemoryCachedMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve cached memory metrics for a given droplet, send a GET request to
@@ -597,15 +626,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryCachedMetricsOperation.monitoringGetDropletMemoryCachedMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryCachedMetricsOperation
+            .monitoringGetDropletMemoryCachedMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve free memory metrics for a given droplet, send a GET request to
@@ -616,15 +646,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryFreeMetricsOperation.monitoringGetDropletMemoryFreeMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryFreeMetricsOperation
+            .monitoringGetDropletMemoryFreeMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve free memory metrics for a given droplet, send a GET request to
@@ -635,15 +666,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryFreeMetricsOperation.monitoringGetDropletMemoryFreeMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryFreeMetricsOperation
+            .monitoringGetDropletMemoryFreeMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve total memory metrics for a given droplet, send a GET request to
@@ -654,15 +686,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryTotalMetricsOperation.monitoringGetDropletMemoryTotalMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryTotalMetricsOperation
+            .monitoringGetDropletMemoryTotalMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve total memory metrics for a given droplet, send a GET request to
@@ -673,15 +706,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryTotalMetricsOperation.monitoringGetDropletMemoryTotalMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryTotalMetricsOperation
+            .monitoringGetDropletMemoryTotalMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve available memory metrics for a given droplet, send a GET request to
@@ -692,15 +726,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryAvailableMetricsOperation.monitoringGetDropletMemoryAvailableMetrics(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryAvailableMetricsOperation
+            .monitoringGetDropletMemoryAvailableMetrics(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve available memory metrics for a given droplet, send a GET request to
@@ -711,15 +746,16 @@ object Monitoring {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryAvailableMetricsOperation.monitoringGetDropletMemoryAvailableMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletMemoryAvailableMetricsOperation
+            .monitoringGetDropletMemoryAvailableMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve memory percentage metrics for a given app, send a GET request to
@@ -731,16 +767,17 @@ object Monitoring {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAppMemoryPercentageMetricsOperation.monitoringGetAppMemoryPercentageMetrics(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAppMemoryPercentageMetricsOperation
+            .monitoringGetAppMemoryPercentageMetrics(
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
 
     /**
      * To retrieve memory percentage metrics for a given app, send a GET request to
@@ -752,16 +789,17 @@ object Monitoring {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAppMemoryPercentageMetricsOperation.monitoringGetAppMemoryPercentageMetricsWithRawResponse(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAppMemoryPercentageMetricsOperation
+            .monitoringGetAppMemoryPercentageMetricsWithRawResponse(
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
 
     /**
      * To retrieve cpu percentage metrics for a given app, send a GET request to
@@ -773,16 +811,17 @@ object Monitoring {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAppCPUPercentageMetricsOperation.monitoringGetAppCpuPercentageMetrics(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAppCPUPercentageMetricsOperation
+            .monitoringGetAppCpuPercentageMetrics(
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
 
     /**
      * To retrieve cpu percentage metrics for a given app, send a GET request to
@@ -794,16 +833,17 @@ object Monitoring {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAppCPUPercentageMetricsOperation.monitoringGetAppCpuPercentageMetricsWithRawResponse(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAppCPUPercentageMetricsOperation
+            .monitoringGetAppCpuPercentageMetricsWithRawResponse(
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
 
     /**
      * To retrieve restart count metrics for a given app, send a GET request to
@@ -815,16 +855,17 @@ object Monitoring {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAppRestartCountMetricsYmlOperation.monitoringGetAppRestartCountMetricsYml(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAppRestartCountMetricsYmlOperation
+            .monitoringGetAppRestartCountMetricsYml(
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
 
     /**
      * To retrieve restart count metrics for a given app, send a GET request to
@@ -836,54 +877,57 @@ object Monitoring {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetAppRestartCountMetricsYmlOperation.monitoringGetAppRestartCountMetricsYmlWithRawResponse(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetAppRestartCountMetricsYmlOperation
+            .monitoringGetAppRestartCountMetricsYmlWithRawResponse(
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
 
     /**
-     * To retrieve frontend total current active connections for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
+     * To retrieve frontend total current active connections for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
      */
     suspend fun monitoringGetLbFrontendConnectionsCurrent(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsCurrentOperation.monitoringGetLbFrontendConnectionsCurrent(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsCurrentOperation
+            .monitoringGetLbFrontendConnectionsCurrent(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend total current active connections for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
+     * To retrieve frontend total current active connections for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
      */
     suspend fun monitoringGetLbFrontendConnectionsCurrentWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsCurrentOperation.monitoringGetLbFrontendConnectionsCurrentWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsCurrentOperation
+            .monitoringGetLbFrontendConnectionsCurrentWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve frontend max connections limit for a given load balancer, send a GET request to
@@ -894,15 +938,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsLimitOperation.monitoringGetLbFrontendConnectionsLimit(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsLimitOperation
+            .monitoringGetLbFrontendConnectionsLimit(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve frontend max connections limit for a given load balancer, send a GET request to
@@ -913,779 +958,846 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsLimitOperation.monitoringGetLbFrontendConnectionsLimitWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendConnectionsLimitOperation
+            .monitoringGetLbFrontendConnectionsLimitWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
+     * To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
      */
     suspend fun monitoringGetLbFrontendCpuUtilization(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendCpuUtilizationOperation.monitoringGetLbFrontendCpuUtilization(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendCpuUtilizationOperation
+            .monitoringGetLbFrontendCpuUtilization(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
+     * To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
      */
     suspend fun monitoringGetLbFrontendCpuUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendCpuUtilizationOperation.monitoringGetLbFrontendCpuUtilizationWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendCpuUtilizationOperation
+            .monitoringGetLbFrontendCpuUtilizationWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve firewall dropped bytes for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently only supported for
-     * network load balancers.
+     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently
+     * only supported for network load balancers.
      */
     suspend fun monitoringGetLbFrontendFirewallDroppedBytes(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendFirewallDroppedBytesOperation.monitoringGetLbFrontendFirewallDroppedBytes(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendFirewallDroppedBytesOperation
+            .monitoringGetLbFrontendFirewallDroppedBytes(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve firewall dropped bytes for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently only supported for
-     * network load balancers.
+     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently
+     * only supported for network load balancers.
      */
     suspend fun monitoringGetLbFrontendFirewallDroppedBytesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendFirewallDroppedBytesOperation.monitoringGetLbFrontendFirewallDroppedBytesWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendFirewallDroppedBytesOperation
+            .monitoringGetLbFrontendFirewallDroppedBytesWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve firewall dropped packets per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is currently only supported for
-     * network load balancers.
+     * To retrieve firewall dropped packets per second for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is
+     * currently only supported for network load balancers.
      */
     suspend fun monitoringGetLbFrontendFirewallDroppedPackets(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendFirewallDroppedPacketsOperation.monitoringGetLbFrontendFirewallDroppedPackets(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendFirewallDroppedPacketsOperation
+            .monitoringGetLbFrontendFirewallDroppedPackets(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve firewall dropped packets per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is currently only supported for
-     * network load balancers.
+     * To retrieve firewall dropped packets per second for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is
+     * currently only supported for network load balancers.
      */
     suspend fun monitoringGetLbFrontendFirewallDroppedPacketsWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendFirewallDroppedPacketsOperation.monitoringGetLbFrontendFirewallDroppedPacketsWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendFirewallDroppedPacketsOperation
+            .monitoringGetLbFrontendFirewallDroppedPacketsWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
+     * To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
      */
     suspend fun monitoringGetLbFrontendHttpResponses(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendHttpResponsesOperation.monitoringGetLbFrontendHttpResponses(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendHttpResponsesOperation
+            .monitoringGetLbFrontendHttpResponses(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
+     * To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
      */
     suspend fun monitoringGetLbFrontendHttpResponsesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendHttpResponsesOperation.monitoringGetLbFrontendHttpResponsesWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendHttpResponsesOperation
+            .monitoringGetLbFrontendHttpResponsesWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend HTTP requests per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
+     * To retrieve frontend HTTP requests per second for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
      */
     suspend fun monitoringGetLbFrontendHttpRequestsPerSecond(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendHttpRequestsPerSecondOperation.monitoringGetLbFrontendHttpRequestsPerSecond(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendHttpRequestsPerSecondOperation
+            .monitoringGetLbFrontendHttpRequestsPerSecond(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend HTTP requests per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
+     * To retrieve frontend HTTP requests per second for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
      */
     suspend fun monitoringGetLbFrontendHttpRequestsPerSecondWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendHttpRequestsPerSecondOperation.monitoringGetLbFrontendHttpRequestsPerSecondWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendHttpRequestsPerSecondOperation
+            .monitoringGetLbFrontendHttpRequestsPerSecondWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
+     * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a
+     * GET request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputHttp(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputHttpOperation.monitoringGetLbFrontendNetworkThroughputHttp(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendNetworkThroughputHttpOperation
+            .monitoringGetLbFrontendNetworkThroughputHttp(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
+     * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a
+     * GET request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputHttpWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputHttpOperation.monitoringGetLbFrontendNetworkThroughputHttpWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendNetworkThroughputHttpOperation
+            .monitoringGetLbFrontendNetworkThroughputHttpWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
+     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputUdp(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputUdpOperation.monitoringGetLbFrontendNetworkThroughputUdp(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputUdpOperation
+            .monitoringGetLbFrontendNetworkThroughputUdp(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
+     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputUdpWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputUdpOperation.monitoringGetLbFrontendNetworkThroughputUdpWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputUdpOperation
+            .monitoringGetLbFrontendNetworkThroughputUdpWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
+     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputTcp(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputTcpOperation.monitoringGetLbFrontendNetworkThroughputTcp(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputTcpOperation
+            .monitoringGetLbFrontendNetworkThroughputTcp(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
+     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputTcpWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputTcpOperation.monitoringGetLbFrontendNetworkThroughputTcpWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNetworkThroughputTcpOperation
+            .monitoringGetLbFrontendNetworkThroughputTcpWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
+     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
      */
     suspend fun monitoringGetLbFrontendNlbTcpNetworkThroughput(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNlbTcpNetworkThroughputOperation.monitoringGetLbFrontendNlbTcpNetworkThroughput(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendNlbTcpNetworkThroughputOperation
+            .monitoringGetLbFrontendNlbTcpNetworkThroughput(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
+     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
      */
     suspend fun monitoringGetLbFrontendNlbTcpNetworkThroughputWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNlbTcpNetworkThroughputOperation.monitoringGetLbFrontendNlbTcpNetworkThroughputWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendNlbTcpNetworkThroughputOperation
+            .monitoringGetLbFrontendNlbTcpNetworkThroughputWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
+     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
      */
     suspend fun monitoringGetLbFrontendNlbUdpNetworkThroughput(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation.monitoringGetLbFrontendNlbUdpNetworkThroughput(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation
+            .monitoringGetLbFrontendNlbUdpNetworkThroughput(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
+     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
      */
     suspend fun monitoringGetLbFrontendNlbUdpNetworkThroughputWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation.monitoringGetLbFrontendNlbUdpNetworkThroughputWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendNlbUdpNetworkThroughputOperation
+            .monitoringGetLbFrontendNlbUdpNetworkThroughputWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend current TLS connections rate for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
+     * To retrieve frontend current TLS connections rate for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsCurrent(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsCurrentOperation.monitoringGetLbFrontendTlsConnectionsCurrent(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendTlsConnectionsCurrentOperation
+            .monitoringGetLbFrontendTlsConnectionsCurrent(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend current TLS connections rate for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
+     * To retrieve frontend current TLS connections rate for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsCurrentWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsCurrentOperation.monitoringGetLbFrontendTlsConnectionsCurrentWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendTlsConnectionsCurrentOperation
+            .monitoringGetLbFrontendTlsConnectionsCurrentWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend max TLS connections limit for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
+     * To retrieve frontend max TLS connections limit for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsLimit(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsLimitOperation.monitoringGetLbFrontendTlsConnectionsLimit(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsLimitOperation
+            .monitoringGetLbFrontendTlsConnectionsLimit(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend max TLS connections limit for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
+     * To retrieve frontend max TLS connections limit for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsLimitWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsLimitOperation.monitoringGetLbFrontendTlsConnectionsLimitWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsLimitOperation
+            .monitoringGetLbFrontendTlsConnectionsLimitWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend closed TLS connections for exceeded rate limit for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
+     * To retrieve frontend closed TLS connections for exceeded rate limit for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation.monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation
+            .monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve frontend closed TLS connections for exceeded rate limit for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
+     * To retrieve frontend closed TLS connections for exceeded rate limit for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
      */
     suspend fun monitoringGetLbFrontendTlsConnectionsExceedingRateLimitWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation.monitoringGetLbFrontendTlsConnectionsExceedingRateLimitWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbFrontendTlsConnectionsExceedingRateLimitOperation
+            .monitoringGetLbFrontendTlsConnectionsExceedingRateLimitWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
+     * To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send
+     * a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDurationAvg(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpSessionDurationAvgOperation.monitoringGetLbDropletsHttpSessionDurationAvg(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbDropletsHttpSessionDurationAvgOperation
+            .monitoringGetLbDropletsHttpSessionDurationAvg(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
+     * To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send
+     * a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDurationAvgWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpSessionDurationAvgOperation.monitoringGetLbDropletsHttpSessionDurationAvgWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbDropletsHttpSessionDurationAvgOperation
+            .monitoringGetLbDropletsHttpSessionDurationAvgWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET
-     * request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
+     * To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDuration50p(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpSessionDuration50POperation.monitoringGetLbDropletsHttpSessionDuration50p(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbDropletsHttpSessionDuration50POperation
+            .monitoringGetLbDropletsHttpSessionDuration50p(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET
-     * request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
+     * To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDuration50pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpSessionDuration50POperation.monitoringGetLbDropletsHttpSessionDuration50pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbDropletsHttpSessionDuration50POperation
+            .monitoringGetLbDropletsHttpSessionDuration50pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET
-     * request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
+     * To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDuration95p(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpSessionDuration95POperation.monitoringGetLbDropletsHttpSessionDuration95p(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbDropletsHttpSessionDuration95POperation
+            .monitoringGetLbDropletsHttpSessionDuration95p(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET
-     * request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
+     * To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load
+     * balancer, send a GET request to
+     * `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
      */
     suspend fun monitoringGetLbDropletsHttpSessionDuration95pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpSessionDuration95POperation.monitoringGetLbDropletsHttpSessionDuration95pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetLbDropletsHttpSessionDuration95POperation
+            .monitoringGetLbDropletsHttpSessionDuration95pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
+     * To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a
+     * GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTimeAvg(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTimeAvgOperation.monitoringGetLbDropletsHttpResponseTimeAvg(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTimeAvgOperation
+            .monitoringGetLbDropletsHttpResponseTimeAvg(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
+     * To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a
+     * GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTimeAvgWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTimeAvgOperation.monitoringGetLbDropletsHttpResponseTimeAvgWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTimeAvgOperation
+            .monitoringGetLbDropletsHttpResponseTimeAvgWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
+     * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime50p(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime50POperation.monitoringGetLbDropletsHttpResponseTime50p(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime50POperation
+            .monitoringGetLbDropletsHttpResponseTime50p(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
+     * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime50pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime50POperation.monitoringGetLbDropletsHttpResponseTime50pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime50POperation
+            .monitoringGetLbDropletsHttpResponseTime50pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
+     * To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime95p(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime95POperation.monitoringGetLbDropletsHttpResponseTime95p(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime95POperation
+            .monitoringGetLbDropletsHttpResponseTime95p(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
+     * To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime95pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime95POperation.monitoringGetLbDropletsHttpResponseTime95pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime95POperation
+            .monitoringGetLbDropletsHttpResponseTime95pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
+     * To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime99p(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime99POperation.monitoringGetLbDropletsHttpResponseTime99p(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime99POperation
+            .monitoringGetLbDropletsHttpResponseTime99p(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request
-     * to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
+     * To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer,
+     * send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
      */
     suspend fun monitoringGetLbDropletsHttpResponseTime99pWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime99POperation.monitoringGetLbDropletsHttpResponseTime99pWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponseTime99POperation
+            .monitoringGetLbDropletsHttpResponseTime99pWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets queue size for a given load balancer, send a GET request to
@@ -1696,15 +1808,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsQueueSizeOperation.monitoringGetLbDropletsQueueSize(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsQueueSizeOperation
+            .monitoringGetLbDropletsQueueSize(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets queue size for a given load balancer, send a GET request to
@@ -1715,53 +1828,56 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsQueueSizeOperation.monitoringGetLbDropletsQueueSizeWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsQueueSizeOperation
+            .monitoringGetLbDropletsQueueSizeWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
+     * To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
      */
     suspend fun monitoringGetLbDropletsHttpResponses(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponsesOperation.monitoringGetLbDropletsHttpResponses(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponsesOperation
+            .monitoringGetLbDropletsHttpResponses(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
+     * To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
      */
     suspend fun monitoringGetLbDropletsHttpResponsesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponsesOperation.monitoringGetLbDropletsHttpResponsesWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHttpResponsesOperation
+            .monitoringGetLbDropletsHttpResponsesWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets active connections for a given load balancer, send a GET request to
@@ -1772,15 +1888,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsConnectionsOperation.monitoringGetLbDropletsConnections(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsConnectionsOperation
+            .monitoringGetLbDropletsConnections(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets active connections for a given load balancer, send a GET request to
@@ -1791,15 +1908,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsConnectionsOperation.monitoringGetLbDropletsConnectionsWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsConnectionsOperation
+            .monitoringGetLbDropletsConnectionsWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets health check status for a given load balancer, send a GET request to
@@ -1810,15 +1928,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHealthChecksOperation.monitoringGetLbDropletsHealthChecks(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHealthChecksOperation
+            .monitoringGetLbDropletsHealthChecks(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets health check status for a given load balancer, send a GET request to
@@ -1829,15 +1948,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHealthChecksOperation.monitoringGetLbDropletsHealthChecksWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsHealthChecksOperation
+            .monitoringGetLbDropletsHealthChecksWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets downtime status for a given load balancer, send a GET request to
@@ -1848,15 +1968,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsDowntimeOperation.monitoringGetLbDropletsDowntime(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsDowntimeOperation
+            .monitoringGetLbDropletsDowntime(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve Droplets downtime status for a given load balancer, send a GET request to
@@ -1867,15 +1988,16 @@ object Monitoring {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsDowntimeOperation.monitoringGetLbDropletsDowntimeWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetLbDropletsDowntimeOperation
+            .monitoringGetLbDropletsDowntimeWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve the current size for a given Droplet Autoscale Pool, send a GET request to
@@ -1886,15 +2008,17 @@ object Monitoring {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleCurrentInstancesOperation.monitoringGetDropletAutoscaleCurrentInstances(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleCurrentInstancesOperation
+            .monitoringGetDropletAutoscaleCurrentInstances(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve the current size for a given Droplet Autoscale Pool, send a GET request to
@@ -1905,15 +2029,17 @@ object Monitoring {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleCurrentInstancesOperation.monitoringGetDropletAutoscaleCurrentInstancesWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleCurrentInstancesOperation
+            .monitoringGetDropletAutoscaleCurrentInstancesWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve the target size for a given Droplet Autoscale Pool, send a GET request to
@@ -1924,15 +2050,17 @@ object Monitoring {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleTargetInstancesOperation.monitoringGetDropletAutoscaleTargetInstances(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleTargetInstancesOperation
+            .monitoringGetDropletAutoscaleTargetInstances(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To retrieve the target size for a given Droplet Autoscale Pool, send a GET request to
@@ -1943,171 +2071,189 @@ object Monitoring {
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleTargetInstancesOperation.monitoringGetDropletAutoscaleTargetInstancesWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleTargetInstancesOperation
+            .monitoringGetDropletAutoscaleTargetInstancesWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
+     * To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation.monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation
+            .monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
+     * To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentCpuUtilizationYmlWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation.monitoringGetDropletAutoscaleCurrentCpuUtilizationYmlWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleCurrentCpuUtilizationYmlOperation
+            .monitoringGetDropletAutoscaleCurrentCpuUtilizationYmlWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
+     * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET
+     * request to `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleTargetCpuUtilization(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation.monitoringGetDropletAutoscaleTargetCpuUtilization(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation
+            .monitoringGetDropletAutoscaleTargetCpuUtilization(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
+     * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET
+     * request to `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleTargetCpuUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation.monitoringGetDropletAutoscaleTargetCpuUtilizationWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleTargetCpuUtilizationOperation
+            .monitoringGetDropletAutoscaleTargetCpuUtilizationWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
+     * To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentMemoryUtilization(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation.monitoringGetDropletAutoscaleCurrentMemoryUtilization(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation
+            .monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
+     * To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleCurrentMemoryUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation.monitoringGetDropletAutoscaleCurrentMemoryUtilizationWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleCurrentMemoryUtilizationOperation
+            .monitoringGetDropletAutoscaleCurrentMemoryUtilizationWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
+     * To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleTargetMemoryUtilization(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation.monitoringGetDropletAutoscaleTargetMemoryUtilization(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation
+            .monitoringGetDropletAutoscaleTargetMemoryUtilization(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-     * `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
+     * To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a
+     * GET request to `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
      */
     suspend fun monitoringGetDropletAutoscaleTargetMemoryUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation.monitoringGetDropletAutoscaleTargetMemoryUtilizationWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDropletAutoscaleTargetMemoryUtilizationOperation
+            .monitoringGetDropletAutoscaleTargetMemoryUtilizationWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
-     * **aggregate** to get avg, max, or min over the range.
+     * Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level
+     * CPU usage. Use **aggregate** to get avg, max, or min over the range.
      */
     suspend fun monitoringGetDatabaseMysqlCpuUsage(
         clientConfig: ClientConfig,
@@ -2115,20 +2261,21 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlCpuUsageOperation.monitoringGetDatabaseMysqlCpuUsage(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlCpuUsageOperation
+            .monitoringGetDatabaseMysqlCpuUsage(
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
-     * **aggregate** to get avg, max, or min over the range.
+     * Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level
+     * CPU usage. Use **aggregate** to get avg, max, or min over the range.
      */
     suspend fun monitoringGetDatabaseMysqlCpuUsageWithRawResponse(
         clientConfig: ClientConfig,
@@ -2136,21 +2283,22 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlCpuUsageOperation.monitoringGetDatabaseMysqlCpuUsageWithRawResponse(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlCpuUsageOperation
+            .monitoringGetDatabaseMysqlCpuUsageWithRawResponse(
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
-     * (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over
-     * that window over the time range.
+     * Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1**
+     * (1-minute), **load5** (5-minute), or **load15** (15-minute). Use **aggregate** to get either
+     * the average (avg) or maximum (max) over that window over the time range.
      */
     suspend fun monitoringGetDatabaseMysqlLoad(
         clientConfig: ClientConfig,
@@ -2159,22 +2307,23 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlLoadAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlLoadOperation.monitoringGetDatabaseMysqlLoad(
-            clientConfig,
-            dbId,
-            metric,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlLoadOperation
+            .monitoringGetDatabaseMysqlLoad(
+                clientConfig,
+                dbId,
+                metric,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
-     * (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over
-     * that window over the time range.
+     * Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1**
+     * (1-minute), **load5** (5-minute), or **load15** (15-minute). Use **aggregate** to get either
+     * the average (avg) or maximum (max) over that window over the time range.
      */
     suspend fun monitoringGetDatabaseMysqlLoadWithRawResponse(
         clientConfig: ClientConfig,
@@ -2183,20 +2332,22 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlLoadAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlLoadOperation.monitoringGetDatabaseMysqlLoadWithRawResponse(
-            clientConfig,
-            dbId,
-            metric,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlLoadOperation
+            .monitoringGetDatabaseMysqlLoadWithRawResponse(
+                clientConfig,
+                dbId,
+                metric,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+     * Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min)
+     * over the time range.
      */
     suspend fun monitoringGetDatabaseMysqlMemoryUsage(
         clientConfig: ClientConfig,
@@ -2204,19 +2355,21 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlMemoryUsageOperation.monitoringGetDatabaseMysqlMemoryUsage(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlMemoryUsageOperation
+            .monitoringGetDatabaseMysqlMemoryUsage(
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+     * Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min)
+     * over the time range.
      */
     suspend fun monitoringGetDatabaseMysqlMemoryUsageWithRawResponse(
         clientConfig: ClientConfig,
@@ -2224,19 +2377,21 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlMemoryUsageOperation.monitoringGetDatabaseMysqlMemoryUsageWithRawResponse(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlMemoryUsageOperation
+            .monitoringGetDatabaseMysqlMemoryUsageWithRawResponse(
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+     * Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over
+     * the time range.
      */
     suspend fun monitoringGetDatabaseMysqlDiskUsage(
         clientConfig: ClientConfig,
@@ -2244,19 +2399,21 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlDiskUsageOperation.monitoringGetDatabaseMysqlDiskUsage(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlDiskUsageOperation
+            .monitoringGetDatabaseMysqlDiskUsage(
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+     * Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over
+     * the time range.
      */
     suspend fun monitoringGetDatabaseMysqlDiskUsageWithRawResponse(
         clientConfig: ClientConfig,
@@ -2264,164 +2421,167 @@ object Monitoring {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlDiskUsageOperation.monitoringGetDatabaseMysqlDiskUsageWithRawResponse(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlDiskUsageOperation
+            .monitoringGetDatabaseMysqlDiskUsageWithRawResponse(
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
 
-    /**
-     * Retrieve current threads connected for a MySQL service (gauge).
-     */
+    /** Retrieve current threads connected for a MySQL service (gauge). */
     suspend fun monitoringGetDatabaseMysqlThreadsConnected(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsConnectedOperation.monitoringGetDatabaseMysqlThreadsConnected(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsConnectedOperation
+            .monitoringGetDatabaseMysqlThreadsConnected(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
-    /**
-     * Retrieve current threads connected for a MySQL service (gauge).
-     */
+    /** Retrieve current threads connected for a MySQL service (gauge). */
     suspend fun monitoringGetDatabaseMysqlThreadsConnectedWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsConnectedOperation.monitoringGetDatabaseMysqlThreadsConnectedWithRawResponse(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsConnectedOperation
+            .monitoringGetDatabaseMysqlThreadsConnectedWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
-    /**
-     * Retrieve threads created rate for a MySQL service (per second).
-     */
+    /** Retrieve threads created rate for a MySQL service (per second). */
     suspend fun monitoringGetDatabaseMysqlThreadsCreatedRate(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsCreatedRateOperation.monitoringGetDatabaseMysqlThreadsCreatedRate(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDatabaseMysqlThreadsCreatedRateOperation
+            .monitoringGetDatabaseMysqlThreadsCreatedRate(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
-    /**
-     * Retrieve threads created rate for a MySQL service (per second).
-     */
+    /** Retrieve threads created rate for a MySQL service (per second). */
     suspend fun monitoringGetDatabaseMysqlThreadsCreatedRateWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsCreatedRateOperation.monitoringGetDatabaseMysqlThreadsCreatedRateWithRawResponse(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDatabaseMysqlThreadsCreatedRateOperation
+            .monitoringGetDatabaseMysqlThreadsCreatedRateWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
-    /**
-     * Retrieve active (running) threads for a MySQL service.
-     */
+    /** Retrieve active (running) threads for a MySQL service. */
     suspend fun monitoringGetDatabaseMysqlThreadsActive(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsActiveOperation.monitoringGetDatabaseMysqlThreadsActive(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsActiveOperation
+            .monitoringGetDatabaseMysqlThreadsActive(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
-    /**
-     * Retrieve active (running) threads for a MySQL service.
-     */
+    /** Retrieve active (running) threads for a MySQL service. */
     suspend fun monitoringGetDatabaseMysqlThreadsActiveWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsActiveOperation.monitoringGetDatabaseMysqlThreadsActiveWithRawResponse(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlThreadsActiveOperation
+            .monitoringGetDatabaseMysqlThreadsActiveWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an index.
+     * Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of
+     * reads using an index.
      */
     suspend fun monitoringGetDatabaseMysqlIndexVsSequentialReads(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation.monitoringGetDatabaseMysqlIndexVsSequentialReads(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation
+            .monitoringGetDatabaseMysqlIndexVsSequentialReads(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an index.
+     * Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of
+     * reads using an index.
      */
     suspend fun monitoringGetDatabaseMysqlIndexVsSequentialReadsWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation.monitoringGetDatabaseMysqlIndexVsSequentialReadsWithRawResponse(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation
+            .monitoringGetDatabaseMysqlIndexVsSequentialReadsWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
-     * delete.
+     * Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select,
+     * insert, update, or delete.
      */
     suspend fun monitoringGetDatabaseMysqlOpRates(
         clientConfig: ClientConfig,
@@ -2429,20 +2589,21 @@ object Monitoring {
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlOpRatesOperation.monitoringGetDatabaseMysqlOpRates(
-            clientConfig,
-            dbId,
-            metric,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlOpRatesOperation
+            .monitoringGetDatabaseMysqlOpRates(
+                clientConfig,
+                dbId,
+                metric,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
-     * delete.
+     * Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select,
+     * insert, update, or delete.
      */
     suspend fun monitoringGetDatabaseMysqlOpRatesWithRawResponse(
         clientConfig: ClientConfig,
@@ -2450,20 +2611,21 @@ object Monitoring {
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlOpRatesOperation.monitoringGetDatabaseMysqlOpRatesWithRawResponse(
-            clientConfig,
-            dbId,
-            metric,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlOpRatesOperation
+            .monitoringGetDatabaseMysqlOpRatesWithRawResponse(
+                clientConfig,
+                dbId,
+                metric,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
-     * update, delete).
+     * Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and
+     * **metric** (insert, fetch, update, delete).
      */
     suspend fun monitoringGetDatabaseMysqlSchemaThroughput(
         clientConfig: ClientConfig,
@@ -2472,21 +2634,22 @@ object Monitoring {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaThroughputOperation.monitoringGetDatabaseMysqlSchemaThroughput(
-            clientConfig,
-            dbId,
-            schema,
-            metric,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaThroughputOperation
+            .monitoringGetDatabaseMysqlSchemaThroughput(
+                clientConfig,
+                dbId,
+                schema,
+                metric,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
-     * update, delete).
+     * Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and
+     * **metric** (insert, fetch, update, delete).
      */
     suspend fun monitoringGetDatabaseMysqlSchemaThroughputWithRawResponse(
         clientConfig: ClientConfig,
@@ -2495,21 +2658,22 @@ object Monitoring {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaThroughputOperation.monitoringGetDatabaseMysqlSchemaThroughputWithRawResponse(
-            clientConfig,
-            dbId,
-            schema,
-            metric,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaThroughputOperation
+            .monitoringGetDatabaseMysqlSchemaThroughputWithRawResponse(
+                clientConfig,
+                dbId,
+                schema,
+                metric,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
-     * delete).
+     * Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric**
+     * (insert, fetch, update, delete).
      */
     suspend fun monitoringGetDatabaseMysqlSchemaLatency(
         clientConfig: ClientConfig,
@@ -2518,21 +2682,22 @@ object Monitoring {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaLatencyOperation.monitoringGetDatabaseMysqlSchemaLatency(
-            clientConfig,
-            dbId,
-            schema,
-            metric,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaLatencyOperation
+            .monitoringGetDatabaseMysqlSchemaLatency(
+                clientConfig,
+                dbId,
+                schema,
+                metric,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
-     * delete).
+     * Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric**
+     * (insert, fetch, update, delete).
      */
     suspend fun monitoringGetDatabaseMysqlSchemaLatencyWithRawResponse(
         clientConfig: ClientConfig,
@@ -2541,81 +2706,88 @@ object Monitoring {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaLatencyOperation.monitoringGetDatabaseMysqlSchemaLatencyWithRawResponse(
-            clientConfig,
-            dbId,
-            schema,
-            metric,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDatabaseMysqlSchemaLatencyOperation
+            .monitoringGetDatabaseMysqlSchemaLatencyWithRawResponse(
+                clientConfig,
+                dbId,
+                schema,
+                metric,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply
-     * `type` and `config`, including the cluster `endpoint`; include credentials unless you provide a managed cluster's
-     * `cluster_uuid`. A 200 response returns the created destination.
+     * Creates a logging destination for sending logs to a managed or externally managed OpenSearch
+     * cluster. Supply `type` and `config`, including the cluster `endpoint`; include credentials
+     * unless you provide a managed cluster's `cluster_uuid`. A 200 response returns the created
+     * destination.
      */
     suspend fun monitoringCreateDestination(
         clientConfig: ClientConfig,
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DestinationResponse =
-        dev.octri.showcase.digitalocean.methods.MonitoringCreateDestinationOperation.monitoringCreateDestination(
-            clientConfig,
-            type,
-            config,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringCreateDestinationOperation
+            .monitoringCreateDestination(
+                clientConfig,
+                type,
+                config,
+                name,
+                options,
+            )
 
     /**
-     * Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply
-     * `type` and `config`, including the cluster `endpoint`; include credentials unless you provide a managed cluster's
-     * `cluster_uuid`. A 200 response returns the created destination.
+     * Creates a logging destination for sending logs to a managed or externally managed OpenSearch
+     * cluster. Supply `type` and `config`, including the cluster `endpoint`; include credentials
+     * unless you provide a managed cluster's `cluster_uuid`. A 200 response returns the created
+     * destination.
      */
     suspend fun monitoringCreateDestinationWithRawResponse(
         clientConfig: ClientConfig,
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DestinationResponse> =
-        dev.octri.showcase.digitalocean.methods.MonitoringCreateDestinationOperation.monitoringCreateDestinationWithRawResponse(
-            clientConfig,
-            type,
-            config,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringCreateDestinationOperation
+            .monitoringCreateDestinationWithRawResponse(
+                clientConfig,
+                type,
+                config,
+                name,
+                options,
+            )
 
     /**
      * To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
      */
     suspend fun monitoringListDestinations(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MonitoringListDestinations =
-        dev.octri.showcase.digitalocean.methods.MonitoringListDestinationsOperation.monitoringListDestinations(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListDestinationsOperation
+            .monitoringListDestinations(
+                clientConfig,
+                options,
+            )
 
     /**
      * To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
      */
     suspend fun monitoringListDestinationsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MonitoringListDestinations> =
-        dev.octri.showcase.digitalocean.methods.MonitoringListDestinationsOperation.monitoringListDestinationsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListDestinationsOperation
+            .monitoringListDestinationsWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
      * To get the details of a destination, send a GET request to
@@ -2624,13 +2796,14 @@ object Monitoring {
     suspend fun monitoringGetDestination(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DestinationResponse =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDestinationOperation.monitoringGetDestination(
-            clientConfig,
-            destinationUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDestinationOperation
+            .monitoringGetDestination(
+                clientConfig,
+                destinationUuid,
+                options,
+            )
 
     /**
      * To get the details of a destination, send a GET request to
@@ -2639,18 +2812,20 @@ object Monitoring {
     suspend fun monitoringGetDestinationWithRawResponse(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DestinationResponse> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetDestinationOperation.monitoringGetDestinationWithRawResponse(
-            clientConfig,
-            destinationUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetDestinationOperation
+            .monitoringGetDestinationWithRawResponse(
+                clientConfig,
+                destinationUuid,
+                options,
+            )
 
     /**
-     * Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
-     * required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
-     * managed cluster's `cluster_uuid`. A 204 response confirms the update and has no response body.
+     * Updates the configuration of an existing logging destination. Identify it with
+     * `destination_uuid` and supply the required `type` and `config` fields, including the cluster
+     * `endpoint`; credentials are optional if you provide a managed cluster's `cluster_uuid`. A 204
+     * response confirms the update and has no response body.
      */
     suspend fun monitoringUpdateDestination(
         clientConfig: ClientConfig,
@@ -2658,21 +2833,23 @@ object Monitoring {
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.MonitoringUpdateDestinationOperation.monitoringUpdateDestination(
-            clientConfig,
-            destinationUuid,
-            type,
-            config,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringUpdateDestinationOperation
+            .monitoringUpdateDestination(
+                clientConfig,
+                destinationUuid,
+                type,
+                config,
+                name,
+                options,
+            )
 
     /**
-     * Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
-     * required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
-     * managed cluster's `cluster_uuid`. A 204 response confirms the update and has no response body.
+     * Updates the configuration of an existing logging destination. Identify it with
+     * `destination_uuid` and supply the required `type` and `config` fields, including the cluster
+     * `endpoint`; credentials are optional if you provide a managed cluster's `cluster_uuid`. A 204
+     * response confirms the update and has no response body.
      */
     suspend fun monitoringUpdateDestinationWithRawResponse(
         clientConfig: ClientConfig,
@@ -2680,16 +2857,17 @@ object Monitoring {
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.MonitoringUpdateDestinationOperation.monitoringUpdateDestinationWithRawResponse(
-            clientConfig,
-            destinationUuid,
-            type,
-            config,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringUpdateDestinationOperation
+            .monitoringUpdateDestinationWithRawResponse(
+                clientConfig,
+                destinationUuid,
+                type,
+                config,
+                name,
+                options,
+            )
 
     /**
      * To delete a destination and all associated sinks, send a DELETE request to
@@ -2698,13 +2876,14 @@ object Monitoring {
     suspend fun monitoringDeleteDestination(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.MonitoringDeleteDestinationOperation.monitoringDeleteDestination(
-            clientConfig,
-            destinationUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringDeleteDestinationOperation
+            .monitoringDeleteDestination(
+                clientConfig,
+                destinationUuid,
+                options,
+            )
 
     /**
      * To delete a destination and all associated sinks, send a DELETE request to
@@ -2713,13 +2892,14 @@ object Monitoring {
     suspend fun monitoringDeleteDestinationWithRawResponse(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.MonitoringDeleteDestinationOperation.monitoringDeleteDestinationWithRawResponse(
-            clientConfig,
-            destinationUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringDeleteDestinationOperation
+            .monitoringDeleteDestinationWithRawResponse(
+                clientConfig,
+                destinationUuid,
+                options,
+            )
 
     /**
      * To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the
@@ -2729,7 +2909,7 @@ object Monitoring {
         clientConfig: ClientConfig,
         destinationUuid: String? = null,
         resources: List<SinkResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.digitalocean.methods.MonitoringCreateSinkOperation.monitoringCreateSink(
             clientConfig,
@@ -2746,22 +2926,21 @@ object Monitoring {
         clientConfig: ClientConfig,
         destinationUuid: String? = null,
         resources: List<SinkResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.MonitoringCreateSinkOperation.monitoringCreateSinkWithRawResponse(
-            clientConfig,
-            destinationUuid,
-            resources,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringCreateSinkOperation
+            .monitoringCreateSinkWithRawResponse(
+                clientConfig,
+                destinationUuid,
+                resources,
+                options,
+            )
 
-    /**
-     * To list all sinks, send a GET request to `/v2/monitoring/sinks`.
-     */
+    /** To list all sinks, send a GET request to `/v2/monitoring/sinks`. */
     suspend fun monitoringListSinks(
         clientConfig: ClientConfig,
         resourceId: Urn? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSinks =
         dev.octri.showcase.digitalocean.methods.MonitoringListSinksOperation.monitoringListSinks(
             clientConfig,
@@ -2769,19 +2948,18 @@ object Monitoring {
             options,
         )
 
-    /**
-     * To list all sinks, send a GET request to `/v2/monitoring/sinks`.
-     */
+    /** To list all sinks, send a GET request to `/v2/monitoring/sinks`. */
     suspend fun monitoringListSinksWithRawResponse(
         clientConfig: ClientConfig,
         resourceId: Urn? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSinks> =
-        dev.octri.showcase.digitalocean.methods.MonitoringListSinksOperation.monitoringListSinksWithRawResponse(
-            clientConfig,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringListSinksOperation
+            .monitoringListSinksWithRawResponse(
+                clientConfig,
+                resourceId,
+                options,
+            )
 
     /**
      * To get the details of a sink (resources and destination), send a GET request to
@@ -2790,7 +2968,7 @@ object Monitoring {
     suspend fun monitoringGetSink(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sinks =
         dev.octri.showcase.digitalocean.methods.MonitoringGetSinkOperation.monitoringGetSink(
             clientConfig,
@@ -2805,21 +2983,20 @@ object Monitoring {
     suspend fun monitoringGetSinkWithRawResponse(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sinks> =
-        dev.octri.showcase.digitalocean.methods.MonitoringGetSinkOperation.monitoringGetSinkWithRawResponse(
-            clientConfig,
-            sinkUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringGetSinkOperation
+            .monitoringGetSinkWithRawResponse(
+                clientConfig,
+                sinkUuid,
+                options,
+            )
 
-    /**
-     * To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
-     */
+    /** To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`. */
     suspend fun monitoringDeleteSink(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.digitalocean.methods.MonitoringDeleteSinkOperation.monitoringDeleteSink(
             clientConfig,
@@ -2827,17 +3004,16 @@ object Monitoring {
             options,
         )
 
-    /**
-     * To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
-     */
+    /** To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`. */
     suspend fun monitoringDeleteSinkWithRawResponse(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.MonitoringDeleteSinkOperation.monitoringDeleteSinkWithRawResponse(
-            clientConfig,
-            sinkUuid,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.MonitoringDeleteSinkOperation
+            .monitoringDeleteSinkWithRawResponse(
+                clientConfig,
+                sinkUuid,
+                options,
+            )
 }

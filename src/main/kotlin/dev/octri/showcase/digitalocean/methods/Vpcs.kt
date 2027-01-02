@@ -35,20 +35,27 @@ object Vpcs {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcs {
         return vpcsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [vpcsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllVpcs> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -60,16 +67,21 @@ object Vpcs {
                 "GET",
                 "/v2/vpcs",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -84,42 +96,41 @@ object Vpcs {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Vpc> =
-        sdkItems(vpcsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Vpc> = sdkItems(vpcsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [vpcsListPaginated], each with the answer it came in. */
     fun vpcsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllVpcs, Vpc>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcsList(clientConfig, perPage, count, options)
-        val found = answer.vpcs.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllVpcs, Vpc>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vpcsList(clientConfig, perPage, count, options)
+            val found = answer.vpcs.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes in the table below in the JSON body.
-     * **Note:** If you do not currently have a VPC network in a specific datacenter region, the first one that you
-     * create will be set as the default for that region. The default VPC for a region cannot be changed or deleted.
+     * To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes in the table
+     * below in the JSON body. **Note:** If you do not currently have a VPC network in a specific
+     * datacenter region, the first one that you create will be set as the default for that region.
+     * The default VPC for a region cannot be changed or deleted.
      *
-     * @param name The name of the VPC. Must be unique and may only contain
-     *   alphanumeric characters, dashes, and periods.
-     * @param region The slug identifier for the region where the VPC will be
-     *   created.
-     * @param description A free-form text field for describing the VPC's purpose. It
-     *   may be a maximum of 255 characters.
-     * @param ipRange The range of IP addresses in the VPC in CIDR notation. Network
-     *   ranges cannot overlap with other networks in the same account and must be in
-     *   range of private addresses as defined in RFC1918. It may not be smaller than
-     *   `/28` nor larger than `/16`. If no IP range is specified, a `/20` network
-     *   range is generated that won't conflict with other VPC networks in your
-     *   account.
+     * @param name The name of the VPC. Must be unique and may only contain alphanumeric characters,
+     *   dashes, and periods.
+     * @param region The slug identifier for the region where the VPC will be created.
+     * @param description A free-form text field for describing the VPC's purpose. It may be a
+     *   maximum of 255 characters.
+     * @param ipRange The range of IP addresses in the VPC in CIDR notation. Network ranges cannot
+     *   overlap with other networks in the same account and must be in range of private addresses
+     *   as defined in RFC1918. It may not be smaller than `/28` nor larger than `/16`. If no IP
+     *   range is specified, a `/20` network range is generated that won't conflict with other VPC
+     *   networks in your account.
      */
     suspend fun vpcsCreate(
         clientConfig: ClientConfig,
@@ -127,19 +138,23 @@ object Vpcs {
         region: String,
         description: String? = null,
         ipRange: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingVpc {
-        return vpcsCreateWithRawResponse(clientConfig, name, region, description, ipRange, options).data
+        return vpcsCreateWithRawResponse(clientConfig, name, region, description, ipRange, options)
+            .data
     }
 
-    /** [vpcsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         region: String,
         description: String? = null,
         ipRange: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingVpc> {
         Validation.validatePattern("name", name, "^[a-zA-Z0-9\\-\\.]+$")
 
@@ -152,20 +167,22 @@ object Vpcs {
                 "POST",
                 "/v2/vpcs",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "region" to region,
-                    "description" to SdkClient.omitIfNull(description),
-                    "ip_range" to SdkClient.omitIfNull(ipRange)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "region" to region,
+                        "description" to SdkClient.omitIfNull(description),
+                        "ip_range" to SdkClient.omitIfNull(ipRange),
+                    ),
                 operationId = "vpcsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -175,15 +192,22 @@ object Vpcs {
      *
      * @param vpcId A unique identifier for a VPC.
      */
-    suspend fun vpcsGet(clientConfig: ClientConfig, vpcId: String, options: RequestOptions? = null): ExistingVpc {
+    suspend fun vpcsGet(
+        clientConfig: ClientConfig,
+        vpcId: String,
+        options: RequestOptions? = null,
+    ): ExistingVpc {
         return vpcsGetWithRawResponse(clientConfig, vpcId, options).data
     }
 
-    /** [vpcsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsGetWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingVpc> {
         Validation.validateUuid("vpc_id", vpcId)
 
@@ -194,13 +218,14 @@ object Vpcs {
                 config = clientConfig,
                 operationId = "vpcsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -209,17 +234,16 @@ object Vpcs {
      * To update information about a VPC, send a PUT request to `/v2/vpcs/$VPC_ID`.
      *
      * @param vpcId A unique identifier for a VPC.
-     * @param name The name of the VPC. Must be unique and may only contain
-     *   alphanumeric characters, dashes, and periods.
-     * @param description A free-form text field for describing the VPC's purpose. It
-     *   may be a maximum of 255 characters.
-     * @param default A boolean value indicating whether or not the VPC is the
-     *   default network for the region. All applicable resources are placed into the
-     *   default VPC network unless otherwise specified during their creation. The
-     *   `default` field cannot be unset from `true`. If you want to set a new default
-     *   VPC network, update the `default` field of another VPC network in the same
-     *   region. The previous network's `default` field will be set to `false` when a
-     *   new default VPC has been defined.
+     * @param name The name of the VPC. Must be unique and may only contain alphanumeric characters,
+     *   dashes, and periods.
+     * @param description A free-form text field for describing the VPC's purpose. It may be a
+     *   maximum of 255 characters.
+     * @param default A boolean value indicating whether or not the VPC is the default network for
+     *   the region. All applicable resources are placed into the default VPC network unless
+     *   otherwise specified during their creation. The `default` field cannot be unset from `true`.
+     *   If you want to set a new default VPC network, update the `default` field of another VPC
+     *   network in the same region. The previous network's `default` field will be set to `false`
+     *   when a new default VPC has been defined.
      */
     suspend fun vpcsUpdate(
         clientConfig: ClientConfig,
@@ -227,19 +251,23 @@ object Vpcs {
         name: String,
         description: String? = null,
         default: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingVpc {
-        return vpcsUpdateWithRawResponse(clientConfig, vpcId, name, description, default, options).data
+        return vpcsUpdateWithRawResponse(clientConfig, vpcId, name, description, default, options)
+            .data
     }
 
-    /** [vpcsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
         name: String,
         description: String? = null,
         default: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingVpc> {
         Validation.validateUuid("vpc_id", vpcId)
 
@@ -254,20 +282,22 @@ object Vpcs {
                 "PUT",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcId, name = "vpc_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "default" to SdkClient.omitIfNull(default)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "default" to SdkClient.omitIfNull(default),
+                    ),
                 operationId = "vpcsUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -276,17 +306,16 @@ object Vpcs {
      * To update a subset of information about a VPC, send a PATCH request to `/v2/vpcs/$VPC_ID`.
      *
      * @param vpcId A unique identifier for a VPC.
-     * @param name The name of the VPC. Must be unique and may only contain
-     *   alphanumeric characters, dashes, and periods.
-     * @param description A free-form text field for describing the VPC's purpose. It
-     *   may be a maximum of 255 characters.
-     * @param default A boolean value indicating whether or not the VPC is the
-     *   default network for the region. All applicable resources are placed into the
-     *   default VPC network unless otherwise specified during their creation. The
-     *   `default` field cannot be unset from `true`. If you want to set a new default
-     *   VPC network, update the `default` field of another VPC network in the same
-     *   region. The previous network's `default` field will be set to `false` when a
-     *   new default VPC has been defined.
+     * @param name The name of the VPC. Must be unique and may only contain alphanumeric characters,
+     *   dashes, and periods.
+     * @param description A free-form text field for describing the VPC's purpose. It may be a
+     *   maximum of 255 characters.
+     * @param default A boolean value indicating whether or not the VPC is the default network for
+     *   the region. All applicable resources are placed into the default VPC network unless
+     *   otherwise specified during their creation. The `default` field cannot be unset from `true`.
+     *   If you want to set a new default VPC network, update the `default` field of another VPC
+     *   network in the same region. The previous network's `default` field will be set to `false`
+     *   when a new default VPC has been defined.
      */
     suspend fun vpcsPatch(
         clientConfig: ClientConfig,
@@ -294,19 +323,23 @@ object Vpcs {
         name: String? = null,
         description: String? = null,
         default: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingVpc {
-        return vpcsPatchWithRawResponse(clientConfig, vpcId, name, description, default, options).data
+        return vpcsPatchWithRawResponse(clientConfig, vpcId, name, description, default, options)
+            .data
     }
 
-    /** [vpcsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsPatchWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
         name: String? = null,
         description: String? = null,
         default: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingVpc> {
         Validation.validateUuid("vpc_id", vpcId)
 
@@ -323,41 +356,51 @@ object Vpcs {
                 "PATCH",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcId, name = "vpc_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "default" to SdkClient.omitIfNull(default)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "default" to SdkClient.omitIfNull(default),
+                    ),
                 operationId = "vpcsPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status code with no body will be returned in
-     * response to a successful request. The default VPC for a region can not be deleted. Additionally, a VPC can only
-     * be deleted if it does not contain any member resources. Attempting to delete a region's default VPC or a VPC that
-     * still has members will result in a 403 Forbidden error response.
+     * To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status code with no body
+     * will be returned in response to a successful request. The default VPC for a region can not be
+     * deleted. Additionally, a VPC can only be deleted if it does not contain any member resources.
+     * Attempting to delete a region's default VPC or a VPC that still has members will result in a
+     * 403 Forbidden error response.
      *
      * @param vpcId A unique identifier for a VPC.
      */
-    suspend fun vpcsDelete(clientConfig: ClientConfig, vpcId: String, options: RequestOptions? = null): Unit {
+    suspend fun vpcsDelete(
+        clientConfig: ClientConfig,
+        vpcId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return vpcsDeleteWithRawResponse(clientConfig, vpcId, options).data
     }
 
-    /** [vpcsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("vpc_id", vpcId)
 
@@ -369,23 +412,25 @@ object Vpcs {
                 operationId = "vpcsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To only
-     * list resources of a specific type that are members of the VPC, included a `resource_type` query parameter. For
-     * example, to only list Droplets in the VPC, send a GET request to
-     * `/v2/vpcs/$VPC_ID/members?resource_type=droplet`. Only resources that you are authorized to see will be returned
-     * (e.g. to see Droplets, you must have `droplet:read`).
+     * To list all of the resources that are members of a VPC, send a GET request to
+     * `/v2/vpcs/$VPC_ID/members`. To only list resources of a specific type that are members of the
+     * VPC, included a `resource_type` query parameter. For example, to only list Droplets in the
+     * VPC, send a GET request to `/v2/vpcs/$VPC_ID/members?resource_type=droplet`. Only resources
+     * that you are authorized to see will be returned (e.g. to see Droplets, you must have
+     * `droplet:read`).
      *
      * @param vpcId A unique identifier for a VPC.
      * @param resourceType Used to filter VPC members by a resource type.
@@ -398,24 +443,39 @@ object Vpcs {
         resourceType: VpcsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcMembers {
-        return vpcsListMembersWithRawResponse(clientConfig, vpcId, resourceType, perPage, page, options).data
+        return vpcsListMembersWithRawResponse(
+                clientConfig,
+                vpcId,
+                resourceType,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [vpcsListMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsListMembers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcsListMembersWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
         resourceType: VpcsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcMembers> {
         Validation.validateUuid("vpc_id", vpcId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -427,30 +487,33 @@ object Vpcs {
                 "GET",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcId, name = "vpc_id")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "resource_type" to SdkClient.queryValue(resourceType),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "resource_type" to SdkClient.queryValue(resourceType),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcsListMembers",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To only
-     * list resources of a specific type that are members of the VPC, included a `resource_type` query parameter. For
-     * example, to only list Droplets in the VPC, send a GET request to
-     * `/v2/vpcs/$VPC_ID/members?resource_type=droplet`. Only resources that you are authorized to see will be returned
-     * (e.g. to see Droplets, you must have `droplet:read`).
+     * To list all of the resources that are members of a VPC, send a GET request to
+     * `/v2/vpcs/$VPC_ID/members`. To only list resources of a specific type that are members of the
+     * VPC, included a `resource_type` query parameter. For example, to only list Droplets in the
+     * VPC, send a GET request to `/v2/vpcs/$VPC_ID/members?resource_type=droplet`. Only resources
+     * that you are authorized to see will be returned (e.g. to see Droplets, you must have
+     * `droplet:read`).
      *
      * @param vpcId A unique identifier for a VPC.
      * @param resourceType Used to filter VPC members by a resource type.
@@ -463,7 +526,7 @@ object Vpcs {
         resourceType: VpcsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcMember> =
         sdkItems(vpcsListMembersPages(clientConfig, vpcId, resourceType, perPage, page, options))
 
@@ -474,15 +537,16 @@ object Vpcs {
         resourceType: VpcsListMembersResourceType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VpcMembers, VpcMember>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcsListMembers(clientConfig, vpcId, resourceType, perPage, count, options)
-        val found = answer.members.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VpcMembers, VpcMember>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vpcsListMembers(clientConfig, vpcId, resourceType, perPage, count, options)
+            val found = answer.members.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To list all of a VPC's peerings, send a GET request to `/v2/vpcs/$VPC_ID/peerings`.
@@ -496,23 +560,30 @@ object Vpcs {
         vpcId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcPeerings {
         return vpcsListPeeringsWithRawResponse(clientConfig, vpcId, perPage, page, options).data
     }
 
-    /** [vpcsListPeerings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsListPeerings], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcsListPeeringsWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcPeerings> {
         Validation.validateUuid("vpc_id", vpcId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -524,16 +595,21 @@ object Vpcs {
                 "GET",
                 "/v2/vpcs/${SdkClient.encodePathSegment(vpcId, name = "vpc_id")}/peerings",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "vpcsListPeerings",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -550,7 +626,7 @@ object Vpcs {
         vpcId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcPeering> =
         sdkItems(vpcsListPeeringsPages(clientConfig, vpcId, perPage, page, options))
 
@@ -560,22 +636,24 @@ object Vpcs {
         vpcId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VpcPeerings, VpcPeering>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcsListPeerings(clientConfig, vpcId, perPage, count, options)
-        val found = answer.peerings.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VpcPeerings, VpcPeering>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vpcsListPeerings(clientConfig, vpcId, perPage, count, options)
+            val found = answer.peerings.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new VPC peering for a given VPC, send a POST request to `/v2/vpcs/$VPC_ID/peerings`.
+     * To create a new VPC peering for a given VPC, send a POST request to
+     * `/v2/vpcs/$VPC_ID/peerings`.
      *
      * @param vpcId A unique identifier for a VPC.
-     * @param name The name of the VPC peering. Must be unique and may only contain
-     *   alphanumeric characters, dashes, and periods.
+     * @param name The name of the VPC peering. Must be unique and may only contain alphanumeric
+     *   characters, dashes, and periods.
      * @param vpcId2 The ID of the VPC to peer with.
      */
     suspend fun vpcsCreatePeerings(
@@ -583,18 +661,21 @@ object Vpcs {
         vpcId: String,
         name: String,
         vpcId2: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcPeeringResponse {
         return vpcsCreatePeeringsWithRawResponse(clientConfig, vpcId, name, vpcId2, options).data
     }
 
-    /** [vpcsCreatePeerings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsCreatePeerings], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcsCreatePeeringsWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
         name: String,
         vpcId2: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcPeeringResponse> {
         Validation.validateUuid("vpc_id", vpcId)
 
@@ -610,13 +691,14 @@ object Vpcs {
                 body = SdkClient.bodyMap("name" to name, "vpc_id" to vpcId2),
                 operationId = "vpcsCreatePeerings",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -627,26 +709,30 @@ object Vpcs {
      *
      * @param vpcId A unique identifier for a VPC.
      * @param vpcPeeringId A unique identifier for a VPC peering.
-     * @param name The name of the VPC peering. Must be unique within the team and
-     *   may only contain alphanumeric characters and dashes.
+     * @param name The name of the VPC peering. Must be unique within the team and may only contain
+     *   alphanumeric characters and dashes.
      */
     suspend fun vpcsPatchPeerings(
         clientConfig: ClientConfig,
         vpcId: String,
         vpcPeeringId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcPeeringResponse {
-        return vpcsPatchPeeringsWithRawResponse(clientConfig, vpcId, vpcPeeringId, name, options).data
+        return vpcsPatchPeeringsWithRawResponse(clientConfig, vpcId, vpcPeeringId, name, options)
+            .data
     }
 
-    /** [vpcsPatchPeerings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcsPatchPeerings], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcsPatchPeeringsWithRawResponse(
         clientConfig: ClientConfig,
         vpcId: String,
         vpcPeeringId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcPeeringResponse> {
         Validation.validateUuid("vpc_id", vpcId)
 
@@ -663,15 +749,15 @@ object Vpcs {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "vpcsPatchPeerings",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

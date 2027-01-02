@@ -15,9 +15,10 @@ import dev.octri.showcase.digitalocean.models.MonitoringGetDropletBandwidthMetri
 internal object MonitoringGetDropletBandwidthMetricsOperation {
     /**
      * To retrieve bandwidth metrics for a given Droplet, send a GET request to
-     * `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if the results should
-     * be for the `private` or `public` interface. Use the `direction` query parameter to specify if the results should
-     * be for `inbound` or `outbound` traffic. The metrics in the response body are in megabits per second (Mbps).
+     * `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if
+     * the results should be for the `private` or `public` interface. Use the `direction` query
+     * parameter to specify if the results should be for `inbound` or `outbound` traffic. The
+     * metrics in the response body are in megabits per second (Mbps).
      *
      * @param hostId The droplet ID.
      * @param `interface` The network interface.
@@ -32,22 +33,23 @@ internal object MonitoringGetDropletBandwidthMetricsOperation {
         direction: MonitoringGetDropletBandwidthMetricsDirection,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDropletBandwidthMetricsWithRawResponse(
-            clientConfig,
-            hostId,
-            `interface`,
-            direction,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                hostId,
+                `interface`,
+                direction,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletBandwidthMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDropletBandwidthMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletBandwidthMetricsWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,28 +58,30 @@ internal object MonitoringGetDropletBandwidthMetricsOperation {
         direction: MonitoringGetDropletBandwidthMetricsDirection,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/bandwidth",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "interface" to SdkClient.queryValue(`interface`),
-                    "direction" to SdkClient.queryValue(direction),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "interface" to SdkClient.queryValue(`interface`),
+                        "direction" to SdkClient.queryValue(direction),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletBandwidthMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -85,7 +89,8 @@ internal object MonitoringGetDropletBandwidthMetricsOperation {
 
 internal object MonitoringGetDropletCpuMetricsOperation {
     /**
-     * To retrieve CPU metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/cpu`.
+     * To retrieve CPU metrics for a given droplet, send a GET request to
+     * `/v2/monitoring/metrics/droplet/cpu`.
      *
      * @param hostId The droplet ID.
      * @param start UNIX timestamp to start metric window.
@@ -96,40 +101,49 @@ internal object MonitoringGetDropletCpuMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletCpuMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletCpuMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletCpuMetrics], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDropletCpuMetrics], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringGetDropletCpuMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/cpu",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletCpuMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -149,40 +163,49 @@ internal object MonitoringGetDropletFilesystemFreeMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletFilesystemFreeMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletFilesystemFreeMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletFilesystemFreeMetrics], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetDropletFilesystemFreeMetrics], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletFilesystemFreeMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/filesystem_free",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletFilesystemFreeMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -202,40 +225,49 @@ internal object MonitoringGetDropletFilesystemSizeMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletFilesystemSizeMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletFilesystemSizeMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletFilesystemSizeMetrics], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetDropletFilesystemSizeMetrics], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletFilesystemSizeMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/filesystem_size",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletFilesystemSizeMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -255,40 +287,49 @@ internal object MonitoringGetDropletLoad1MetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletLoad1MetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletLoad1MetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletLoad1Metrics], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDropletLoad1Metrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletLoad1MetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/load_1",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletLoad1Metrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -308,40 +349,49 @@ internal object MonitoringGetDropletLoad5MetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletLoad5MetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletLoad5MetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletLoad5Metrics], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDropletLoad5Metrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletLoad5MetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/load_5",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletLoad5Metrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -361,40 +411,49 @@ internal object MonitoringGetDropletLoad15MetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletLoad15MetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletLoad15MetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletLoad15Metrics], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDropletLoad15Metrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletLoad15MetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/load_15",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletLoad15Metrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -414,40 +473,49 @@ internal object MonitoringGetDropletMemoryCachedMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletMemoryCachedMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletMemoryCachedMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletMemoryCachedMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDropletMemoryCachedMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletMemoryCachedMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/memory_cached",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletMemoryCachedMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -467,40 +535,49 @@ internal object MonitoringGetDropletMemoryFreeMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletMemoryFreeMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletMemoryFreeMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletMemoryFreeMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDropletMemoryFreeMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletMemoryFreeMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/memory_free",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletMemoryFreeMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -520,40 +597,49 @@ internal object MonitoringGetDropletMemoryTotalMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletMemoryTotalMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletMemoryTotalMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletMemoryTotalMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDropletMemoryTotalMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDropletMemoryTotalMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/memory_total",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletMemoryTotalMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -573,40 +659,49 @@ internal object MonitoringGetDropletMemoryAvailableMetricsOperation {
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDropletMemoryAvailableMetricsWithRawResponse(clientConfig, hostId, start, end, options).data
+        return monitoringGetDropletMemoryAvailableMetricsWithRawResponse(
+                clientConfig,
+                hostId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDropletMemoryAvailableMetrics], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetDropletMemoryAvailableMetrics], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDropletMemoryAvailableMetricsWithRawResponse(
         clientConfig: ClientConfig,
         hostId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/droplet/memory_available",
                 config = clientConfig,
-                query = mapOf(
-                    "host_id" to SdkClient.queryValue(hostId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "host_id" to SdkClient.queryValue(hostId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDropletMemoryAvailableMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -628,21 +723,22 @@ internal object MonitoringGetAppMemoryPercentageMetricsOperation {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetAppMemoryPercentageMetricsWithRawResponse(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options
-        ).data
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetAppMemoryPercentageMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetAppMemoryPercentageMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetAppMemoryPercentageMetricsWithRawResponse(
         clientConfig: ClientConfig,
@@ -650,27 +746,29 @@ internal object MonitoringGetAppMemoryPercentageMetricsOperation {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/apps/memory_percentage",
                 config = clientConfig,
-                query = mapOf(
-                    "app_id" to SdkClient.queryValue(appId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end),
-                    "app_component" to SdkClient.queryValue(appComponent)
-                ),
+                query =
+                    mapOf(
+                        "app_id" to SdkClient.queryValue(appId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                        "app_component" to SdkClient.queryValue(appComponent),
+                    ),
                 operationId = "monitoringGetAppMemoryPercentageMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -692,21 +790,22 @@ internal object MonitoringGetAppCPUPercentageMetricsOperation {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetAppCpuPercentageMetricsWithRawResponse(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options
-        ).data
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetAppCpuPercentageMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetAppCpuPercentageMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetAppCpuPercentageMetricsWithRawResponse(
         clientConfig: ClientConfig,
@@ -714,27 +813,29 @@ internal object MonitoringGetAppCPUPercentageMetricsOperation {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/apps/cpu_percentage",
                 config = clientConfig,
-                query = mapOf(
-                    "app_id" to SdkClient.queryValue(appId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end),
-                    "app_component" to SdkClient.queryValue(appComponent)
-                ),
+                query =
+                    mapOf(
+                        "app_id" to SdkClient.queryValue(appId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                        "app_component" to SdkClient.queryValue(appComponent),
+                    ),
                 operationId = "monitoringGetAppCpuPercentageMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -756,21 +857,22 @@ internal object MonitoringGetAppRestartCountMetricsYmlOperation {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetAppRestartCountMetricsYmlWithRawResponse(
-            clientConfig,
-            appId,
-            start,
-            end,
-            appComponent,
-            options
-        ).data
+                clientConfig,
+                appId,
+                start,
+                end,
+                appComponent,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetAppRestartCountMetricsYml], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetAppRestartCountMetricsYml], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetAppRestartCountMetricsYmlWithRawResponse(
         clientConfig: ClientConfig,
@@ -778,27 +880,29 @@ internal object MonitoringGetAppRestartCountMetricsYmlOperation {
         start: String,
         end: String,
         appComponent: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/apps/restart_count",
                 config = clientConfig,
-                query = mapOf(
-                    "app_id" to SdkClient.queryValue(appId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end),
-                    "app_component" to SdkClient.queryValue(appComponent)
-                ),
+                query =
+                    mapOf(
+                        "app_id" to SdkClient.queryValue(appId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                        "app_component" to SdkClient.queryValue(appComponent),
+                    ),
                 operationId = "monitoringGetAppRestartCountMetricsYml",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -806,8 +910,8 @@ internal object MonitoringGetAppRestartCountMetricsYmlOperation {
 
 internal object MonitoringGetLbFrontendConnectionsCurrentOperation {
     /**
-     * To retrieve frontend total current active connections for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
+     * To retrieve frontend total current active connections for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -818,40 +922,49 @@ internal object MonitoringGetLbFrontendConnectionsCurrentOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendConnectionsCurrentWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendConnectionsCurrentWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendConnectionsCurrent], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetLbFrontendConnectionsCurrent], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendConnectionsCurrentWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_connections_current",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendConnectionsCurrent",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -871,40 +984,49 @@ internal object MonitoringGetLbFrontendConnectionsLimitOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendConnectionsLimitWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendConnectionsLimitWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendConnectionsLimit], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetLbFrontendConnectionsLimit], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendConnectionsLimitWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_connections_limit",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendConnectionsLimit",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -912,8 +1034,8 @@ internal object MonitoringGetLbFrontendConnectionsLimitOperation {
 
 internal object MonitoringGetLbFrontendCpuUtilizationOperation {
     /**
-     * To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
+     * To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -924,40 +1046,49 @@ internal object MonitoringGetLbFrontendCpuUtilizationOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendCpuUtilizationWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendCpuUtilizationWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendCpuUtilization], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetLbFrontendCpuUtilization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendCpuUtilizationWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendCpuUtilization",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -966,8 +1097,8 @@ internal object MonitoringGetLbFrontendCpuUtilizationOperation {
 internal object MonitoringGetLbFrontendFirewallDroppedBytesOperation {
     /**
      * To retrieve firewall dropped bytes for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently only supported for
-     * network load balancers.
+     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently
+     * only supported for network load balancers.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -978,40 +1109,49 @@ internal object MonitoringGetLbFrontendFirewallDroppedBytesOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendFirewallDroppedBytesWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendFirewallDroppedBytesWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendFirewallDroppedBytes], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendFirewallDroppedBytes], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendFirewallDroppedBytesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendFirewallDroppedBytes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1019,9 +1159,9 @@ internal object MonitoringGetLbFrontendFirewallDroppedBytesOperation {
 
 internal object MonitoringGetLbFrontendFirewallDroppedPacketsOperation {
     /**
-     * To retrieve firewall dropped packets per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is currently only supported for
-     * network load balancers.
+     * To retrieve firewall dropped packets per second for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is
+     * currently only supported for network load balancers.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1032,46 +1172,49 @@ internal object MonitoringGetLbFrontendFirewallDroppedPacketsOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbFrontendFirewallDroppedPacketsWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendFirewallDroppedPackets], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendFirewallDroppedPackets], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendFirewallDroppedPacketsWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendFirewallDroppedPackets",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1079,8 +1222,8 @@ internal object MonitoringGetLbFrontendFirewallDroppedPacketsOperation {
 
 internal object MonitoringGetLbFrontendHttpResponsesOperation {
     /**
-     * To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
+     * To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1091,40 +1234,49 @@ internal object MonitoringGetLbFrontendHttpResponsesOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendHttpResponsesWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendHttpResponsesWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendHttpResponses], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetLbFrontendHttpResponses], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendHttpResponsesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_http_responses",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendHttpResponses",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1132,8 +1284,8 @@ internal object MonitoringGetLbFrontendHttpResponsesOperation {
 
 internal object MonitoringGetLbFrontendHttpRequestsPerSecondOperation {
     /**
-     * To retrieve frontend HTTP requests per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
+     * To retrieve frontend HTTP requests per second for a given load balancer, send a GET request
+     * to `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1144,40 +1296,49 @@ internal object MonitoringGetLbFrontendHttpRequestsPerSecondOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendHttpRequestsPerSecondWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendHttpRequestsPerSecondWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendHttpRequestsPerSecond], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendHttpRequestsPerSecond], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendHttpRequestsPerSecondWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendHttpRequestsPerSecond",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1185,8 +1346,8 @@ internal object MonitoringGetLbFrontendHttpRequestsPerSecondOperation {
 
 internal object MonitoringGetLbFrontendNetworkThroughputHttpOperation {
     /**
-     * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
+     * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a
+     * GET request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1197,40 +1358,49 @@ internal object MonitoringGetLbFrontendNetworkThroughputHttpOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendNetworkThroughputHttpWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendNetworkThroughputHttpWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendNetworkThroughputHttp], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendNetworkThroughputHttp], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputHttpWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendNetworkThroughputHttp",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1238,8 +1408,8 @@ internal object MonitoringGetLbFrontendNetworkThroughputHttpOperation {
 
 internal object MonitoringGetLbFrontendNetworkThroughputUdpOperation {
     /**
-     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
+     * To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1250,40 +1420,49 @@ internal object MonitoringGetLbFrontendNetworkThroughputUdpOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendNetworkThroughputUdpWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendNetworkThroughputUdpWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendNetworkThroughputUdp], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendNetworkThroughputUdp], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputUdpWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendNetworkThroughputUdp",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1291,8 +1470,8 @@ internal object MonitoringGetLbFrontendNetworkThroughputUdpOperation {
 
 internal object MonitoringGetLbFrontendNetworkThroughputTcpOperation {
     /**
-     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
+     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1303,40 +1482,49 @@ internal object MonitoringGetLbFrontendNetworkThroughputTcpOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetLbFrontendNetworkThroughputTcpWithRawResponse(clientConfig, lbId, start, end, options).data
+        return monitoringGetLbFrontendNetworkThroughputTcpWithRawResponse(
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendNetworkThroughputTcp], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendNetworkThroughputTcp], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendNetworkThroughputTcpWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendNetworkThroughputTcp",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1344,8 +1532,8 @@ internal object MonitoringGetLbFrontendNetworkThroughputTcpOperation {
 
 internal object MonitoringGetLbFrontendNlbTcpNetworkThroughputOperation {
     /**
-     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-     * `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
+     * To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET
+     * request to `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
      *
      * @param lbId A unique identifier for a load balancer.
      * @param start UNIX timestamp to start metric window.
@@ -1356,46 +1544,49 @@ internal object MonitoringGetLbFrontendNlbTcpNetworkThroughputOperation {
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetLbFrontendNlbTcpNetworkThroughputWithRawResponse(
-            clientConfig,
-            lbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                lbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetLbFrontendNlbTcpNetworkThroughput], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetLbFrontendNlbTcpNetworkThroughput], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun monitoringGetLbFrontendNlbTcpNetworkThroughputWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         return SdkClient.request<Metrics>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput",
                 config = clientConfig,
-                query = mapOf(
-                    "lb_id" to SdkClient.queryValue(lbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "lb_id" to SdkClient.queryValue(lbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetLbFrontendNlbTcpNetworkThroughput",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

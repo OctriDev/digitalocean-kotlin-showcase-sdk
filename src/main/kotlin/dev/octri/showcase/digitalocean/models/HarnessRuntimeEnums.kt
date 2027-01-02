@@ -6,15 +6,14 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Transfer direction.
- */
-class HarnessCreateSessionWorkspaceTransferDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Transfer direction. */
+class HarnessCreateSessionWorkspaceTransferDirectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is HarnessCreateSessionWorkspaceTransferDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +22,7 @@ class HarnessCreateSessionWorkspaceTransferDirectionEnum private constructor(
         @JvmField val DOWNLOAD = HarnessCreateSessionWorkspaceTransferDirectionEnum("download")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HarnessCreateSessionWorkspaceTransferDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HarnessCreateSessionWorkspaceTransferDirectionEnum(value)
     }
 }

@@ -11,199 +11,246 @@ import kotlinx.coroutines.flow.Flow
 
 class TagsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
-     * resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
+     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only
+     * return tagged resources that you are authorized to see (e.g. Droplets will only be returned
+     * if you have `droplet:read`).
      */
-    suspend fun list(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): TagsAll {
-        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsList(clientConfig, perPage, page, options)
-    }
-
-    /**
-     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
-     * resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
-     */
-    fun listPaginated(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Flow<Tags> {
-        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsListPaginated(
+    suspend fun list(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): TagsAll {
+        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsList(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
-     * resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
+     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only
+     * return tagged resources that you are authorized to see (e.g. Droplets will only be returned
+     * if you have `droplet:read`).
+     */
+    fun listPaginated(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Tags> {
+        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsListPaginated(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
+    }
+
+    /**
+     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only
+     * return tagged resources that you are authorized to see (e.g. Droplets will only be returned
+     * if you have `droplet:read`).
      */
     fun listPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<TagsAll, Tags>> {
-        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsListPages(clientConfig, perPage, page, options)
+        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsListPages(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
-    /**
-     * To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
-     */
+    /** To create a tag you can send a POST request to `/v2/tags` with a `name` attribute. */
     suspend fun create(name: String? = null, options: RequestOptions? = null): TagsNew {
-        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsCreate(clientConfig, name, options)
+        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsCreate(
+            clientConfig,
+            name,
+            options,
+        )
     }
 
     /**
-     * To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only
-     * return tagged resources that you are authorized to see. For example, to see tagged Droplets, include the
-     * `droplet:read` scope.
+     * To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This
+     * endpoint will only return tagged resources that you are authorized to see. For example, to
+     * see tagged Droplets, include the `droplet:read` scope.
      */
     suspend fun get(tagId: String, options: RequestOptions? = null): TagsExisting {
-        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsGet(clientConfig, tagId, options)
+        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsGet(
+            clientConfig,
+            tagId,
+            options,
+        )
     }
 
     /**
-     * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
-     * resources that have previously been tagged by the Tag
+     * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag
+     * also untags all the resources that have previously been tagged by the Tag
      */
     suspend fun delete(tagId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsDelete(clientConfig, tagId, options)
+        return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsDelete(
+            clientConfig,
+            tagId,
+            options,
+        )
     }
 
     /**
-     * Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json objects
-     * containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases, Images,
-     * Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`, `database`,
-     * `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
+     * Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an
+     * array of json objects containing `resource_id` and `resource_type` attributes. Currently only
+     * tagging of Droplets, Databases, Images, Volumes, and Volume Snapshots is supported.
+     * `resource_type` is expected to be the string `droplet`, `database`, `image`, `volume` or
+     * `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
      * order to tag a resource, you…
      */
     suspend fun assignResources(
         tagId: String,
-        resources: List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
-        options: RequestOptions? = null
+        resources:
+            List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsAssignResources(
             clientConfig,
             tagId,
             resources,
-            options
+            options,
         )
     }
 
     /**
-     * Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
-     * objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets, Databases,
-     * Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`,
-     * `database`, `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a
-     * string. In order to untag a…
+     * Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with
+     * an array of json objects containing `resource_id` and `resource_type` attributes. Currently
+     * only untagging of Droplets, Databases, Images, Volumes, and Volume Snapshots is supported.
+     * `resource_type` is expected to be the string `droplet`, `database`, `image`, `volume` or
+     * `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
+     * order to untag a…
      */
     suspend fun unassignResources(
         tagId: String,
-        resources: List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
-        options: RequestOptions? = null
+        resources:
+            List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsUnassignResources(
             clientConfig,
             tagId,
             resources,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TagsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TagsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
-         * resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
+         * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will
+         * only return tagged resources that you are authorized to see (e.g. Droplets will only be
+         * returned if you have `droplet:read`).
          */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TagsAll> {
             return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsListWithRawResponse(
                 clientConfig,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
-         */
-        suspend fun create(name: String? = null, options: RequestOptions? = null): SdkResponse<TagsNew> {
+        /** To create a tag you can send a POST request to `/v2/tags` with a `name` attribute. */
+        suspend fun create(
+            name: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<TagsNew> {
             return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsCreateWithRawResponse(
                 clientConfig,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only
-         * return tagged resources that you are authorized to see. For example, to see tagged Droplets, include the
-         * `droplet:read` scope.
+         * To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This
+         * endpoint will only return tagged resources that you are authorized to see. For example,
+         * to see tagged Droplets, include the `droplet:read` scope.
          */
         suspend fun get(tagId: String, options: RequestOptions? = null): SdkResponse<TagsExisting> {
             return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsGetWithRawResponse(
                 clientConfig,
                 tagId,
-                options
+                options,
             )
         }
 
         /**
-         * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all
-         * the resources that have previously been tagged by the Tag
+         * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a
+         * tag also untags all the resources that have previously been tagged by the Tag
          */
         suspend fun delete(tagId: String, options: RequestOptions? = null): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsDeleteWithRawResponse(
                 clientConfig,
                 tagId,
-                options
+                options,
             )
         }
 
         /**
-         * Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json
-         * objects containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets,
-         * Databases, Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string
-         * `droplet`, `database`, `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the
-         * resource as a string. In order to tag a resource, you…
+         * Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with
+         * an array of json objects containing `resource_id` and `resource_type` attributes.
+         * Currently only tagging of Droplets, Databases, Images, Volumes, and Volume Snapshots is
+         * supported. `resource_type` is expected to be the string `droplet`, `database`, `image`,
+         * `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as
+         * a string. In order to tag a resource, you…
          */
         suspend fun assignResources(
             tagId: String,
-            resources: List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
-            options: RequestOptions? = null
+            resources:
+                List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsAssignResourcesWithRawResponse(
-                clientConfig,
-                tagId,
-                resources,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.TagsMethods
+                .tagsAssignResourcesWithRawResponse(
+                    clientConfig,
+                    tagId,
+                    resources,
+                    options,
+                )
         }
 
         /**
-         * Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
-         * objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets,
-         * Databases, Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string
-         * `droplet`, `database`, `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the
-         * resource as a string. In order to untag a…
+         * Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources`
+         * with an array of json objects containing `resource_id` and `resource_type` attributes.
+         * Currently only untagging of Droplets, Databases, Images, Volumes, and Volume Snapshots is
+         * supported. `resource_type` is expected to be the string `droplet`, `database`, `image`,
+         * `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as
+         * a string. In order to untag a…
          */
         suspend fun unassignResources(
             tagId: String,
-            resources: List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
-            options: RequestOptions? = null
+            resources:
+                List<dev.octri.showcase.digitalocean.methods.TagsMethods.TagsResourceResourcesItem>,
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.TagsMethods.tagsUnassignResourcesWithRawResponse(
-                clientConfig,
-                tagId,
-                resources,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.TagsMethods
+                .tagsUnassignResourcesWithRawResponse(
+                    clientConfig,
+                    tagId,
+                    resources,
+                    options,
+                )
         }
-
     }
 }

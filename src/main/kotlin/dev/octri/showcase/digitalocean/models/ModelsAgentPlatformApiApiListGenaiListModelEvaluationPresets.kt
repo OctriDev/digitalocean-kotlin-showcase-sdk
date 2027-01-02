@@ -6,8 +6,6 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListModelEvaluationPresetsOutput(
-    /**
-     * List of explicitly saved evaluation presets (reusable configs).
-     */
+    /** List of explicitly saved evaluation presets (reusable configs). */
     val presets: List<ApiModelEvaluationPreset>? = null
 ) : SdkResource()

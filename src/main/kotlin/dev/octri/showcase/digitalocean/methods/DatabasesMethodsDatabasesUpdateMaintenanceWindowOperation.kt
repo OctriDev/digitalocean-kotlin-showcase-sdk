@@ -12,41 +12,41 @@ import dev.octri.showcase.digitalocean.models.ApiError
 
 internal object DatabasesMethodsDatabasesUpdateMaintenanceWindowOperation {
     /**
-     * To configure the window when automatic maintenance should be performed for a database cluster, send a PUT request
-     * to `/v2/databases/$DATABASE_ID/maintenance`. A successful request will receive a 204 No Content status code with
-     * no body in response.
+     * To configure the window when automatic maintenance should be performed for a database
+     * cluster, send a PUT request to `/v2/databases/$DATABASE_ID/maintenance`. A successful request
+     * will receive a 204 No Content status code with no body in response.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param day The day of the week on which to apply maintenance updates.
-     * @param hour The hour in UTC at which maintenance updates will be applied in 24
-     *   hour format.
+     * @param hour The hour in UTC at which maintenance updates will be applied in 24 hour format.
      */
     suspend fun databasesUpdateMaintenanceWindow(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         day: String,
         hour: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return databasesUpdateMaintenanceWindowWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            day,
-            hour,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                day,
+                hour,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateMaintenanceWindow], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesUpdateMaintenanceWindow], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun databasesUpdateMaintenanceWindowWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         day: String,
         hour: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -61,13 +61,14 @@ internal object DatabasesMethodsDatabasesUpdateMaintenanceWindowOperation {
                 operationId = "databasesUpdateMaintenanceWindow",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

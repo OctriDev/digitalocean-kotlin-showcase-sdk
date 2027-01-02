@@ -12,36 +12,28 @@ data class ExecInSandboxRequest(
      */
     val argv: List<String>,
     /**
-     * Working directory inside the sandbox. Empty uses the sandbox default (/workspace); not restricted to the
-     * workspace root.
+     * Working directory inside the sandbox. Empty uses the sandbox default (/workspace); not
+     * restricted to the workspace root.
      */
     val workdir: String? = null,
     /**
-     * Optional base64 stdin payload, delivered in full and then closed so the process sees EOF. One-shot only — there
-     * is no streaming stdin on this endpoint.
+     * Optional base64 stdin payload, delivered in full and then closed so the process sees EOF.
+     * One-shot only — there is no streaming stdin on this endpoint.
      */
     val stdin: ByteArray? = null,
     /**
      * Optional timeout. Clamped server-side (default 60, maximum 240) regardless of the value sent.
      */
-    @JsonProperty("timeout_seconds") val timeoutSeconds: Long? = null
+    @JsonProperty("timeout_seconds") val timeoutSeconds: Long? = null,
 ) : SdkResource()
 
 data class ExecInSandboxResponse(
-    /**
-     * The guest process's exit code. Non-zero is still a 200 response.
-     */
+    /** The guest process's exit code. Non-zero is still a 200 response. */
     @JsonProperty("exit_code") val exitCode: Int? = null,
-    /**
-     * Buffered stdout, capped at 1 MiB. Check X-Exec-Stdout-Truncated for drops.
-     */
+    /** Buffered stdout, capped at 1 MiB. Check X-Exec-Stdout-Truncated for drops. */
     val stdout: String? = null,
-    /**
-     * Buffered stderr, capped at 1 MiB. Check X-Exec-Stderr-Truncated for drops.
-     */
+    /** Buffered stderr, capped at 1 MiB. Check X-Exec-Stderr-Truncated for drops. */
     val stderr: String? = null,
-    /**
-     * Wall-clock duration the guest reported for the command.
-     */
-    @JsonProperty("duration_ms") val durationMs: Long? = null
+    /** Wall-clock duration the guest reported for the command. */
+    @JsonProperty("duration_ms") val durationMs: Long? = null,
 ) : SdkResource()

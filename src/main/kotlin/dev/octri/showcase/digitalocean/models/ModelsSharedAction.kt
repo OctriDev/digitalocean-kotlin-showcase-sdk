@@ -8,60 +8,42 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class Action(
-    /**
-     * A unique numeric ID that can be used to identify and reference an action.
-     */
+    /** A unique numeric ID that can be used to identify and reference an action. */
     val id: Long? = null,
-    /**
-     * The current status of the action. This can be "in-progress", "completed", or "errored".
-     */
+    /** The current status of the action. This can be "in-progress", "completed", or "errored". */
     val status: ActionStatusEnum? = null,
     /**
-     * This is the type of action that the object represents. For example, this could be "transfer" to represent the
-     * state of an image transfer action.
+     * This is the type of action that the object represents. For example, this could be "transfer"
+     * to represent the state of an image transfer action.
      */
     val type: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was initiated.
      */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was completed.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * A unique identifier for the resource that the action is associated with.
-     */
+    /** A unique identifier for the resource that the action is associated with. */
     @JsonProperty("resource_id") val resourceId: Long? = null,
-    /**
-     * The type of resource that the action is associated with.
-     */
+    /** The type of resource that the action is associated with. */
     @JsonProperty("resource_type") val resourceType: String? = null,
     val region: Region? = null,
-    /**
-     * A human-readable string that is used as a unique identifier for each region.
-     */
-    @JsonProperty("region_slug") val regionSlug: String? = null
+    /** A human-readable string that is used as a unique identifier for each region. */
+    @JsonProperty("region_slug") val regionSlug: String? = null,
 ) : SdkResource()
 
-/**
- * The linked actions can be used to check the status of a Droplet's create event.
- */
+/** The linked actions can be used to check the status of a Droplet's create event. */
 data class ActionLink(
-    /**
-     * A unique numeric ID that can be used to identify and reference an action.
-     */
+    /** A unique numeric ID that can be used to identify and reference an action. */
     val id: Long? = null,
-    /**
-     * A string specifying the type of the related action.
-     */
+    /** A string specifying the type of the related action. */
     val rel: String? = null,
-    /**
-     * A URL that can be used to access the action.
-     */
-    val href: String? = null
+    /** A URL that can be used to access the action. */
+    val href: String? = null,
 ) : SdkResource()
 
-data class ActionResponse(
-    val action: Action? = null
-) : SdkResource()
+data class ActionResponse(val action: Action? = null) : SdkResource()

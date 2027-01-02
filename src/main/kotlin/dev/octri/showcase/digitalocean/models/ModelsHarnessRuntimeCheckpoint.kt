@@ -10,57 +10,51 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at the cut.
- * READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate checkpoint id,
- * event_seq) are never serialized.
+ * Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log
+ * cursor at the cut. READY checkpoints seed forks (ForkSession) and rollback. Internal fields
+ * (team_id, the substrate checkpoint id, event_seq) are never serialized.
  */
 data class Checkpoint(
-    /**
-     * Public checkpoint id, stable for the checkpoint's lifetime (e.g. cp_9f2c1a4b).
-     */
+    /** Public checkpoint id, stable for the checkpoint's lifetime (e.g. cp_9f2c1a4b). */
     @JsonProperty("checkpoint_id") val checkpointId: String? = null,
-    /**
-     * Owning session.
-     */
+    /** Owning session. */
     @JsonProperty("session_id") val sessionId: String? = null,
     /**
-     * Capture lifecycle: PENDING -> READY | FAILED. Only READY checkpoints are forkable/restorable. CreateCheckpoint
-     * blocks until terminal, so PENDING is only ever observable via list/get while a capture is in flight.
+     * Capture lifecycle: PENDING -> READY | FAILED. Only READY checkpoints are forkable/restorable.
+     * CreateCheckpoint blocks until terminal, so PENDING is only ever observable via list/get while
+     * a capture is in flight.
      */
     val status: CheckpointStatus? = null,
     /**
-     * How the checkpoint came to exist: explicit - requested via CreateCheckpoint; implicit - minted automatically by
-     * the platform (on run completion, or when ForkSession is called without from_checkpoint_id).
+     * How the checkpoint came to exist: explicit - requested via CreateCheckpoint; implicit -
+     * minted automatically by the platform (on run completion, or when ForkSession is called
+     * without from_checkpoint_id).
      */
     val kind: CheckpointKind? = null,
-    /**
-     * Optional user-supplied label from CreateCheckpoint; empty when omitted.
-     */
+    /** Optional user-supplied label from CreateCheckpoint; empty when omitted. */
     val label: String? = null,
     /**
-     * Event-log cursor (ULID) of the last event included in the cut; forks resume event replay from here.
+     * Event-log cursor (ULID) of the last event included in the cut; forks resume event replay from
+     * here.
      */
     @JsonProperty("event_id") val eventId: String? = null,
-    /**
-     * Size of the captured machine state. 0 until the checkpoint reaches READY.
-     */
+    /** Size of the captured machine state. 0 until the checkpoint reaches READY. */
     @JsonProperty("size_bytes") val sizeBytes: Long? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Client-safe failure detail; set only when status is FAILED.
-     */
-    @JsonProperty("error_message") val errorMessage: String? = null
+    /** Client-safe failure detail; set only when status is FAILED. */
+    @JsonProperty("error_message") val errorMessage: String? = null,
 ) : SdkResource()
 
 /**
- * Capture lifecycle: PENDING -> READY | FAILED. Only READY checkpoints are forkable/restorable. CreateCheckpoint blocks
- * until terminal, so PENDING is only ever observable via list/get while a capture is in flight.
+ * Capture lifecycle: PENDING -> READY | FAILED. Only READY checkpoints are forkable/restorable.
+ * CreateCheckpoint blocks until terminal, so PENDING is only ever observable via list/get while a
+ * capture is in flight.
  */
-class CheckpointStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class CheckpointStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CheckpointStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,19 +64,21 @@ class CheckpointStatus private constructor(
         @JvmField val FAILED = CheckpointStatus("FAILED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckpointStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckpointStatus(value)
     }
 }
 
 /**
- * How the checkpoint came to exist: explicit - requested via CreateCheckpoint; implicit - minted automatically by the
- * platform (on run completion, or when ForkSession is called without from_checkpoint_id).
+ * How the checkpoint came to exist: explicit - requested via CreateCheckpoint; implicit - minted
+ * automatically by the platform (on run completion, or when ForkSession is called without
+ * from_checkpoint_id).
  */
-class CheckpointKind private constructor(
-    @get:JsonValue val value: String,
-) {
+class CheckpointKind private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CheckpointKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,6 +87,7 @@ class CheckpointKind private constructor(
         @JvmField val IMPLICIT = CheckpointKind("implicit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckpointKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckpointKind(value)
     }
 }

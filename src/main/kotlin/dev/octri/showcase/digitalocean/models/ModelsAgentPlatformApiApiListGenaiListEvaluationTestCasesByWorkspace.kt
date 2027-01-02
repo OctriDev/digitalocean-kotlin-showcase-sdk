@@ -7,5 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListEvaluationTestCasesByWorkspaceOutput(
-    @JsonProperty("evaluation_test_cases") val evaluationTestCases: List<ApiEvaluationTestCase>? = null
+    @JsonProperty("evaluation_test_cases")
+    val evaluationTestCases: List<ApiEvaluationTestCase>? = null
 ) : SdkResource()

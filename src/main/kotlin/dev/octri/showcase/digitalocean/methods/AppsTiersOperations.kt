@@ -12,20 +12,21 @@ import dev.octri.showcase.digitalocean.models.AppsGetInstanceSizeResponse
 import dev.octri.showcase.digitalocean.models.AppsListInstanceSizesResponse
 
 internal object AppsListInstanceSizesOperation {
-    /**
-     * List all instance sizes for `service`, `worker`, and `job` components.
-     */
+    /** List all instance sizes for `service`, `worker`, and `job` components. */
     suspend fun appsListInstanceSizes(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsListInstanceSizesResponse {
         return appsListInstanceSizesWithRawResponse(clientConfig, options).data
     }
 
-    /** [appsListInstanceSizes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListInstanceSizes], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsListInstanceSizesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsListInstanceSizesResponse> {
         return SdkClient.request<AppsListInstanceSizesResponse>(
             SdkClient.RequestSpec(
@@ -34,12 +35,13 @@ internal object AppsListInstanceSizesOperation {
                 config = clientConfig,
                 operationId = "appsListInstanceSizes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -47,23 +49,27 @@ internal object AppsListInstanceSizesOperation {
 
 internal object AppsGetInstanceSizeOperation {
     /**
-     * Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
+     * Retrieve information about a specific instance size for `service`, `worker`, and `job`
+     * components.
      *
      * @param slug The slug of the instance size
      */
     suspend fun appsGetInstanceSize(
         clientConfig: ClientConfig,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetInstanceSizeResponse {
         return appsGetInstanceSizeWithRawResponse(clientConfig, slug, options).data
     }
 
-    /** [appsGetInstanceSize], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetInstanceSize], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsGetInstanceSizeWithRawResponse(
         clientConfig: ClientConfig,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetInstanceSizeResponse> {
         return SdkClient.request<AppsGetInstanceSizeResponse>(
             SdkClient.RequestSpec(
@@ -73,13 +79,14 @@ internal object AppsGetInstanceSizeOperation {
                 config = clientConfig,
                 operationId = "appsGetInstanceSize",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

@@ -14,15 +14,17 @@ import dev.octri.showcase.digitalocean.models.NfsCreateActionBody
 object NfsActions {
 
     /**
-     * Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its VPC attachment. Set
-     * `type` to a supported action and supply the corresponding values in `params`, such as `size_gib` for resize or
-     * `vpc_id` for attach and detach. A 201 response returns the submitted action object for tracking its status.
+     * Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its
+     * VPC attachment. Set `type` to a supported action and supply the corresponding values in
+     * `params`, such as `size_gib` for resize or `vpc_id` for attach and detach. A 201 response
+     * returns the submitted action object for tracking its status.
      *
      * To execute an action (such as resize) on a specified NFS share, send a POST request to
-     * `/v2/nfs/{nfs_id}/actions`. In the JSON body to the request, set the `type` attribute to on of the supported
-     * action types: | Action | Details | | -------------------------------- | ----------- | | <nobr>`resize`</nobr> |
-     * Resizes an NFS share. Set the size_gib attribute to a desired value in GiB | | <nobr>`snapshot`</nobr> | Takes a
-     * snapshot of an NFS share | | <nobr>`attach`</nobr> |…
+     * `/v2/nfs/{nfs_id}/actions`. In the JSON body to the request, set the `type` attribute to on
+     * of the supported action types: | Action | Details | | -------------------------------- |
+     * ----------- | | <nobr>`resize`</nobr> | Resizes an NFS share. Set the size_gib attribute to a
+     * desired value in GiB | | <nobr>`snapshot`</nobr> | Takes a snapshot of an NFS share | |
+     * <nobr>`attach`</nobr> |…
      *
      * @param nfsId The unique ID of the NFS share
      */
@@ -30,17 +32,20 @@ object NfsActions {
         clientConfig: ClientConfig,
         nfsId: String,
         body: NfsCreateActionBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsActionsResponse {
         return nfsCreateActionWithRawResponse(clientConfig, nfsId, body, options).data
     }
 
-    /** [nfsCreateAction], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsCreateAction], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun nfsCreateActionWithRawResponse(
         clientConfig: ClientConfig,
         nfsId: String,
         body: NfsCreateActionBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NfsActionsResponse> {
         return SdkClient.request<NfsActionsResponse>(
             SdkClient.RequestSpec(
@@ -50,15 +55,15 @@ object NfsActions {
                 body = body,
                 operationId = "nfsCreateAction",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

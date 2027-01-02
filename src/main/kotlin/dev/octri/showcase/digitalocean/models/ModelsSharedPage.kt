@@ -14,33 +14,25 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.digitalocean.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BackwardLinks(
-    /**
-     * URI of the first page of the results.
-     */
+    /** URI of the first page of the results. */
     val first: String? = null,
-    /**
-     * URI of the previous page of the results.
-     */
-    val prev: String? = null
+    /** URI of the previous page of the results. */
+    val prev: String? = null,
 ) : SdkResource(), PageLinksPages
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ForwardLinks(
-    /**
-     * URI of the last page of the results.
-     */
+    /** URI of the last page of the results. */
     val last: String? = null,
-    /**
-     * URI of the next page of the results.
-     */
-    val next: String? = null
+    /** URI of the next page of the results. */
+    val next: String? = null,
 ) : SdkResource(), PageLinksPages
 
-data class PageLinks(
-    val pages: PageLinksPages? = null
-) : SdkResource()
+data class PageLinks(val pages: PageLinksPages? = null) : SdkResource()
 
 @JsonDeserialize(using = PageLinksPages.Deserializer::class)
 sealed interface PageLinksPages {
@@ -52,23 +44,30 @@ sealed interface PageLinksPages {
         ): PageLinksPages {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = PageLinksPagesOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out PageLinksPages>> = listOf(
-                ForwardLinks::class.java,
-                BackwardLinks::class.java
-            )
-            dev.octri.showcase.digitalocean.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                PageLinksPagesOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out PageLinksPages>> =
+                listOf(
+                    ForwardLinks::class.java,
+                    BackwardLinks::class.java,
+                )
+            dev.octri.showcase.digitalocean
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
                 else -> Value(mapper.convertValue(node, object : TypeReference<Any>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class Value(@get:JsonValue val value: Any) : PageLinksPages
 
     companion object {
@@ -76,7 +75,8 @@ sealed interface PageLinksPages {
     }
 }
 
-internal val PageLinksPagesOwnedTypes: List<Pair<List<String>, Class<out PageLinksPages>>> = listOf(
-    listOf("last", "next") to ForwardLinks::class.java,
-    listOf("first", "prev") to BackwardLinks::class.java,
-)
+internal val PageLinksPagesOwnedTypes: List<Pair<List<String>, Class<out PageLinksPages>>> =
+    listOf(
+        listOf("last", "next") to ForwardLinks::class.java,
+        listOf("first", "prev") to BackwardLinks::class.java,
+    )

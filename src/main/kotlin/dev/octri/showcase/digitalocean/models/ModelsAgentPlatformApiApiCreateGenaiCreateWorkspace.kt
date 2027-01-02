@@ -6,24 +6,14 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Parameters for Workspace Creation
- */
+/** Parameters for Workspace Creation */
 data class ApiCreateWorkspaceInputPublic(
-    /**
-     * Ids of the agents(s) to attach to the workspace
-     */
+    /** Ids of the agents(s) to attach to the workspace */
     @JsonProperty("agent_uuids") val agentUuids: List<String>? = null,
-    /**
-     * Description of the workspace
-     */
+    /** Description of the workspace */
     val description: String? = null,
-    /**
-     * Name of the workspace
-     */
-    val name: String? = null
+    /** Name of the workspace */
+    val name: String? = null,
 ) : SdkResource()
 
-data class ApiCreateWorkspaceOutput(
-    val workspace: ApiWorkspace? = null
-) : SdkResource()
+data class ApiCreateWorkspaceOutput(val workspace: ApiWorkspace? = null) : SdkResource()

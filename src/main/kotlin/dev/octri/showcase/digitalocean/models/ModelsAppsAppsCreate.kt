@@ -7,27 +7,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppsCreateAppRequest(
-    /**
-     * The desired configuration of an application.
-     */
+    /** The desired configuration of an application. */
     val spec: AppSpec,
     /**
-     * The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
-     * Requires `project:assign_resource` and `project:update` scopes.
+     * The ID of the project the app should be assigned to. If omitted, it will be assigned to your
+     * default project. Requires `project:assign_resource` and `project:update` scopes.
      */
-    @JsonProperty("project_id") val projectId: String? = null
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
 data class AppsCreateAppRequestRequest(
-    /**
-     * The desired configuration of an application.
-     */
+    /** The desired configuration of an application. */
     val spec: AppSpecRequest,
     /**
-     * The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
-     * Requires `project:assign_resource` and `project:update` scopes.
+     * The ID of the project the app should be assigned to. If omitted, it will be assigned to your
+     * default project. Requires `project:assign_resource` and `project:update` scopes.
      */
-    @JsonProperty("project_id") val projectId: String? = null
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
 data class AppsCreateDeploymentRequest(

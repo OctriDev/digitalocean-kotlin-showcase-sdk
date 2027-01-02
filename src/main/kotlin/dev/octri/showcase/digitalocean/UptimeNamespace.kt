@@ -27,19 +27,32 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
     /**
      * To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
      */
-    suspend fun listChecks(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): AllChecks {
-        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListChecks(clientConfig, perPage, page, options)
+    suspend fun listChecks(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): AllChecks {
+        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListChecks(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
      * To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
      */
-    fun listChecksPaginated(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Flow<Check> {
+    fun listChecksPaginated(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Check> {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListChecksPaginated(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
@@ -49,19 +62,19 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
     fun listChecksPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllChecks, Check>> {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListChecksPages(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table
-     * below in the JSON body.
+     * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the
+     * attributes in the table below in the JSON body.
      */
     suspend fun createCheck(
         name: String,
@@ -69,7 +82,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
         target: String,
         regions: List<UptimeCreateCheckRegionsItemEnum>,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCheck {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeCreateCheck(
             clientConfig,
@@ -78,19 +91,25 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             target,
             regions,
             enabled,
-            options
+            options,
         )
     }
 
     /**
-     * To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
+     * To show information about an existing check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID`.
      */
     suspend fun getCheck(checkId: String, options: RequestOptions? = null): ExistingCheck {
-        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetCheck(clientConfig, checkId, options)
+        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetCheck(
+            clientConfig,
+            checkId,
+            options,
+        )
     }
 
     /**
-     * To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
+     * To update the settings of an Uptime check, send a PUT request to
+     * `/v2/uptime/checks/$CHECK_ID`.
      */
     suspend fun updateCheck(
         checkId: String,
@@ -99,7 +118,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
         target: String? = null,
         regions: List<UptimeUpdateCheckRegionsItemEnum>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCheck {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeUpdateCheck(
             clientConfig,
@@ -109,83 +128,98 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             target,
             regions,
             enabled,
-            options
+            options,
         )
     }
 
     /**
-     * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no body
-     * will be returned in response to a successful request. Deleting a check will also delete alerts associated with
-     * the check.
+     * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204
+     * status code with no body will be returned in response to a successful request. Deleting a
+     * check will also delete alerts associated with the check.
      */
     suspend fun deleteCheck(checkId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeDeleteCheck(clientConfig, checkId, options)
+        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeDeleteCheck(
+            clientConfig,
+            checkId,
+            options,
+        )
     }
 
     /**
-     * To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
+     * To show information about an existing check's state, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/state`.
      */
-    suspend fun getCheckState(checkId: String, options: RequestOptions? = null): ExistingCheckState {
-        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetCheckState(clientConfig, checkId, options)
+    suspend fun getCheckState(
+        checkId: String,
+        options: RequestOptions? = null,
+    ): ExistingCheckState {
+        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetCheckState(
+            clientConfig,
+            checkId,
+            options,
+        )
     }
 
     /**
-     * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+     * To list all of the alerts for an Uptime check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts`.
      */
     suspend fun listAlerts(
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllAlerts {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListAlerts(
             clientConfig,
             checkId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+     * To list all of the alerts for an Uptime check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts`.
      */
     fun listAlertsPaginated(
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Alert> {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListAlertsPaginated(
             clientConfig,
             checkId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+     * To list all of the alerts for an Uptime check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts`.
      */
     fun listAlertsPages(
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllAlerts, Alert>> {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListAlertsPages(
             clientConfig,
             checkId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the attributes
-     * in the table below in the JSON body.
+     * To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts`
+     * specifying the attributes in the table below in the JSON body.
      */
     suspend fun createAlert(
         checkId: String,
@@ -195,7 +229,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
         period: UptimeCreateAlertPeriodEnum,
         threshold: Long? = null,
         comparison: UptimeCreateAlertComparisonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingAlert {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeCreateAlert(
             clientConfig,
@@ -206,7 +240,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             period,
             threshold,
             comparison,
-            options
+            options,
         )
     }
 
@@ -214,12 +248,22 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
      * To show information about an existing alert, send a GET request to
      * `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
      */
-    suspend fun getAlert(checkId: String, alertId: String, options: RequestOptions? = null): ExistingAlert {
-        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetAlert(clientConfig, checkId, alertId, options)
+    suspend fun getAlert(
+        checkId: String,
+        alertId: String,
+        options: RequestOptions? = null,
+    ): ExistingAlert {
+        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetAlert(
+            clientConfig,
+            checkId,
+            alertId,
+            options,
+        )
     }
 
     /**
-     * To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
+     * To update the settings of an Uptime alert, send a PUT request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
      */
     suspend fun updateAlert(
         checkId: String,
@@ -230,7 +274,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
         period: UptimeUpdateAlertPeriodEnum,
         threshold: Long? = null,
         comparison: UptimeUpdateAlertComparisonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingAlert {
         return dev.octri.showcase.digitalocean.methods.Uptime.uptimeUpdateAlert(
             clientConfig,
@@ -242,42 +286,58 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             period,
             threshold,
             comparison,
-            options
+            options,
         )
     }
 
     /**
-     * To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
-     * code with no body will be returned in response to a successful request.
+     * To delete an Uptime alert, send a DELETE request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status code with no body will be
+     * returned in response to a successful request.
      */
-    suspend fun deleteAlert(checkId: String, alertId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeDeleteAlert(clientConfig, checkId, alertId, options)
+    suspend fun deleteAlert(
+        checkId: String,
+        alertId: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.digitalocean.methods.Uptime.uptimeDeleteAlert(
+            clientConfig,
+            checkId,
+            alertId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [UptimeNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [UptimeNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
+         * To list all of the Uptime checks on your account, send a GET request to
+         * `/v2/uptime/checks`.
          */
         suspend fun listChecks(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllChecks> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListChecksWithRawResponse(
                 clientConfig,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table
-         * below in the JSON body.
+         * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the
+         * attributes in the table below in the JSON body.
          */
         suspend fun createCheck(
             name: String,
@@ -285,7 +345,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             target: String,
             regions: List<UptimeCreateCheckRegionsItemEnum>,
             enabled: Boolean,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingCheck> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeCreateCheckWithRawResponse(
                 clientConfig,
@@ -294,23 +354,28 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
                 target,
                 regions,
                 enabled,
-                options
+                options,
             )
         }
 
         /**
-         * To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
+         * To show information about an existing check, send a GET request to
+         * `/v2/uptime/checks/$CHECK_ID`.
          */
-        suspend fun getCheck(checkId: String, options: RequestOptions? = null): SdkResponse<ExistingCheck> {
+        suspend fun getCheck(
+            checkId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingCheck> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetCheckWithRawResponse(
                 clientConfig,
                 checkId,
-                options
+                options,
             )
         }
 
         /**
-         * To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
+         * To update the settings of an Uptime check, send a PUT request to
+         * `/v2/uptime/checks/$CHECK_ID`.
          */
         suspend fun updateCheck(
             checkId: String,
@@ -319,7 +384,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             target: String? = null,
             regions: List<UptimeUpdateCheckRegionsItemEnum>? = null,
             enabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingCheck> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeUpdateCheckWithRawResponse(
                 clientConfig,
@@ -329,20 +394,23 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
                 target,
                 regions,
                 enabled,
-                options
+                options,
             )
         }
 
         /**
-         * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no
-         * body will be returned in response to a successful request. Deleting a check will also delete alerts
-         * associated with the check.
+         * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204
+         * status code with no body will be returned in response to a successful request. Deleting a
+         * check will also delete alerts associated with the check.
          */
-        suspend fun deleteCheck(checkId: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun deleteCheck(
+            checkId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeDeleteCheckWithRawResponse(
                 clientConfig,
                 checkId,
-                options
+                options,
             )
         }
 
@@ -350,35 +418,40 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
          * To show information about an existing check's state, send a GET request to
          * `/v2/uptime/checks/$CHECK_ID/state`.
          */
-        suspend fun getCheckState(checkId: String, options: RequestOptions? = null): SdkResponse<ExistingCheckState> {
-            return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetCheckStateWithRawResponse(
-                clientConfig,
-                checkId,
-                options
-            )
+        suspend fun getCheckState(
+            checkId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingCheckState> {
+            return dev.octri.showcase.digitalocean.methods.Uptime
+                .uptimeGetCheckStateWithRawResponse(
+                    clientConfig,
+                    checkId,
+                    options,
+                )
         }
 
         /**
-         * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+         * To list all of the alerts for an Uptime check, send a GET request to
+         * `/v2/uptime/checks/$CHECK_ID/alerts`.
          */
         suspend fun listAlerts(
             checkId: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllAlerts> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeListAlertsWithRawResponse(
                 clientConfig,
                 checkId,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the
-         * attributes in the table below in the JSON body.
+         * To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts`
+         * specifying the attributes in the table below in the JSON body.
          */
         suspend fun createAlert(
             checkId: String,
@@ -388,7 +461,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             period: UptimeCreateAlertPeriodEnum,
             threshold: Long? = null,
             comparison: UptimeCreateAlertComparisonEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingAlert> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeCreateAlertWithRawResponse(
                 clientConfig,
@@ -399,7 +472,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
                 period,
                 threshold,
                 comparison,
-                options
+                options,
             )
         }
 
@@ -410,13 +483,13 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
         suspend fun getAlert(
             checkId: String,
             alertId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingAlert> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeGetAlertWithRawResponse(
                 clientConfig,
                 checkId,
                 alertId,
-                options
+                options,
             )
         }
 
@@ -433,7 +506,7 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
             period: UptimeUpdateAlertPeriodEnum,
             threshold: Long? = null,
             comparison: UptimeUpdateAlertComparisonEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingAlert> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeUpdateAlertWithRawResponse(
                 clientConfig,
@@ -445,22 +518,26 @@ class UptimeNamespace(private val clientConfig: ClientConfig) {
                 period,
                 threshold,
                 comparison,
-                options
+                options,
             )
         }
 
         /**
-         * To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204
-         * status code with no body will be returned in response to a successful request.
+         * To delete an Uptime alert, send a DELETE request to
+         * `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status code with no body will be
+         * returned in response to a successful request.
          */
-        suspend fun deleteAlert(checkId: String, alertId: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun deleteAlert(
+            checkId: String,
+            alertId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.Uptime.uptimeDeleteAlertWithRawResponse(
                 clientConfig,
                 checkId,
                 alertId,
-                options
+                options,
             )
         }
-
     }
 }

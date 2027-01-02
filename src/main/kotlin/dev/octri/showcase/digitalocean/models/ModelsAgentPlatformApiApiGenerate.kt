@@ -6,44 +6,26 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * The url for the oauth2 flow
- */
+/** The url for the oauth2 flow */
 data class ApiGenerateOauth2URLOutput(
-    /**
-     * The oauth2 url
-     */
+    /** The oauth2 url */
     val url: String? = null
 ) : SdkResource()
 
-/**
- * Public parameters for dispatching goal-driven scenario generation.
- */
+/** Public parameters for dispatching goal-driven scenario generation. */
 data class ApiGenerateScenarioSetInputPublic(
-    /**
-     * Optional model to use for generation. Platform default when unset.
-     */
+    /** Optional model to use for generation. Platform default when unset. */
     @JsonProperty("generator_model_uuid") val generatorModelUuid: String? = null,
-    /**
-     * The goal that drives scenario generation.
-     */
+    /** The goal that drives scenario generation. */
     @JsonProperty("goal_description") val goalDescription: String? = null,
-    /**
-     * The name of the scenario set to create.
-     */
+    /** The name of the scenario set to create. */
     val name: String? = null,
-    /**
-     * Number of scenarios to generate. Defaults to 1 if unset.
-     */
-    @JsonProperty("num_scenarios") val numScenarios: Long? = null
+    /** Number of scenarios to generate. Defaults to 1 if unset. */
+    @JsonProperty("num_scenarios") val numScenarios: Long? = null,
 ) : SdkResource()
 
-/**
- * Output for dispatching goal-driven scenario generation.
- */
+/** Output for dispatching goal-driven scenario generation. */
 data class ApiGenerateScenarioSetOutput(
-    /**
-     * A team-owned collection of scenarios.
-     */
+    /** A team-owned collection of scenarios. */
     @JsonProperty("scenario_set") val scenarioSet: ApiScenarioSet? = null
 ) : SdkResource()

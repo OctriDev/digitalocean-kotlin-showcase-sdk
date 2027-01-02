@@ -29,16 +29,20 @@ import kotlinx.coroutines.flow.Flow
 object Billing {
 
     /**
-     * To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
+     * To retrieve the balances on a customer's account, send a GET request to
+     * `/v2/customers/my/balance`.
      */
     suspend fun balanceGet(clientConfig: ClientConfig, options: RequestOptions? = null): Balance {
         return balanceGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [balanceGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [balanceGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun balanceGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Balance> {
         return SdkClient.request<Balance>(
             SdkClient.RequestSpec(
@@ -47,32 +51,36 @@ object Billing {
                 config = clientConfig,
                 operationId = "balanceGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET
-     * request to `/v2/customers/my/prepayment_config`.
+     * To retrieve the prepayment configuration and current prepayment status for a customer's
+     * account, send a GET request to `/v2/customers/my/prepayment_config`.
      */
     suspend fun prepaymentConfigGet(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrepaymentConfigResponse {
         return prepaymentConfigGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [prepaymentConfigGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [prepaymentConfigGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun prepaymentConfigGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PrepaymentConfigResponse> {
         return SdkClient.request<PrepaymentConfigResponse>(
             SdkClient.RequestSpec(
@@ -81,32 +89,36 @@ object Billing {
                 config = clientConfig,
                 operationId = "prepaymentConfigGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
-     * `/v2/customers/my/prepayment_status`.
+     * To retrieve the prepayment gate status and balances for a customer's account, send a GET
+     * request to `/v2/customers/my/prepayment_status`.
      */
     suspend fun prepaymentStatusGet(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrepaymentStatusResponse {
         return prepaymentStatusGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [prepaymentStatusGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [prepaymentStatusGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun prepaymentStatusGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PrepaymentStatusResponse> {
         return SdkClient.request<PrepaymentStatusResponse>(
             SdkClient.RequestSpec(
@@ -115,31 +127,36 @@ object Billing {
                 config = clientConfig,
                 operationId = "prepaymentStatusGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
+     * To retrieve a list of all billing history entries, send a GET request to
+     * `/v2/customers/my/billing_history`.
      */
     suspend fun billingHistoryList(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingHistoryResponse {
         return billingHistoryListWithRawResponse(clientConfig, options).data
     }
 
-    /** [billingHistoryList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [billingHistoryList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun billingHistoryListWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingHistoryResponse> {
         return SdkClient.request<BillingHistoryResponse>(
             SdkClient.RequestSpec(
@@ -148,13 +165,14 @@ object Billing {
                 config = clientConfig,
                 operationId = "billingHistoryList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -169,20 +187,27 @@ object Billing {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Invoices {
         return invoicesListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [invoicesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [invoicesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun invoicesListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Invoices> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -194,15 +219,20 @@ object Billing {
                 "GET",
                 "/v2/customers/my/invoices",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "invoicesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -217,27 +247,28 @@ object Billing {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<InvoicePreview> =
-        sdkItems(invoicesListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<InvoicePreview> = sdkItems(invoicesListPages(clientConfig, perPage, page, options))
 
     /** The pages of [invoicesListPaginated], each with the answer it came in. */
     fun invoicesListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Invoices, InvoicePreview>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = invoicesList(clientConfig, perPage, count, options)
-        val found = answer.invoices.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Invoices, InvoicePreview>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = invoicesList(clientConfig, perPage, count, options)
+            val found = answer.invoices.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
+     * To retrieve the invoice items for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID`.
      *
      * @param invoiceUuid UUID of the invoice
      * @param perPage Number of items returned per page
@@ -248,21 +279,29 @@ object Billing {
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Invoice {
-        return invoicesGetByUuidWithRawResponse(clientConfig, invoiceUuid, perPage, page, options).data
+        return invoicesGetByUuidWithRawResponse(clientConfig, invoiceUuid, perPage, page, options)
+            .data
     }
 
-    /** [invoicesGetByUuid], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [invoicesGetByUuid], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun invoicesGetByUuidWithRawResponse(
         clientConfig: ClientConfig,
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Invoice> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -275,22 +314,28 @@ object Billing {
                 "/v2/customers/my/invoices" +
                     "/${SdkClient.encodePathSegment(invoiceUuid, name = "invoice_uuid")}",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "invoicesGetByUuid",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
+     * To retrieve the invoice items for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID`.
      *
      * @param invoiceUuid UUID of the invoice
      * @param perPage Number of items returned per page
@@ -301,7 +346,7 @@ object Billing {
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InvoiceItem> =
         sdkItems(invoicesGetByUuidPages(clientConfig, invoiceUuid, perPage, page, options))
 
@@ -311,34 +356,39 @@ object Billing {
         invoiceUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Invoice, InvoiceItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = invoicesGetByUuid(clientConfig, invoiceUuid, perPage, count, options)
-        val found = answer.invoiceItems.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Invoice, InvoiceItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = invoicesGetByUuid(clientConfig, invoiceUuid, perPage, count, options)
+            val found = answer.invoiceItems.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
+     * To retrieve a CSV for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
      *
      * @param invoiceUuid UUID of the invoice
      */
     suspend fun invoicesGetCsvByUuid(
         clientConfig: ClientConfig,
         invoiceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): String {
         return invoicesGetCsvByUuidWithRawResponse(clientConfig, invoiceUuid, options).data
     }
 
-    /** [invoicesGetCsvByUuid], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [invoicesGetCsvByUuid], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun invoicesGetCsvByUuidWithRawResponse(
         clientConfig: ClientConfig,
         invoiceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<String> {
         return SdkClient.request<String>(
             SdkClient.RequestSpec(
@@ -349,35 +399,40 @@ object Billing {
                 operationId = "invoicesGetCsvByUuid",
                 decoder = SdkClient.ResponseDecoder.TEXT,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
+     * To retrieve a PDF for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
      *
      * @param invoiceUuid UUID of the invoice
      */
     suspend fun invoicesGetPdfByUuid(
         clientConfig: ClientConfig,
         invoiceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return invoicesGetPdfByUuidWithRawResponse(clientConfig, invoiceUuid, options).data
     }
 
-    /** [invoicesGetPdfByUuid], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [invoicesGetPdfByUuid], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun invoicesGetPdfByUuidWithRawResponse(
         clientConfig: ClientConfig,
         invoiceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -388,37 +443,40 @@ object Billing {
                 operationId = "invoicesGetPdfByUuid",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
+     * To retrieve a summary for an invoice, send a GET request to
+     * `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
      *
      * @param invoiceUuid UUID of the invoice
      */
     suspend fun invoicesGetSummaryByUuid(
         clientConfig: ClientConfig,
         invoiceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InvoiceSummary {
         return invoicesGetSummaryByUuidWithRawResponse(clientConfig, invoiceUuid, options).data
     }
 
     /**
-     * [invoicesGetSummaryByUuid], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [invoicesGetSummaryByUuid], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun invoicesGetSummaryByUuidWithRawResponse(
         clientConfig: ClientConfig,
         invoiceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InvoiceSummary> {
         return SdkClient.request<InvoiceSummary>(
             SdkClient.RequestSpec(
@@ -428,28 +486,30 @@ object Billing {
                 config = clientConfig,
                 operationId = "invoicesGetSummaryByUuid",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
-     * total amount, region, SKU, and description for a specified date range. It is important to note that the daily
-     * resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
-     * estimates do not necessarily encompass all invoicing factors for the entire month.
+     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice
+     * items, including total amount, region, SKU, and description for a specified date range. It is
+     * important to note that the daily resource usage may not reflect month-end billing totals when
+     * totaled for a given month as nightly invoice item estimates do not necessarily encompass all
+     * invoicing factors for the entire month.
      *
-     * @param accountUrn URN of the customer account, can be a team (do:team:uuid) or
-     *   an organization (do:teamgroup:uuid)
+     * @param accountUrn URN of the customer account, can be a team (do:team:uuid) or an
+     *   organization (do:teamgroup:uuid)
      * @param startDate Start date for billing insights in YYYY-MM-DD format
-     * @param endDate End date for billing insights in YYYY-MM-DD format. Must be
-     *   within 31 days of start_date
+     * @param endDate End date for billing insights in YYYY-MM-DD format. Must be within 31 days of
+     *   start_date
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -460,20 +520,24 @@ object Billing {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingInsights {
         return billingInsightsListWithRawResponse(
-            clientConfig,
-            accountUrn,
-            startDate,
-            endDate,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                accountUrn,
+                startDate,
+                endDate,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [billingInsightsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [billingInsightsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun billingInsightsListWithRawResponse(
         clientConfig: ClientConfig,
         accountUrn: String,
@@ -481,14 +545,18 @@ object Billing {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingInsights> {
         Validation.validateDate("start_date", startDate)
 
         Validation.validateDate("end_date", endDate)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -502,31 +570,37 @@ object Billing {
                     "/insights/${SdkClient.encodePathSegment(startDate, "date", name = "start_date")}" +
                     "/${SdkClient.encodePathSegment(endDate, "date", name = "end_date")}",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "billingInsightsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
-     * total amount, region, SKU, and description for a specified date range. It is important to note that the daily
-     * resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
-     * estimates do not necessarily encompass all invoicing factors for the entire month.
+     * This endpoint returns day-over-day changes in billing resource usage based on nightly invoice
+     * items, including total amount, region, SKU, and description for a specified date range. It is
+     * important to note that the daily resource usage may not reflect month-end billing totals when
+     * totaled for a given month as nightly invoice item estimates do not necessarily encompass all
+     * invoicing factors for the entire month.
      *
-     * @param accountUrn URN of the customer account, can be a team (do:team:uuid) or
-     *   an organization (do:teamgroup:uuid)
+     * @param accountUrn URN of the customer account, can be a team (do:team:uuid) or an
+     *   organization (do:teamgroup:uuid)
      * @param startDate Start date for billing insights in YYYY-MM-DD format
-     * @param endDate End date for billing insights in YYYY-MM-DD format. Must be
-     *   within 31 days of start_date
+     * @param endDate End date for billing insights in YYYY-MM-DD format. Must be within 31 days of
+     *   start_date
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -537,9 +611,19 @@ object Billing {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingDataPoint> =
-        sdkItems(billingInsightsListPages(clientConfig, accountUrn, startDate, endDate, perPage, page, options))
+        sdkItems(
+            billingInsightsListPages(
+                clientConfig,
+                accountUrn,
+                startDate,
+                endDate,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [billingInsightsListPaginated], each with the answer it came in. */
     fun billingInsightsListPages(
@@ -549,14 +633,23 @@ object Billing {
         endDate: LocalDate,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<BillingInsights, BillingDataPoint>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = billingInsightsList(clientConfig, accountUrn, startDate, endDate, perPage, count, options)
-        val found = answer.dataPoints.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<BillingInsights, BillingDataPoint>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                billingInsightsList(
+                    clientConfig,
+                    accountUrn,
+                    startDate,
+                    endDate,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.dataPoints.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

@@ -10,14 +10,15 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AppsDedicatedEgressIp(
     val ip: String? = null,
     val id: String? = null,
-    val status: AppsDedicatedEgressIpStatus? = null
+    val status: AppsDedicatedEgressIpStatus? = null,
 ) : SdkResource()
 
-class AppsDedicatedEgressIpStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsDedicatedEgressIpStatus && value == other.value
+class AppsDedicatedEgressIpStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsDedicatedEgressIpStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,6 +29,7 @@ class AppsDedicatedEgressIpStatus private constructor(
         @JvmField val REMOVED = AppsDedicatedEgressIpStatus("REMOVED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsDedicatedEgressIpStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsDedicatedEgressIpStatus(value)
     }
 }

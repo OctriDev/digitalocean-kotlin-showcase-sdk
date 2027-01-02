@@ -24,28 +24,32 @@ import dev.octri.showcase.digitalocean.models.SchemaRegistryConnectionRequest
 
 internal object DatabasesMethodsDatabasesListClustersOperation {
     /**
-     * To list all of the database clusters available on your account, send a GET request to `/v2/databases`. To limit
-     * the results to database clusters with a specific tag, include the `tag_name` query parameter set to the name of
-     * the tag. For example, `/v2/databases?tag_name=$TAG_NAME`. The result will be a JSON object with a `databases`
-     * key. This will be set to an array of database objects, each of which will contain the standard database
-     * attributes. The embedded `connection` and…
+     * To list all of the database clusters available on your account, send a GET request to
+     * `/v2/databases`. To limit the results to database clusters with a specific tag, include the
+     * `tag_name` query parameter set to the name of the tag. For example,
+     * `/v2/databases?tag_name=$TAG_NAME`. The result will be a JSON object with a `databases` key.
+     * This will be set to an array of database objects, each of which will contain the standard
+     * database attributes. The embedded `connection` and…
      *
-     * @param tagName Limits the results to database clusters with a specific tag.
-     *   Requires `tag:read` scope.
+     * @param tagName Limits the results to database clusters with a specific tag. Requires
+     *   `tag:read` scope.
      */
     suspend fun databasesListClusters(
         clientConfig: ClientConfig,
         tagName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseClusters {
         return databasesListClustersWithRawResponse(clientConfig, tagName, options).data
     }
 
-    /** [databasesListClusters], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesListClusters], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesListClustersWithRawResponse(
         clientConfig: ClientConfig,
         tagName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseClusters> {
         return SdkClient.request<DatabaseClusters>(
             SdkClient.RequestSpec(
@@ -55,13 +59,14 @@ internal object DatabasesMethodsDatabasesListClustersOperation {
                 query = mapOf("tag_name" to SdkClient.queryValue(tagName)),
                 operationId = "databasesListClusters",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -69,49 +74,46 @@ internal object DatabasesMethodsDatabasesListClustersOperation {
 
 internal object DatabasesMethodsDatabasesCreateClusterOperation {
     /**
-     * Creates a database cluster with the selected engine, size, region, and node count. Supply `name`, `engine`,
-     * `num_nodes`, `size`, and `region`; use `backup_restore` to create a cluster from an existing backup. The new
-     * cluster starts with a `creating` status and changes to `online` when ready to receive traffic.
+     * Creates a database cluster with the selected engine, size, region, and node count. Supply
+     * `name`, `engine`, `num_nodes`, `size`, and `region`; use `backup_restore` to create a cluster
+     * from an existing backup. The new cluster starts with a `creating` status and changes to
+     * `online` when ready to receive traffic.
      *
-     * To create a database cluster, send a POST request to `/v2/databases`. To see a list of options for each engine,
-     * such as available regions, size slugs, and versions, send a GET request to the `/v2/databases/options` endpoint.
-     * The available sizes for the `storage_size_mib` field depends on the cluster's size. To see a list of available
-     * sizes, see Managed Database Pricing. The create response returns a JSON object with a key called `database`. The
-     * value of this is an object…
+     * To create a database cluster, send a POST request to `/v2/databases`. To see a list of
+     * options for each engine, such as available regions, size slugs, and versions, send a GET
+     * request to the `/v2/databases/options` endpoint. The available sizes for the
+     * `storage_size_mib` field depends on the cluster's size. To see a list of available sizes, see
+     * Managed Database Pricing. The create response returns a JSON object with a key called
+     * `database`. The value of this is an object…
      *
      * @param name A unique, human-readable name referring to a database cluster.
-     * @param engine A slug representing the database engine used for the cluster.
-     *   The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for
-     *   Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for
-     *   OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced
-     *   Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced Edition
-     *   engines are currently in public preview.
+     * @param engine A slug representing the database engine used for the cluster. The possible
+     *   values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for
+     *   MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg"
+     *   for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced
+     *   Edition engines are currently in public preview.
      * @param numNodes The number of nodes in the database cluster.
-     * @param size The slug identifier representing the size of the nodes in the
-     *   database cluster.
-     * @param region The slug identifier for the region where the database cluster is
-     *   located.
-     * @param version A string representing the version of the database engine in use
-     *   for the cluster.
-     * @param privateNetworkUuid A string specifying the UUID of the VPC to which the
-     *   database cluster will be assigned. If excluded, the cluster when creating a
-     *   new database cluster, it will be assigned to your account's default VPC for
-     *   the region. Requires `vpc:read` scope.
-     * @param tags An array of tags (as strings) to apply to the database cluster.
-     *   Requires `tag:create` scope.
+     * @param size The slug identifier representing the size of the nodes in the database cluster.
+     * @param region The slug identifier for the region where the database cluster is located.
+     * @param version A string representing the version of the database engine in use for the
+     *   cluster.
+     * @param privateNetworkUuid A string specifying the UUID of the VPC to which the database
+     *   cluster will be assigned. If excluded, the cluster when creating a new database cluster, it
+     *   will be assigned to your account's default VPC for the region. Requires `vpc:read` scope.
+     * @param tags An array of tags (as strings) to apply to the database cluster. Requires
+     *   `tag:create` scope.
      * @param uiConnection The connection details for OpenSearch dashboard.
      * @param schemaRegistryConnection The connection details for Schema Registry.
-     * @param projectId The ID of the project that the database cluster is assigned
-     *   to. If excluded when creating a new database cluster, it will be assigned to
-     *   your default project. Requires `project:assign_resource` scope.
-     * @param storageSizeMib Additional storage added to the cluster, in MiB. If
-     *   null, no additional storage is added to the cluster, beyond what is provided
-     *   as a base amount from the 'size' and any previously added additional storage.
-     * @param autoscale Autoscaling configuration for the database cluster. Currently
-     *   only supports storage autoscaling. If null, autoscaling is not configured for
-     *   the cluster.
-     * @param doSettings DigitalOcean-specific settings for the database cluster,
-     *   including custom service CNAMEs.
+     * @param projectId The ID of the project that the database cluster is assigned to. If excluded
+     *   when creating a new database cluster, it will be assigned to your default project. Requires
+     *   `project:assign_resource` scope.
+     * @param storageSizeMib Additional storage added to the cluster, in MiB. If null, no additional
+     *   storage is added to the cluster, beyond what is provided as a base amount from the 'size'
+     *   and any previously added additional storage.
+     * @param autoscale Autoscaling configuration for the database cluster. Currently only supports
+     *   storage autoscaling. If null, autoscaling is not configured for the cluster.
+     * @param doSettings DigitalOcean-specific settings for the database cluster, including custom
+     *   service CNAMEs.
      */
     suspend fun databasesCreateCluster(
         clientConfig: ClientConfig,
@@ -136,36 +138,40 @@ internal object DatabasesMethodsDatabasesCreateClusterOperation {
         autoscale: DatabaseAutoscaleParams? = null,
         doSettings: DoSettings? = null,
         backupRestore: DatabaseBackup? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseClusterResponse {
         return databasesCreateClusterWithRawResponse(
-            clientConfig,
-            name,
-            engine,
-            numNodes,
-            size,
-            region,
-            version,
-            privateNetworkUuid,
-            tags,
-            uiConnection,
-            schemaRegistryConnection,
-            connection,
-            privateConnection,
-            standbyConnection,
-            standbyPrivateConnection,
-            maintenanceWindow,
-            projectId,
-            rules,
-            storageSizeMib,
-            autoscale,
-            doSettings,
-            backupRestore,
-            options
-        ).data
+                clientConfig,
+                name,
+                engine,
+                numNodes,
+                size,
+                region,
+                version,
+                privateNetworkUuid,
+                tags,
+                uiConnection,
+                schemaRegistryConnection,
+                connection,
+                privateConnection,
+                standbyConnection,
+                standbyPrivateConnection,
+                maintenanceWindow,
+                projectId,
+                rules,
+                storageSizeMib,
+                autoscale,
+                doSettings,
+                backupRestore,
+                options,
+            )
+            .data
     }
 
-    /** [databasesCreateCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesCreateCluster], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesCreateClusterWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -189,13 +195,13 @@ internal object DatabasesMethodsDatabasesCreateClusterOperation {
         autoscale: DatabaseAutoscaleParams? = null,
         doSettings: DoSettings? = null,
         backupRestore: DatabaseBackup? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseClusterResponse> {
         if (privateNetworkUuid != null) {
             Validation.validatePattern(
                 "private_network_uuid",
                 privateNetworkUuid,
-                "^$|[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}"
+                "^$|[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}",
             )
         }
 
@@ -208,40 +214,42 @@ internal object DatabasesMethodsDatabasesCreateClusterOperation {
                 "POST",
                 "/v2/databases",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "engine" to engine,
-                    "num_nodes" to numNodes,
-                    "size" to size,
-                    "region" to region,
-                    "version" to SdkClient.omitIfNull(version),
-                    "private_network_uuid" to
-                            SdkClient.omitIfNull(privateNetworkUuid),
-                            "tags" to SdkClient.omitIfNull(tags),
-                            "ui_connection" to SdkClient.omitIfNull(uiConnection),
-                            "schema_registry_connection" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "engine" to engine,
+                        "num_nodes" to numNodes,
+                        "size" to size,
+                        "region" to region,
+                        "version" to SdkClient.omitIfNull(version),
+                        "private_network_uuid" to SdkClient.omitIfNull(privateNetworkUuid),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "ui_connection" to SdkClient.omitIfNull(uiConnection),
+                        "schema_registry_connection" to
                             SdkClient.omitIfNull(schemaRegistryConnection),
-                            "connection" to SdkClient.omitIfNull(connection),
-                            "private_connection" to
-                            SdkClient.omitIfNull(privateConnection), "standby_connection" to
-                            SdkClient.omitIfNull(standbyConnection), "standby_private_connection" to
-                            SdkClient.omitIfNull(standbyPrivateConnection), "maintenance_window" to
-                            SdkClient.omitIfNull(maintenanceWindow),
-                            "project_id" to SdkClient.omitIfNull(projectId),
-                            "rules" to SdkClient.omitIfNull(rules),
-                            "storage_size_mib" to SdkClient.omitIfNull(storageSizeMib),
-                            "autoscale" to SdkClient.omitIfNull(autoscale),
-                            "do_settings" to SdkClient.omitIfNull(doSettings),
-                            "backup_restore" to SdkClient.omitIfNull(backupRestore)),
+                        "connection" to SdkClient.omitIfNull(connection),
+                        "private_connection" to SdkClient.omitIfNull(privateConnection),
+                        "standby_connection" to SdkClient.omitIfNull(standbyConnection),
+                        "standby_private_connection" to
+                            SdkClient.omitIfNull(standbyPrivateConnection),
+                        "maintenance_window" to SdkClient.omitIfNull(maintenanceWindow),
+                        "project_id" to SdkClient.omitIfNull(projectId),
+                        "rules" to SdkClient.omitIfNull(rules),
+                        "storage_size_mib" to SdkClient.omitIfNull(storageSizeMib),
+                        "autoscale" to SdkClient.omitIfNull(autoscale),
+                        "do_settings" to SdkClient.omitIfNull(doSettings),
+                        "backup_restore" to SdkClient.omitIfNull(backupRestore),
+                    ),
                 operationId = "databasesCreateCluster",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -249,10 +257,11 @@ internal object DatabasesMethodsDatabasesCreateClusterOperation {
 
 internal object DatabasesMethodsDatabasesGetClusterOperation {
     /**
-     * To show information about an existing database cluster, send a GET request to `/v2/databases/$DATABASE_ID`. The
-     * response will be a JSON object with a database key. This will be set to an object containing the standard
-     * database cluster attributes. The embedded `connection` and `private_connection` objects will contain the
-     * information needed to access the database cluster. For multi-node clusters, the `standby_connection` and
+     * To show information about an existing database cluster, send a GET request to
+     * `/v2/databases/$DATABASE_ID`. The response will be a JSON object with a database key. This
+     * will be set to an object containing the standard database cluster attributes. The embedded
+     * `connection` and `private_connection` objects will contain the information needed to access
+     * the database cluster. For multi-node clusters, the `standby_connection` and
      * `standby_private_connection` objects contain the…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
@@ -260,16 +269,19 @@ internal object DatabasesMethodsDatabasesGetClusterOperation {
     suspend fun databasesGetCluster(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseClusterResponse {
         return databasesGetClusterWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesGetCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetCluster], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesGetClusterWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseClusterResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -281,13 +293,14 @@ internal object DatabasesMethodsDatabasesGetClusterOperation {
                 config = clientConfig,
                 operationId = "databasesGetCluster",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -295,26 +308,29 @@ internal object DatabasesMethodsDatabasesGetClusterOperation {
 
 internal object DatabasesMethodsDatabasesDestroyClusterOperation {
     /**
-     * To destroy a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID`. A status of 204 will be
-     * given. This indicates that the request was processed successfully, but that no response body is needed.
+     * To destroy a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID`. A
+     * status of 204 will be given. This indicates that the request was processed successfully, but
+     * that no response body is needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesDestroyCluster(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDestroyClusterWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesDestroyClusterWithRawResponse(clientConfig, databaseClusterUuid, options)
+            .data
     }
 
     /**
-     * [databasesDestroyCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesDestroyCluster], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDestroyClusterWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -327,13 +343,14 @@ internal object DatabasesMethodsDatabasesDestroyClusterOperation {
                 operationId = "databasesDestroyCluster",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

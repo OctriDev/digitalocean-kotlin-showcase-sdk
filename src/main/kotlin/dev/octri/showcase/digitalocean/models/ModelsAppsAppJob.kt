@@ -10,65 +10,46 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class AppJobInvocationTriggerScheduledSchedule(
-    /**
-     * The cron expression defining the schedule
-     */
+    /** The cron expression defining the schedule */
     val cron: String? = null,
-    /**
-     * The time zone for the schedule
-     */
-    @JsonProperty("time_zone") val timeZone: String? = null
+    /** The time zone for the schedule */
+    @JsonProperty("time_zone") val timeZone: String? = null,
 ) : SdkResource()
 
-/**
- * The schedule for the job
- */
+/** The schedule for the job */
 data class AppJobInvocationTriggerScheduled(
     val schedule: AppJobInvocationTriggerScheduledSchedule? = null
 ) : SdkResource()
 
-/**
- * The user who triggered the job
- */
+/** The user who triggered the job */
 data class AppJobInvocationTriggerManualUser(
     val uuid: String? = null,
     val email: String? = null,
-    @JsonProperty("full_name") val fullName: String? = null
+    @JsonProperty("full_name") val fullName: String? = null,
 ) : SdkResource()
 
-/**
- * Details about the manual trigger, if applicable
- */
+/** Details about the manual trigger, if applicable */
 data class AppJobInvocationTriggerManual(
-    /**
-     * The user who triggered the job
-     */
+    /** The user who triggered the job */
     val user: AppJobInvocationTriggerManualUser? = null
 ) : SdkResource()
 
 data class AppJobInvocationTrigger(
-    /**
-     * The type of trigger that initiated the job invocation.
-     */
+    /** The type of trigger that initiated the job invocation. */
     val type: AppJobInvocationTriggerTypeEnum? = null,
-    /**
-     * The schedule for the job
-     */
+    /** The schedule for the job */
     val scheduled: AppJobInvocationTriggerScheduled? = null,
-    /**
-     * Details about the manual trigger, if applicable
-     */
-    val manual: AppJobInvocationTriggerManual? = null
+    /** Details about the manual trigger, if applicable */
+    val manual: AppJobInvocationTriggerManual? = null,
 ) : SdkResource()
 
-/**
- * The type of trigger that initiated the job invocation.
- */
-class AppJobInvocationTriggerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppJobInvocationTriggerTypeEnum && value == other.value
+/** The type of trigger that initiated the job invocation. */
+class AppJobInvocationTriggerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppJobInvocationTriggerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,7 +59,8 @@ class AppJobInvocationTriggerTypeEnum private constructor(
         @JvmField val UNKNOWN = AppJobInvocationTriggerTypeEnum("UNKNOWN")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppJobInvocationTriggerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppJobInvocationTriggerTypeEnum(value)
     }
 }
 
@@ -86,24 +68,21 @@ data class AppJobInvocation(
     val id: String? = null,
     @JsonProperty("job_name") val jobName: String? = null,
     @JsonProperty("deployment_id") val deploymentId: String? = null,
-    /**
-     * The phase of the job invocation
-     */
+    /** The phase of the job invocation */
     val phase: AppJobInvocationPhaseEnum? = null,
     val trigger: AppJobInvocationTrigger? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null
+    @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The phase of the job invocation
- */
-class AppJobInvocationPhaseEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppJobInvocationPhaseEnum && value == other.value
+/** The phase of the job invocation */
+class AppJobInvocationPhaseEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppJobInvocationPhaseEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,19 +96,18 @@ class AppJobInvocationPhaseEnum private constructor(
         @JvmField val SKIPPED = AppJobInvocationPhaseEnum("SKIPPED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppJobInvocationPhaseEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppJobInvocationPhaseEnum(value)
     }
 }
 
 data class AppJobInvocations(
     @JsonProperty("job_invocations") val jobInvocations: List<AppJobInvocation>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AppJobSpec(
-    /**
-     * The name. Must be unique across all components within the same app.
-     */
+    /** The name. Must be unique across all components within the same app. */
     val name: String,
     val git: AppsGitSourceSpec? = null,
     val github: AppsGithubSourceSpec? = null,
@@ -137,63 +115,57 @@ data class AppJobSpec(
     val bitbucket: AppsBitbucketSourceSpec? = null,
     val image: AppsImageSourceSpec? = null,
     /**
-     * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
-     * Otherwise, App Platform will attempt to build it using buildpacks.
+     * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build
+     * this component. Otherwise, App Platform will attempt to build it using buildpacks.
      */
     @JsonProperty("dockerfile_path") val dockerfilePath: String? = null,
-    /**
-     * An optional build command to run while building this component from source.
-     */
+    /** An optional build command to run while building this component from source. */
     @JsonProperty("build_command") val buildCommand: String? = null,
-    /**
-     * An optional run command to override the component's default.
-     */
+    /** An optional run command to override the component's default. */
     @JsonProperty("run_command") val runCommand: String? = null,
     /**
-     * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
-     * build context. Must be relative to the root of the repo.
+     * An optional path to the working directory to use for the build. For Dockerfile builds, this
+     * will be used as the build context. Must be relative to the root of the repo.
      */
     @JsonProperty("source_dir") val sourceDir: String? = null,
-    /**
-     * A list of environment variables made available to the component.
-     */
+    /** A list of environment variables made available to the component. */
     val envs: List<AppVariableDefinition>? = null,
     /**
-     * An environment slug describing the type of this app. For a full list, please refer to the product documentation.
+     * An environment slug describing the type of this app. For a full list, please refer to the
+     * product documentation.
      */
     @JsonProperty("environment_slug") val environmentSlug: String? = null,
+    /** A list of configured log forwarding destinations. */
+    @JsonProperty("log_destinations")
+    val logDestinations: List<AppLogDestinationDefinition>? = null,
     /**
-     * A list of configured log forwarding destinations.
-     */
-    @JsonProperty("log_destinations") val logDestinations: List<AppLogDestinationDefinition>? = null,
-    /**
-     * The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is
-     * used.
+     * The amount of instances that this component should be scaled to. Default: 1. Must not be set
+     * if autoscaling is used.
      */
     @JsonProperty("instance_count") val instanceCount: Long? = null,
+    /** The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb` */
+    @JsonProperty("instance_size_slug")
+    val instanceSizeSlug: AppComponentInstanceBaseInstanceSizeSlugEnum? = null,
     /**
-     * The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
-     */
-    @JsonProperty("instance_size_slug") val instanceSizeSlug: AppComponentInstanceBaseInstanceSizeSlugEnum? = null,
-    /**
-     * - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind. - PRE_DEPLOY: Indicates a job that
-     *   runs before an app deployment. - POST_DEPLOY: Indicates a job that runs after an app deployment. -
-     *   FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
+     * - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind. - PRE_DEPLOY:
+     *   Indicates a job that runs before an app deployment. - POST_DEPLOY: Indicates a job that
+     *   runs after an app deployment. - FAILED_DEPLOY: Indicates a job that runs after a component
+     *   fails to deploy.
      */
     val kind: AppJobSpecKindEnum? = null,
-    val termination: AppJobSpecTermination? = null
+    val termination: AppJobSpecTermination? = null,
 ) : SdkResource()
 
 /**
- * - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind. - PRE_DEPLOY: Indicates a job that runs
- *   before an app deployment. - POST_DEPLOY: Indicates a job that runs after an app deployment. - FAILED_DEPLOY:
- *   Indicates a job that runs after a component fails to deploy.
+ * - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind. - PRE_DEPLOY: Indicates
+ *   a job that runs before an app deployment. - POST_DEPLOY: Indicates a job that runs after an app
+ *   deployment. - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
  */
-class AppJobSpecKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppJobSpecKindEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppJobSpecKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -204,14 +176,15 @@ class AppJobSpecKindEnum private constructor(
         @JvmField val FAILED_DEPLOY = AppJobSpecKindEnum("FAILED_DEPLOY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppJobSpecKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppJobSpecKindEnum(value)
     }
 }
 
 data class AppJobSpecTermination(
     /**
-     * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes
-     * immediate shutdown. (Default 120)
+     * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL
+     * which causes immediate shutdown. (Default 120)
      */
     @JsonProperty("grace_period_seconds") val gracePeriodSeconds: Int? = null
 ) : SdkResource()

@@ -27,9 +27,9 @@ import kotlinx.coroutines.flow.Flow
 object DropletAutoscalePools {
 
     /**
-     * To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The response body will
-     * be a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects. These each
-     * contain the standard autoscale pool attributes.
+     * To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The
+     * response body will be a JSON object with a key of `autoscale_pools` containing an array of
+     * autoscale pool objects. These each contain the standard autoscale pool attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -40,21 +40,28 @@ object DropletAutoscalePools {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllAutoscalePools {
         return autoscalepoolsListWithRawResponse(clientConfig, perPage, page, name, options).data
     }
 
-    /** [autoscalepoolsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [autoscalepoolsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun autoscalepoolsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllAutoscalePools> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -66,27 +73,29 @@ object DropletAutoscalePools {
                 "GET",
                 "/v2/droplets/autoscale",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "name" to SdkClient.queryValue(name)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "name" to SdkClient.queryValue(name),
+                    ),
                 operationId = "autoscalepoolsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The response body will
-     * be a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects. These each
-     * contain the standard autoscale pool attributes.
+     * To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The
+     * response body will be a JSON object with a key of `autoscale_pools` containing an array of
+     * autoscale pool objects. These each contain the standard autoscale pool attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -97,7 +106,7 @@ object DropletAutoscalePools {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutoscalePool> =
         sdkItems(autoscalepoolsListPages(clientConfig, perPage, page, name, options))
 
@@ -107,63 +116,79 @@ object DropletAutoscalePools {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllAutoscalePools, AutoscalePool>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = autoscalepoolsList(clientConfig, perPage, count, name, options)
-        val found = answer.autoscalePools.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllAutoscalePools, AutoscalePool>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = autoscalepoolsList(clientConfig, perPage, count, name, options)
+            val found = answer.autoscalePools.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a new autoscale pool with a scaling configuration and a template for the Droplets it manages. Supply
-     * `name`, `config`, and `droplet_template`; the template must specify `region`, `image`, `size`, and `ssh_keys`. A
-     * 202 response returns the pool details, including its identifier and status.
+     * Creates a new autoscale pool with a scaling configuration and a template for the Droplets it
+     * manages. Supply `name`, `config`, and `droplet_template`; the template must specify `region`,
+     * `image`, `size`, and `ssh_keys`. A 202 response returns the pool details, including its
+     * identifier and status.
      *
-     * To create a new autoscale pool, send a POST request to `/v2/droplets/autoscale` setting the required attributes.
-     * The response body will contain a JSON object with a key called `autoscale_pool` containing the standard
-     * attributes for the new autoscale pool.
+     * To create a new autoscale pool, send a POST request to `/v2/droplets/autoscale` setting the
+     * required attributes. The response body will contain a JSON object with a key called
+     * `autoscale_pool` containing the standard attributes for the new autoscale pool.
      *
-     * @param name The human-readable name of the autoscale pool. This field cannot
-     *   be updated
-     * @param config The scaling configuration for an autoscale pool, which is how
-     *   the pool scales up and down (either by resource utilization or static
-     *   configuration).
+     * @param name The human-readable name of the autoscale pool. This field cannot be updated
+     * @param config The scaling configuration for an autoscale pool, which is how the pool scales
+     *   up and down (either by resource utilization or static configuration).
      */
     suspend fun autoscalepoolsCreate(
         clientConfig: ClientConfig,
         name: String,
         config: AutoscalePoolCreateConfig,
         dropletTemplate: AutoscalePoolDropletTemplate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutoscalePoolCreateResponse {
-        return autoscalepoolsCreateWithRawResponse(clientConfig, name, config, dropletTemplate, options).data
+        return autoscalepoolsCreateWithRawResponse(
+                clientConfig,
+                name,
+                config,
+                dropletTemplate,
+                options,
+            )
+            .data
     }
 
-    /** [autoscalepoolsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [autoscalepoolsCreate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun autoscalepoolsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         config: AutoscalePoolCreateConfig,
         dropletTemplate: AutoscalePoolDropletTemplate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutoscalePoolCreateResponse> {
         return SdkClient.request<AutoscalePoolCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/droplets/autoscale",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "config" to config, "droplet_template" to dropletTemplate),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "config" to config,
+                        "droplet_template" to dropletTemplate,
+                    ),
                 operationId = "autoscalepoolsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -177,16 +202,19 @@ object DropletAutoscalePools {
     suspend fun autoscalepoolsGet(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingAutoscalePool {
         return autoscalepoolsGetWithRawResponse(clientConfig, autoscalePoolId, options).data
     }
 
-    /** [autoscalepoolsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [autoscalepoolsGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun autoscalepoolsGetWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingAutoscalePool> {
         return SdkClient.request<ExistingAutoscalePool>(
             SdkClient.RequestSpec(
@@ -196,32 +224,32 @@ object DropletAutoscalePools {
                 config = clientConfig,
                 operationId = "autoscalepoolsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces the configuration of an existing autoscale pool with the full representation supplied in the request.
-     * Include `name`, `config`, and `droplet_template`, and provide the required region, image, size, and SSH keys in
-     * the Droplet template. A 200 response returns the updated pool details.
+     * Replaces the configuration of an existing autoscale pool with the full representation
+     * supplied in the request. Include `name`, `config`, and `droplet_template`, and provide the
+     * required region, image, size, and SSH keys in the Droplet template. A 200 response returns
+     * the updated pool details.
      *
      * To update the configuration of an existing autoscale pool, send a PUT request to
-     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`. The request must contain a full representation of the autoscale pool
-     * including existing attributes.
+     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`. The request must contain a full representation
+     * of the autoscale pool including existing attributes.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
-     * @param name The human-readable name of the autoscale pool. This field cannot
-     *   be updated
-     * @param config The scaling configuration for an autoscale pool, which is how
-     *   the pool scales up and down (either by resource utilization or static
-     *   configuration).
+     * @param name The human-readable name of the autoscale pool. This field cannot be updated
+     * @param config The scaling configuration for an autoscale pool, which is how the pool scales
+     *   up and down (either by resource utilization or static configuration).
      */
     suspend fun autoscalepoolsUpdate(
         clientConfig: ClientConfig,
@@ -229,26 +257,30 @@ object DropletAutoscalePools {
         name: String,
         config: AutoscalePoolCreateConfig,
         dropletTemplate: AutoscalePoolDropletTemplate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutoscalePoolCreateResponse {
         return autoscalepoolsUpdateWithRawResponse(
-            clientConfig,
-            autoscalePoolId,
-            name,
-            config,
-            dropletTemplate,
-            options
-        ).data
+                clientConfig,
+                autoscalePoolId,
+                name,
+                config,
+                dropletTemplate,
+                options,
+            )
+            .data
     }
 
-    /** [autoscalepoolsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [autoscalepoolsUpdate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun autoscalepoolsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         name: String,
         config: AutoscalePoolCreateConfig,
         dropletTemplate: AutoscalePoolDropletTemplate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutoscalePoolCreateResponse> {
         return SdkClient.request<AutoscalePoolCreateResponse>(
             SdkClient.RequestSpec(
@@ -256,39 +288,49 @@ object DropletAutoscalePools {
                 "/v2/droplets/autoscale" +
                     "/${SdkClient.encodePathSegment(autoscalePoolId, name = "autoscale_pool_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "config" to config, "droplet_template" to dropletTemplate),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "config" to config,
+                        "droplet_template" to dropletTemplate,
+                    ),
                 operationId = "autoscalepoolsUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint.
-     * A successful response will include a 202 response code and no content.
+     * To destroy an autoscale pool, send a DELETE request to the
+     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint. A successful response will include a
+     * 202 response code and no content.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      */
     suspend fun autoscalepoolsDelete(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return autoscalepoolsDeleteWithRawResponse(clientConfig, autoscalePoolId, options).data
     }
 
-    /** [autoscalepoolsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [autoscalepoolsDelete], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun autoscalepoolsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -299,43 +341,50 @@ object DropletAutoscalePools {
                 operationId = "autoscalepoolsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To destroy an autoscale pool and its associated resources (Droplets), send a DELETE request to the
-     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/dangerous` endpoint.
+     * To destroy an autoscale pool and its associated resources (Droplets), send a DELETE request
+     * to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/dangerous` endpoint.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
-     * @param xDangerous Acknowledge this action will destroy the autoscale pool and
-     *   its associated resources and _can not_ be reversed.
+     * @param xDangerous Acknowledge this action will destroy the autoscale pool and its associated
+     *   resources and _can not_ be reversed.
      */
     suspend fun autoscalepoolsDeleteDangerous(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         xDangerous: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return autoscalepoolsDeleteDangerousWithRawResponse(clientConfig, autoscalePoolId, xDangerous, options).data
+        return autoscalepoolsDeleteDangerousWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                xDangerous,
+                options,
+            )
+            .data
     }
 
     /**
-     * [autoscalepoolsDeleteDangerous], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [autoscalepoolsDeleteDangerous], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun autoscalepoolsDeleteDangerousWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         xDangerous: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -346,23 +395,26 @@ object DropletAutoscalePools {
                 config = clientConfig,
                 operationId = "autoscalepoolsDeleteDangerous",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("X-Dangerous" to SdkClient.headerValue(xDangerous, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Dangerous" to SdkClient.headerValue(xDangerous, false)),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list the Droplets in an autoscale pool, send a GET request to
-     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
-     * `droplets`. This will be set to an array containing information about each of the Droplets in the autoscale pool.
+     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object
+     * with a key of `droplets`. This will be set to an array containing information about each of
+     * the Droplets in the autoscale pool.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param perPage Number of items returned per page
@@ -373,23 +425,35 @@ object DropletAutoscalePools {
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllMembers {
-        return autoscalepoolsListMembersWithRawResponse(clientConfig, autoscalePoolId, perPage, page, options).data
+        return autoscalepoolsListMembersWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [autoscalepoolsListMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [autoscalepoolsListMembers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun autoscalepoolsListMembersWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllMembers> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -403,24 +467,30 @@ object DropletAutoscalePools {
                     "/${SdkClient.encodePathSegment(autoscalePoolId, name = "autoscale_pool_id")}" +
                     "/members",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "autoscalepoolsListMembers",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list the Droplets in an autoscale pool, send a GET request to
-     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
-     * `droplets`. This will be set to an array containing information about each of the Droplets in the autoscale pool.
+     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object
+     * with a key of `droplets`. This will be set to an array containing information about each of
+     * the Droplets in the autoscale pool.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param perPage Number of items returned per page
@@ -431,9 +501,11 @@ object DropletAutoscalePools {
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Member> =
-        sdkItems(autoscalepoolsListMembersPages(clientConfig, autoscalePoolId, perPage, page, options))
+        sdkItems(
+            autoscalepoolsListMembersPages(clientConfig, autoscalePoolId, perPage, page, options)
+        )
 
     /** The pages of [autoscalepoolsListMembersPaginated], each with the answer it came in. */
     fun autoscalepoolsListMembersPages(
@@ -441,20 +513,23 @@ object DropletAutoscalePools {
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllMembers, Member>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = autoscalepoolsListMembers(clientConfig, autoscalePoolId, perPage, count, options)
-        val found = answer.droplets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllMembers, Member>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                autoscalepoolsListMembers(clientConfig, autoscalePoolId, perPage, count, options)
+            val found = answer.droplets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To list all of the scaling history events of an autoscale pool, send a GET request to
-     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object with a key of
-     * `history`. This will be set to an array containing objects each representing a history event.
+     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object
+     * with a key of `history`. This will be set to an array containing objects each representing a
+     * history event.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param perPage Number of items returned per page
@@ -465,23 +540,35 @@ object DropletAutoscalePools {
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryEvents {
-        return autoscalepoolsListHistoryWithRawResponse(clientConfig, autoscalePoolId, perPage, page, options).data
+        return autoscalepoolsListHistoryWithRawResponse(
+                clientConfig,
+                autoscalePoolId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [autoscalepoolsListHistory], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [autoscalepoolsListHistory], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun autoscalepoolsListHistoryWithRawResponse(
         clientConfig: ClientConfig,
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryEvents> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -495,24 +582,30 @@ object DropletAutoscalePools {
                     "/${SdkClient.encodePathSegment(autoscalePoolId, name = "autoscale_pool_id")}" +
                     "/history",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "autoscalepoolsListHistory",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list all of the scaling history events of an autoscale pool, send a GET request to
-     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object with a key of
-     * `history`. This will be set to an array containing objects each representing a history event.
+     * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object
+     * with a key of `history`. This will be set to an array containing objects each representing a
+     * history event.
      *
      * @param autoscalePoolId A unique identifier for an autoscale pool.
      * @param perPage Number of items returned per page
@@ -523,9 +616,11 @@ object DropletAutoscalePools {
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<History> =
-        sdkItems(autoscalepoolsListHistoryPages(clientConfig, autoscalePoolId, perPage, page, options))
+        sdkItems(
+            autoscalepoolsListHistoryPages(clientConfig, autoscalePoolId, perPage, page, options)
+        )
 
     /** The pages of [autoscalepoolsListHistoryPaginated], each with the answer it came in. */
     fun autoscalepoolsListHistoryPages(
@@ -533,14 +628,15 @@ object DropletAutoscalePools {
         autoscalePoolId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<HistoryEvents, History>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = autoscalepoolsListHistory(clientConfig, autoscalePoolId, perPage, count, options)
-        val found = answer.history.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<HistoryEvents, History>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                autoscalepoolsListHistory(clientConfig, autoscalePoolId, perPage, count, options)
+            val found = answer.history.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

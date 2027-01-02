@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AppsListJobInvocationsOperation {
     /**
-     * Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-     * `per_page` to paginate the results.
+     * Lists job invocations for a specific app. Filter the results by job names or deployment, and
+     * use `page` and `per_page` to paginate the results.
      *
      * List all job invocations for an app.
      *
@@ -37,20 +37,24 @@ internal object AppsListJobInvocationsOperation {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppJobInvocations {
         return appsListJobInvocationsWithRawResponse(
-            clientConfig,
-            appId,
-            jobNames,
-            deploymentId,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                appId,
+                jobNames,
+                deploymentId,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [appsListJobInvocations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListJobInvocations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsListJobInvocationsWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
@@ -58,14 +62,18 @@ internal object AppsListJobInvocationsOperation {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppJobInvocations> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         return SdkClient.request<AppJobInvocations>(
@@ -73,28 +81,30 @@ internal object AppsListJobInvocationsOperation {
                 "GET",
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/job-invocations",
                 config = clientConfig,
-                query = mapOf(
-                    "job_names" to SdkClient.queryValue(jobNames),
-                    "deployment_id" to SdkClient.queryValue(deploymentId),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "job_names" to SdkClient.queryValue(jobNames),
+                        "deployment_id" to SdkClient.queryValue(deploymentId),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "appsListJobInvocations",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-     * `per_page` to paginate the results.
+     * Lists job invocations for a specific app. Filter the results by job names or deployment, and
+     * use `page` and `per_page` to paginate the results.
      *
      * List all job invocations for an app.
      *
@@ -111,9 +121,19 @@ internal object AppsListJobInvocationsOperation {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppJobInvocation> =
-        sdkItems(appsListJobInvocationsPages(clientConfig, appId, jobNames, deploymentId, page, perPage, options))
+        sdkItems(
+            appsListJobInvocationsPages(
+                clientConfig,
+                appId,
+                jobNames,
+                deploymentId,
+                page,
+                perPage,
+                options,
+            )
+        )
 
     /** The pages of [appsListJobInvocationsPaginated], each with the answer it came in. */
     fun appsListJobInvocationsPages(
@@ -123,21 +143,31 @@ internal object AppsListJobInvocationsOperation {
         deploymentId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AppJobInvocations, AppJobInvocation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = appsListJobInvocations(clientConfig, appId, jobNames, deploymentId, count, perPage, options)
-        val found = answer.jobInvocations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AppJobInvocations, AppJobInvocation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                appsListJobInvocations(
+                    clientConfig,
+                    appId,
+                    jobNames,
+                    deploymentId,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.jobInvocations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object AppsGetJobInvocationOperation {
     /**
-     * Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
-     * provide `job_name` to specify the job associated with it.
+     * Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the
+     * invocation and optionally provide `job_name` to specify the job associated with it.
      *
      * Get a specific job invocation for an app.
      *
@@ -150,18 +180,28 @@ internal object AppsGetJobInvocationOperation {
         appId: String,
         jobInvocationId: String,
         jobName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppJobInvocation {
-        return appsGetJobInvocationWithRawResponse(clientConfig, appId, jobInvocationId, jobName, options).data
+        return appsGetJobInvocationWithRawResponse(
+                clientConfig,
+                appId,
+                jobInvocationId,
+                jobName,
+                options,
+            )
+            .data
     }
 
-    /** [appsGetJobInvocation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetJobInvocation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsGetJobInvocationWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         jobInvocationId: String,
         jobName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppJobInvocation> {
         return SdkClient.request<AppJobInvocation>(
             SdkClient.RequestSpec(
@@ -172,13 +212,14 @@ internal object AppsGetJobInvocationOperation {
                 query = mapOf("job_name" to SdkClient.queryValue(jobName)),
                 operationId = "appsGetJobInvocation",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -186,9 +227,9 @@ internal object AppsGetJobInvocationOperation {
 
 internal object AppsCancelJobInvocationOperation {
     /**
-     * Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the invocation,
-     * and provide `job_name` to identify the associated job when needed. The response includes the invocation's phase
-     * and lifecycle timestamps.
+     * Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to
+     * identify the invocation, and provide `job_name` to identify the associated job when needed.
+     * The response includes the invocation's phase and lifecycle timestamps.
      *
      * Cancel a specific job invocation for an app.
      *
@@ -201,20 +242,28 @@ internal object AppsCancelJobInvocationOperation {
         appId: String,
         jobInvocationId: String,
         jobName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppJobInvocation {
-        return appsCancelJobInvocationWithRawResponse(clientConfig, appId, jobInvocationId, jobName, options).data
+        return appsCancelJobInvocationWithRawResponse(
+                clientConfig,
+                appId,
+                jobInvocationId,
+                jobName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsCancelJobInvocation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsCancelJobInvocation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsCancelJobInvocationWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         jobInvocationId: String,
         jobName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppJobInvocation> {
         return SdkClient.request<AppJobInvocation>(
             SdkClient.RequestSpec(
@@ -226,13 +275,14 @@ internal object AppsCancelJobInvocationOperation {
                 query = mapOf("job_name" to SdkClient.queryValue(jobName)),
                 operationId = "appsCancelJobInvocation",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

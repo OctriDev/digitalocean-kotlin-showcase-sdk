@@ -6,46 +6,28 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Information about a newly unlinked agent
- */
+/** Information about a newly unlinked agent */
 data class ApiUnlinkAgentFunctionOutput(
-    /**
-     * An Agent
-     */
+    /** An Agent */
     val agent: ApiAgent? = null
 ) : SdkResource()
 
-/**
- * UnlinkAgentGuardrailOutput description
- */
+/** UnlinkAgentGuardrailOutput description */
 data class ApiUnlinkAgentGuardrailOutput(
-    /**
-     * An Agent
-     */
+    /** An Agent */
     val agent: ApiAgent? = null
 ) : SdkResource()
 
-/**
- * Information about a removed linkage
- */
+/** Information about a removed linkage */
 data class ApiUnlinkAgentOutput(
-    /**
-     * Routed agent id
-     */
+    /** Routed agent id */
     @JsonProperty("child_agent_uuid") val childAgentUuid: String? = null,
-    /**
-     * Pagent agent id
-     */
-    @JsonProperty("parent_agent_uuid") val parentAgentUuid: String? = null
+    /** Pagent agent id */
+    @JsonProperty("parent_agent_uuid") val parentAgentUuid: String? = null,
 ) : SdkResource()
 
-/**
- * Informatinon about a unlinked knowledge base
- */
+/** Informatinon about a unlinked knowledge base */
 data class ApiUnlinkKnowledgeBaseOutput(
-    /**
-     * An Agent
-     */
+    /** An Agent */
     val agent: ApiAgent? = null
 ) : SdkResource()

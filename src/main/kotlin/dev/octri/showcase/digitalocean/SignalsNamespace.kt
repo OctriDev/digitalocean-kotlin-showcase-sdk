@@ -25,69 +25,82 @@ import kotlinx.coroutines.flow.Flow
 
 class SignalsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all signals consent records for your team, send a GET request to `/v1/consent`. Each record indicates
-     * whether signals collection is enabled for a source: per-environment records (`source: agent`) for Harness
-     * Runtime, and the team-level record (`source: inference`) for Serverless Inference chat completions. Pass
-     * `?source=agent` or `?source=inference` to return only that source's records. When filtered, the response also
-     * echoes the `source`.
+     * To list all signals consent records for your team, send a GET request to `/v1/consent`. Each
+     * record indicates whether signals collection is enabled for a source: per-environment records
+     * (`source: agent`) for Harness Runtime, and the team-level record (`source: inference`) for
+     * Serverless Inference chat completions. Pass `?source=agent` or `?source=inference` to return
+     * only that source's records. When filtered, the response also echoes the `source`.
      */
-    suspend fun listConsents(source: SignalsListConsentsSource? = null, options: RequestOptions? = null): ListConsents {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsListConsents(clientConfig, source, options)
+    suspend fun listConsents(
+        source: SignalsListConsentsSource? = null,
+        options: RequestOptions? = null,
+    ): ListConsents {
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsListConsents(
+            clientConfig,
+            source,
+            options,
+        )
     }
 
     /**
-     * To enable or disable signals collection for a source that is consented at the team level, send a PUT request to
-     * `/v1/consent?source=inference` with an `enabled` boolean in the request body. Currently the only team-level
-     * source is `inference`, which covers Serverless Inference chat completions made by your team. To revoke consent,
-     * send the same request with `enabled` set to `false`. The `source` query parameter is required. Per-environment
-     * consent for Harness Runtime…
+     * To enable or disable signals collection for a source that is consented at the team level,
+     * send a PUT request to `/v1/consent?source=inference` with an `enabled` boolean in the request
+     * body. Currently the only team-level source is `inference`, which covers Serverless Inference
+     * chat completions made by your team. To revoke consent, send the same request with `enabled`
+     * set to `false`. The `source` query parameter is required. Per-environment consent for Harness
+     * Runtime…
      */
     suspend fun updateTeamConsent(
         source: SignalsUpdateTeamConsentSource,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTeamConsentResponse {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsUpdateTeamConsent(
             clientConfig,
             source,
             enabled,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve the consent record for a specific environment, send a GET request to `/v1/consent/{agent_id}`. The
-     * response includes an `enabled` field indicating whether signals collection is on for this environment. This
-     * endpoint only serves per-environment (`source: agent`) records. Team-level inference consent is read from `GET
+     * To retrieve the consent record for a specific environment, send a GET request to
+     * `/v1/consent/{agent_id}`. The response includes an `enabled` field indicating whether signals
+     * collection is on for this environment. This endpoint only serves per-environment (`source:
+     * agent`) records. Team-level inference consent is read from `GET
      * /v1/consent?source=inference`.
      */
     suspend fun getConsent(agentId: String, options: RequestOptions? = null): AgentConsent {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetConsent(clientConfig, agentId, options)
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetConsent(
+            clientConfig,
+            agentId,
+            options,
+        )
     }
 
     /**
      * To enable or disable signals collection for a specific environment, send a PUT request to
-     * `/v1/consent/{agent_id}` with an `enabled` boolean in the request body. This endpoint only manages
-     * per-environment (`source: agent`) consent. To manage team-level consent for Serverless Inference, use `PUT
-     * /v1/consent?source=inference` instead.
+     * `/v1/consent/{agent_id}` with an `enabled` boolean in the request body. This endpoint only
+     * manages per-environment (`source: agent`) consent. To manage team-level consent for
+     * Serverless Inference, use `PUT /v1/consent?source=inference` instead.
      */
     suspend fun updateConsent(
         agentId: String,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateConsentResponse {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsUpdateConsent(
             clientConfig,
             agentId,
             enabled,
-            options
+            options,
         )
     }
 
     /**
      * To list signals sessions for a specific environment, send a GET request to
-     * `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based pagination with `limit` and
-     * `after` parameters.
+     * `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based pagination
+     * with `limit` and `after` parameters.
      */
     suspend fun listAgentSessions(
         agentId: String,
@@ -96,7 +109,7 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
         signalType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionsResponseResponse {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsListAgentSessions(
             clientConfig,
@@ -106,14 +119,15 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
             startTime,
             endTime,
             signalType,
-            options
+            options,
         )
     }
 
     /**
      * To list the dialogue turns within a specific session, send a GET request to
-     * `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of conversation between a
-     * user and the environment, along with any signals detected. Results are paginated using cursor-based pagination.
+     * `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of
+     * conversation between a user and the environment, along with any signals detected. Results are
+     * paginated using cursor-based pagination.
      */
     suspend fun listSessionDialogues(
         sessionId: String,
@@ -122,7 +136,7 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
         signalType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDialoguesResponse {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsListSessionDialogues(
             clientConfig,
@@ -132,28 +146,34 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
             startTime,
             endTime,
             signalType,
-            options
+            options,
         )
     }
 
     /**
-     * To list signals export jobs for your team, send a GET request to `/v1/signals/exports`. Results are paginated
-     * using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals export jobs for your team, send a GET request to `/v1/signals/exports`.
+     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
      */
     suspend fun listExports(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListExportsResponse {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsListExports(clientConfig, limit, after, options)
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsListExports(
+            clientConfig,
+            limit,
+            after,
+            options,
+        )
     }
 
     /**
-     * To create a new signals data export, send a POST request to `/v1/signals/exports`. To export one Harness Runtime
-     * environment, include its `agent_id` (`type` defaults to `agent`). To export the team's Serverless Inference
-     * Signals conversations, set `type` to `inference` and omit `agent_id`. You may optionally filter the export by
-     * `signal_type`, `session_ids`, `start_time`, and `end_time`. Use the export options endpoint to discover available
-     * signal types. The export job runs…
+     * To create a new signals data export, send a POST request to `/v1/signals/exports`. To export
+     * one Harness Runtime environment, include its `agent_id` (`type` defaults to `agent`). To
+     * export the team's Serverless Inference Signals conversations, set `type` to `inference` and
+     * omit `agent_id`. You may optionally filter the export by `signal_type`, `session_ids`,
+     * `start_time`, and `end_time`. Use the export options endpoint to discover available signal
+     * types. The export job runs…
      */
     suspend fun createExport(
         type: CreateExportRequestTypeEnum? = null,
@@ -162,7 +182,7 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
         sessionIds: List<String>? = null,
         startTime: OffsetDateTime? = null,
         endTime: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExportJob {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsCreateExport(
             clientConfig,
@@ -172,17 +192,20 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
             sessionIds,
             startTime,
             endTime,
-            options
+            options,
         )
     }
 
     /**
      * To retrieve the available filter options for creating an export, send a GET request to
-     * `/v1/signals/exports/options`. The response lists valid signal types that can be used in the `signal_type` filter
-     * when creating an export.
+     * `/v1/signals/exports/options`. The response lists valid signal types that can be used in the
+     * `signal_type` filter when creating an export.
      */
     suspend fun getExportOptions(options: RequestOptions? = null): ExportOptions {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportOptions(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportOptions(
+            clientConfig,
+            options,
+        )
     }
 
     /**
@@ -190,83 +213,103 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
      * `/v1/signals/exports/{export_id}`.
      */
     suspend fun getExport(exportId: String, options: RequestOptions? = null): ExportJob {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExport(clientConfig, exportId, options)
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExport(
+            clientConfig,
+            exportId,
+            options,
+        )
     }
 
     /**
      * To retrieve a pre-signed download URL for a completed export, send a GET request to
-     * `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL is temporary and
-     * will expire.
+     * `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL
+     * is temporary and will expire.
      */
-    suspend fun getExportDownload(exportId: String, options: RequestOptions? = null): ExportDownload {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportDownload(clientConfig, exportId, options)
+    suspend fun getExportDownload(
+        exportId: String,
+        options: RequestOptions? = null,
+    ): ExportDownload {
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportDownload(
+            clientConfig,
+            exportId,
+            options,
+        )
     }
 
     /**
-     * To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
-     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals data deletion jobs for your team, newest first, send a GET request to
+     * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit` and
+     * `after` parameters.
      */
     suspend fun listDeletions(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDeletionsResponse {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsListDeletions(clientConfig, limit, after, options)
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsListDeletions(
+            clientConfig,
+            limit,
+            after,
+            options,
+        )
     }
 
     /**
-     * To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
-     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals data deletion jobs for your team, newest first, send a GET request to
+     * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit` and
+     * `after` parameters.
      */
     fun listDeletionsPaginated(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListDeletionsResponseEdgesItem> {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsListDeletionsPaginated(
             clientConfig,
             limit,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
-     * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
+     * To list signals data deletion jobs for your team, newest first, send a GET request to
+     * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit` and
+     * `after` parameters.
      */
     fun listDeletionsPages(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListDeletionsResponse, ListDeletionsResponseEdgesItem>> {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsListDeletionsPages(
             clientConfig,
             limit,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * To permanently delete Signals conversation data, send a POST request to `/v1/signals/deletions`. Deletion cannot
-     * be undone. Two deletion types are supported: - `agent` — deletes Signals conversations for one Harness Runtime
-     * environment and turns off collection for that environment. Requires `agent_id`, which is the environment's
-     * Environment Config ID (the environment's `agent_id`). On create, matching conversations are hidden from Signals
-     * reads immediately. Wait until the…
+     * To permanently delete Signals conversation data, send a POST request to
+     * `/v1/signals/deletions`. Deletion cannot be undone. Two deletion types are supported: -
+     * `agent` — deletes Signals conversations for one Harness Runtime environment and turns off
+     * collection for that environment. Requires `agent_id`, which is the environment's Environment
+     * Config ID (the environment's `agent_id`). On create, matching conversations are hidden from
+     * Signals reads immediately. Wait until the…
      */
     suspend fun createDeletion(
         type: CreateDeletionRequestTypeEnum,
         teamId: Long,
         agentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletionJob {
         return dev.octri.showcase.digitalocean.methods.Signals.signalsCreateDeletion(
             clientConfig,
             type,
             teamId,
             agentId,
-            options
+            options,
         )
     }
 
@@ -275,89 +318,108 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
      * `/v1/signals/deletions/{deletion_id}`.
      */
     suspend fun getDeletion(deletionId: String, options: RequestOptions? = null): DeletionJob {
-        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetDeletion(clientConfig, deletionId, options)
+        return dev.octri.showcase.digitalocean.methods.Signals.signalsGetDeletion(
+            clientConfig,
+            deletionId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SignalsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SignalsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all signals consent records for your team, send a GET request to `/v1/consent`. Each record indicates
-         * whether signals collection is enabled for a source: per-environment records (`source: agent`) for Harness
-         * Runtime, and the team-level record (`source: inference`) for Serverless Inference chat completions. Pass
-         * `?source=agent` or `?source=inference` to return only that source's records. When filtered, the response also
-         * echoes the `source`.
+         * To list all signals consent records for your team, send a GET request to `/v1/consent`.
+         * Each record indicates whether signals collection is enabled for a source: per-environment
+         * records (`source: agent`) for Harness Runtime, and the team-level record (`source:
+         * inference`) for Serverless Inference chat completions. Pass `?source=agent` or
+         * `?source=inference` to return only that source's records. When filtered, the response
+         * also echoes the `source`.
          */
         suspend fun listConsents(
             source: SignalsListConsentsSource? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListConsents> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsListConsentsWithRawResponse(
-                clientConfig,
-                source,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsListConsentsWithRawResponse(
+                    clientConfig,
+                    source,
+                    options,
+                )
         }
 
         /**
-         * To enable or disable signals collection for a source that is consented at the team level, send a PUT request
-         * to `/v1/consent?source=inference` with an `enabled` boolean in the request body. Currently the only
-         * team-level source is `inference`, which covers Serverless Inference chat completions made by your team. To
-         * revoke consent, send the same request with `enabled` set to `false`. The `source` query parameter is
-         * required. Per-environment consent for Harness Runtime…
+         * To enable or disable signals collection for a source that is consented at the team level,
+         * send a PUT request to `/v1/consent?source=inference` with an `enabled` boolean in the
+         * request body. Currently the only team-level source is `inference`, which covers
+         * Serverless Inference chat completions made by your team. To revoke consent, send the same
+         * request with `enabled` set to `false`. The `source` query parameter is required.
+         * Per-environment consent for Harness Runtime…
          */
         suspend fun updateTeamConsent(
             source: SignalsUpdateTeamConsentSource,
             enabled: Boolean,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateTeamConsentResponse> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsUpdateTeamConsentWithRawResponse(
-                clientConfig,
-                source,
-                enabled,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsUpdateTeamConsentWithRawResponse(
+                    clientConfig,
+                    source,
+                    enabled,
+                    options,
+                )
         }
 
         /**
-         * To retrieve the consent record for a specific environment, send a GET request to `/v1/consent/{agent_id}`.
-         * The response includes an `enabled` field indicating whether signals collection is on for this environment.
-         * This endpoint only serves per-environment (`source: agent`) records. Team-level inference consent is read
-         * from `GET /v1/consent?source=inference`.
+         * To retrieve the consent record for a specific environment, send a GET request to
+         * `/v1/consent/{agent_id}`. The response includes an `enabled` field indicating whether
+         * signals collection is on for this environment. This endpoint only serves per-environment
+         * (`source: agent`) records. Team-level inference consent is read from `GET
+         * /v1/consent?source=inference`.
          */
-        suspend fun getConsent(agentId: String, options: RequestOptions? = null): SdkResponse<AgentConsent> {
+        suspend fun getConsent(
+            agentId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AgentConsent> {
             return dev.octri.showcase.digitalocean.methods.Signals.signalsGetConsentWithRawResponse(
                 clientConfig,
                 agentId,
-                options
+                options,
             )
         }
 
         /**
          * To enable or disable signals collection for a specific environment, send a PUT request to
-         * `/v1/consent/{agent_id}` with an `enabled` boolean in the request body. This endpoint only manages
-         * per-environment (`source: agent`) consent. To manage team-level consent for Serverless Inference, use `PUT
-         * /v1/consent?source=inference` instead.
+         * `/v1/consent/{agent_id}` with an `enabled` boolean in the request body. This endpoint
+         * only manages per-environment (`source: agent`) consent. To manage team-level consent for
+         * Serverless Inference, use `PUT /v1/consent?source=inference` instead.
          */
         suspend fun updateConsent(
             agentId: String,
             enabled: Boolean,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateConsentResponse> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsUpdateConsentWithRawResponse(
-                clientConfig,
-                agentId,
-                enabled,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsUpdateConsentWithRawResponse(
+                    clientConfig,
+                    agentId,
+                    enabled,
+                    options,
+                )
         }
 
         /**
          * To list signals sessions for a specific environment, send a GET request to
-         * `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based pagination with `limit`
-         * and `after` parameters.
+         * `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based
+         * pagination with `limit` and `after` parameters.
          */
         suspend fun listAgentSessions(
             agentId: String,
@@ -366,25 +428,26 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
             startTime: OffsetDateTime? = null,
             endTime: OffsetDateTime? = null,
             signalType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListSessionsResponseResponse> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsListAgentSessionsWithRawResponse(
-                clientConfig,
-                agentId,
-                limit,
-                after,
-                startTime,
-                endTime,
-                signalType,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsListAgentSessionsWithRawResponse(
+                    clientConfig,
+                    agentId,
+                    limit,
+                    after,
+                    startTime,
+                    endTime,
+                    signalType,
+                    options,
+                )
         }
 
         /**
          * To list the dialogue turns within a specific session, send a GET request to
-         * `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of conversation between
-         * a user and the environment, along with any signals detected. Results are paginated using cursor-based
-         * pagination.
+         * `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of
+         * conversation between a user and the environment, along with any signals detected. Results
+         * are paginated using cursor-based pagination.
          */
         suspend fun listSessionDialogues(
             sessionId: String,
@@ -393,43 +456,46 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
             startTime: OffsetDateTime? = null,
             endTime: OffsetDateTime? = null,
             signalType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListDialoguesResponse> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsListSessionDialoguesWithRawResponse(
-                clientConfig,
-                sessionId,
-                limit,
-                after,
-                startTime,
-                endTime,
-                signalType,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsListSessionDialoguesWithRawResponse(
+                    clientConfig,
+                    sessionId,
+                    limit,
+                    after,
+                    startTime,
+                    endTime,
+                    signalType,
+                    options,
+                )
         }
 
         /**
-         * To list signals export jobs for your team, send a GET request to `/v1/signals/exports`. Results are paginated
-         * using cursor-based pagination with `limit` and `after` parameters.
+         * To list signals export jobs for your team, send a GET request to `/v1/signals/exports`.
+         * Results are paginated using cursor-based pagination with `limit` and `after` parameters.
          */
         suspend fun listExports(
             limit: Long? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListExportsResponse> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsListExportsWithRawResponse(
-                clientConfig,
-                limit,
-                after,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsListExportsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * To create a new signals data export, send a POST request to `/v1/signals/exports`. To export one Harness
-         * Runtime environment, include its `agent_id` (`type` defaults to `agent`). To export the team's Serverless
-         * Inference Signals conversations, set `type` to `inference` and omit `agent_id`. You may optionally filter the
-         * export by `signal_type`, `session_ids`, `start_time`, and `end_time`. Use the export options endpoint to
-         * discover available signal types. The export job runs…
+         * To create a new signals data export, send a POST request to `/v1/signals/exports`. To
+         * export one Harness Runtime environment, include its `agent_id` (`type` defaults to
+         * `agent`). To export the team's Serverless Inference Signals conversations, set `type` to
+         * `inference` and omit `agent_id`. You may optionally filter the export by `signal_type`,
+         * `session_ids`, `start_time`, and `end_time`. Use the export options endpoint to discover
+         * available signal types. The export job runs…
          */
         suspend fun createExport(
             type: CreateExportRequestTypeEnum? = null,
@@ -438,108 +504,123 @@ class SignalsNamespace(private val clientConfig: ClientConfig) {
             sessionIds: List<String>? = null,
             startTime: OffsetDateTime? = null,
             endTime: OffsetDateTime? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExportJob> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsCreateExportWithRawResponse(
-                clientConfig,
-                type,
-                agentId,
-                signalType,
-                sessionIds,
-                startTime,
-                endTime,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsCreateExportWithRawResponse(
+                    clientConfig,
+                    type,
+                    agentId,
+                    signalType,
+                    sessionIds,
+                    startTime,
+                    endTime,
+                    options,
+                )
         }
 
         /**
          * To retrieve the available filter options for creating an export, send a GET request to
-         * `/v1/signals/exports/options`. The response lists valid signal types that can be used in the `signal_type`
-         * filter when creating an export.
+         * `/v1/signals/exports/options`. The response lists valid signal types that can be used in
+         * the `signal_type` filter when creating an export.
          */
         suspend fun getExportOptions(options: RequestOptions? = null): SdkResponse<ExportOptions> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportOptionsWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsGetExportOptionsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
          * To retrieve the status and details of a signals export job, send a GET request to
          * `/v1/signals/exports/{export_id}`.
          */
-        suspend fun getExport(exportId: String, options: RequestOptions? = null): SdkResponse<ExportJob> {
+        suspend fun getExport(
+            exportId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExportJob> {
             return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportWithRawResponse(
                 clientConfig,
                 exportId,
-                options
+                options,
             )
         }
 
         /**
          * To retrieve a pre-signed download URL for a completed export, send a GET request to
-         * `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL is temporary
-         * and will expire.
+         * `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The
+         * URL is temporary and will expire.
          */
-        suspend fun getExportDownload(exportId: String, options: RequestOptions? = null): SdkResponse<ExportDownload> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsGetExportDownloadWithRawResponse(
-                clientConfig,
-                exportId,
-                options
-            )
+        suspend fun getExportDownload(
+            exportId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExportDownload> {
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsGetExportDownloadWithRawResponse(
+                    clientConfig,
+                    exportId,
+                    options,
+                )
         }
 
         /**
          * To list signals data deletion jobs for your team, newest first, send a GET request to
-         * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit` and `after`
-         * parameters.
+         * `/v1/signals/deletions`. Results are paginated using cursor-based pagination with `limit`
+         * and `after` parameters.
          */
         suspend fun listDeletions(
             limit: Long? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListDeletionsResponse> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsListDeletionsWithRawResponse(
-                clientConfig,
-                limit,
-                after,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsListDeletionsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * To permanently delete Signals conversation data, send a POST request to `/v1/signals/deletions`. Deletion
-         * cannot be undone. Two deletion types are supported: - `agent` — deletes Signals conversations for one Harness
-         * Runtime environment and turns off collection for that environment. Requires `agent_id`, which is the
-         * environment's Environment Config ID (the environment's `agent_id`). On create, matching conversations are
-         * hidden from Signals reads immediately. Wait until the…
+         * To permanently delete Signals conversation data, send a POST request to
+         * `/v1/signals/deletions`. Deletion cannot be undone. Two deletion types are supported: -
+         * `agent` — deletes Signals conversations for one Harness Runtime environment and turns off
+         * collection for that environment. Requires `agent_id`, which is the environment's
+         * Environment Config ID (the environment's `agent_id`). On create, matching conversations
+         * are hidden from Signals reads immediately. Wait until the…
          */
         suspend fun createDeletion(
             type: CreateDeletionRequestTypeEnum,
             teamId: Long,
             agentId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletionJob> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsCreateDeletionWithRawResponse(
-                clientConfig,
-                type,
-                teamId,
-                agentId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsCreateDeletionWithRawResponse(
+                    clientConfig,
+                    type,
+                    teamId,
+                    agentId,
+                    options,
+                )
         }
 
         /**
          * To retrieve the status of a signals data deletion job, send a GET request to
          * `/v1/signals/deletions/{deletion_id}`.
          */
-        suspend fun getDeletion(deletionId: String, options: RequestOptions? = null): SdkResponse<DeletionJob> {
-            return dev.octri.showcase.digitalocean.methods.Signals.signalsGetDeletionWithRawResponse(
-                clientConfig,
-                deletionId,
-                options
-            )
+        suspend fun getDeletion(
+            deletionId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletionJob> {
+            return dev.octri.showcase.digitalocean.methods.Signals
+                .signalsGetDeletionWithRawResponse(
+                    clientConfig,
+                    deletionId,
+                    options,
+                )
         }
-
     }
 }

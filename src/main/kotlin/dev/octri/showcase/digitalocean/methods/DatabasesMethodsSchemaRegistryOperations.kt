@@ -20,25 +20,28 @@ import dev.octri.showcase.digitalocean.models.KafkaSchemas
 
 internal object DatabasesMethodsDatabasesListKafkaSchemasOperation {
     /**
-     * To list all schemas for a Kafka cluster, send a GET request to `/v2/databases/$DATABASE_ID/schema-registry`.
+     * To list all schemas for a Kafka cluster, send a GET request to
+     * `/v2/databases/$DATABASE_ID/schema-registry`.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListKafkaSchemas(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaSchemas {
-        return databasesListKafkaSchemasWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesListKafkaSchemasWithRawResponse(clientConfig, databaseClusterUuid, options)
+            .data
     }
 
     /**
-     * [databasesListKafkaSchemas], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesListKafkaSchemas], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesListKafkaSchemasWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaSchemas> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -51,13 +54,14 @@ internal object DatabasesMethodsDatabasesListKafkaSchemasOperation {
                 config = clientConfig,
                 operationId = "databasesListKafkaSchemas",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -79,20 +83,22 @@ internal object DatabasesMethodsDatabasesCreateKafkaSchemaOperation {
         subjectName: String,
         schemaType: DatabasesCreateKafkaSchemaSchemaTypeEnum,
         schema: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaSchema {
         return databasesCreateKafkaSchemaWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            subjectName,
-            schemaType,
-            schema,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                subjectName,
+                schemaType,
+                schema,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesCreateKafkaSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesCreateKafkaSchema], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesCreateKafkaSchemaWithRawResponse(
         clientConfig: ClientConfig,
@@ -100,7 +106,7 @@ internal object DatabasesMethodsDatabasesCreateKafkaSchemaOperation {
         subjectName: String,
         schemaType: DatabasesCreateKafkaSchemaSchemaTypeEnum,
         schema: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaSchema> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -111,20 +117,22 @@ internal object DatabasesMethodsDatabasesCreateKafkaSchemaOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/schema-registry",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "subject_name" to subjectName,
-                    "schema_type" to schemaType,
-                    "schema" to schema
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "subject_name" to subjectName,
+                        "schema_type" to schemaType,
+                        "schema" to schema,
+                    ),
                 operationId = "databasesCreateKafkaSchema",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -142,19 +150,26 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaSchemaVersion {
-        return databasesGetKafkaSchemaWithRawResponse(clientConfig, databaseClusterUuid, subjectName, options).data
+        return databasesGetKafkaSchemaWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                subjectName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesGetKafkaSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesGetKafkaSchema], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesGetKafkaSchemaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaSchemaVersion> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -168,12 +183,13 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaOperation {
                 config = clientConfig,
                 operationId = "databasesGetKafkaSchema",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -191,19 +207,26 @@ internal object DatabasesMethodsDatabasesDeleteKafkaSchemaOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteKafkaSchemaWithRawResponse(clientConfig, databaseClusterUuid, subjectName, options).data
+        return databasesDeleteKafkaSchemaWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                subjectName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesDeleteKafkaSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesDeleteKafkaSchema], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDeleteKafkaSchemaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -218,12 +241,13 @@ internal object DatabasesMethodsDatabasesDeleteKafkaSchemaOperation {
                 operationId = "databasesDeleteKafkaSchema",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -243,27 +267,28 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaVersionOperation {
         databaseClusterUuid: String,
         subjectName: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaSchemaVersion {
         return databasesGetKafkaSchemaVersionWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            subjectName,
-            version,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                subjectName,
+                version,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesGetKafkaSchemaVersion], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesGetKafkaSchemaVersion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesGetKafkaSchemaVersionWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaSchemaVersion> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -278,12 +303,13 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaVersionOperation {
                 config = clientConfig,
                 operationId = "databasesGetKafkaSchemaVersion",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -292,27 +318,33 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaVersionOperation {
 internal object DatabasesMethodsDatabasesGetKafkaSchemaConfigOperation {
     /**
      * To retrieve the Schema Registry configuration for a Kafka cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level`
-     * key, which is set to an object containing any database configuration parameters.
+     * `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a
+     * `compatibility_level` key, which is set to an object containing any database configuration
+     * parameters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesGetKafkaSchemaConfig(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseSchemaRegistryConfig {
-        return databasesGetKafkaSchemaConfigWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesGetKafkaSchemaConfigWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesGetKafkaSchemaConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesGetKafkaSchemaConfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesGetKafkaSchemaConfigWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseSchemaRegistryConfig> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -325,13 +357,14 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaConfigOperation {
                 config = clientConfig,
                 operationId = "databasesGetKafkaSchemaConfig",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -340,8 +373,9 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaConfigOperation {
 internal object DatabasesMethodsDatabasesUpdateKafkaSchemaConfigOperation {
     /**
      * To update the Schema Registry configuration for a Kafka cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level`
-     * key, which is set to an object containing any database configuration parameters.
+     * `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a
+     * `compatibility_level` key, which is set to an object containing any database configuration
+     * parameters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param compatibilityLevel The compatibility level of the schema registry.
@@ -350,25 +384,26 @@ internal object DatabasesMethodsDatabasesUpdateKafkaSchemaConfigOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseSchemaRegistryConfig {
         return databasesUpdateKafkaSchemaConfigWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            compatibilityLevel,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                compatibilityLevel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateKafkaSchemaConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesUpdateKafkaSchemaConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun databasesUpdateKafkaSchemaConfigWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseSchemaRegistryConfig> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -382,13 +417,14 @@ internal object DatabasesMethodsDatabasesUpdateKafkaSchemaConfigOperation {
                 body = SdkClient.bodyMap("compatibility_level" to compatibilityLevel),
                 operationId = "databasesUpdateKafkaSchemaConfig",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -396,9 +432,10 @@ internal object DatabasesMethodsDatabasesUpdateKafkaSchemaConfigOperation {
 
 internal object DatabasesMethodsDatabasesGetKafkaSchemaSubjectConfigOperation {
     /**
-     * To retrieve the Schema Registry configuration for a Subject of a Kafka cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
-     * `compatibility_level` key, which is set to an object containing any database configuration parameters.
+     * To retrieve the Schema Registry configuration for a Subject of a Kafka cluster, send a GET
+     * request to `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is
+     * a JSON object with a `compatibility_level` key, which is set to an object containing any
+     * database configuration parameters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param subjectName The name of the Kafka schema subject.
@@ -407,25 +444,26 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaSubjectConfigOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseSchemaRegistrySubjectConfig {
         return databasesGetKafkaSchemaSubjectConfigWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            subjectName,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                subjectName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesGetKafkaSchemaSubjectConfig], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [databasesGetKafkaSchemaSubjectConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun databasesGetKafkaSchemaSubjectConfigWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseSchemaRegistrySubjectConfig> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -439,13 +477,14 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaSubjectConfigOperation {
                 config = clientConfig,
                 operationId = "databasesGetKafkaSchemaSubjectConfig",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -453,9 +492,10 @@ internal object DatabasesMethodsDatabasesGetKafkaSchemaSubjectConfigOperation {
 
 internal object DatabasesMethodsDatabasesUpdateKafkaSchemaSubjectConfigOperation {
     /**
-     * To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
-     * `compatibility_level` key, which is set to an object containing any database configuration parameters.
+     * To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT
+     * request to `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is
+     * a JSON object with a `compatibility_level` key, which is set to an object containing any
+     * database configuration parameters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param subjectName The name of the Kafka schema subject.
@@ -466,27 +506,28 @@ internal object DatabasesMethodsDatabasesUpdateKafkaSchemaSubjectConfigOperation
         databaseClusterUuid: String,
         subjectName: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseSchemaRegistrySubjectConfig {
         return databasesUpdateKafkaSchemaSubjectConfigWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            subjectName,
-            compatibilityLevel,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                subjectName,
+                compatibilityLevel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateKafkaSchemaSubjectConfig], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [databasesUpdateKafkaSchemaSubjectConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun databasesUpdateKafkaSchemaSubjectConfigWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseSchemaRegistrySubjectConfig> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -501,13 +542,14 @@ internal object DatabasesMethodsDatabasesUpdateKafkaSchemaSubjectConfigOperation
                 body = SdkClient.bodyMap("compatibility_level" to compatibilityLevel),
                 operationId = "databasesUpdateKafkaSchemaSubjectConfig",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

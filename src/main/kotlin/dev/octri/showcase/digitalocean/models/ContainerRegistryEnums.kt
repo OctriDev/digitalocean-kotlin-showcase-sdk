@@ -6,14 +6,13 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The slug of the subscription tier to sign up for.
- */
-class RegistryUpdateSubscriptionTierSlugEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RegistryUpdateSubscriptionTierSlugEnum && value == other.value
+/** The slug of the subscription tier to sign up for. */
+class RegistryUpdateSubscriptionTierSlugEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RegistryUpdateSubscriptionTierSlugEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +22,7 @@ class RegistryUpdateSubscriptionTierSlugEnum private constructor(
         @JvmField val PROFESSIONAL = RegistryUpdateSubscriptionTierSlugEnum("professional")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RegistryUpdateSubscriptionTierSlugEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RegistryUpdateSubscriptionTierSlugEnum(value)
     }
 }

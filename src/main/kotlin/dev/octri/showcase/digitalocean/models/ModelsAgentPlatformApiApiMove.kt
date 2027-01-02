@@ -6,20 +6,12 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Parameters for Moving agents to a Workspace
- */
+/** Parameters for Moving agents to a Workspace */
 data class ApiMoveAgentsToWorkspaceInputPublic(
-    /**
-     * Agent uuids
-     */
+    /** Agent uuids */
     @JsonProperty("agent_uuids") val agentUuids: List<String>? = null,
-    /**
-     * Workspace uuid to move agents to
-     */
-    @JsonProperty("workspace_uuid") val workspaceUuid: String? = null
+    /** Workspace uuid to move agents to */
+    @JsonProperty("workspace_uuid") val workspaceUuid: String? = null,
 ) : SdkResource()
 
-data class ApiMoveAgentsToWorkspaceOutput(
-    val workspace: ApiWorkspace? = null
-) : SdkResource()
+data class ApiMoveAgentsToWorkspaceOutput(val workspace: ApiWorkspace? = null) : SdkResource()

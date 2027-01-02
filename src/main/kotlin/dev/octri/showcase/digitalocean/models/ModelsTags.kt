@@ -9,158 +9,136 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ErrorWithRootCauses(
-    /**
-     * A message providing information about the error.
-     */
+    /** A message providing information about the error. */
     val error: String,
     /**
-     * A list of underlying causes for the error, including details to help resolve it when possible.
+     * A list of underlying causes for the error, including details to help resolve it when
+     * possible.
      */
     @JsonProperty("root_causes") val rootCauses: List<String>,
-    /**
-     * A list of error messages.
-     */
-    val messages: List<String>? = null
+    /** A list of error messages. */
+    val messages: List<String>? = null,
 ) : SdkResource(), dev.octri.showcase.digitalocean.ErrorBody
 
 /**
- * An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of
- * the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last
- * resource tagged with the current tag. This will only include resources that you are authorized to see. For example,
- * to see tagged Droplets, include the `droplet:read` scope.
+ * An embedded object containing key value pairs of resource type and resource statistics. It also
+ * includes a count of the total number of resources tagged with the current tag as well as a
+ * `last_tagged_uri` attribute set to the last resource tagged with the current tag. This will only
+ * include resources that you are authorized to see. For example, to see tagged Droplets, include
+ * the `droplet:read` scope.
  */
 data class TagsResources(
-    /**
-     * The number of tagged objects for this type of resource.
-     */
+    /** The number of tagged objects for this type of resource. */
     val count: Long? = null,
-    /**
-     * The URI for the last tagged object for this type of resource.
-     */
+    /** The URI for the last tagged object for this type of resource. */
     @JsonProperty("last_tagged_uri") val lastTaggedUri: String? = null,
-    /**
-     * Droplets that are tagged with the specified tag. Requires `droplet:read` scope.
-     */
+    /** Droplets that are tagged with the specified tag. Requires `droplet:read` scope. */
     val droplets: TagsMetadata? = null,
-    /**
-     * Images that are tagged with the specified tag. Requires `image:read` scope.
-     */
+    /** Images that are tagged with the specified tag. Requires `image:read` scope. */
     val imgages: TagsMetadata? = null,
-    /**
-     * Volumes that are tagged with the specified tag. Requires `block_storage:read` scope.
-     */
+    /** Volumes that are tagged with the specified tag. Requires `block_storage:read` scope. */
     val volumes: TagsMetadata? = null,
     /**
-     * Volume Snapshots that are tagged with the specified tag. Requires `block_storage_snapshot:read` scope.
+     * Volume Snapshots that are tagged with the specified tag. Requires
+     * `block_storage_snapshot:read` scope.
      */
     @JsonProperty("volume_snapshots") val volumeSnapshots: TagsMetadata? = null,
-    /**
-     * Databases that are tagged with the specified tag. Requires `database:read` scope.
-     */
-    val databases: TagsMetadata? = null
+    /** Databases that are tagged with the specified tag. Requires `database:read` scope. */
+    val databases: TagsMetadata? = null,
 ) : SdkResource()
 
 /**
- * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
- * Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have two attributes:
- * a user defined `name` attribute and an embedded `resources` attribute with information about resources that have been
- * tagged.
+ * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume
+ * Snapshots, and Database clusters) in order to better organize or facilitate the lookups and
+ * actions on it. Tags have two attributes: a user defined `name` attribute and an embedded
+ * `resources` attribute with information about resources that have been tagged.
  */
 data class Tags(
     /**
-     * The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255
-     * characters per tag. **Note:** Tag names are case stable, which means the capitalization you use when you first
-     * create a tag is canonical. When working with tags in the API, you must use the tag's canonical capitalization.
-     * For example, if you create a tag named "PROD", the URL to add that tag to a resource would be
-     * `api.digitalocean.com (not…
+     * The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores.
+     * There is a limit of 255 characters per tag. **Note:** Tag names are case stable, which means
+     * the capitalization you use when you first create a tag is canonical. When working with tags
+     * in the API, you must use the tag's canonical capitalization. For example, if you create a tag
+     * named "PROD", the URL to add that tag to a resource would be `api.digitalocean.com (not…
      */
     val name: String? = null,
     /**
-     * An embedded object containing key value pairs of resource type and resource statistics. It also includes a count
-     * of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the
-     * last resource tagged with the current tag. This will only include resources that you are authorized to see. For
-     * example, to see tagged Droplets, include the `droplet:read` scope.
+     * An embedded object containing key value pairs of resource type and resource statistics. It
+     * also includes a count of the total number of resources tagged with the current tag as well as
+     * a `last_tagged_uri` attribute set to the last resource tagged with the current tag. This will
+     * only include resources that you are authorized to see. For example, to see tagged Droplets,
+     * include the `droplet:read` scope.
      */
-    val resources: TagsResources? = null
+    val resources: TagsResources? = null,
 ) : SdkResource()
 
 data class TagsAll(
     val meta: MetaMeta,
     val tags: List<Tags>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class TagsExisting(
     /**
-     * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
-     * Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have two
-     * attributes: a user defined `name` attribute and an embedded `resources` attribute with information about
-     * resources that have been tagged.
+     * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes,
+     * Volume Snapshots, and Database clusters) in order to better organize or facilitate the
+     * lookups and actions on it. Tags have two attributes: a user defined `name` attribute and an
+     * embedded `resources` attribute with information about resources that have been tagged.
      */
     val tag: Tags? = null
 ) : SdkResource()
 
-/**
- * Tagged Resource Statistics include metadata regarding the resource type that has been tagged.
- */
+/** Tagged Resource Statistics include metadata regarding the resource type that has been tagged. */
 data class TagsMetadata(
-    /**
-     * The number of tagged objects for this type of resource.
-     */
+    /** The number of tagged objects for this type of resource. */
     val count: Long? = null,
-    /**
-     * The URI for the last tagged object for this type of resource.
-     */
-    @JsonProperty("last_tagged_uri") val lastTaggedUri: String? = null
+    /** The URI for the last tagged object for this type of resource. */
+    @JsonProperty("last_tagged_uri") val lastTaggedUri: String? = null,
 ) : SdkResource()
 
 data class TagsNew(
     /**
-     * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
-     * Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have two
-     * attributes: a user defined `name` attribute and an embedded `resources` attribute with information about
-     * resources that have been tagged.
+     * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes,
+     * Volume Snapshots, and Database clusters) in order to better organize or facilitate the
+     * lookups and actions on it. Tags have two attributes: a user defined `name` attribute and an
+     * embedded `resources` attribute with information about resources that have been tagged.
      */
     val tag: Tags? = null
 ) : SdkResource()
 
 /**
- * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
- * Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have two attributes:
- * a user defined `name` attribute and an embedded `resources` attribute with information about resources that have been
- * tagged.
+ * A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume
+ * Snapshots, and Database clusters) in order to better organize or facilitate the lookups and
+ * actions on it. Tags have two attributes: a user defined `name` attribute and an embedded
+ * `resources` attribute with information about resources that have been tagged.
  */
 data class TagsRequest(
     /**
-     * The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255
-     * characters per tag. **Note:** Tag names are case stable, which means the capitalization you use when you first
-     * create a tag is canonical. When working with tags in the API, you must use the tag's canonical capitalization.
-     * For example, if you create a tag named "PROD", the URL to add that tag to a resource would be
-     * `api.digitalocean.com (not…
+     * The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores.
+     * There is a limit of 255 characters per tag. **Note:** Tag names are case stable, which means
+     * the capitalization you use when you first create a tag is canonical. When working with tags
+     * in the API, you must use the tag's canonical capitalization. For example, if you create a tag
+     * named "PROD", the URL to add that tag to a resource would be `api.digitalocean.com (not…
      */
     val name: String? = null
 ) : SdkResource()
 
 data class TagsResourceResourcesItem(
-    /**
-     * The identifier of a resource.
-     */
+    /** The identifier of a resource. */
     @JsonProperty("resource_id") val resourceId: String? = null,
-    /**
-     * The type of the resource.
-     */
-    @JsonProperty("resource_type") val resourceType: TagsResourceResourcesItemResourceTypeEnum? = null
+    /** The type of the resource. */
+    @JsonProperty("resource_type")
+    val resourceType: TagsResourceResourcesItemResourceTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the resource.
- */
-class TagsResourceResourcesItemResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the resource. */
+class TagsResourceResourcesItemResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TagsResourceResourcesItemResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -171,14 +149,16 @@ class TagsResourceResourcesItemResourceTypeEnum private constructor(
         @JvmField val VOLUME_SNAPSHOT = TagsResourceResourcesItemResourceTypeEnum("volume_snapshot")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TagsResourceResourcesItemResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TagsResourceResourcesItemResourceTypeEnum(value)
     }
 }
 
 data class TagsResource(
     /**
-     * An array of objects containing resource_id and resource_type attributes. This response will only include
-     * resources that you are authorized to see. For example, to see Droplets, include the `droplet:read` scope.
+     * An array of objects containing resource_id and resource_type attributes. This response will
+     * only include resources that you are authorized to see. For example, to see Droplets, include
+     * the `droplet:read` scope.
      */
     val resources: List<TagsResourceResourcesItem>
 ) : SdkResource()

@@ -6,36 +6,20 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Task preset that can be referenced by slug in model router policies.
- */
+/** Task preset that can be referenced by slug in model router policies. */
 data class ApiModelRouterTaskPreset(
-    /**
-     * Higher-level grouping used by the UI
-     */
+    /** Higher-level grouping used by the UI */
     val category: String? = null,
-    /**
-     * Task description
-     */
+    /** Task description */
     val description: String? = null,
-    /**
-     * Default models assigned to this task
-     */
+    /** Default models assigned to this task */
     val models: List<String>? = null,
-    /**
-     * Display name
-     */
+    /** Display name */
     val name: String? = null,
-    /**
-     * Selection policy preference for choosing among assigned models.
-     */
+    /** Selection policy preference for choosing among assigned models. */
     @JsonProperty("selection_policy") val selectionPolicy: ApiModelRouterSelectionPolicy? = null,
-    /**
-     * Lightweight labels for filtering
-     */
+    /** Lightweight labels for filtering */
     val tags: List<String>? = null,
-    /**
-     * Task slug
-     */
-    @JsonProperty("task_slug") val taskSlug: String? = null
+    /** Task slug */
+    @JsonProperty("task_slug") val taskSlug: String? = null,
 ) : SdkResource()

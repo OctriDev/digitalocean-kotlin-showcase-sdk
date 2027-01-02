@@ -15,54 +15,43 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class FloatingIpActionAction(
-    /**
-     * A unique numeric ID that can be used to identify and reference an action.
-     */
+    /** A unique numeric ID that can be used to identify and reference an action. */
     val id: Long? = null,
-    /**
-     * The current status of the action. This can be "in-progress", "completed", or "errored".
-     */
+    /** The current status of the action. This can be "in-progress", "completed", or "errored". */
     val status: FloatingIpActionActionStatusEnum? = null,
     /**
-     * This is the type of action that the object represents. For example, this could be "transfer" to represent the
-     * state of an image transfer action.
+     * This is the type of action that the object represents. For example, this could be "transfer"
+     * to represent the state of an image transfer action.
      */
     val type: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was initiated.
      */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was completed.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * A unique identifier for the resource that the action is associated with.
-     */
+    /** A unique identifier for the resource that the action is associated with. */
     @JsonProperty("resource_id") val resourceId: Long? = null,
-    /**
-     * The type of resource that the action is associated with.
-     */
+    /** The type of resource that the action is associated with. */
     @JsonProperty("resource_type") val resourceType: String? = null,
     val region: Region? = null,
-    /**
-     * A human-readable string that is used as a unique identifier for each region.
-     */
+    /** A human-readable string that is used as a unique identifier for each region. */
     @JsonProperty("region_slug") val regionSlug: String? = null,
-    /**
-     * The UUID of the project to which the reserved IP currently belongs.
-     */
-    @JsonProperty("project_id") val projectId: String? = null
+    /** The UUID of the project to which the reserved IP currently belongs. */
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the action. This can be "in-progress", "completed", or "errored".
- */
-class FloatingIpActionActionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FloatingIpActionActionStatusEnum && value == other.value
+/** The current status of the action. This can be "in-progress", "completed", or "errored". */
+class FloatingIpActionActionStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FloatingIpActionActionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,29 +61,23 @@ class FloatingIpActionActionStatusEnum private constructor(
         @JvmField val ERRORED = FloatingIpActionActionStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FloatingIpActionActionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FloatingIpActionActionStatusEnum(value)
     }
 }
 
-data class FloatingIpAction(
-    val action: FloatingIpActionAction? = null
-) : SdkResource()
+data class FloatingIpAction(val action: FloatingIpActionAction? = null) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FloatingIpActionAssign(
-    /**
-     * The type of action to initiate for the floating IP.
-     */
+    /** The type of action to initiate for the floating IP. */
     val type: FloatingIPsActionTypeEnum,
-    /**
-     * The ID of the Droplet that the floating IP will be assigned to.
-     */
-    @JsonProperty("droplet_id") val dropletId: Long
+    /** The ID of the Droplet that the floating IP will be assigned to. */
+    @JsonProperty("droplet_id") val dropletId: Long,
 ) : SdkResource(), FloatingIPsActionPostBody
 
-/**
- * The type of action to initiate for the floating IP.
- */
+/** The type of action to initiate for the floating IP. */
 enum class FloatingIPsActionTypeEnum(@JsonValue val value: String) {
     ASSIGN("assign"),
     UNASSIGN("unassign");
@@ -104,29 +87,27 @@ enum class FloatingIPsActionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FloatingIpActions(
     val meta: MetaMeta,
     val actions: List<Action>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FloatingIpActionUnassign(
-    /**
-     * The type of action to initiate for the floating IP.
-     */
+    /** The type of action to initiate for the floating IP. */
     val type: FloatingIPsActionTypeEnum
 ) : SdkResource(), FloatingIPsActionPostBody
 
 data class FloatingIPsAction(
-    /**
-     * The type of action to initiate for the floating IP.
-     */
+    /** The type of action to initiate for the floating IP. */
     val type: FloatingIPsActionTypeEnum
 ) : SdkResource()
 
@@ -134,19 +115,23 @@ data class FloatingIPsAction(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FloatingIPsActionPostBody.Unknown::class
+    defaultImpl = FloatingIPsActionPostBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FloatingIpActionUnassign::class, name = "unassign"),
-    JsonSubTypes.Type(value = FloatingIpActionAssign::class, name = "assign")
+    JsonSubTypes.Type(value = FloatingIpActionAssign::class, name = "assign"),
 )
 sealed interface FloatingIPsActionPostBody {
-    /** A [FloatingIPsActionPostBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FloatingIPsActionPostBody {
+    /**
+     * A [FloatingIPsActionPostBody] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FloatingIPsActionPostBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

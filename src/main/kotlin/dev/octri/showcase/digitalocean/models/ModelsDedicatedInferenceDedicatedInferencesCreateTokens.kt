@@ -6,15 +6,11 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DedicatedInferenceTokenCreateRequest(
-    /**
-     * Name for the new token.
-     */
+    /** Name for the new token. */
     val name: String
 ) : SdkResource()
 
 data class TokenCreated(
-    /**
-     * Access token for authenticating to Dedicated Inference endpoints.
-     */
+    /** Access token for authenticating to Dedicated Inference endpoints. */
     val token: DedicatedInferenceAccessToken? = null
 ) : SdkResource()

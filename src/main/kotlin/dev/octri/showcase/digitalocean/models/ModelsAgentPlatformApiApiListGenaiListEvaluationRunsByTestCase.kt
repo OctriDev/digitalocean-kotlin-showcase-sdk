@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListEvaluationRunsByTestCaseOutput(
-    /**
-     * List of evaluation runs.
-     */
+    /** List of evaluation runs. */
     @JsonProperty("evaluation_runs") val evaluationRuns: List<ApiEvaluationRun>? = null
 ) : SdkResource()

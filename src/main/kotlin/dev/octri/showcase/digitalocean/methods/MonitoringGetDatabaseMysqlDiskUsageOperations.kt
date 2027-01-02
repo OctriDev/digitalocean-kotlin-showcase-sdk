@@ -16,7 +16,8 @@ import dev.octri.showcase.digitalocean.models.MonitoringGetDatabaseMysqlSchemaTh
 
 internal object MonitoringGetDatabaseMysqlDiskUsageOperation {
     /**
-     * Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+     * Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over
+     * the time range.
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param aggregate Aggregation over the time range (avg, max, or min).
@@ -29,21 +30,22 @@ internal object MonitoringGetDatabaseMysqlDiskUsageOperation {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlDiskUsageWithRawResponse(
-            clientConfig,
-            dbId,
-            aggregate,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                aggregate,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlDiskUsage], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDatabaseMysqlDiskUsage], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlDiskUsageWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,7 +53,7 @@ internal object MonitoringGetDatabaseMysqlDiskUsageOperation {
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -60,21 +62,23 @@ internal object MonitoringGetDatabaseMysqlDiskUsageOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/disk_usage",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "aggregate" to SdkClient.queryValue(aggregate),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "aggregate" to SdkClient.queryValue(aggregate),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlDiskUsage",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -93,21 +97,28 @@ internal object MonitoringGetDatabaseMysqlThreadsConnectedOperation {
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDatabaseMysqlThreadsConnectedWithRawResponse(clientConfig, dbId, start, end, options).data
+        return monitoringGetDatabaseMysqlThreadsConnectedWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlThreadsConnected], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetDatabaseMysqlThreadsConnected], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlThreadsConnectedWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -116,20 +127,22 @@ internal object MonitoringGetDatabaseMysqlThreadsConnectedOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/threads_connected",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlThreadsConnected",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -148,21 +161,28 @@ internal object MonitoringGetDatabaseMysqlThreadsCreatedRateOperation {
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDatabaseMysqlThreadsCreatedRateWithRawResponse(clientConfig, dbId, start, end, options).data
+        return monitoringGetDatabaseMysqlThreadsCreatedRateWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlThreadsCreatedRate], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetDatabaseMysqlThreadsCreatedRate], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlThreadsCreatedRateWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -171,20 +191,22 @@ internal object MonitoringGetDatabaseMysqlThreadsCreatedRateOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/threads_created_rate",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlThreadsCreatedRate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -203,21 +225,28 @@ internal object MonitoringGetDatabaseMysqlThreadsActiveOperation {
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDatabaseMysqlThreadsActiveWithRawResponse(clientConfig, dbId, start, end, options).data
+        return monitoringGetDatabaseMysqlThreadsActiveWithRawResponse(
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlThreadsActive], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDatabaseMysqlThreadsActive], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlThreadsActiveWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -226,20 +255,22 @@ internal object MonitoringGetDatabaseMysqlThreadsActiveOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/threads_active",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlThreadsActive",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -247,7 +278,8 @@ internal object MonitoringGetDatabaseMysqlThreadsActiveOperation {
 
 internal object MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation {
     /**
-     * Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an index.
+     * Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of
+     * reads using an index.
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param start UNIX timestamp to start metric window.
@@ -258,27 +290,28 @@ internal object MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation {
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlIndexVsSequentialReadsWithRawResponse(
-            clientConfig,
-            dbId,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlIndexVsSequentialReads], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [monitoringGetDatabaseMysqlIndexVsSequentialReads], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlIndexVsSequentialReadsWithRawResponse(
         clientConfig: ClientConfig,
         dbId: String,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -287,20 +320,22 @@ internal object MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/index_vs_sequential_reads",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlIndexVsSequentialReads",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -308,8 +343,8 @@ internal object MonitoringGetDatabaseMysqlIndexVsSequentialReadsOperation {
 
 internal object MonitoringGetDatabaseMysqlOpRatesOperation {
     /**
-     * Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
-     * delete.
+     * Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select,
+     * insert, update, or delete.
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param metric Operation type (select, insert, update, or delete).
@@ -322,14 +357,22 @@ internal object MonitoringGetDatabaseMysqlOpRatesOperation {
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
-        return monitoringGetDatabaseMysqlOpRatesWithRawResponse(clientConfig, dbId, metric, start, end, options).data
+        return monitoringGetDatabaseMysqlOpRatesWithRawResponse(
+                clientConfig,
+                dbId,
+                metric,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlOpRates], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringGetDatabaseMysqlOpRates], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlOpRatesWithRawResponse(
         clientConfig: ClientConfig,
@@ -337,7 +380,7 @@ internal object MonitoringGetDatabaseMysqlOpRatesOperation {
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -346,21 +389,23 @@ internal object MonitoringGetDatabaseMysqlOpRatesOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/op_rates",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "metric" to SdkClient.queryValue(metric),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "metric" to SdkClient.queryValue(metric),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlOpRates",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -368,8 +413,8 @@ internal object MonitoringGetDatabaseMysqlOpRatesOperation {
 
 internal object MonitoringGetDatabaseMysqlSchemaThroughputOperation {
     /**
-     * Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
-     * update, delete).
+     * Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and
+     * **metric** (insert, fetch, update, delete).
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param schema The schema (database) name.
@@ -384,22 +429,23 @@ internal object MonitoringGetDatabaseMysqlSchemaThroughputOperation {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlSchemaThroughputWithRawResponse(
-            clientConfig,
-            dbId,
-            schema,
-            metric,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                schema,
+                metric,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlSchemaThroughput], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [monitoringGetDatabaseMysqlSchemaThroughput], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlSchemaThroughputWithRawResponse(
         clientConfig: ClientConfig,
@@ -408,7 +454,7 @@ internal object MonitoringGetDatabaseMysqlSchemaThroughputOperation {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -417,22 +463,24 @@ internal object MonitoringGetDatabaseMysqlSchemaThroughputOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/schema_throughput",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "schema" to SdkClient.queryValue(schema),
-                    "metric" to SdkClient.queryValue(metric),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "schema" to SdkClient.queryValue(schema),
+                        "metric" to SdkClient.queryValue(metric),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlSchemaThroughput",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -440,8 +488,8 @@ internal object MonitoringGetDatabaseMysqlSchemaThroughputOperation {
 
 internal object MonitoringGetDatabaseMysqlSchemaLatencyOperation {
     /**
-     * Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
-     * delete).
+     * Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric**
+     * (insert, fetch, update, delete).
      *
      * @param dbId The DBaaS cluster UUID (database ID).
      * @param schema The schema (database) name.
@@ -456,22 +504,23 @@ internal object MonitoringGetDatabaseMysqlSchemaLatencyOperation {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Metrics {
         return monitoringGetDatabaseMysqlSchemaLatencyWithRawResponse(
-            clientConfig,
-            dbId,
-            schema,
-            metric,
-            start,
-            end,
-            options
-        ).data
+                clientConfig,
+                dbId,
+                schema,
+                metric,
+                start,
+                end,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringGetDatabaseMysqlSchemaLatency], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [monitoringGetDatabaseMysqlSchemaLatency], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun monitoringGetDatabaseMysqlSchemaLatencyWithRawResponse(
         clientConfig: ClientConfig,
@@ -480,7 +529,7 @@ internal object MonitoringGetDatabaseMysqlSchemaLatencyOperation {
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
         start: String,
         end: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Metrics> {
         Validation.validateUuid("db_id", dbId)
 
@@ -489,22 +538,24 @@ internal object MonitoringGetDatabaseMysqlSchemaLatencyOperation {
                 "GET",
                 "/v2/monitoring/metrics/database/mysql/schema_latency",
                 config = clientConfig,
-                query = mapOf(
-                    "db_id" to SdkClient.queryValue(dbId),
-                    "schema" to SdkClient.queryValue(schema),
-                    "metric" to SdkClient.queryValue(metric),
-                    "start" to SdkClient.queryValue(start),
-                    "end" to SdkClient.queryValue(end)
-                ),
+                query =
+                    mapOf(
+                        "db_id" to SdkClient.queryValue(dbId),
+                        "schema" to SdkClient.queryValue(schema),
+                        "metric" to SdkClient.queryValue(metric),
+                        "start" to SdkClient.queryValue(start),
+                        "end" to SdkClient.queryValue(end),
+                    ),
                 operationId = "monitoringGetDatabaseMysqlSchemaLatency",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

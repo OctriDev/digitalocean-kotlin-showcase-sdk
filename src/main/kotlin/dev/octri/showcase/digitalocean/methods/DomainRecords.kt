@@ -24,14 +24,15 @@ object DomainRecords {
 
     /**
      * To get a listing of all records configured for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and `type`
-     * query parameters. For example, to only include A records for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified record name. For example, to only
-     * include records matching `sub.example.com`, send a GET request to…
+     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the
+     * `name` and `type` query parameters. For example, to only include A records for a domain, send
+     * a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified
+     * record name. For example, to only include records matching `sub.example.com`, send a GET
+     * request to…
      *
      * @param domainName The name of the domain itself.
-     * @param name A fully qualified record name. For example, to only include
-     *   records matching sub.example.com, send a GET request to
+     * @param name A fully qualified record name. For example, to only include records matching
+     *   sub.example.com, send a GET request to
      *   `/v2/domains/$DOMAIN_NAME/records?name=sub.example.com`.
      * @param type The type of the DNS record. For example: A, CNAME, TXT, ...
      * @param perPage Number of items returned per page
@@ -44,12 +45,24 @@ object DomainRecords {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDomainRecordsResponse {
-        return domainsListRecordsWithRawResponse(clientConfig, domainName, name, type, perPage, page, options).data
+        return domainsListRecordsWithRawResponse(
+                clientConfig,
+                domainName,
+                name,
+                type,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [domainsListRecords], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsListRecords], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun domainsListRecordsWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
@@ -57,10 +70,14 @@ object DomainRecords {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDomainRecordsResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -73,35 +90,38 @@ object DomainRecords {
                 "/v2/domains/${SdkClient.encodePathSegment(domainName, name = "domain_name")}" +
                     "/records",
                 config = clientConfig,
-                query = mapOf(
-                    "name" to SdkClient.queryValue(name),
-                    "type" to SdkClient.queryValue(type),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "name" to SdkClient.queryValue(name),
+                        "type" to SdkClient.queryValue(type),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "domainsListRecords",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To get a listing of all records configured for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and `type`
-     * query parameters. For example, to only include A records for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified record name. For example, to only
-     * include records matching `sub.example.com`, send a GET request to…
+     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the
+     * `name` and `type` query parameters. For example, to only include A records for a domain, send
+     * a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified
+     * record name. For example, to only include records matching `sub.example.com`, send a GET
+     * request to…
      *
      * @param domainName The name of the domain itself.
-     * @param name A fully qualified record name. For example, to only include
-     *   records matching sub.example.com, send a GET request to
+     * @param name A fully qualified record name. For example, to only include records matching
+     *   sub.example.com, send a GET request to
      *   `/v2/domains/$DOMAIN_NAME/records?name=sub.example.com`.
      * @param type The type of the DNS record. For example: A, CNAME, TXT, ...
      * @param perPage Number of items returned per page
@@ -114,9 +134,11 @@ object DomainRecords {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DomainRecord> =
-        sdkItems(domainsListRecordsPages(clientConfig, domainName, name, type, perPage, page, options))
+        sdkItems(
+            domainsListRecordsPages(clientConfig, domainName, name, type, perPage, page, options)
+        )
 
     /** The pages of [domainsListRecordsPaginated], each with the answer it came in. */
     fun domainsListRecordsPages(
@@ -126,23 +148,27 @@ object DomainRecords {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllDomainRecordsResponse, DomainRecord>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = domainsListRecords(clientConfig, domainName, name, type, perPage, count, options)
-        val found = answer.domainRecords.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllDomainRecordsResponse, DomainRecord>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                domainsListRecords(clientConfig, domainName, name, type, perPage, count, options)
+            val found = answer.domainRecords.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a DNS record for the specified domain. Supply `type` and the attributes required for that record type,
-     * such as `name` and `data` where applicable. The response includes the created record with its generated `id`.
+     * Creates a DNS record for the specified domain. Supply `type` and the attributes required for
+     * that record type, such as `name` and `data` where applicable. The response includes the
+     * created record with its generated `id`.
      *
-     * To create a new record to a domain, send a POST request to `/v2/domains/$DOMAIN_NAME/records`. The request must
-     * include all of the required fields for the domain record type being added. See the attribute table for details
-     * regarding record types and their respective required attributes.
+     * To create a new record to a domain, send a POST request to
+     * `/v2/domains/$DOMAIN_NAME/records`. The request must include all of the required fields for
+     * the domain record type being added. See the attribute table for details regarding record
+     * types and their respective required attributes.
      *
      * @param domainName The name of the domain itself.
      */
@@ -150,17 +176,20 @@ object DomainRecords {
         clientConfig: ClientConfig,
         domainName: String,
         body: DomainsCreateRecordBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreatedDomainRecord {
         return domainsCreateRecordWithRawResponse(clientConfig, domainName, body, options).data
     }
 
-    /** [domainsCreateRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsCreateRecord], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun domainsCreateRecordWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
         body: DomainsCreateRecordBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreatedDomainRecord> {
         return SdkClient.request<CreatedDomainRecord>(
             SdkClient.RequestSpec(
@@ -171,19 +200,21 @@ object DomainRecords {
                 body = body,
                 operationId = "domainsCreateRecord",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
+     * To retrieve a specific domain record, send a GET request to
+     * `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
      *
      * @param domainName The name of the domain itself.
      * @param domainRecordId The unique identifier of the domain record.
@@ -192,17 +223,21 @@ object DomainRecords {
         clientConfig: ClientConfig,
         domainName: String,
         domainRecordId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainRecordResponse {
-        return domainsGetRecordWithRawResponse(clientConfig, domainName, domainRecordId, options).data
+        return domainsGetRecordWithRawResponse(clientConfig, domainName, domainRecordId, options)
+            .data
     }
 
-    /** [domainsGetRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsGetRecord], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun domainsGetRecordWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
         domainRecordId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainRecordResponse> {
         return SdkClient.request<DomainRecordResponse>(
             SdkClient.RequestSpec(
@@ -213,39 +248,39 @@ object DomainRecords {
                 config = clientConfig,
                 operationId = "domainsGetRecord",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update an existing record, send a PATCH request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-     * attribute valid for the record type can be set to a new value for the record. See the attribute table for details
-     * regarding record types and their respective attributes.
+     * To update an existing record, send a PATCH request to
+     * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for the record type
+     * can be set to a new value for the record. See the attribute table for details regarding
+     * record types and their respective attributes.
      *
      * @param domainName The name of the domain itself.
      * @param domainRecordId The unique identifier of the domain record.
      * @param type The type of the DNS record. For example: A, CNAME, TXT, ...
      * @param name The host name, alias, or service being defined by the record.
-     * @param data Variable data depending on record type. For example, the "data"
-     *   value for an A record would be the IPv4 address to which the domain will be
-     *   mapped. For a CAA record, it would contain the domain name of the CA being
-     *   granted permission to issue certificates.
+     * @param data Variable data depending on record type. For example, the "data" value for an A
+     *   record would be the IPv4 address to which the domain will be mapped. For a CAA record, it
+     *   would contain the domain name of the CA being granted permission to issue certificates.
      * @param priority The priority for SRV and MX records.
      * @param port The port for SRV records.
-     * @param ttl This value is the time to live for the record, in seconds. This
-     *   defines the time frame that clients can cache queried information before a
-     *   refresh should be requested.
+     * @param ttl This value is the time to live for the record, in seconds. This defines the time
+     *   frame that clients can cache queried information before a refresh should be requested.
      * @param weight The weight for SRV records.
      * @param flags An unsigned integer between 0-255 used for CAA records.
-     * @param tag The parameter tag for CAA records. Valid values are "issue",
-     *   "issuewild", or "iodef"
+     * @param tag The parameter tag for CAA records. Valid values are "issue", "issuewild", or
+     *   "iodef"
      */
     suspend fun domainsPatchRecord(
         clientConfig: ClientConfig,
@@ -260,26 +295,30 @@ object DomainRecords {
         weight: Long? = null,
         flags: Long? = null,
         tag: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainRecordResponse {
         return domainsPatchRecordWithRawResponse(
-            clientConfig,
-            domainName,
-            domainRecordId,
-            type,
-            name,
-            data,
-            priority,
-            port,
-            ttl,
-            weight,
-            flags,
-            tag,
-            options
-        ).data
+                clientConfig,
+                domainName,
+                domainRecordId,
+                type,
+                name,
+                data,
+                priority,
+                port,
+                ttl,
+                weight,
+                flags,
+                tag,
+                options,
+            )
+            .data
     }
 
-    /** [domainsPatchRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsPatchRecord], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun domainsPatchRecordWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
@@ -293,7 +332,7 @@ object DomainRecords {
         weight: Long? = null,
         flags: Long? = null,
         tag: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainRecordResponse> {
         return SdkClient.request<DomainRecordResponse>(
             SdkClient.RequestSpec(
@@ -302,52 +341,53 @@ object DomainRecords {
                     "/records" +
                     "/${SdkClient.encodePathSegment(domainRecordId, name = "domain_record_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "type" to type,
-                    "name" to SdkClient.omitIfNull(name),
-                    "data" to SdkClient.omitIfNull(data),
-                    "priority" to SdkClient.omitIfNull(priority),
-                    "port" to SdkClient.omitIfNull(port),
-                    "ttl" to SdkClient.omitIfNull(ttl),
-                    "weight" to SdkClient.omitIfNull(weight),
-                    "flags" to SdkClient.omitIfNull(flags),
-                    "tag" to SdkClient.omitIfNull(tag)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "name" to SdkClient.omitIfNull(name),
+                        "data" to SdkClient.omitIfNull(data),
+                        "priority" to SdkClient.omitIfNull(priority),
+                        "port" to SdkClient.omitIfNull(port),
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                        "weight" to SdkClient.omitIfNull(weight),
+                        "flags" to SdkClient.omitIfNull(flags),
+                        "tag" to SdkClient.omitIfNull(tag),
+                    ),
                 operationId = "domainsPatchRecord",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update an existing record, send a PUT request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-     * attribute valid for the record type can be set to a new value for the record. See the attribute table for details
-     * regarding record types and their respective attributes.
+     * To update an existing record, send a PUT request to
+     * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for the record type
+     * can be set to a new value for the record. See the attribute table for details regarding
+     * record types and their respective attributes.
      *
      * @param domainName The name of the domain itself.
      * @param domainRecordId The unique identifier of the domain record.
      * @param type The type of the DNS record. For example: A, CNAME, TXT, ...
      * @param name The host name, alias, or service being defined by the record.
-     * @param data Variable data depending on record type. For example, the "data"
-     *   value for an A record would be the IPv4 address to which the domain will be
-     *   mapped. For a CAA record, it would contain the domain name of the CA being
-     *   granted permission to issue certificates.
+     * @param data Variable data depending on record type. For example, the "data" value for an A
+     *   record would be the IPv4 address to which the domain will be mapped. For a CAA record, it
+     *   would contain the domain name of the CA being granted permission to issue certificates.
      * @param priority The priority for SRV and MX records.
      * @param port The port for SRV records.
-     * @param ttl This value is the time to live for the record, in seconds. This
-     *   defines the time frame that clients can cache queried information before a
-     *   refresh should be requested.
+     * @param ttl This value is the time to live for the record, in seconds. This defines the time
+     *   frame that clients can cache queried information before a refresh should be requested.
      * @param weight The weight for SRV records.
      * @param flags An unsigned integer between 0-255 used for CAA records.
-     * @param tag The parameter tag for CAA records. Valid values are "issue",
-     *   "issuewild", or "iodef"
+     * @param tag The parameter tag for CAA records. Valid values are "issue", "issuewild", or
+     *   "iodef"
      */
     suspend fun domainsUpdateRecord(
         clientConfig: ClientConfig,
@@ -362,26 +402,30 @@ object DomainRecords {
         weight: Long? = null,
         flags: Long? = null,
         tag: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainRecordResponse {
         return domainsUpdateRecordWithRawResponse(
-            clientConfig,
-            domainName,
-            domainRecordId,
-            type,
-            name,
-            data,
-            priority,
-            port,
-            ttl,
-            weight,
-            flags,
-            tag,
-            options
-        ).data
+                clientConfig,
+                domainName,
+                domainRecordId,
+                type,
+                name,
+                data,
+                priority,
+                port,
+                ttl,
+                weight,
+                flags,
+                tag,
+                options,
+            )
+            .data
     }
 
-    /** [domainsUpdateRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsUpdateRecord], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun domainsUpdateRecordWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
@@ -395,7 +439,7 @@ object DomainRecords {
         weight: Long? = null,
         flags: Long? = null,
         tag: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainRecordResponse> {
         return SdkClient.request<DomainRecordResponse>(
             SdkClient.RequestSpec(
@@ -404,34 +448,36 @@ object DomainRecords {
                     "/records" +
                     "/${SdkClient.encodePathSegment(domainRecordId, name = "domain_record_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "type" to type,
-                    "name" to SdkClient.omitIfNull(name),
-                    "data" to SdkClient.omitIfNull(data),
-                    "priority" to SdkClient.omitIfNull(priority),
-                    "port" to SdkClient.omitIfNull(port),
-                    "ttl" to SdkClient.omitIfNull(ttl),
-                    "weight" to SdkClient.omitIfNull(weight),
-                    "flags" to SdkClient.omitIfNull(flags),
-                    "tag" to SdkClient.omitIfNull(tag)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "name" to SdkClient.omitIfNull(name),
+                        "data" to SdkClient.omitIfNull(data),
+                        "priority" to SdkClient.omitIfNull(priority),
+                        "port" to SdkClient.omitIfNull(port),
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                        "weight" to SdkClient.omitIfNull(weight),
+                        "flags" to SdkClient.omitIfNull(flags),
+                        "tag" to SdkClient.omitIfNull(tag),
+                    ),
                 operationId = "domainsUpdateRecord",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a record for a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`.
-     * The record will be deleted and the response status will be a 204. This indicates a successful request with no
-     * body returned.
+     * To delete a record for a domain, send a DELETE request to
+     * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. The record will be deleted and the
+     * response status will be a 204. This indicates a successful request with no body returned.
      *
      * @param domainName The name of the domain itself.
      * @param domainRecordId The unique identifier of the domain record.
@@ -440,17 +486,21 @@ object DomainRecords {
         clientConfig: ClientConfig,
         domainName: String,
         domainRecordId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return domainsDeleteRecordWithRawResponse(clientConfig, domainName, domainRecordId, options).data
+        return domainsDeleteRecordWithRawResponse(clientConfig, domainName, domainRecordId, options)
+            .data
     }
 
-    /** [domainsDeleteRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsDeleteRecord], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun domainsDeleteRecordWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
         domainRecordId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -462,15 +512,15 @@ object DomainRecords {
                 operationId = "domainsDeleteRecord",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

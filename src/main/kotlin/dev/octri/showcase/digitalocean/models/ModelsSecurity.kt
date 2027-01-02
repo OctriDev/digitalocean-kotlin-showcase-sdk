@@ -10,94 +10,62 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class AffectedResource(
-    /**
-     * The URN for the affected resource.
-     */
+    /** The URN for the affected resource. */
     val urn: String? = null,
-    /**
-     * The name of the affected resource.
-     */
+    /** The name of the affected resource. */
     val name: String? = null,
-    /**
-     * The type of the affected resource.
-     */
-    val type: String? = null
+    /** The type of the affected resource. */
+    val type: String? = null,
 ) : SdkResource()
 
 data class AffectedResources(
     @JsonProperty("affected_resources") val affectedResources: List<AffectedResource>? = null
 ) : SdkResource()
 
-/**
- * Resources moving to a tier at a given effective time.
- */
+/** Resources moving to a tier at a given effective time. */
 data class PlanDowngrades(
-    /**
-     * URNs of resources that will be downgraded.
-     */
+    /** URNs of resources that will be downgraded. */
     val resources: List<String>? = null,
-    /**
-     * When the coverage downgrade takes effect.
-     */
-    @JsonProperty("effective_at") val effectiveAt: OffsetDateTime? = null
+    /** When the coverage downgrade takes effect. */
+    @JsonProperty("effective_at") val effectiveAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class ScanFindingsItemMitigationStepsItem(
     val step: Long? = null,
     val title: String? = null,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
-/**
- * The results of the scan.
- */
+/** The results of the scan. */
 data class ScanFindingsItem(
-    /**
-     * The unique identifier for the rule that triggered the finding.
-     */
+    /** The unique identifier for the rule that triggered the finding. */
     @JsonProperty("rule_uuid") val ruleUuid: String? = null,
-    /**
-     * The name of the rule that triggered the finding.
-     */
+    /** The name of the rule that triggered the finding. */
     val name: String? = null,
-    /**
-     * A description of the risk associated with the finding.
-     */
+    /** A description of the risk associated with the finding. */
     val details: String? = null,
-    /**
-     * When the finding was discovered.
-     */
+    /** When the finding was discovered. */
     @JsonProperty("found_at") val foundAt: OffsetDateTime? = null,
-    /**
-     * The severity of the finding.
-     */
+    /** The severity of the finding. */
     val severity: ScanFindingsItemSeverityEnum? = null,
-    /**
-     * A description of the business impact of the finding.
-     */
+    /** A description of the business impact of the finding. */
     @JsonProperty("business_impact") val businessImpact: String? = null,
-    /**
-     * A description of the technical details related to the finding.
-     */
+    /** A description of the technical details related to the finding. */
     @JsonProperty("technical_details") val technicalDetails: String? = null,
-    /**
-     * The mitigation steps to resolve the finding.
-     */
-    @JsonProperty("mitigation_steps") val mitigationSteps: List<ScanFindingsItemMitigationStepsItem>? = null,
-    /**
-     * The number of affected resources for the finding.
-     */
-    @JsonProperty("affected_resources_count") val affectedResourcesCount: Long? = null
+    /** The mitigation steps to resolve the finding. */
+    @JsonProperty("mitigation_steps")
+    val mitigationSteps: List<ScanFindingsItemMitigationStepsItem>? = null,
+    /** The number of affected resources for the finding. */
+    @JsonProperty("affected_resources_count") val affectedResourcesCount: Long? = null,
 ) : SdkResource()
 
-/**
- * The severity of the finding.
- */
-class ScanFindingsItemSeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ScanFindingsItemSeverityEnum && value == other.value
+/** The severity of the finding. */
+class ScanFindingsItemSeverityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ScanFindingsItemSeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,34 +76,27 @@ class ScanFindingsItemSeverityEnum private constructor(
         @JvmField val LOW = ScanFindingsItemSeverityEnum("LOW")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ScanFindingsItemSeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ScanFindingsItemSeverityEnum(value)
     }
 }
 
 data class Scan(
-    /**
-     * The unique identifier for the scan.
-     */
+    /** The unique identifier for the scan. */
     val id: String? = null,
-    /**
-     * The status of the scan.
-     */
+    /** The status of the scan. */
     val status: ScanStatusEnum? = null,
-    /**
-     * When scan was created.
-     */
+    /** When scan was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    val findings: List<ScanFindingsItem>? = null
+    val findings: List<ScanFindingsItem>? = null,
 ) : SdkResource()
 
-/**
- * The status of the scan.
- */
-class ScanStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the scan. */
+class ScanStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ScanStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -147,86 +108,73 @@ class ScanStatusEnum private constructor(
         @JvmField val SCAN_NOT_RUN = ScanStatusEnum("SCAN_NOT_RUN")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ScanStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ScanStatusEnum(value)
     }
 }
 
-data class ScanResponse(
-    val scan: Scan? = null
-) : SdkResource()
+data class ScanResponse(val scan: Scan? = null) : SdkResource()
 
 data class Scans(
     val meta: MetaMeta,
     val scans: List<Scan>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class SettingsSettings(
-    val suppressions: SuppressedResourceRoot? = null
-) : SdkResource()
+data class SettingsSettings(val suppressions: SuppressedResourceRoot? = null) : SdkResource()
 
 data class SettingsTierCoverageValue(
     val resources: List<String>? = null,
-    val tags: List<String>? = null
+    val tags: List<String>? = null,
 ) : SdkResource()
 
 data class Settings(
     val settings: SettingsSettings? = null,
     @JsonProperty("tier_coverage") val tierCoverage: Map<String, SettingsTierCoverageValue>? = null,
-    @JsonProperty("plan_downgrades") val planDowngrades: Map<String, PlanDowngrades>? = null
+    @JsonProperty("plan_downgrades") val planDowngrades: Map<String, PlanDowngrades>? = null,
 ) : SdkResource()
 
 data class SuppressedResource(
-    /**
-     * Unique identifier for the suppressed resource.
-     */
+    /** Unique identifier for the suppressed resource. */
     val id: String? = null,
-    /**
-     * Unique identifier for the suppressed rule.
-     */
+    /** Unique identifier for the suppressed rule. */
     @JsonProperty("rule_uuid") val ruleUuid: String? = null,
-    /**
-     * Human-readable rule name for the suppressed rule.
-     */
+    /** Human-readable rule name for the suppressed rule. */
     @JsonProperty("rule_name") val ruleName: String? = null,
-    /**
-     * Unique identifier for the resource suppressed.
-     */
+    /** Unique identifier for the resource suppressed. */
     @JsonProperty("resource_id") val resourceId: String? = null,
-    /**
-     * Resource type for the resource suppressed.
-     */
-    @JsonProperty("resource_type") val resourceType: String? = null
+    /** Resource type for the resource suppressed. */
+    @JsonProperty("resource_type") val resourceType: String? = null,
 ) : SdkResource()
 
 data class SuppressedResourceRootMeta(
     val page: Long? = null,
     val pages: Long? = null,
-    val total: Long? = null
+    val total: Long? = null,
 ) : SdkResource()
 
 data class SuppressedResourceRootLinksPages(
     val first: String? = null,
     val prev: String? = null,
     val next: String? = null,
-    val last: String? = null
+    val last: String? = null,
 ) : SdkResource()
 
-data class SuppressedResourceRootLinks(
-    val pages: SuppressedResourceRootLinksPages? = null
-) : SdkResource()
+data class SuppressedResourceRootLinks(val pages: SuppressedResourceRootLinksPages? = null) :
+    SdkResource()
 
 data class SuppressedResourceRoot(
     val resources: List<SuppressedResource>? = null,
     val meta: SuppressedResourceRootMeta? = null,
-    val links: SuppressedResourceRootLinks? = null
+    val links: SuppressedResourceRootLinks? = null,
 ) : SdkResource()
 
 data class TierCoverageTierCoverageValue(
     val resources: List<String>? = null,
-    val tags: List<String>? = null
+    val tags: List<String>? = null,
 ) : SdkResource()
 
 data class TierCoverage(
-    @JsonProperty("tier_coverage") val tierCoverage: Map<String, TierCoverageTierCoverageValue>? = null
+    @JsonProperty("tier_coverage")
+    val tierCoverage: Map<String, TierCoverageTierCoverageValue>? = null
 ) : SdkResource()

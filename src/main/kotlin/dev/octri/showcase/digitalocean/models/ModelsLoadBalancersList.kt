@@ -9,5 +9,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllLoadBalancers(
     val meta: MetaMeta,
     @JsonProperty("load_balancers") val loadBalancers: List<LoadBalancer>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

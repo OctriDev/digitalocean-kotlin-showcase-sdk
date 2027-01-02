@@ -7,123 +7,99 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Specification for app ingress configurations.
- */
+/** Specification for app ingress configurations. */
 data class AppIngressSpec(
-    /**
-     * Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
-     */
+    /** Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects. */
     val rules: List<AppIngressSpecRule>? = null,
     /**
-     * Optional HTTPS URL of a custom error page to display when the app is unreachable. The page is shown in a
-     * full-viewport iframe. The target must allow framing: avoid `X-Frame-Options: DENY` and a restrictive
-     * `Content-Security-Policy` `frame-ancestors` that blocks the platform. If omitted, the default platform error page
-     * is used.
+     * Optional HTTPS URL of a custom error page to display when the app is unreachable. The page is
+     * shown in a full-viewport iframe. The target must allow framing: avoid `X-Frame-Options: DENY`
+     * and a restrictive `Content-Security-Policy` `frame-ancestors` that blocks the platform. If
+     * omitted, the default platform error page is used.
      */
-    @JsonProperty("custom_error_page_url") val customErrorPageUrl: String? = null
+    @JsonProperty("custom_error_page_url") val customErrorPageUrl: String? = null,
 ) : SdkResource()
 
 data class AppIngressSpecRule(
-    /**
-     * The match configuration for the rule.
-     */
+    /** The match configuration for the rule. */
     val match: AppIngressSpecRuleMatch? = null,
     val cors: AppsCorsPolicy? = null,
-    /**
-     * The component to route to. Only one of `component` or `redirect` may be set.
-     */
+    /** The component to route to. Only one of `component` or `redirect` may be set. */
     val component: AppIngressSpecRuleRoutingComponent? = null,
     /**
      * The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
      */
-    val redirect: AppIngressSpecRuleRoutingRedirect? = null
+    val redirect: AppIngressSpecRuleRoutingRedirect? = null,
 ) : SdkResource()
 
-/**
- * The match configuration for the rule.
- */
+/** The match configuration for the rule. */
 data class AppIngressSpecRuleMatch(
-    /**
-     * The path to match on.
-     */
+    /** The path to match on. */
     val path: AppIngressSpecRuleStringMatchPrefix? = null,
-    /**
-     * The authority to match on.
-     */
-    val authority: AppIngressSpecRuleStringMatchExact? = null
+    /** The authority to match on. */
+    val authority: AppIngressSpecRuleStringMatchExact? = null,
 ) : SdkResource()
 
-/**
- * The component to route to. Only one of `component` or `redirect` may be set.
- */
+/** The component to route to. Only one of `component` or `redirect` may be set. */
 data class AppIngressSpecRuleRoutingComponent(
-    /**
-     * The name of the component to route to.
-     */
+    /** The name of the component to route to. */
     val name: String,
     /**
-     * An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path
-     * will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will
-     * have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note:
-     * this is not applicable for Functions Components and is mutually exclusive with `rewrite`.
+     * An optional flag to preserve the path that is forwarded to the backend service. By default,
+     * the HTTP request path will be trimmed from the left when forwarded to the component. For
+     * example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`.
+     * If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for
+     * Functions Components and is mutually exclusive with `rewrite`.
      */
     @JsonProperty("preserve_path_prefix") val preservePathPrefix: String? = null,
     /**
-     * An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP
-     * request path will be trimmed from the left when forwarded to the component. For example, a component with
-     * `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`,
-     * requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with
-     * `preserve_path_prefix`.
+     * An optional field that will rewrite the path of the component to be what is specified here.
+     * By default, the HTTP request path will be trimmed from the left when forwarded to the
+     * component. For example, a component with `path=/api` will have requests to `/api/list`
+     * trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would
+     * be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
      */
-    val rewrite: String? = null
+    val rewrite: String? = null,
 ) : SdkResource()
 
-/**
- * The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
- */
+/** The redirect configuration for the rule. Only one of `component` or `redirect` may be set. */
 data class AppIngressSpecRuleRoutingRedirect(
     /**
-     * An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be
-     * overwritten to this value, irrespective of the original request URI being matched.
+     * An optional URI path to redirect to. Note: if this is specified the whole URI of the original
+     * request will be overwritten to this value, irrespective of the original request URI being
+     * matched.
      */
     val uri: String? = null,
     /**
-     * The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port.
+     * The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to
+     * set the port.
      */
     val authority: String? = null,
-    /**
-     * The port to redirect to.
-     */
+    /** The port to redirect to. */
     val port: Long? = null,
-    /**
-     * The scheme to redirect to. Supported values are `http` or `https`. Default: `https`.
-     */
+    /** The scheme to redirect to. Supported values are `http` or `https`. Default: `https`. */
     val scheme: String? = null,
     /**
-     * The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
+     * The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304,
+     * 307, 308.
      */
-    @JsonProperty("redirect_code") val redirectCode: Long? = null
+    @JsonProperty("redirect_code") val redirectCode: Long? = null,
 ) : SdkResource()
 
-/**
- * The authority to match on.
- */
+/** The authority to match on. */
 data class AppIngressSpecRuleStringMatchExact(
     /**
-     * Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted
-     * from the payload.
+     * Exact string match. An empty string is a valid value and will be serialized explicitly rather
+     * than being omitted from the payload.
      */
     @get:JsonInclude val exact: String?
 ) : SdkResource()
 
-/**
- * The path to match on.
- */
+/** The path to match on. */
 data class AppIngressSpecRuleStringMatchPrefix(
     /**
-     * Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as
-     * `/api/v1/endpoint`.
+     * Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such
+     * as `/api/v1/endpoint`.
      */
     @get:JsonInclude val prefix: String?
 ) : SdkResource()

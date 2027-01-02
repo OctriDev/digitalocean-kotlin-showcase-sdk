@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class Actions(
     val meta: MetaMeta,
     val actions: List<Action>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

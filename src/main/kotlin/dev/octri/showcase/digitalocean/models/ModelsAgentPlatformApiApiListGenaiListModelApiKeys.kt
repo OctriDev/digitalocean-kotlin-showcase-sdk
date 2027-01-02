@@ -7,16 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListModelAPIKeysOutput(
-    /**
-     * Api key infos
-     */
+    /** Api key infos */
     @JsonProperty("api_key_infos") val apiKeyInfos: List<ApiModelAPIKeyInfo>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
-    val meta: ApiMeta? = null
+    /** Meta information about the data set */
+    val meta: ApiMeta? = null,
 ) : SdkResource()

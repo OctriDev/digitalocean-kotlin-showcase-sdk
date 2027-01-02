@@ -7,29 +7,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class KafkaTopicCreate(
-    /**
-     * The name of the Kafka topic.
-     */
+    /** The name of the Kafka topic. */
     val name: String? = null,
-    /**
-     * The number of nodes to replicate data across the cluster.
-     */
+    /** The number of nodes to replicate data across the cluster. */
     @JsonProperty("replication_factor") val replicationFactor: Long? = null,
     /**
-     * The number of partitions available for the topic. On update, this value can only be increased.
+     * The number of partitions available for the topic. On update, this value can only be
+     * increased.
      */
     @JsonProperty("partition_count") val partitionCount: Long? = null,
-    val config: KafkaTopicConfig? = null
+    val config: KafkaTopicConfig? = null,
 ) : SdkResource()
 
 data class KafkaTopicUpdate(
-    /**
-     * The number of nodes to replicate data across the cluster.
-     */
+    /** The number of nodes to replicate data across the cluster. */
     @JsonProperty("replication_factor") val replicationFactor: Long? = null,
     /**
-     * The number of partitions available for the topic. On update, this value can only be increased.
+     * The number of partitions available for the topic. On update, this value can only be
+     * increased.
      */
     @JsonProperty("partition_count") val partitionCount: Long? = null,
-    val config: KafkaTopicConfig? = null
+    val config: KafkaTopicConfig? = null,
 ) : SdkResource()

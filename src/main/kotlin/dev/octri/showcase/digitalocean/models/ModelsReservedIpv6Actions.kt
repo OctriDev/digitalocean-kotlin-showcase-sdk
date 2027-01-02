@@ -15,50 +15,41 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class ReservedIpv6ActionAction(
-    /**
-     * A unique numeric ID that can be used to identify and reference an action.
-     */
+    /** A unique numeric ID that can be used to identify and reference an action. */
     val id: Long? = null,
-    /**
-     * The current status of the action. This can be "in-progress", "completed", or "errored".
-     */
+    /** The current status of the action. This can be "in-progress", "completed", or "errored". */
     val status: ReservedIpv6ActionActionStatusEnum? = null,
     /**
-     * This is the type of action that the object represents. For example, this could be "transfer" to represent the
-     * state of an image transfer action.
+     * This is the type of action that the object represents. For example, this could be "transfer"
+     * to represent the state of an image transfer action.
      */
     val type: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was initiated.
      */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was completed.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * The ID of the resource that the action is being taken on.
-     */
+    /** The ID of the resource that the action is being taken on. */
     @JsonProperty("resource_id") val resourceId: Long? = null,
-    /**
-     * The type of resource that the action is being taken on.
-     */
+    /** The type of resource that the action is being taken on. */
     @JsonProperty("resource_type") val resourceType: String? = null,
     val region: Region? = null,
-    /**
-     * The slug identifier for the region the resource is located in.
-     */
-    @JsonProperty("region_slug") val regionSlug: String? = null
+    /** The slug identifier for the region the resource is located in. */
+    @JsonProperty("region_slug") val regionSlug: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the action. This can be "in-progress", "completed", or "errored".
- */
-class ReservedIpv6ActionActionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReservedIpv6ActionActionStatusEnum && value == other.value
+/** The current status of the action. This can be "in-progress", "completed", or "errored". */
+class ReservedIpv6ActionActionStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReservedIpv6ActionActionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,29 +59,23 @@ class ReservedIpv6ActionActionStatusEnum private constructor(
         @JvmField val ERRORED = ReservedIpv6ActionActionStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReservedIpv6ActionActionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReservedIpv6ActionActionStatusEnum(value)
     }
 }
 
-data class ReservedIpv6Action(
-    val action: ReservedIpv6ActionAction? = null
-) : SdkResource()
+data class ReservedIpv6Action(val action: ReservedIpv6ActionAction? = null) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReservedIpv6ActionAssign(
-    /**
-     * The type of action to initiate for the reserved IPv6.
-     */
+    /** The type of action to initiate for the reserved IPv6. */
     val type: ReservedIpv6ActionTypeTypeEnum,
-    /**
-     * The ID of the Droplet that the reserved IPv6 will be assigned to.
-     */
-    @JsonProperty("droplet_id") val dropletId: Long
+    /** The ID of the Droplet that the reserved IPv6 will be assigned to. */
+    @JsonProperty("droplet_id") val dropletId: Long,
 ) : SdkResource(), ReservedIPv6ActionsPostBody
 
-/**
- * The type of action to initiate for the reserved IPv6.
- */
+/** The type of action to initiate for the reserved IPv6. */
 enum class ReservedIpv6ActionTypeTypeEnum(@JsonValue val value: String) {
     ASSIGN("assign"),
     UNASSIGN("unassign");
@@ -100,8 +85,9 @@ enum class ReservedIpv6ActionTypeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -109,34 +95,36 @@ enum class ReservedIpv6ActionTypeTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ReservedIPv6ActionsPostBody.Unknown::class
+    defaultImpl = ReservedIPv6ActionsPostBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ReservedIpv6ActionUnassign::class, name = "unassign"),
-    JsonSubTypes.Type(value = ReservedIpv6ActionAssign::class, name = "assign")
+    JsonSubTypes.Type(value = ReservedIpv6ActionAssign::class, name = "assign"),
 )
 sealed interface ReservedIPv6ActionsPostBody {
-    /** A [ReservedIPv6ActionsPostBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ReservedIPv6ActionsPostBody {
+    /**
+     * A [ReservedIPv6ActionsPostBody] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ReservedIPv6ActionsPostBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class ReservedIpv6ActionType(
-    /**
-     * The type of action to initiate for the reserved IPv6.
-     */
+    /** The type of action to initiate for the reserved IPv6. */
     val type: ReservedIpv6ActionTypeTypeEnum
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReservedIpv6ActionUnassign(
-    /**
-     * The type of action to initiate for the reserved IPv6.
-     */
+    /** The type of action to initiate for the reserved IPv6. */
     val type: ReservedIpv6ActionTypeTypeEnum
 ) : SdkResource(), ReservedIPv6ActionsPostBody

@@ -10,52 +10,42 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class VpcMember(
-    /**
-     * The name of the resource.
-     */
+    /** The name of the resource. */
     val name: String? = null,
     /**
      * The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
      */
     val urn: Urn? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the resource was created.
+     * A time value given in ISO8601 combined date and time format that represents when the resource
+     * was created.
      */
-    @JsonProperty("created_at") val createdAt: String? = null
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
 data class VpcPeering(
-    /**
-     * A unique ID that can be used to identify and reference the VPC peering.
-     */
+    /** A unique ID that can be used to identify and reference the VPC peering. */
     val id: String? = null,
-    /**
-     * A time value given in ISO8601 combined date and time format.
-     */
+    /** A time value given in ISO8601 combined date and time format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The current status of the VPC peering.
-     */
+    /** The current status of the VPC peering. */
     val status: VpcPeeringBaseStatusEnum? = null,
-    /**
-     * An array of the two peered VPCs IDs.
-     */
+    /** An array of the two peered VPCs IDs. */
     @JsonProperty("vpc_ids") val vpcIds: List<String>? = null,
     /**
-     * The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and
-     * dashes.
+     * The name of the VPC peering. Must be unique within the team and may only contain alphanumeric
+     * characters and dashes.
      */
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the VPC peering.
- */
-class VpcPeeringBaseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcPeeringBaseStatusEnum && value == other.value
+/** The current status of the VPC peering. */
+class VpcPeeringBaseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcPeeringBaseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,36 +55,29 @@ class VpcPeeringBaseStatusEnum private constructor(
         @JvmField val DELETING = VpcPeeringBaseStatusEnum("DELETING")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcPeeringBaseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcPeeringBaseStatusEnum(value)
     }
 }
 
 data class VpcPeeringBase(
-    /**
-     * A unique ID that can be used to identify and reference the VPC peering.
-     */
+    /** A unique ID that can be used to identify and reference the VPC peering. */
     val id: String? = null,
-    /**
-     * A time value given in ISO8601 combined date and time format.
-     */
+    /** A time value given in ISO8601 combined date and time format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The current status of the VPC peering.
-     */
-    val status: VpcPeeringBaseStatusEnum? = null
+    /** The current status of the VPC peering. */
+    val status: VpcPeeringBaseStatusEnum? = null,
 ) : SdkResource()
 
 data class VpcPeeringCreate(
-    /**
-     * An array of the two peered VPCs IDs.
-     */
+    /** An array of the two peered VPCs IDs. */
     @JsonProperty("vpc_ids") val vpcIds: List<String>? = null
 ) : SdkResource()
 
 data class VpcPeeringUpdatable(
     /**
-     * The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and
-     * dashes.
+     * The name of the VPC peering. Must be unique within the team and may only contain alphanumeric
+     * characters and dashes.
      */
     val name: String? = null
 ) : SdkResource()

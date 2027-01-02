@@ -55,38 +55,45 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation {
     /**
-     * Check whether an agent is public or private. To update the agent status, send a PUT request to
-     * `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
+     * Check whether an agent is public or private. To update the agent status, send a PUT request
+     * to `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
      *
      * @param uuid Unique id
      * @param uuid2 Unique id
-     * @param visibility - VISIBILITY_UNKNOWN: The status of the deployment is
-     *   unknown - VISIBILITY_DISABLED: The deployment is disabled and will no longer
-     *   service requests - VISIBILITY_PLAYGROUND: Deprecated: No longer a valid state
-     *   - VISIBILITY_PUBLIC: The deployment is public and will service requests from
-     *   the public internet - VISIBILITY_PRIVATE: The deployment is private and will
-     *   only service requests from other agents, or through API keys
+     * @param visibility - VISIBILITY_UNKNOWN: The status of the deployment is unknown -
+     *   VISIBILITY_DISABLED: The deployment is disabled and will no longer service requests -
+     *   VISIBILITY_PLAYGROUND: Deprecated: No longer a valid state
+     *     - VISIBILITY_PUBLIC: The deployment is public and will service requests from the public
+     *       internet - VISIBILITY_PRIVATE: The deployment is private and will only service requests
+     *       from other agents, or through API keys
      */
     suspend fun genaiUpdateAgentDeploymentVisibility(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         visibility: ApiDeploymentVisibility? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAgentDeploymentVisbilityOutput {
-        return genaiUpdateAgentDeploymentVisibilityWithRawResponse(clientConfig, uuid, uuid2, visibility, options).data
+        return genaiUpdateAgentDeploymentVisibilityWithRawResponse(
+                clientConfig,
+                uuid,
+                uuid2,
+                visibility,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateAgentDeploymentVisibility], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [genaiUpdateAgentDeploymentVisibility], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiUpdateAgentDeploymentVisibilityWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         visibility: ApiDeploymentVisibility? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAgentDeploymentVisbilityOutput> {
         return SdkClient.request<ApiUpdateAgentDeploymentVisbilityOutput>(
             SdkClient.RequestSpec(
@@ -94,19 +101,21 @@ internal object AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation {
                 "/v2/gen-ai/agents/${SdkClient.encodePathSegment(uuid, name = "uuid")}" +
                     "/deployment_visibility",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "uuid" to SdkClient.omitIfNull(uuid2),
-                    "visibility" to SdkClient.omitIfNull(visibility)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "uuid" to SdkClient.omitIfNull(uuid2),
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                    ),
                 operationId = "genaiUpdateAgentDeploymentVisibility",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -114,47 +123,55 @@ internal object AgentPlatformApiGenaiUpdateAgentDeploymentVisibilityOperation {
 
 internal object AgentPlatformApiGenaiGetAgentUsageOperation {
     /**
-     * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the
-     * specified agent within the provided time range.
+     * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage
+     * metrics for the specified agent within the provided time range.
      *
      * @param uuid Agent id
      * @param start Return all usage data from this date.
-     * @param stop Return all usage data up to this date, if omitted, will return up
-     *   to the current date.
+     * @param stop Return all usage data up to this date, if omitted, will return up to the current
+     *   date.
      */
     suspend fun genaiGetAgentUsage(
         clientConfig: ClientConfig,
         uuid: String,
         start: String? = null,
         stop: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetAgentUsageOutput {
         return genaiGetAgentUsageWithRawResponse(clientConfig, uuid, start, stop, options).data
     }
 
-    /** [genaiGetAgentUsage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetAgentUsage], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetAgentUsageWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         start: String? = null,
         stop: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetAgentUsageOutput> {
         return SdkClient.request<ApiGetAgentUsageOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/agents/${SdkClient.encodePathSegment(uuid, name = "uuid")}/usage",
                 config = clientConfig,
-                query = mapOf("start" to SdkClient.queryValue(start), "stop" to SdkClient.queryValue(stop)),
+                query =
+                    mapOf(
+                        "start" to SdkClient.queryValue(start),
+                        "stop" to SdkClient.queryValue(stop),
+                    ),
                 operationId = "genaiGetAgentUsage",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -173,34 +190,43 @@ internal object AgentPlatformApiGenaiListAgentVersionsOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentVersionsOutput {
-        return genaiListAgentVersionsWithRawResponse(clientConfig, uuid, page, perPage, options).data
+        return genaiListAgentVersionsWithRawResponse(clientConfig, uuid, page, perPage, options)
+            .data
     }
 
-    /** [genaiListAgentVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListAgentVersions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiListAgentVersionsWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentVersionsOutput> {
         return SdkClient.request<ApiListAgentVersionsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/agents/${SdkClient.encodePathSegment(uuid, name = "uuid")}/versions",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListAgentVersions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -217,7 +243,7 @@ internal object AgentPlatformApiGenaiListAgentVersionsOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgentVersion> =
         sdkItems(genaiListAgentVersionsPages(clientConfig, uuid, page, perPage, options))
 
@@ -227,20 +253,22 @@ internal object AgentPlatformApiGenaiListAgentVersionsOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListAgentVersionsOutput, ApiAgentVersion>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListAgentVersions(clientConfig, uuid, count, perPage, options)
-        val found = answer.agentVersions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListAgentVersionsOutput, ApiAgentVersion>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListAgentVersions(clientConfig, uuid, count, perPage, options)
+            val found = answer.agentVersions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiRollbackToAgentVersionOperation {
     /**
-     * To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
+     * To update to a specific agent version, send a PUT request to
+     * `/v2/gen-ai/agents/{uuid}/versions`.
      *
      * @param uuid Agent unique identifier
      * @param uuid2 Agent unique identifier
@@ -251,40 +279,49 @@ internal object AgentPlatformApiGenaiRollbackToAgentVersionOperation {
         uuid: String,
         uuid2: String? = null,
         versionHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiRollbackToAgentVersionOutput {
-        return genaiRollbackToAgentVersionWithRawResponse(clientConfig, uuid, uuid2, versionHash, options).data
+        return genaiRollbackToAgentVersionWithRawResponse(
+                clientConfig,
+                uuid,
+                uuid2,
+                versionHash,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiRollbackToAgentVersion], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiRollbackToAgentVersion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiRollbackToAgentVersionWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         uuid2: String? = null,
         versionHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiRollbackToAgentVersionOutput> {
         return SdkClient.request<ApiRollbackToAgentVersionOutput>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/gen-ai/agents/${SdkClient.encodePathSegment(uuid, name = "uuid")}/versions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "uuid" to SdkClient.omitIfNull(uuid2),
-                    "version_hash" to SdkClient.omitIfNull(versionHash)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "uuid" to SdkClient.omitIfNull(uuid2),
+                        "version_hash" to SdkClient.omitIfNull(versionHash),
+                    ),
                 operationId = "genaiRollbackToAgentVersion",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -301,35 +338,41 @@ internal object AgentPlatformApiGenaiListAnthropicApiKeysOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAnthropicAPIKeysOutput {
         return genaiListAnthropicApiKeysWithRawResponse(clientConfig, page, perPage, options).data
     }
 
     /**
-     * [genaiListAnthropicApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListAnthropicApiKeys], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListAnthropicApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAnthropicAPIKeysOutput> {
         return SdkClient.request<ApiListAnthropicAPIKeysOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/anthropic/keys",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListAnthropicApiKeys",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -344,7 +387,7 @@ internal object AgentPlatformApiGenaiListAnthropicApiKeysOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAnthropicAPIKeyInfo> =
         sdkItems(genaiListAnthropicApiKeysPages(clientConfig, page, perPage, options))
 
@@ -353,15 +396,16 @@ internal object AgentPlatformApiGenaiListAnthropicApiKeysOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListAnthropicAPIKeysOutput, ApiAnthropicAPIKeyInfo>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListAnthropicApiKeys(clientConfig, count, perPage, options)
-        val found = answer.apiKeyInfos.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListAnthropicAPIKeysOutput, ApiAnthropicAPIKeyInfo>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListAnthropicApiKeys(clientConfig, count, perPage, options)
+            val found = answer.apiKeyInfos.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiCreateAnthropicApiKeyOperation {
@@ -375,38 +419,41 @@ internal object AgentPlatformApiGenaiCreateAnthropicApiKeyOperation {
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateAnthropicAPIKeyOutput {
         return genaiCreateAnthropicApiKeyWithRawResponse(clientConfig, apiKey, name, options).data
     }
 
     /**
-     * [genaiCreateAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiCreateAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKey: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateAnthropicAPIKeyOutput> {
         return SdkClient.request<ApiCreateAnthropicAPIKeyOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/anthropic/keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "api_key" to SdkClient.omitIfNull(apiKey),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "api_key" to SdkClient.omitIfNull(apiKey),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiCreateAnthropicApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -414,25 +461,27 @@ internal object AgentPlatformApiGenaiCreateAnthropicApiKeyOperation {
 
 internal object AgentPlatformApiGenaiGetAnthropicApiKeyOperation {
     /**
-     * To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To retrieve details of an Anthropic API key, send a GET request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      *
      * @param apiKeyUuid API key ID
      */
     suspend fun genaiGetAnthropicApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetAnthropicAPIKeyOutput {
         return genaiGetAnthropicApiKeyWithRawResponse(clientConfig, apiKeyUuid, options).data
     }
 
     /**
-     * [genaiGetAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiGetAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiGetAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetAnthropicAPIKeyOutput> {
         return SdkClient.request<ApiGetAnthropicAPIKeyOutput>(
             SdkClient.RequestSpec(
@@ -442,13 +491,14 @@ internal object AgentPlatformApiGenaiGetAnthropicApiKeyOperation {
                 config = clientConfig,
                 operationId = "genaiGetAnthropicApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -456,7 +506,8 @@ internal object AgentPlatformApiGenaiGetAnthropicApiKeyOperation {
 
 internal object AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation {
     /**
-     * To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To update an Anthropic API key, send a PUT request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      *
      * @param apiKeyUuid API key ID
      * @param apiKey Anthropic API key
@@ -469,20 +520,22 @@ internal object AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateAnthropicAPIKeyOutput {
         return genaiUpdateAnthropicApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyUuid,
-            apiKey,
-            apiKeyUuid2,
-            name,
-            options
-        ).data
+                clientConfig,
+                apiKeyUuid,
+                apiKey,
+                apiKeyUuid2,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiUpdateAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
@@ -490,7 +543,7 @@ internal object AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation {
         apiKey: String? = null,
         apiKeyUuid2: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateAnthropicAPIKeyOutput> {
         return SdkClient.request<ApiUpdateAnthropicAPIKeyOutput>(
             SdkClient.RequestSpec(
@@ -498,20 +551,22 @@ internal object AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation {
                 "/v2/gen-ai/anthropic/keys" +
                     "/${SdkClient.encodePathSegment(apiKeyUuid, name = "api_key_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "api_key" to SdkClient.omitIfNull(apiKey),
-                    "api_key_uuid" to SdkClient.omitIfNull(apiKeyUuid2),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "api_key" to SdkClient.omitIfNull(apiKey),
+                        "api_key_uuid" to SdkClient.omitIfNull(apiKeyUuid2),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiUpdateAnthropicApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -519,25 +574,27 @@ internal object AgentPlatformApiGenaiUpdateAnthropicApiKeyOperation {
 
 internal object AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation {
     /**
-     * To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+     * To delete an Anthropic API key, send a DELETE request to
+     * `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      *
      * @param apiKeyUuid API key ID
      */
     suspend fun genaiDeleteAnthropicApiKey(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteAnthropicAPIKeyOutput {
         return genaiDeleteAnthropicApiKeyWithRawResponse(clientConfig, apiKeyUuid, options).data
     }
 
     /**
-     * [genaiDeleteAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiDeleteAnthropicApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiDeleteAnthropicApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteAnthropicAPIKeyOutput> {
         return SdkClient.request<ApiDeleteAnthropicAPIKeyOutput>(
             SdkClient.RequestSpec(
@@ -547,13 +604,14 @@ internal object AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteAnthropicApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -561,7 +619,8 @@ internal object AgentPlatformApiGenaiDeleteAnthropicApiKeyOperation {
 
 internal object AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation {
     /**
-     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
+     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the
+     * results.
      *
      * List Agents by Anthropic Key.
      *
@@ -574,21 +633,28 @@ internal object AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsByAnthropicKeyOutput {
-        return genaiListAgentsByAnthropicKeyWithRawResponse(clientConfig, uuid, page, perPage, options).data
+        return genaiListAgentsByAnthropicKeyWithRawResponse(
+                clientConfig,
+                uuid,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListAgentsByAnthropicKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListAgentsByAnthropicKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListAgentsByAnthropicKeyWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsByAnthropicKeyOutput> {
         return SdkClient.request<ApiListAgentsByAnthropicKeyOutput>(
             SdkClient.RequestSpec(
@@ -596,22 +662,28 @@ internal object AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation {
                 "/v2/gen-ai/anthropic/keys/${SdkClient.encodePathSegment(uuid, name = "uuid")}" +
                     "/agents",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListAgentsByAnthropicKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
+     * Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the
+     * results.
      *
      * List Agents by Anthropic Key.
      *
@@ -624,7 +696,7 @@ internal object AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgent> =
         sdkItems(genaiListAgentsByAnthropicKeyPages(clientConfig, uuid, page, perPage, options))
 
@@ -634,15 +706,16 @@ internal object AgentPlatformApiGenaiListAgentsByAnthropicKeyOperation {
         uuid: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListAgentsByAnthropicKeyOutput, ApiAgent>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListAgentsByAnthropicKey(clientConfig, uuid, count, perPage, options)
-        val found = answer.agents.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListAgentsByAnthropicKeyOutput, ApiAgent>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListAgentsByAnthropicKey(clientConfig, uuid, count, perPage, options)
+            val found = answer.agents.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiListCustomModelsOperation {
@@ -658,38 +731,44 @@ internal object AgentPlatformApiGenaiListCustomModelsOperation {
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListCustomModelsOutputPublic {
-        return genaiListCustomModelsWithRawResponse(clientConfig, page, perPage, status, options).data
+        return genaiListCustomModelsWithRawResponse(clientConfig, page, perPage, status, options)
+            .data
     }
 
-    /** [genaiListCustomModels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListCustomModels], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiListCustomModelsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListCustomModelsOutputPublic> {
         return SdkClient.request<ApiListCustomModelsOutputPublic>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/custom_models",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "genaiListCustomModels",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -706,7 +785,7 @@ internal object AgentPlatformApiGenaiListCustomModelsOperation {
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiCustomModel> =
         sdkItems(genaiListCustomModelsPages(clientConfig, page, perPage, status, options))
 
@@ -716,25 +795,26 @@ internal object AgentPlatformApiGenaiListCustomModelsOperation {
         page: Long? = null,
         perPage: Long? = null,
         status: GenaiListCustomModelsStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListCustomModelsOutputPublic, ApiCustomModel>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListCustomModels(clientConfig, count, perPage, status, options)
-        val found = answer.models.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListCustomModelsOutputPublic, ApiCustomModel>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = genaiListCustomModels(clientConfig, count, perPage, status, options)
+            val found = answer.models.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiImportCustomModelOperation {
     /**
      * To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`.
      *
-     * @param acceptHfTokenStorage Whether the caller accepts storage of their
-     *   HuggingFace token for gated model access
-     * @param acceptTermsAndConditions Whether the caller accepts the terms and
-     *   conditions for importing this model
+     * @param acceptHfTokenStorage Whether the caller accepts storage of their HuggingFace token for
+     *   gated model access
+     * @param acceptTermsAndConditions Whether the caller accepts the terms and conditions for
+     *   importing this model
      * @param description Description of the model
      * @param name Name for the imported model
      * @param preferredGpuRegion Preferred GPU region for deployment
@@ -752,23 +832,27 @@ internal object AgentPlatformApiGenaiImportCustomModelOperation {
         sourceRef: CustomModelSourceRef? = null,
         sourceType: CustomModelSourceType? = null,
         tags: CustomModelTags? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiImportCustomModelOutputPublic {
         return genaiImportCustomModelWithRawResponse(
-            clientConfig,
-            acceptHfTokenStorage,
-            acceptTermsAndConditions,
-            description,
-            name,
-            preferredGpuRegion,
-            sourceRef,
-            sourceType,
-            tags,
-            options
-        ).data
+                clientConfig,
+                acceptHfTokenStorage,
+                acceptTermsAndConditions,
+                description,
+                name,
+                preferredGpuRegion,
+                sourceRef,
+                sourceType,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [genaiImportCustomModel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiImportCustomModel], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiImportCustomModelWithRawResponse(
         clientConfig: ClientConfig,
         acceptHfTokenStorage: Boolean? = null,
@@ -779,32 +863,35 @@ internal object AgentPlatformApiGenaiImportCustomModelOperation {
         sourceRef: CustomModelSourceRef? = null,
         sourceType: CustomModelSourceType? = null,
         tags: CustomModelTags? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiImportCustomModelOutputPublic> {
         return SdkClient.request<ApiImportCustomModelOutputPublic>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/custom_models/import",
                 config = clientConfig,
-                body = SdkClient.bodyMap("accept_hf_token_storage" to
-                        SdkClient.omitIfNull(acceptHfTokenStorage), "accept_terms_and_conditions" to
-                        SdkClient.omitIfNull(acceptTermsAndConditions),
+                body =
+                    SdkClient.bodyMap(
+                        "accept_hf_token_storage" to SdkClient.omitIfNull(acceptHfTokenStorage),
+                        "accept_terms_and_conditions" to
+                            SdkClient.omitIfNull(acceptTermsAndConditions),
                         "description" to SdkClient.omitIfNull(description),
                         "name" to SdkClient.omitIfNull(name),
-                        "preferred_gpu_region" to
-                        SdkClient.omitIfNull(preferredGpuRegion),
+                        "preferred_gpu_region" to SdkClient.omitIfNull(preferredGpuRegion),
                         "source_ref" to SdkClient.omitIfNull(sourceRef),
                         "source_type" to SdkClient.omitIfNull(sourceType),
-                        "tags" to SdkClient.omitIfNull(tags)),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "genaiImportCustomModel",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -812,23 +899,27 @@ internal object AgentPlatformApiGenaiImportCustomModelOperation {
 
 internal object AgentPlatformApiGenaiGetCustomModelOperation {
     /**
-     * To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
+     * To retrieve details of a custom model, send a GET request to
+     * `/v2/gen-ai/custom_models/{uuid}`.
      *
      * @param uuid UUID of the custom model to retrieve
      */
     suspend fun genaiGetCustomModel(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetCustomModelOutputPublic {
         return genaiGetCustomModelWithRawResponse(clientConfig, uuid, options).data
     }
 
-    /** [genaiGetCustomModel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetCustomModel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetCustomModelWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetCustomModelOutputPublic> {
         return SdkClient.request<ApiGetCustomModelOutputPublic>(
             SdkClient.RequestSpec(
@@ -837,13 +928,14 @@ internal object AgentPlatformApiGenaiGetCustomModelOperation {
                 config = clientConfig,
                 operationId = "genaiGetCustomModel",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -858,16 +950,19 @@ internal object AgentPlatformApiGenaiDeleteCustomModelOperation {
     suspend fun genaiDeleteCustomModel(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteCustomModelOutputPublic {
         return genaiDeleteCustomModelWithRawResponse(clientConfig, uuid, options).data
     }
 
-    /** [genaiDeleteCustomModel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiDeleteCustomModel], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiDeleteCustomModelWithRawResponse(
         clientConfig: ClientConfig,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteCustomModelOutputPublic> {
         return SdkClient.request<ApiDeleteCustomModelOutputPublic>(
             SdkClient.RequestSpec(
@@ -876,13 +971,14 @@ internal object AgentPlatformApiGenaiDeleteCustomModelOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteCustomModel",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -890,17 +986,19 @@ internal object AgentPlatformApiGenaiDeleteCustomModelOperation {
 
 internal object AgentPlatformApiGenaiUpdateCustomModelMetadataOperation {
     /**
-     * Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change;
-     * non-empty `input_modalities` and `output_modalities` lists replace the existing lists and are supported only for
-     * Spaces-imported models. A 200 response returns the updated custom model.
+     * Updates metadata for a custom model identified by its UUID. Supply any metadata fields you
+     * want to change; non-empty `input_modalities` and `output_modalities` lists replace the
+     * existing lists and are supported only for Spaces-imported models. A 200 response returns the
+     * updated custom model.
      *
-     * To update custom model metadata, send a PATCH request to `/v2/gen-ai/custom_models/{uuid}/metadata`.
+     * To update custom model metadata, send a PATCH request to
+     * `/v2/gen-ai/custom_models/{uuid}/metadata`.
      *
      * @param uuid UUID of the custom model to update
-     * @param inputModalities Optional new input modalities for the model (replaces
-     *   existing list when non-empty). Spaces-imported models only.
-     * @param outputModalities Optional new output modalities for the model (replaces
-     *   existing list when non-empty). Spaces-imported models only.
+     * @param inputModalities Optional new input modalities for the model (replaces existing list
+     *   when non-empty). Spaces-imported models only.
+     * @param outputModalities Optional new output modalities for the model (replaces existing list
+     *   when non-empty). Spaces-imported models only.
      * @param tags User-defined tags for organizing models
      * @param uuid2 UUID of the custom model to update
      */
@@ -915,26 +1013,27 @@ internal object AgentPlatformApiGenaiUpdateCustomModelMetadataOperation {
         parameters: String? = null,
         tags: CustomModelTags? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateCustomModelMetadataOutputPublic {
         return genaiUpdateCustomModelMetadataWithRawResponse(
-            clientConfig,
-            uuid,
-            description,
-            inputModalities,
-            license,
-            name,
-            outputModalities,
-            parameters,
-            tags,
-            uuid2,
-            options
-        ).data
+                clientConfig,
+                uuid,
+                description,
+                inputModalities,
+                license,
+                name,
+                outputModalities,
+                parameters,
+                tags,
+                uuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateCustomModelMetadata], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiUpdateCustomModelMetadata], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateCustomModelMetadataWithRawResponse(
         clientConfig: ClientConfig,
@@ -947,7 +1046,7 @@ internal object AgentPlatformApiGenaiUpdateCustomModelMetadataOperation {
         parameters: String? = null,
         tags: CustomModelTags? = null,
         uuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateCustomModelMetadataOutputPublic> {
         return SdkClient.request<ApiUpdateCustomModelMetadataOutputPublic>(
             SdkClient.RequestSpec(
@@ -955,25 +1054,27 @@ internal object AgentPlatformApiGenaiUpdateCustomModelMetadataOperation {
                 "/v2/gen-ai/custom_models/${SdkClient.encodePathSegment(uuid, name = "uuid")}" +
                     "/metadata",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "description" to SdkClient.omitIfNull(description),
-                    "input_modalities" to SdkClient.omitIfNull(inputModalities),
-                    "license" to SdkClient.omitIfNull(license),
-                    "name" to SdkClient.omitIfNull(name),
-                    "output_modalities" to
-                            SdkClient.omitIfNull(outputModalities),
-                            "parameters" to SdkClient.omitIfNull(parameters),
-                            "tags" to SdkClient.omitIfNull(tags),
-                            "uuid" to SdkClient.omitIfNull(uuid2)),
+                body =
+                    SdkClient.bodyMap(
+                        "description" to SdkClient.omitIfNull(description),
+                        "input_modalities" to SdkClient.omitIfNull(inputModalities),
+                        "license" to SdkClient.omitIfNull(license),
+                        "name" to SdkClient.omitIfNull(name),
+                        "output_modalities" to SdkClient.omitIfNull(outputModalities),
+                        "parameters" to SdkClient.omitIfNull(parameters),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "uuid" to SdkClient.omitIfNull(uuid2),
+                    ),
                 operationId = "genaiUpdateCustomModelMetadata",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -984,57 +1085,58 @@ internal object AgentPlatformApiGenaiListEvaluationDatasetsOperation {
      * To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
      *
      * @param datasetType Filter by evaluation dataset type.
-     * @param datasetParadigm Filter by evaluation dataset paradigm (row/content
-     *   shape).
-     * @param hasGroundTruth Filter by whether the dataset includes ground-truth
-     *   values.
+     * @param datasetParadigm Filter by evaluation dataset paradigm (row/content shape).
+     * @param hasGroundTruth Filter by whether the dataset includes ground-truth values.
      */
     suspend fun genaiListEvaluationDatasets(
         clientConfig: ClientConfig,
         datasetType: GenaiListEvaluationDatasetsDatasetType? = null,
         datasetParadigm: ApiEvaluationDatasetParadigm? = null,
         hasGroundTruth: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationDatasetsOutput {
         return genaiListEvaluationDatasetsWithRawResponse(
-            clientConfig,
-            datasetType,
-            datasetParadigm,
-            hasGroundTruth,
-            options
-        ).data
+                clientConfig,
+                datasetType,
+                datasetParadigm,
+                hasGroundTruth,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListEvaluationDatasets], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiListEvaluationDatasets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListEvaluationDatasetsWithRawResponse(
         clientConfig: ClientConfig,
         datasetType: GenaiListEvaluationDatasetsDatasetType? = null,
         datasetParadigm: ApiEvaluationDatasetParadigm? = null,
         hasGroundTruth: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationDatasetsOutput> {
         return SdkClient.request<ApiListEvaluationDatasetsOutput>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/gen-ai/evaluation_datasets",
                 config = clientConfig,
-                query = mapOf(
-                    "dataset_type" to SdkClient.queryValue(datasetType),
-                    "dataset_paradigm" to SdkClient.queryValue(datasetParadigm),
-                    "has_ground_truth" to SdkClient.queryValue(hasGroundTruth)
-                ),
+                query =
+                    mapOf(
+                        "dataset_type" to SdkClient.queryValue(datasetType),
+                        "dataset_paradigm" to SdkClient.queryValue(datasetParadigm),
+                        "has_ground_truth" to SdkClient.queryValue(hasGroundTruth),
+                    ),
                 operationId = "genaiListEvaluationDatasets",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1042,15 +1144,15 @@ internal object AgentPlatformApiGenaiListEvaluationDatasetsOperation {
 
 internal object AgentPlatformApiGenaiCreateEvaluationDatasetOperation {
     /**
-     * Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the dataset row format and
-     * `dataset_type` to identify its type; both fields have defaults when omitted. Include `file_upload_dataset` to
-     * associate an uploaded file with the dataset.
+     * Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the
+     * dataset row format and `dataset_type` to identify its type; both fields have defaults when
+     * omitted. Include `file_upload_dataset` to associate an uploaded file with the dataset.
      *
      * To create an evaluation dataset, send a POST request to `/v2/gen-ai/evaluation_datasets`.
      *
-     * @param datasetParadigm EvaluationDatasetParadigm is the row/content shape of a
-     *   dataset, orthogonal to the surface in EvaluationDatasetType (e.g. a model
-     *   dataset can be single- or multi-turn).
+     * @param datasetParadigm EvaluationDatasetParadigm is the row/content shape of a dataset,
+     *   orthogonal to the surface in EvaluationDatasetType (e.g. a model dataset can be single- or
+     *   multi-turn).
      * @param fileUploadDataset File to upload as data source for knowledge base.
      * @param name The name of the agent evaluation dataset.
      */
@@ -1060,21 +1162,22 @@ internal object AgentPlatformApiGenaiCreateEvaluationDatasetOperation {
         datasetType: ApiEvaluationDatasetType? = null,
         fileUploadDataset: ApiFileUploadDataSource? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateEvaluationDatasetOutput {
         return genaiCreateEvaluationDatasetWithRawResponse(
-            clientConfig,
-            datasetParadigm,
-            datasetType,
-            fileUploadDataset,
-            name,
-            options
-        ).data
+                clientConfig,
+                datasetParadigm,
+                datasetType,
+                fileUploadDataset,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateEvaluationDataset], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateEvaluationDataset], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiCreateEvaluationDatasetWithRawResponse(
         clientConfig: ClientConfig,
@@ -1082,27 +1185,30 @@ internal object AgentPlatformApiGenaiCreateEvaluationDatasetOperation {
         datasetType: ApiEvaluationDatasetType? = null,
         fileUploadDataset: ApiFileUploadDataSource? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateEvaluationDatasetOutput> {
         return SdkClient.request<ApiCreateEvaluationDatasetOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/evaluation_datasets",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "dataset_paradigm" to SdkClient.omitIfNull(datasetParadigm),
-                    "dataset_type" to SdkClient.omitIfNull(datasetType),
-                    "file_upload_dataset" to
-                            SdkClient.omitIfNull(fileUploadDataset), "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "dataset_paradigm" to SdkClient.omitIfNull(datasetParadigm),
+                        "dataset_type" to SdkClient.omitIfNull(datasetType),
+                        "file_upload_dataset" to SdkClient.omitIfNull(fileUploadDataset),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiCreateEvaluationDataset",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1118,19 +1224,24 @@ internal object AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOper
     suspend fun genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-        return genaiCreateEvaluationDatasetFileUploadPresignedUrlsWithRawResponse(clientConfig, files, options).data
+        return genaiCreateEvaluationDatasetFileUploadPresignedUrlsWithRawResponse(
+                clientConfig,
+                files,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateEvaluationDatasetFileUploadPresignedUrls], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [genaiCreateEvaluationDatasetFileUploadPresignedUrls], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun genaiCreateEvaluationDatasetFileUploadPresignedUrlsWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ApiPresignedUrlFile>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> {
         return SdkClient.request<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
             SdkClient.RequestSpec(
@@ -1140,13 +1251,14 @@ internal object AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOper
                 body = SdkClient.bodyMap("files" to SdkClient.omitIfNull(files)),
                 operationId = "genaiCreateEvaluationDatasetFileUploadPresignedUrls",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1154,27 +1266,28 @@ internal object AgentPlatformApiGenaiCreateEvaluationFileUploadPresignedUrlsOper
 
 internal object AgentPlatformApiGenaiDeleteEvaluationDatasetOperation {
     /**
-     * To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This
-     * works for both model and agent evaluation datasets.
+     * To delete an evaluation dataset, send a DELETE request to
+     * `/v2/genai/evaluation_datasets/{dataset_uuid}`. This works for both model and agent
+     * evaluation datasets.
      *
      * @param datasetUuid UUID of the evaluation dataset to delete.
      */
     suspend fun genaiDeleteEvaluationDataset(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteEvaluationDatasetOutput {
         return genaiDeleteEvaluationDatasetWithRawResponse(clientConfig, datasetUuid, options).data
     }
 
     /**
-     * [genaiDeleteEvaluationDataset], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiDeleteEvaluationDataset], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiDeleteEvaluationDatasetWithRawResponse(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteEvaluationDatasetOutput> {
         return SdkClient.request<ApiDeleteEvaluationDatasetOutput>(
             SdkClient.RequestSpec(
@@ -1184,13 +1297,14 @@ internal object AgentPlatformApiGenaiDeleteEvaluationDatasetOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteEvaluationDataset",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1206,19 +1320,24 @@ internal object AgentPlatformApiGenaiGetEvaluationDatasetDownloadUrlOperation {
     suspend fun genaiGetEvaluationDatasetDownloadUrl(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetEvaluationDatasetDownloadURLOutput {
-        return genaiGetEvaluationDatasetDownloadUrlWithRawResponse(clientConfig, datasetUuid, options).data
+        return genaiGetEvaluationDatasetDownloadUrlWithRawResponse(
+                clientConfig,
+                datasetUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiGetEvaluationDatasetDownloadUrl], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [genaiGetEvaluationDatasetDownloadUrl], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiGetEvaluationDatasetDownloadUrlWithRawResponse(
         clientConfig: ClientConfig,
         datasetUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetEvaluationDatasetDownloadURLOutput> {
         return SdkClient.request<ApiGetEvaluationDatasetDownloadURLOutput>(
             SdkClient.RequestSpec(
@@ -1228,35 +1347,35 @@ internal object AgentPlatformApiGenaiGetEvaluationDatasetDownloadUrlOperation {
                 config = clientConfig,
                 operationId = "genaiGetEvaluationDatasetDownloadUrl",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 }
 
 internal object AgentPlatformApiGenaiListEvaluationMetricsOperation {
-    /**
-     * To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-     */
+    /** To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`. */
     suspend fun genaiListEvaluationMetrics(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationMetricsOutput {
         return genaiListEvaluationMetricsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [genaiListEvaluationMetrics], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListEvaluationMetrics], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListEvaluationMetricsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationMetricsOutput> {
         return SdkClient.request<ApiListEvaluationMetricsOutput>(
             SdkClient.RequestSpec(
@@ -1265,13 +1384,14 @@ internal object AgentPlatformApiGenaiListEvaluationMetricsOperation {
                 config = clientConfig,
                 operationId = "genaiListEvaluationMetrics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1279,62 +1399,66 @@ internal object AgentPlatformApiGenaiListEvaluationMetricsOperation {
 
 internal object AgentPlatformApiGenaiCreateCustomEvaluationMetricOperation {
     /**
-     * Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`, and `config` to
-     * define the metric and the judge instructions; prompt and model response are included in the judge context. Set
-     * `requires_ground_truth` in `config` when each evaluation row must provide ground truth.
+     * Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`,
+     * and `config` to define the metric and the judge instructions; prompt and model response are
+     * included in the judge context. Set `requires_ground_truth` in `config` when each evaluation
+     * row must provide ground truth.
      *
      * To create a custom LLM-as-judge metric for model evaluation, send a POST request to
      * `/v2/gen-ai/custom_evaluation_metrics`.
      *
-     * @param config Configuration for a custom model-evaluation metric scored by an
-     *   LLM judge. Prompt and model response are always included in the judge context.
+     * @param config Configuration for a custom model-evaluation metric scored by an LLM judge.
+     *   Prompt and model response are always included in the judge context.
      */
     suspend fun genaiCreateCustomEvaluationMetric(
         clientConfig: ClientConfig,
         config: ApiCustomEvaluationMetricConfig? = null,
         description: String? = null,
         metricName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateCustomEvaluationMetricOutput {
         return genaiCreateCustomEvaluationMetricWithRawResponse(
-            clientConfig,
-            config,
-            description,
-            metricName,
-            options
-        ).data
+                clientConfig,
+                config,
+                description,
+                metricName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiCreateCustomEvaluationMetric], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiCreateCustomEvaluationMetric], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiCreateCustomEvaluationMetricWithRawResponse(
         clientConfig: ClientConfig,
         config: ApiCustomEvaluationMetricConfig? = null,
         description: String? = null,
         metricName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateCustomEvaluationMetricOutput> {
         return SdkClient.request<ApiCreateCustomEvaluationMetricOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/custom_evaluation_metrics",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "config" to SdkClient.omitIfNull(config),
-                    "description" to SdkClient.omitIfNull(description),
-                    "metric_name" to SdkClient.omitIfNull(metricName)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "config" to SdkClient.omitIfNull(config),
+                        "description" to SdkClient.omitIfNull(description),
+                        "metric_name" to SdkClient.omitIfNull(metricName),
+                    ),
                 operationId = "genaiCreateCustomEvaluationMetric",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1342,15 +1466,16 @@ internal object AgentPlatformApiGenaiCreateCustomEvaluationMetricOperation {
 
 internal object AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation {
     /**
-     * Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the
-     * metric and provide the metric fields you want to update. The update issues a new metric UUID.
+     * Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid`
+     * to identify the metric and provide the metric fields you want to update. The update issues a
+     * new metric UUID.
      *
      * To update a custom metric (issuing a new metric UUID), send a PUT request to
      * `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
      *
      * @param metricUuid UUID of the custom metric to update.
-     * @param config Configuration for a custom model-evaluation metric scored by an
-     *   LLM judge. Prompt and model response are always included in the judge context.
+     * @param config Configuration for a custom model-evaluation metric scored by an LLM judge.
+     *   Prompt and model response are always included in the judge context.
      */
     suspend fun genaiUpdateCustomEvaluationMetric(
         clientConfig: ClientConfig,
@@ -1359,22 +1484,23 @@ internal object AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation {
         description: String? = null,
         metricName: String? = null,
         metricUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateCustomEvaluationMetricOutput {
         return genaiUpdateCustomEvaluationMetricWithRawResponse(
-            clientConfig,
-            metricUuid,
-            config,
-            description,
-            metricName,
-            metricUuid2,
-            options
-        ).data
+                clientConfig,
+                metricUuid,
+                config,
+                description,
+                metricName,
+                metricUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateCustomEvaluationMetric], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiUpdateCustomEvaluationMetric], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiUpdateCustomEvaluationMetricWithRawResponse(
         clientConfig: ClientConfig,
@@ -1383,7 +1509,7 @@ internal object AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation {
         description: String? = null,
         metricName: String? = null,
         metricUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateCustomEvaluationMetricOutput> {
         return SdkClient.request<ApiUpdateCustomEvaluationMetricOutput>(
             SdkClient.RequestSpec(
@@ -1391,21 +1517,23 @@ internal object AgentPlatformApiGenaiUpdateCustomEvaluationMetricOperation {
                 "/v2/gen-ai/custom_evaluation_metrics" +
                     "/${SdkClient.encodePathSegment(metricUuid, name = "metric_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "config" to SdkClient.omitIfNull(config),
-                    "description" to SdkClient.omitIfNull(description),
-                    "metric_name" to SdkClient.omitIfNull(metricName),
-                    "metric_uuid" to SdkClient.omitIfNull(metricUuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "config" to SdkClient.omitIfNull(config),
+                        "description" to SdkClient.omitIfNull(description),
+                        "metric_name" to SdkClient.omitIfNull(metricName),
+                        "metric_uuid" to SdkClient.omitIfNull(metricUuid2),
+                    ),
                 operationId = "genaiUpdateCustomEvaluationMetric",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1421,19 +1549,20 @@ internal object AgentPlatformApiGenaiDeleteCustomEvaluationMetricOperation {
     suspend fun genaiDeleteCustomEvaluationMetric(
         clientConfig: ClientConfig,
         metricUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteCustomEvaluationMetricOutput {
-        return genaiDeleteCustomEvaluationMetricWithRawResponse(clientConfig, metricUuid, options).data
+        return genaiDeleteCustomEvaluationMetricWithRawResponse(clientConfig, metricUuid, options)
+            .data
     }
 
     /**
-     * [genaiDeleteCustomEvaluationMetric], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [genaiDeleteCustomEvaluationMetric], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiDeleteCustomEvaluationMetricWithRawResponse(
         clientConfig: ClientConfig,
         metricUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteCustomEvaluationMetricOutput> {
         return SdkClient.request<ApiDeleteCustomEvaluationMetricOutput>(
             SdkClient.RequestSpec(
@@ -1443,13 +1572,14 @@ internal object AgentPlatformApiGenaiDeleteCustomEvaluationMetricOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteCustomEvaluationMetric",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1459,8 +1589,7 @@ internal object AgentPlatformApiGenaiRunEvaluationTestCaseOperation {
     /**
      * To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
      *
-     * @param agentDeploymentNames Agent deployment names to run the test case
-     *   against.
+     * @param agentDeploymentNames Agent deployment names to run the test case against.
      * @param agentUuids Agent UUIDs to run the test case against (legacy agents).
      * @param runName The name of the run.
      * @param testCaseUuid Test-case UUID to run
@@ -1471,20 +1600,22 @@ internal object AgentPlatformApiGenaiRunEvaluationTestCaseOperation {
         agentUuids: List<String>? = null,
         runName: String? = null,
         testCaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiRunEvaluationTestCaseOutput {
         return genaiRunEvaluationTestCaseWithRawResponse(
-            clientConfig,
-            agentDeploymentNames,
-            agentUuids,
-            runName,
-            testCaseUuid,
-            options
-        ).data
+                clientConfig,
+                agentDeploymentNames,
+                agentUuids,
+                runName,
+                testCaseUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiRunEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiRunEvaluationTestCase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiRunEvaluationTestCaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -1492,27 +1623,30 @@ internal object AgentPlatformApiGenaiRunEvaluationTestCaseOperation {
         agentUuids: List<String>? = null,
         runName: String? = null,
         testCaseUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiRunEvaluationTestCaseOutput> {
         return SdkClient.request<ApiRunEvaluationTestCaseOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/evaluation_runs",
                 config = clientConfig,
-                body = SdkClient.bodyMap("agent_deployment_names" to
-                        SdkClient.omitIfNull(agentDeploymentNames),
+                body =
+                    SdkClient.bodyMap(
+                        "agent_deployment_names" to SdkClient.omitIfNull(agentDeploymentNames),
                         "agent_uuids" to SdkClient.omitIfNull(agentUuids),
                         "run_name" to SdkClient.omitIfNull(runName),
-                        "test_case_uuid" to SdkClient.omitIfNull(testCaseUuid)),
+                        "test_case_uuid" to SdkClient.omitIfNull(testCaseUuid),
+                    ),
                 operationId = "genaiRunEvaluationTestCase",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

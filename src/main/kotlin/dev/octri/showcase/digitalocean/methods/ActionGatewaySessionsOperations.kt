@@ -24,30 +24,27 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionGatewaySessionsCreateOperation {
     /**
-     * Creates a session owned by your team, with a new session URN, and returns the MCP URL an agent connects to. tools
-     * selects the tools and toolbelts the session exposes, and policy decides which calls run, need approval, or are
-     * refused.
+     * Creates a session owned by your team, with a new session URN, and returns the MCP URL an
+     * agent connects to. tools selects the tools and toolbelts the session exposes, and policy
+     * decides which calls run, need approval, or are refused.
      *
      * @param name Required human-readable session name.
-     * @param actorId Optional actor binding: the user whose connections the
-     *   session's tool calls use, matched against connection `user_id`. When set it
-     *   must use the same alphabet as a connection's `user_id`, `[A-Za-z0-9._-]`, at
-     *   most 64 characters; anything else is rejected with 400.
+     * @param actorId Optional actor binding: the user whose connections the session's tool calls
+     *   use, matched against connection `user_id`. When set it must use the same alphabet as a
+     *   connection's `user_id`, `[A-Za-z0-9._-]`, at most 64 characters; anything else is rejected
+     *   with 400.
      * @param policy Optional tool-permission policy. Omitted asks before every call.
-     * @param tools Omitted enables every tool. An explicit empty array enables no
-     *   tools. Direct tools may be `<tool>` or `<tool>@<version>`, using
-     *   provider-qualified tool slugs, and a pinned version must be the released one;
-     *   toolbelt references must be version-pinned as
+     * @param tools Omitted enables every tool. An explicit empty array enables no tools. Direct
+     *   tools may be `<tool>` or `<tool>@<version>`, using provider-qualified tool slugs, and a
+     *   pinned version must be the released one; toolbelt references must be version-pinned as
      *   `toolbelt:<belt-name>@<version>`.
-     * @param config Optional session options. config.preloadTools may contain
-     *   concrete tool names (optionally version-pinned) and version-pinned toolbelt
-     *   references. config.customInstructions is a string of at most 1000 characters.
-     *   config.outputViews maps up to 100 tool slugs to the name of an output view to
-     *   apply to that tool's results.
-     * @param network Product-level session network binding. When set, `vpc_uuid`
-     *   must identify a VPC owned by the session's team.
-     * @param insights Omitted when the request omitted insights or explicitly sent
-     *   null.
+     * @param config Optional session options. config.preloadTools may contain concrete tool names
+     *   (optionally version-pinned) and version-pinned toolbelt references.
+     *   config.customInstructions is a string of at most 1000 characters. config.outputViews maps
+     *   up to 100 tool slugs to the name of an output view to apply to that tool's results.
+     * @param network Product-level session network binding. When set, `vpc_uuid` must identify a
+     *   VPC owned by the session's team.
+     * @param insights Omitted when the request omitted insights or explicitly sent null.
      */
     suspend fun sessionsCreate(
         clientConfig: ClientConfig,
@@ -58,22 +55,26 @@ internal object ActionGatewaySessionsCreateOperation {
         config: Map<String, Any>? = null,
         network: SessionNetwork? = null,
         insights: SessionInsights? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSessionResponse {
         return sessionsCreateWithRawResponse(
-            clientConfig,
-            name,
-            actorId,
-            policy,
-            tools,
-            config,
-            network,
-            insights,
-            options
-        ).data
+                clientConfig,
+                name,
+                actorId,
+                policy,
+                tools,
+                config,
+                network,
+                insights,
+                options,
+            )
+            .data
     }
 
-    /** [sessionsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sessionsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sessionsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -83,7 +84,7 @@ internal object ActionGatewaySessionsCreateOperation {
         config: Map<String, Any>? = null,
         network: SessionNetwork? = null,
         insights: SessionInsights? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSessionResponse> {
         if (actorId != null) {
             Validation.validatePattern("actorId", actorId, "^[A-Za-z0-9._-]{1,64}$")
@@ -94,24 +95,26 @@ internal object ActionGatewaySessionsCreateOperation {
                 "POST",
                 "/v2/action-gateway/sessions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "actorId" to SdkClient.omitIfNull(actorId),
-                    "policy" to SdkClient.omitIfNull(policy),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "config" to SdkClient.omitIfNull(config),
-                    "network" to SdkClient.omitIfNull(network),
-                    "insights" to SdkClient.omitIfNull(insights)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "actorId" to SdkClient.omitIfNull(actorId),
+                        "policy" to SdkClient.omitIfNull(policy),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "config" to SdkClient.omitIfNull(config),
+                        "network" to SdkClient.omitIfNull(network),
+                        "insights" to SdkClient.omitIfNull(insights),
+                    ),
                 operationId = "sessionsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -119,8 +122,8 @@ internal object ActionGatewaySessionsCreateOperation {
 
 internal object ActionGatewaySessionsListOperation {
     /**
-     * Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to
-     * one actor.
+     * Returns the sessions you can see, newest first. Offset-paged with page and `per_page`;
+     * `end_user_id` filters to one actor.
      *
      * @param endUserId Optional `actor_id`, matched exactly.
      * @param page 1-based page number. Values below 1 are treated as 1.
@@ -131,25 +134,32 @@ internal object ActionGatewaySessionsListOperation {
         endUserId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionsResponse {
         return sessionsListWithRawResponse(clientConfig, endUserId, page, perPage, options).data
     }
 
-    /** [sessionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sessionsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sessionsListWithRawResponse(
         clientConfig: ClientConfig,
         endUserId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListSessionsResponse>(
@@ -157,26 +167,28 @@ internal object ActionGatewaySessionsListOperation {
                 "GET",
                 "/v2/action-gateway/sessions",
                 config = clientConfig,
-                query = mapOf(
-                    "end_user_id" to SdkClient.queryValue(endUserId),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "end_user_id" to SdkClient.queryValue(endUserId),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "sessionsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to
-     * one actor.
+     * Returns the sessions you can see, newest first. Offset-paged with page and `per_page`;
+     * `end_user_id` filters to one actor.
      *
      * @param endUserId Optional `actor_id`, matched exactly.
      * @param page 1-based page number. Values below 1 are treated as 1.
@@ -187,9 +199,8 @@ internal object ActionGatewaySessionsListOperation {
         endUserId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Session> =
-        sdkItems(sessionsListPages(clientConfig, endUserId, page, perPage, options))
+        options: RequestOptions? = null,
+    ): Flow<Session> = sdkItems(sessionsListPages(clientConfig, endUserId, page, perPage, options))
 
     /** The pages of [sessionsListPaginated], each with the answer it came in. */
     fun sessionsListPages(
@@ -197,34 +208,34 @@ internal object ActionGatewaySessionsListOperation {
         endUserId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSessionsResponse, Session>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = sessionsList(clientConfig, endUserId, count, perPage, options)
-        val found = answer.sessions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListSessionsResponse, Session>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = sessionsList(clientConfig, endUserId, count, perPage, options)
+            val found = answer.sessions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewaySessionsListSearchOperation {
     /**
-     * Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
-     * case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
-     * is reported.
+     * Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName`
+     * contains query, case-insensitively, ranked across the whole result set. Cursor-paged with
+     * `page_size` and `page_token`; no total is reported.
      *
-     * @param query Matched case-insensitively as a substring of name, `actor_id`,
-     *   `session_urn`, or `agentName`. Empty matches every session you can see.
-     *   Results are ordered by match quality (an exact name, `session_urn`, or
-     *   `actor_id` match, then a prefix, then a substring), then by name, across the
-     *   whole result set, so a client must not re-sort a page to rank it.
-     * @param endUserId `end_user_id`, when set, is an exact filter on `actor_id`
-     *   (the same filter as on the session list) and combines with query as AND.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same query and `end_user_id`; otherwise the request is rejected with 400.
+     * @param query Matched case-insensitively as a substring of name, `actor_id`, `session_urn`, or
+     *   `agentName`. Empty matches every session you can see. Results are ordered by match quality
+     *   (an exact name, `session_urn`, or `actor_id` match, then a prefix, then a substring), then
+     *   by name, across the whole result set, so a client must not re-sort a page to rank it.
+     * @param endUserId `end_user_id`, when set, is an exact filter on `actor_id` (the same filter
+     *   as on the session list) and combines with query as AND.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same query
+     *   and `end_user_id`; otherwise the request is rejected with 400.
      */
     suspend fun sessionsListSearch(
         clientConfig: ClientConfig,
@@ -232,22 +243,37 @@ internal object ActionGatewaySessionsListSearchOperation {
         endUserId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchSessionsResponse {
-        return sessionsListSearchWithRawResponse(clientConfig, query, endUserId, pageSize, pageToken, options).data
+        return sessionsListSearchWithRawResponse(
+                clientConfig,
+                query,
+                endUserId,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [sessionsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sessionsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun sessionsListSearchWithRawResponse(
         clientConfig: ClientConfig,
         query: String? = null,
         endUserId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchSessionsResponse> {
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<SearchSessionsResponse>(
@@ -255,41 +281,42 @@ internal object ActionGatewaySessionsListSearchOperation {
                 "GET",
                 "/v2/action-gateway/sessions/search",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "end_user_id" to SdkClient.queryValue(endUserId),
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "end_user_id" to SdkClient.queryValue(endUserId),
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "sessionsListSearch",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
-     * case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
-     * is reported.
+     * Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName`
+     * contains query, case-insensitively, ranked across the whole result set. Cursor-paged with
+     * `page_size` and `page_token`; no total is reported.
      *
-     * @param query Matched case-insensitively as a substring of name, `actor_id`,
-     *   `session_urn`, or `agentName`. Empty matches every session you can see.
-     *   Results are ordered by match quality (an exact name, `session_urn`, or
-     *   `actor_id` match, then a prefix, then a substring), then by name, across the
-     *   whole result set, so a client must not re-sort a page to rank it.
-     * @param endUserId `end_user_id`, when set, is an exact filter on `actor_id`
-     *   (the same filter as on the session list) and combines with query as AND.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same query and `end_user_id`; otherwise the request is rejected with 400.
+     * @param query Matched case-insensitively as a substring of name, `actor_id`, `session_urn`, or
+     *   `agentName`. Empty matches every session you can see. Results are ordered by match quality
+     *   (an exact name, `session_urn`, or `actor_id` match, then a prefix, then a substring), then
+     *   by name, across the whole result set, so a client must not re-sort a page to rank it.
+     * @param endUserId `end_user_id`, when set, is an exact filter on `actor_id` (the same filter
+     *   as on the session list) and combines with query as AND.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same query
+     *   and `end_user_id`; otherwise the request is rejected with 400.
      */
     fun sessionsListSearchPaginated(
         clientConfig: ClientConfig,
@@ -297,9 +324,11 @@ internal object ActionGatewaySessionsListSearchOperation {
         endUserId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Session> =
-        sdkItems(sessionsListSearchPages(clientConfig, query, endUserId, pageSize, pageToken, options))
+        sdkItems(
+            sessionsListSearchPages(clientConfig, query, endUserId, pageSize, pageToken, options)
+        )
 
     /** The pages of [sessionsListSearchPaginated], each with the answer it came in. */
     fun sessionsListSearchPages(
@@ -308,37 +337,42 @@ internal object ActionGatewaySessionsListSearchOperation {
         endUserId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchSessionsResponse, Session>> = sdkPages(pageToken) { position ->
-        val answer = sessionsListSearch(clientConfig, query, endUserId, pageSize, position, options)
-        val found = answer.sessions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchSessionsResponse, Session>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                sessionsListSearch(clientConfig, query, endUserId, pageSize, position, options)
+            val found = answer.sessions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewaySessionsDeleteOperation {
     /**
-     * Deletes the session and its policy. Succeeds without deleting anything when the session does not exist or you
-     * cannot delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
+     * Deletes the session and its policy. Succeeds without deleting anything when the session does
+     * not exist or you cannot delete it, so repeating a delete also succeeds. A malformed
+     * `session_urn` is rejected with 400.
      *
-     * @param sessionUrn URN of the session, for example
-     *   `do:managed_agent_session:<uuid>`.
+     * @param sessionUrn URN of the session, for example `do:managed_agent_session:<uuid>`.
      */
     suspend fun sessionsDelete(
         clientConfig: ClientConfig,
         sessionUrn: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return sessionsDeleteWithRawResponse(clientConfig, sessionUrn, options).data
     }
 
-    /** [sessionsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [sessionsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun sessionsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         sessionUrn: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyResponse> {
         return SdkClient.request<EmptyResponse>(
             SdkClient.RequestSpec(
@@ -348,14 +382,15 @@ internal object ActionGatewaySessionsDeleteOperation {
                 config = clientConfig,
                 operationId = "sessionsDelete",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

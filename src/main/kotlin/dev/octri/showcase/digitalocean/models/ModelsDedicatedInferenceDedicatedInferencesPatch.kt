@@ -7,29 +7,20 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DedicatedInferenceUpdateAccepted(
-    /**
-     * A Dedicated Inference instance.
-     */
+    /** A Dedicated Inference instance. */
     @JsonProperty("dedicated_inference") val dedicatedInference: DedicatedInference? = null
 ) : SdkResource()
 
-/**
- * Provider tokens for model access (e.g. gated Hugging Face models).
- */
+/** Provider tokens for model access (e.g. gated Hugging Face models). */
 data class DedicatedInferenceUpdateRequestRequestAccessTokens(
-    /**
-     * Hugging Face token required for gated models.
-     */
+    /** Hugging Face token required for gated models. */
     @JsonProperty("hugging_face_token") val huggingFaceToken: String? = null
 ) : SdkResource()
 
 data class DedicatedInferenceUpdateRequestRequest(
-    /**
-     * Structured configuration for a Dedicated Inference deployment.
-     */
+    /** Structured configuration for a Dedicated Inference deployment. */
     val spec: DedicatedInferenceSpecRequest? = null,
-    /**
-     * Provider tokens for model access (e.g. gated Hugging Face models).
-     */
-    @JsonProperty("access_tokens") val accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens? = null
+    /** Provider tokens for model access (e.g. gated Hugging Face models). */
+    @JsonProperty("access_tokens")
+    val accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens? = null,
 ) : SdkResource()

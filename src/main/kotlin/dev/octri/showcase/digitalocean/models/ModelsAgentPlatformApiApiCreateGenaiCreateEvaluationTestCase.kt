@@ -8,32 +8,20 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiCreateEvaluationTestCaseInputPublic(
     @JsonProperty("agent_workspace_name") val agentWorkspaceName: String? = null,
-    /**
-     * Dataset against which the test‑case is executed.
-     */
+    /** Dataset against which the test‑case is executed. */
     @JsonProperty("dataset_uuid") val datasetUuid: String? = null,
-    /**
-     * Description of the test case.
-     */
+    /** Description of the test case. */
     val description: String? = null,
-    /**
-     * Full metric list to use for evaluation test case.
-     */
+    /** Full metric list to use for evaluation test case. */
     val metrics: List<String>? = null,
-    /**
-     * Name of the test case.
-     */
+    /** Name of the test case. */
     val name: String? = null,
     @JsonProperty("star_metric") val starMetric: ApiStarMetric? = null,
-    /**
-     * The workspace uuid.
-     */
-    @JsonProperty("workspace_uuid") val workspaceUuid: String? = null
+    /** The workspace uuid. */
+    @JsonProperty("workspace_uuid") val workspaceUuid: String? = null,
 ) : SdkResource()
 
 data class ApiCreateEvaluationTestCaseOutput(
-    /**
-     * Test‑case UUID.
-     */
+    /** Test‑case UUID. */
     @JsonProperty("test_case_uuid") val testCaseUuid: String? = null
 ) : SdkResource()

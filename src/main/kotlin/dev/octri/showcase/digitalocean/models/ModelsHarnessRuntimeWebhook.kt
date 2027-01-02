@@ -10,23 +10,23 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class WebhookAcceptedResponse(
     /**
-     * The queued (or deduped-existing) execution. Absent when the trigger is paused (202 with empty body).
+     * The queued (or deduped-existing) execution. Absent when the trigger is paused (202 with empty
+     * body).
      */
     @JsonProperty("execution_id") val executionId: String? = null
 ) : SdkResource()
 
 /**
- * Present iff kind=webhook. The secret is never in this object (see create_trigger_response / rotate_secret_response).
+ * Present iff kind=webhook. The secret is never in this object (see create_trigger_response /
+ * rotate_secret_response).
  */
 data class WebhookConfig(
     /**
      * Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
      */
     val provider: WebhookProviderKey? = null,
-    /**
-     * The Payload URL to configure in the external system.
-     */
-    @JsonProperty("webhook_url") val webhookUrl: String? = null
+    /** The Payload URL to configure in the external system. */
+    @JsonProperty("webhook_url") val webhookUrl: String? = null,
 ) : SdkResource()
 
 data class WebhookProvider(
@@ -37,34 +37,33 @@ data class WebhookProvider(
     @JsonProperty("display_name") val displayName: String? = null,
     val description: String? = null,
     @JsonProperty("docs_url") val docsUrl: String? = null,
-    /**
-     * Per-provider instruction for where the generated secret goes in the external system.
-     */
+    /** Per-provider instruction for where the generated secret goes in the external system. */
     @JsonProperty("paste_hint") val pasteHint: String? = null,
-    val signature: WebhookProviderSignature? = null
+    val signature: WebhookProviderSignature? = null,
 ) : SdkResource()
 
 data class WebhookProviderSignature(
-    /**
-     * HTTP header the external system sends the signature/token in.
-     */
+    /** HTTP header the external system sends the signature/token in. */
     val header: String? = null,
     /**
-     * How the external system authenticates a delivery: hmac-sha256 over the raw body (github), a plaintext token
-     * replayed verbatim (gitlab), or do-signature-v1 (`t=<unix>,v1=<hex>` over `{unix}.{body}`, custom).
+     * How the external system authenticates a delivery: hmac-sha256 over the raw body (github), a
+     * plaintext token replayed verbatim (gitlab), or do-signature-v1 (`t=<unix>,v1=<hex>` over
+     * `{unix}.{body}`, custom).
      */
-    val scheme: WebhookSignatureScheme? = null
+    val scheme: WebhookSignatureScheme? = null,
 ) : SdkResource()
 
 /**
- * How the external system authenticates a delivery: hmac-sha256 over the raw body (github), a plaintext token replayed
- * verbatim (gitlab), or do-signature-v1 (`t=<unix>,v1=<hex>` over `{unix}.{body}`, custom).
+ * How the external system authenticates a delivery: hmac-sha256 over the raw body (github), a
+ * plaintext token replayed verbatim (gitlab), or do-signature-v1 (`t=<unix>,v1=<hex>` over
+ * `{unix}.{body}`, custom).
  */
-class WebhookSignatureScheme private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookSignatureScheme && value == other.value
+class WebhookSignatureScheme private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookSignatureScheme && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,6 +73,7 @@ class WebhookSignatureScheme private constructor(
         @JvmField val DO_SIGNATURE_V1 = WebhookSignatureScheme("do-signature-v1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSignatureScheme(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookSignatureScheme(value)
     }
 }

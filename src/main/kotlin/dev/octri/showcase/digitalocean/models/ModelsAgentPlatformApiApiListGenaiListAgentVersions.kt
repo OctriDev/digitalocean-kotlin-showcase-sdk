@@ -6,20 +6,12 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * List of agent versions
- */
+/** List of agent versions */
 data class ApiListAgentVersionsOutput(
-    /**
-     * Agents
-     */
+    /** Agents */
     @JsonProperty("agent_versions") val agentVersions: List<ApiAgentVersion>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
-    val meta: ApiMeta? = null
+    /** Meta information about the data set */
+    val meta: ApiMeta? = null,
 ) : SdkResource()

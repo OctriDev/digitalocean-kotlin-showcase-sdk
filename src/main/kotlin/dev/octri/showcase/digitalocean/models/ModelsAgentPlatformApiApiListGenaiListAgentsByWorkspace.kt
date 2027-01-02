@@ -7,12 +7,8 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListAgentsByWorkspaceOutput(
     val agents: List<ApiAgent>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
-    val meta: ApiMeta? = null
+    /** Meta information about the data set */
+    val meta: ApiMeta? = null,
 ) : SdkResource()

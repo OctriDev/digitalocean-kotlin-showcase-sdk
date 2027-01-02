@@ -8,34 +8,32 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * An object specifying the maintenance window policy for the Kubernetes cluster.
- */
+/** An object specifying the maintenance window policy for the Kubernetes cluster. */
 data class MaintenancePolicy(
     /**
-     * The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g., `15:00`).
+     * The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM
+     * notation (e.g., `15:00`).
      */
     @JsonProperty("start_time") val startTime: String? = null,
-    /**
-     * The duration of the maintenance window policy in human-readable format.
-     */
+    /** The duration of the maintenance window policy in human-readable format. */
     val duration: String? = null,
     /**
-     * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an
-     * arbitrary week day.
+     * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any`
+     * to indicate an arbitrary week day.
      */
-    val day: MaintenancePolicyDayEnum? = null
+    val day: MaintenancePolicyDayEnum? = null,
 ) : SdkResource()
 
 /**
- * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an arbitrary
- * week day.
+ * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to
+ * indicate an arbitrary week day.
  */
-class MaintenancePolicyDayEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MaintenancePolicyDayEnum && value == other.value
+class MaintenancePolicyDayEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MaintenancePolicyDayEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -50,34 +48,35 @@ class MaintenancePolicyDayEnum private constructor(
         @JvmField val SUNDAY = MaintenancePolicyDayEnum("sunday")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MaintenancePolicyDayEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MaintenancePolicyDayEnum(value)
     }
 }
 
-/**
- * An object specifying the maintenance window policy for the Kubernetes cluster.
- */
+/** An object specifying the maintenance window policy for the Kubernetes cluster. */
 data class MaintenancePolicyRequest(
     /**
-     * The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g., `15:00`).
+     * The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM
+     * notation (e.g., `15:00`).
      */
     @JsonProperty("start_time") val startTime: String? = null,
     /**
-     * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an
-     * arbitrary week day.
+     * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any`
+     * to indicate an arbitrary week day.
      */
-    val day: MaintenancePolicyRequestDayEnum? = null
+    val day: MaintenancePolicyRequestDayEnum? = null,
 ) : SdkResource()
 
 /**
- * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an arbitrary
- * week day.
+ * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to
+ * indicate an arbitrary week day.
  */
-class MaintenancePolicyRequestDayEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MaintenancePolicyRequestDayEnum && value == other.value
+class MaintenancePolicyRequestDayEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MaintenancePolicyRequestDayEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,6 +91,7 @@ class MaintenancePolicyRequestDayEnum private constructor(
         @JvmField val SUNDAY = MaintenancePolicyRequestDayEnum("sunday")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MaintenancePolicyRequestDayEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MaintenancePolicyRequestDayEnum(value)
     }
 }

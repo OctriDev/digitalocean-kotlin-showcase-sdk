@@ -6,17 +6,11 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class Databases(
-    val dbs: List<Database>? = null
-) : SdkResource()
+data class Databases(val dbs: List<Database>? = null) : SdkResource()
 
 data class DatabasesBasicAuthCredentials(
-    /**
-     * basic authentication username for metrics HTTP endpoint
-     */
+    /** basic authentication username for metrics HTTP endpoint */
     @JsonProperty("basic_auth_username") val basicAuthUsername: String? = null,
-    /**
-     * basic authentication password for metrics HTTP endpoint
-     */
-    @JsonProperty("basic_auth_password") val basicAuthPassword: String? = null
+    /** basic authentication password for metrics HTTP endpoint */
+    @JsonProperty("basic_auth_password") val basicAuthPassword: String? = null,
 ) : SdkResource()

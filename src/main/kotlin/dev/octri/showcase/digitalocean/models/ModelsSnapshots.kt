@@ -15,9 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class SnapshotsExisting(
-    val snapshot: Snapshots? = null
-) : SdkResource()
+data class SnapshotsExisting(val snapshot: Snapshots? = null) : SdkResource()
 
 @JsonDeserialize(using = SnapshotsGetSnapshotId.Deserializer::class)
 sealed interface SnapshotsGetSnapshotId {
@@ -30,22 +28,31 @@ sealed interface SnapshotsGetSnapshotId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, SnapshotsGetSnapshotId::class.java, "no SnapshotsGetSnapshotId branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SnapshotsGetSnapshotId::class.java,
+                        "no SnapshotsGetSnapshotId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : SnapshotsGetSnapshotId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SnapshotsGetSnapshotId
 
     companion object {
         fun of(value: Long): SnapshotsGetSnapshotId = LongValue(value)
+
         fun of(value: String): SnapshotsGetSnapshotId = StringValue(value)
     }
 }
@@ -53,5 +60,5 @@ sealed interface SnapshotsGetSnapshotId {
 data class SnapshotsResponse(
     val meta: MetaMeta,
     val snapshots: List<Snapshots>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

@@ -36,21 +36,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object DropletsListOperation {
     /**
-     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body will be a JSON
-     * object with a key of `droplets`. This will be set to an array containing objects each representing a Droplet.
-     * These will contain the standard Droplet attributes. ### Filtering Results by Tag It's possible to request
-     * filtered results by including certain query parameters. To only list Droplets assigned to a specific tag, include
-     * the `tag_name` query parameter set to…
+     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body
+     * will be a JSON object with a key of `droplets`. This will be set to an array containing
+     * objects each representing a Droplet. These will contain the standard Droplet attributes. ###
+     * Filtering Results by Tag It's possible to request filtered results by including certain query
+     * parameters. To only list Droplets assigned to a specific tag, include the `tag_name` query
+     * parameter set to…
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param tagName Used to filter Droplets by a specific tag. Can not be combined
-     *   with `name` or `type`. Requires `tag:read` scope.
-     * @param name Used to filter list response by Droplet name returning only exact
-     *   matches. It is case-insensitive and can not be combined with `tag_name`.
-     * @param type When `type` is set to `gpus`, only GPU Droplets will be returned.
-     *   By default, only non-GPU Droplets are returned. Can not be combined with
-     *   `tag_name`.
+     * @param tagName Used to filter Droplets by a specific tag. Can not be combined with `name` or
+     *   `type`. Requires `tag:read` scope.
+     * @param name Used to filter list response by Droplet name returning only exact matches. It is
+     *   case-insensitive and can not be combined with `tag_name`.
+     * @param type When `type` is set to `gpus`, only GPU Droplets will be returned. By default,
+     *   only non-GPU Droplets are returned. Can not be combined with `tag_name`.
      */
     suspend fun dropletsList(
         clientConfig: ClientConfig,
@@ -59,12 +59,24 @@ internal object DropletsListOperation {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDroplets {
-        return dropletsListWithRawResponse(clientConfig, perPage, page, tagName, name, type, options).data
+        return dropletsListWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                tagName,
+                name,
+                type,
+                options,
+            )
+            .data
     }
 
-    /** [dropletsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun dropletsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
@@ -72,10 +84,14 @@ internal object DropletsListOperation {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDroplets> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -87,41 +103,43 @@ internal object DropletsListOperation {
                 "GET",
                 "/v2/droplets",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "tag_name" to SdkClient.queryValue(tagName),
-                    "name" to SdkClient.queryValue(name),
-                    "type" to SdkClient.queryValue(type)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "tag_name" to SdkClient.queryValue(tagName),
+                        "name" to SdkClient.queryValue(name),
+                        "type" to SdkClient.queryValue(type),
+                    ),
                 operationId = "dropletsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body will be a JSON
-     * object with a key of `droplets`. This will be set to an array containing objects each representing a Droplet.
-     * These will contain the standard Droplet attributes. ### Filtering Results by Tag It's possible to request
-     * filtered results by including certain query parameters. To only list Droplets assigned to a specific tag, include
-     * the `tag_name` query parameter set to…
+     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body
+     * will be a JSON object with a key of `droplets`. This will be set to an array containing
+     * objects each representing a Droplet. These will contain the standard Droplet attributes. ###
+     * Filtering Results by Tag It's possible to request filtered results by including certain query
+     * parameters. To only list Droplets assigned to a specific tag, include the `tag_name` query
+     * parameter set to…
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param tagName Used to filter Droplets by a specific tag. Can not be combined
-     *   with `name` or `type`. Requires `tag:read` scope.
-     * @param name Used to filter list response by Droplet name returning only exact
-     *   matches. It is case-insensitive and can not be combined with `tag_name`.
-     * @param type When `type` is set to `gpus`, only GPU Droplets will be returned.
-     *   By default, only non-GPU Droplets are returned. Can not be combined with
-     *   `tag_name`.
+     * @param tagName Used to filter Droplets by a specific tag. Can not be combined with `name` or
+     *   `type`. Requires `tag:read` scope.
+     * @param name Used to filter list response by Droplet name returning only exact matches. It is
+     *   case-insensitive and can not be combined with `tag_name`.
+     * @param type When `type` is set to `gpus`, only GPU Droplets will be returned. By default,
+     *   only non-GPU Droplets are returned. Can not be combined with `tag_name`.
      */
     fun dropletsListPaginated(
         clientConfig: ClientConfig,
@@ -130,7 +148,7 @@ internal object DropletsListOperation {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Droplet> =
         sdkItems(dropletsListPages(clientConfig, perPage, page, tagName, name, type, options))
 
@@ -142,43 +160,49 @@ internal object DropletsListOperation {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllDroplets, Droplet>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dropletsList(clientConfig, perPage, count, tagName, name, type, options)
-        val found = answer.droplets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllDroplets, Droplet>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = dropletsList(clientConfig, perPage, count, tagName, name, type, options)
+            val found = answer.droplets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object DropletsCreateOperation {
     /**
-     * Creates one or more Droplets using the supplied configuration. Include `size` and `image`, and provide either
-     * `name` for one Droplet or `names` for multiple Droplets; `names` supports up to ten Droplets per request. The 202
-     * response means the request was accepted for processing, not that creation is complete; use the returned `actions`
-     * links to check progress.
+     * Creates one or more Droplets using the supplied configuration. Include `size` and `image`,
+     * and provide either `name` for one Droplet or `names` for multiple Droplets; `names` supports
+     * up to ten Droplets per request. The 202 response means the request was accepted for
+     * processing, not that creation is complete; use the returned `actions` links to check
+     * progress.
      *
-     * To create a new Droplet, send a POST request to `/v2/droplets` setting the required attributes. A Droplet will be
-     * created using the provided information. The response body will contain a JSON object with a key called `droplet`.
-     * The value will be an object containing the standard attributes for your new Droplet. The response code, 202
-     * Accepted, does not indicate the success or failure of the operation, just that the request has been accepted for
+     * To create a new Droplet, send a POST request to `/v2/droplets` setting the required
+     * attributes. A Droplet will be created using the provided information. The response body will
+     * contain a JSON object with a key called `droplet`. The value will be an object containing the
+     * standard attributes for your new Droplet. The response code, 202 Accepted, does not indicate
+     * the success or failure of the operation, just that the request has been accepted for
      * processing. The `actions`…
      */
     suspend fun dropletsCreate(
         clientConfig: ClientConfig,
         body: DropletsCreateBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DropletsCreateResponse {
         return dropletsCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [dropletsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun dropletsCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: DropletsCreateBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DropletsCreateResponse> {
         return SdkClient.request<DropletsCreateResponse>(
             SdkClient.RequestSpec(
@@ -188,12 +212,13 @@ internal object DropletsCreateOperation {
                 body = body,
                 operationId = "dropletsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -201,9 +226,10 @@ internal object DropletsCreateOperation {
 
 internal object DropletsDestroyByTagOperation {
     /**
-     * To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name of
-     * the tag in your DELETE request. For example, `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires `tag:read`
-     * scope. A successful request will receive a 204 status code with no body in response. This indicates that the
+     * To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter
+     * set to the name of the tag in your DELETE request. For example,
+     * `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires `tag:read` scope. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
      * request was processed successfully.
      *
      * @param tagName Specifies Droplets to be deleted by tag.
@@ -211,16 +237,19 @@ internal object DropletsDestroyByTagOperation {
     suspend fun dropletsDestroyByTag(
         clientConfig: ClientConfig,
         tagName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dropletsDestroyByTagWithRawResponse(clientConfig, tagName, options).data
     }
 
-    /** [dropletsDestroyByTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsDestroyByTag], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun dropletsDestroyByTagWithRawResponse(
         clientConfig: ClientConfig,
         tagName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -231,13 +260,14 @@ internal object DropletsDestroyByTagOperation {
                 operationId = "dropletsDestroyByTag",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -245,23 +275,27 @@ internal object DropletsDestroyByTagOperation {
 
 internal object DropletsGetOperation {
     /**
-     * To show information about an individual Droplet, send a GET request to `/v2/droplets/$DROPLET_ID`.
+     * To show information about an individual Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID`.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      */
     suspend fun dropletsGet(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingDroplet {
         return dropletsGetWithRawResponse(clientConfig, dropletId, options).data
     }
 
-    /** [dropletsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun dropletsGetWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingDroplet> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -272,13 +306,14 @@ internal object DropletsGetOperation {
                 config = clientConfig,
                 operationId = "dropletsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -286,20 +321,28 @@ internal object DropletsGetOperation {
 
 internal object DropletsDestroyOperation {
     /**
-     * To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful request will receive a 204
-     * status code with no body in response. This indicates that the request was processed successfully.
+     * To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      */
-    suspend fun dropletsDestroy(clientConfig: ClientConfig, dropletId: Long, options: RequestOptions? = null): Unit {
+    suspend fun dropletsDestroy(
+        clientConfig: ClientConfig,
+        dropletId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dropletsDestroyWithRawResponse(clientConfig, dropletId, options).data
     }
 
-    /** [dropletsDestroy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsDestroy], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun dropletsDestroyWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -311,13 +354,14 @@ internal object DropletsDestroyOperation {
                 operationId = "dropletsDestroy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -325,9 +369,10 @@ internal object DropletsDestroyOperation {
 
 internal object DropletsListBackupsOperation {
     /**
-     * To retrieve any backups associated with a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/backups`. You
-     * will get back a JSON object that has a `backups` key. This will be set to an array of backup objects, each of
-     * which contain the standard Droplet backup attributes.
+     * To retrieve any backups associated with a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/backups`. You will get back a JSON object that has a `backups` key.
+     * This will be set to an array of backup objects, each of which contain the standard Droplet
+     * backup attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -338,23 +383,31 @@ internal object DropletsListBackupsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDropletBackups {
-        return dropletsListBackupsWithRawResponse(clientConfig, dropletId, perPage, page, options).data
+        return dropletsListBackupsWithRawResponse(clientConfig, dropletId, perPage, page, options)
+            .data
     }
 
-    /** [dropletsListBackups], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsListBackups], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun dropletsListBackupsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDropletBackups> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -367,24 +420,30 @@ internal object DropletsListBackupsOperation {
                 "/v2/droplets/${SdkClient.encodePathSegment(dropletId, name = "droplet_id")}" +
                     "/backups",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "dropletsListBackups",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve any backups associated with a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/backups`. You
-     * will get back a JSON object that has a `backups` key. This will be set to an array of backup objects, each of
-     * which contain the standard Droplet backup attributes.
+     * To retrieve any backups associated with a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/backups`. You will get back a JSON object that has a `backups` key.
+     * This will be set to an array of backup objects, each of which contain the standard Droplet
+     * backup attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -395,7 +454,7 @@ internal object DropletsListBackupsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DropletSnapshot> =
         sdkItems(dropletsListBackupsPages(clientConfig, dropletId, perPage, page, options))
 
@@ -405,15 +464,16 @@ internal object DropletsListBackupsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllDropletBackups, DropletSnapshot>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dropletsListBackups(clientConfig, dropletId, perPage, count, options)
-        val found = answer.backups.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllDropletBackups, DropletSnapshot>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = dropletsListBackups(clientConfig, dropletId, perPage, count, options)
+            val found = answer.backups.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object DropletsGetBackupPolicyOperation {
@@ -426,18 +486,19 @@ internal object DropletsGetBackupPolicyOperation {
     suspend fun dropletsGetBackupPolicy(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DropletBackupPolicyResponse {
         return dropletsGetBackupPolicyWithRawResponse(clientConfig, dropletId, options).data
     }
 
     /**
-     * [dropletsGetBackupPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dropletsGetBackupPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dropletsGetBackupPolicyWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DropletBackupPolicyResponse> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -449,13 +510,14 @@ internal object DropletsGetBackupPolicyOperation {
                 config = clientConfig,
                 operationId = "dropletsGetBackupPolicy",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -463,8 +525,8 @@ internal object DropletsGetBackupPolicyOperation {
 
 internal object DropletsListAllBackupPoliciesOperation {
     /**
-     * To list information about the backup policies for all Droplets in the account, send a GET request to
-     * `/v2/droplets/backups/policies`.
+     * To list information about the backup policies for all Droplets in the account, send a GET
+     * request to `/v2/droplets/backups/policies`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -473,20 +535,27 @@ internal object DropletsListAllBackupPoliciesOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDropletBackupPolicies {
         return listAllBackupPoliciesWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [listAllBackupPolicies], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAllBackupPolicies], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAllBackupPoliciesWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDropletBackupPolicies> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -498,16 +567,21 @@ internal object DropletsListAllBackupPoliciesOperation {
                 "GET",
                 "/v2/droplets/backups/policies",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listAllBackupPolicies",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -520,18 +594,18 @@ internal object DropletsListSupportedBackupPoliciesOperation {
      */
     suspend fun dropletsListSupportedBackupPolicies(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DropletsSupportedBackupPolicies {
         return dropletsListSupportedBackupPoliciesWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [dropletsListSupportedBackupPolicies], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dropletsListSupportedBackupPolicies], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dropletsListSupportedBackupPoliciesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DropletsSupportedBackupPolicies> {
         return SdkClient.request<DropletsSupportedBackupPolicies>(
             SdkClient.RequestSpec(
@@ -540,13 +614,14 @@ internal object DropletsListSupportedBackupPoliciesOperation {
                 config = clientConfig,
                 operationId = "dropletsListSupportedBackupPolicies",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -555,8 +630,9 @@ internal object DropletsListSupportedBackupPoliciesOperation {
 internal object DropletsListSnapshotsOperation {
     /**
      * To retrieve the snapshots that have been created from a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots` key. This will be
-     * set to an array of snapshot objects, each of which contain the standard Droplet snapshot attributes.
+     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots`
+     * key. This will be set to an array of snapshot objects, each of which contain the standard
+     * Droplet snapshot attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -567,23 +643,31 @@ internal object DropletsListSnapshotsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDropletSnapshots {
-        return dropletsListSnapshotsWithRawResponse(clientConfig, dropletId, perPage, page, options).data
+        return dropletsListSnapshotsWithRawResponse(clientConfig, dropletId, perPage, page, options)
+            .data
     }
 
-    /** [dropletsListSnapshots], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsListSnapshots], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun dropletsListSnapshotsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDropletSnapshots> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -596,24 +680,30 @@ internal object DropletsListSnapshotsOperation {
                 "/v2/droplets/${SdkClient.encodePathSegment(dropletId, name = "droplet_id")}" +
                     "/snapshots",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "dropletsListSnapshots",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To retrieve the snapshots that have been created from a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots` key. This will be
-     * set to an array of snapshot objects, each of which contain the standard Droplet snapshot attributes.
+     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots`
+     * key. This will be set to an array of snapshot objects, each of which contain the standard
+     * Droplet snapshot attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -624,7 +714,7 @@ internal object DropletsListSnapshotsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DropletSnapshot> =
         sdkItems(dropletsListSnapshotsPages(clientConfig, dropletId, perPage, page, options))
 
@@ -634,22 +724,24 @@ internal object DropletsListSnapshotsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllDropletSnapshots, DropletSnapshot>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dropletsListSnapshots(clientConfig, dropletId, perPage, count, options)
-        val found = answer.snapshots.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllDropletSnapshots, DropletSnapshot>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = dropletsListSnapshots(clientConfig, dropletId, perPage, count, options)
+            val found = answer.snapshots.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object DropletsListKernelsOperation {
     /**
      * To retrieve a list of all kernels available to a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called `kernels`. This will
-     * be set to an array of `kernel` objects, each of which contain the standard `kernel` attributes.
+     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called
+     * `kernels`. This will be set to an array of `kernel` objects, each of which contain the
+     * standard `kernel` attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -660,23 +752,31 @@ internal object DropletsListKernelsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllKernels {
-        return dropletsListKernelsWithRawResponse(clientConfig, dropletId, perPage, page, options).data
+        return dropletsListKernelsWithRawResponse(clientConfig, dropletId, perPage, page, options)
+            .data
     }
 
-    /** [dropletsListKernels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsListKernels], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun dropletsListKernelsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllKernels> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -689,24 +789,30 @@ internal object DropletsListKernelsOperation {
                 "/v2/droplets/${SdkClient.encodePathSegment(dropletId, name = "droplet_id")}" +
                     "/kernels",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "dropletsListKernels",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To retrieve a list of all kernels available to a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called `kernels`. This will
-     * be set to an array of `kernel` objects, each of which contain the standard `kernel` attributes.
+     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called
+     * `kernels`. This will be set to an array of `kernel` objects, each of which contain the
+     * standard `kernel` attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -717,7 +823,7 @@ internal object DropletsListKernelsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Kernel?> =
         sdkItems(dropletsListKernelsPages(clientConfig, dropletId, perPage, page, options))
 
@@ -727,22 +833,24 @@ internal object DropletsListKernelsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllKernels, Kernel?>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dropletsListKernels(clientConfig, dropletId, perPage, count, options)
-        val found = answer.kernels.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllKernels, Kernel?>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = dropletsListKernels(clientConfig, dropletId, perPage, count, options)
+            val found = answer.kernels.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object DropletsListFirewallsOperation {
     /**
      * To retrieve a list of all firewalls available to a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called `firewalls`. This
-     * will be set to an array of `firewall` objects, each of which contain the standard `firewall` attributes.
+     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called
+     * `firewalls`. This will be set to an array of `firewall` objects, each of which contain the
+     * standard `firewall` attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -753,23 +861,31 @@ internal object DropletsListFirewallsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllFirewalls {
-        return dropletsListFirewallsWithRawResponse(clientConfig, dropletId, perPage, page, options).data
+        return dropletsListFirewallsWithRawResponse(clientConfig, dropletId, perPage, page, options)
+            .data
     }
 
-    /** [dropletsListFirewalls], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsListFirewalls], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun dropletsListFirewallsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllFirewalls> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -782,24 +898,30 @@ internal object DropletsListFirewallsOperation {
                 "/v2/droplets/${SdkClient.encodePathSegment(dropletId, name = "droplet_id")}" +
                     "/firewalls",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "dropletsListFirewalls",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To retrieve a list of all firewalls available to a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called `firewalls`. This
-     * will be set to an array of `firewall` objects, each of which contain the standard `firewall` attributes.
+     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called
+     * `firewalls`. This will be set to an array of `firewall` objects, each of which contain the
+     * standard `firewall` attributes.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      * @param perPage Number of items returned per page
@@ -810,7 +932,7 @@ internal object DropletsListFirewallsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Firewall> =
         sdkItems(dropletsListFirewallsPages(clientConfig, dropletId, perPage, page, options))
 
@@ -820,40 +942,45 @@ internal object DropletsListFirewallsOperation {
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllFirewalls, Firewall>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = dropletsListFirewalls(clientConfig, dropletId, perPage, count, options)
-        val found = answer.firewalls.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllFirewalls, Firewall>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = dropletsListFirewalls(clientConfig, dropletId, perPage, count, options)
+            val found = answer.firewalls.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object DropletsListNeighborsOperation {
     /**
-     * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical hardware) for a
-     * specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`. The results will be returned as a
-     * JSON object with a key of `droplets`. This will be set to an array containing objects representing any other
-     * Droplets that share the same physical hardware. An empty array indicates that the Droplet is not co-located any
-     * other Droplets associated with your…
+     * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical
+     * hardware) for a specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`.
+     * The results will be returned as a JSON object with a key of `droplets`. This will be set to
+     * an array containing objects representing any other Droplets that share the same physical
+     * hardware. An empty array indicates that the Droplet is not co-located any other Droplets
+     * associated with your…
      *
      * @param dropletId A unique identifier for a Droplet instance.
      */
     suspend fun dropletsListNeighbors(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeighborDroplets {
         return dropletsListNeighborsWithRawResponse(clientConfig, dropletId, options).data
     }
 
-    /** [dropletsListNeighbors], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [dropletsListNeighbors], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun dropletsListNeighborsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeighborDroplets> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -865,13 +992,14 @@ internal object DropletsListNeighborsOperation {
                 config = clientConfig,
                 operationId = "dropletsListNeighbors",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -879,30 +1007,31 @@ internal object DropletsListNeighborsOperation {
 
 internal object DropletsListAssociatedResourcesOperation {
     /**
-     * To list the associated billable resources that can be destroyed along with a Droplet, send a GET request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint. This endpoint will only return resources
-     * that you are authorized to see. For example, to see associated Reserved IPs, include the `reserved_ip:read`
-     * scope. The response will be a JSON object containing `snapshots`, `volumes`, and `volume_snapshots` keys. Each
-     * will be set to an array of objects…
+     * To list the associated billable resources that can be destroyed along with a Droplet, send a
+     * GET request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint.
+     * This endpoint will only return resources that you are authorized to see. For example, to see
+     * associated Reserved IPs, include the `reserved_ip:read` scope. The response will be a JSON
+     * object containing `snapshots`, `volumes`, and `volume_snapshots` keys. Each will be set to an
+     * array of objects…
      *
      * @param dropletId A unique identifier for a Droplet instance.
      */
     suspend fun dropletsListAssociatedResources(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssociatedResourcesList {
         return dropletsListAssociatedResourcesWithRawResponse(clientConfig, dropletId, options).data
     }
 
     /**
-     * [dropletsListAssociatedResources], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dropletsListAssociatedResources], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun dropletsListAssociatedResourcesWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssociatedResourcesList> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -914,13 +1043,14 @@ internal object DropletsListAssociatedResourcesOperation {
                 config = clientConfig,
                 operationId = "dropletsListAssociatedResources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -928,23 +1058,23 @@ internal object DropletsListAssociatedResourcesOperation {
 
 internal object DropletsDestroyWithAssociatedResourcesSelectiveOperation {
     /**
-     * To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The JSON body of the request
-     * should include `reserved_ips`, `snapshots`, `volumes`, or `volume_snapshots` keys each set to an array of IDs for
-     * the associated resources to be destroyed. The IDs can be found by querying the Droplet's associated resources.
-     * Any associated resource not included in the…
+     * To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request
+     * to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The
+     * JSON body of the request should include `reserved_ips`, `snapshots`, `volumes`, or
+     * `volume_snapshots` keys each set to an array of IDs for the associated resources to be
+     * destroyed. The IDs can be found by querying the Droplet's associated resources. Any
+     * associated resource not included in the…
      *
      * @param dropletId A unique identifier for a Droplet instance.
-     * @param floatingIps An array of unique identifiers for the floating IPs to be
+     * @param floatingIps An array of unique identifiers for the floating IPs to be scheduled for
+     *   deletion.
+     * @param reservedIps An array of unique identifiers for the reserved IPs to be scheduled for
+     *   deletion.
+     * @param snapshots An array of unique identifiers for the snapshots to be scheduled for
+     *   deletion.
+     * @param volumes An array of unique identifiers for the volumes to be scheduled for deletion.
+     * @param volumeSnapshots An array of unique identifiers for the volume snapshots to be
      *   scheduled for deletion.
-     * @param reservedIps An array of unique identifiers for the reserved IPs to be
-     *   scheduled for deletion.
-     * @param snapshots An array of unique identifiers for the snapshots to be
-     *   scheduled for deletion.
-     * @param volumes An array of unique identifiers for the volumes to be scheduled
-     *   for deletion.
-     * @param volumeSnapshots An array of unique identifiers for the volume snapshots
-     *   to be scheduled for deletion.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesSelective(
         clientConfig: ClientConfig,
@@ -954,23 +1084,24 @@ internal object DropletsDestroyWithAssociatedResourcesSelectiveOperation {
         snapshots: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dropletsDestroyWithAssociatedResourcesSelectiveWithRawResponse(
-            clientConfig,
-            dropletId,
-            floatingIps,
-            reservedIps,
-            snapshots,
-            volumes,
-            volumeSnapshots,
-            options
-        ).data
+                clientConfig,
+                dropletId,
+                floatingIps,
+                reservedIps,
+                snapshots,
+                volumes,
+                volumeSnapshots,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dropletsDestroyWithAssociatedResourcesSelective], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [dropletsDestroyWithAssociatedResourcesSelective], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesSelectiveWithRawResponse(
         clientConfig: ClientConfig,
@@ -980,7 +1111,7 @@ internal object DropletsDestroyWithAssociatedResourcesSelectiveOperation {
         snapshots: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -990,23 +1121,25 @@ internal object DropletsDestroyWithAssociatedResourcesSelectiveOperation {
                 "/v2/droplets/${SdkClient.encodePathSegment(dropletId, name = "droplet_id")}" +
                     "/destroy_with_associated_resources/selective",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "floating_ips" to SdkClient.omitIfNull(floatingIps),
-                    "reserved_ips" to SdkClient.omitIfNull(reservedIps),
-                    "snapshots" to SdkClient.omitIfNull(snapshots),
-                    "volumes" to SdkClient.omitIfNull(volumes),
-                    "volume_snapshots" to SdkClient.omitIfNull(volumeSnapshots)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "floating_ips" to SdkClient.omitIfNull(floatingIps),
+                        "reserved_ips" to SdkClient.omitIfNull(reservedIps),
+                        "snapshots" to SdkClient.omitIfNull(snapshots),
+                        "volumes" to SdkClient.omitIfNull(volumes),
+                        "volume_snapshots" to SdkClient.omitIfNull(volumeSnapshots),
+                    ),
                 operationId = "dropletsDestroyWithAssociatedResourcesSelective",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1015,38 +1148,40 @@ internal object DropletsDestroyWithAssociatedResourcesSelectiveOperation {
 internal object DropletsDestroyWithAssociatedResourcesDangerousOperation {
     /**
      * To destroy a Droplet along with all of its associated resources, send a DELETE request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers of this request must
-     * include an `X-Dangerous` key set to `true`. To preview which resources will be destroyed, first query the
-     * Droplet's associated resources. This operation _can not_ be reverse and should be used with caution. A successful
-     * response will include a 202 response code and no…
+     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers
+     * of this request must include an `X-Dangerous` key set to `true`. To preview which resources
+     * will be destroyed, first query the Droplet's associated resources. This operation _can not_
+     * be reverse and should be used with caution. A successful response will include a 202 response
+     * code and no…
      *
      * @param dropletId A unique identifier for a Droplet instance.
-     * @param xDangerous Acknowledge this action will destroy the Droplet and all
-     *   associated resources and _can not_ be reversed.
+     * @param xDangerous Acknowledge this action will destroy the Droplet and all associated
+     *   resources and _can not_ be reversed.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesDangerous(
         clientConfig: ClientConfig,
         dropletId: Long,
         xDangerous: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dropletsDestroyWithAssociatedResourcesDangerousWithRawResponse(
-            clientConfig,
-            dropletId,
-            xDangerous,
-            options
-        ).data
+                clientConfig,
+                dropletId,
+                xDangerous,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dropletsDestroyWithAssociatedResourcesDangerous], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [dropletsDestroyWithAssociatedResourcesDangerous], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesDangerousWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         xDangerous: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -1058,15 +1193,17 @@ internal object DropletsDestroyWithAssociatedResourcesDangerousOperation {
                 config = clientConfig,
                 operationId = "dropletsDestroyWithAssociatedResourcesDangerous",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("X-Dangerous" to SdkClient.headerValue(xDangerous, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Dangerous" to SdkClient.headerValue(xDangerous, false)),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1074,27 +1211,33 @@ internal object DropletsDestroyWithAssociatedResourcesDangerousOperation {
 
 internal object DropletsGetDestroyAssociatedResourcesStatusOperation {
     /**
-     * To check on the status of a request to destroy a Droplet with its associated resources, send a GET request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.
+     * To check on the status of a request to destroy a Droplet with its associated resources, send
+     * a GET request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status`
+     * endpoint.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      */
     suspend fun dropletsGetDestroyAssociatedResourcesStatus(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssociatedResourceStatus {
-        return dropletsGetDestroyAssociatedResourcesStatusWithRawResponse(clientConfig, dropletId, options).data
+        return dropletsGetDestroyAssociatedResourcesStatusWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dropletsGetDestroyAssociatedResourcesStatus], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [dropletsGetDestroyAssociatedResourcesStatus], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun dropletsGetDestroyAssociatedResourcesStatusWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssociatedResourceStatus> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -1106,13 +1249,14 @@ internal object DropletsGetDestroyAssociatedResourcesStatusOperation {
                 config = clientConfig,
                 operationId = "dropletsGetDestroyAssociatedResourcesStatus",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1120,30 +1264,36 @@ internal object DropletsGetDestroyAssociatedResourcesStatusOperation {
 
 internal object DropletsDestroyRetryWithAssociatedResourcesOperation {
     /**
-     * If the status of a request to destroy a Droplet with its associated resources reported any errors, it can be
-     * retried by sending a POST request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry`
-     * endpoint. Only one destroy can be active at a time per Droplet. If a retry is issued while another destroy is in
-     * progress for the Droplet a 409 status code will be returned. A successful response will include a 202 response
-     * code and no content.
+     * If the status of a request to destroy a Droplet with its associated resources reported any
+     * errors, it can be retried by sending a POST request to the
+     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint. Only one destroy
+     * can be active at a time per Droplet. If a retry is issued while another destroy is in
+     * progress for the Droplet a 409 status code will be returned. A successful response will
+     * include a 202 response code and no content.
      *
      * @param dropletId A unique identifier for a Droplet instance.
      */
     suspend fun dropletsDestroyRetryWithAssociatedResources(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dropletsDestroyRetryWithAssociatedResourcesWithRawResponse(clientConfig, dropletId, options).data
+        return dropletsDestroyRetryWithAssociatedResourcesWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dropletsDestroyRetryWithAssociatedResources], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [dropletsDestroyRetryWithAssociatedResources], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun dropletsDestroyRetryWithAssociatedResourcesWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateRange("droplet_id", dropletId, Validation.RangeOpts(min = 1.0))
 
@@ -1156,14 +1306,15 @@ internal object DropletsDestroyRetryWithAssociatedResourcesOperation {
                 operationId = "dropletsDestroyRetryWithAssociatedResources",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1171,22 +1322,27 @@ internal object DropletsDestroyRetryWithAssociatedResourcesOperation {
 
 internal object DropletsListNeighborsIdsOperation {
     /**
-     * To retrieve a list of all Droplets that are co-located on the same physical hardware, send a GET request to
-     * `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON object with a key of `neighbor_ids`.
-     * This will be set to an array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a
-     * physical server. An empty array indicates that all Droplets associated with your account are located on separate
-     * physical hardware.
+     * To retrieve a list of all Droplets that are co-located on the same physical hardware, send a
+     * GET request to `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON
+     * object with a key of `neighbor_ids`. This will be set to an array of arrays. Each array will
+     * contain a set of Droplet IDs for Droplets that share a physical server. An empty array
+     * indicates that all Droplets associated with your account are located on separate physical
+     * hardware.
      */
-    suspend fun dropletsListNeighborsIds(clientConfig: ClientConfig, options: RequestOptions? = null): NeighborIds {
+    suspend fun dropletsListNeighborsIds(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): NeighborIds {
         return dropletsListNeighborsIdsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [dropletsListNeighborsIds], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dropletsListNeighborsIds], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dropletsListNeighborsIdsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeighborIds> {
         return SdkClient.request<NeighborIds>(
             SdkClient.RequestSpec(
@@ -1195,13 +1351,14 @@ internal object DropletsListNeighborsIdsOperation {
                 config = clientConfig,
                 operationId = "dropletsListNeighborsIds",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

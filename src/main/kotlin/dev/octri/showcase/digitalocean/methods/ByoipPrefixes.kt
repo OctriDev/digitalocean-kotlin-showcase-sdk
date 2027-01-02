@@ -24,9 +24,9 @@ import kotlinx.coroutines.flow.Flow
 object ByoipPrefixes {
 
     /**
-     * To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
-     * process of bringing your BYOIP Prefix into your account. The response will include the details of the created
-     * prefix, including its UUID and status.
+     * To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request
+     * will initiate the process of bringing your BYOIP Prefix into your account. The response will
+     * include the details of the created prefix, including its UUID and status.
      *
      * @param prefix The IP prefix in CIDR notation to bring
      * @param region The region where the prefix will be created
@@ -37,41 +37,51 @@ object ByoipPrefixes {
         prefix: String,
         region: String,
         signature: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixCreateResponse {
-        return byoipPrefixesCreateWithRawResponse(clientConfig, prefix, region, signature, options).data
+        return byoipPrefixesCreateWithRawResponse(clientConfig, prefix, region, signature, options)
+            .data
     }
 
-    /** [byoipPrefixesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [byoipPrefixesCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun byoipPrefixesCreateWithRawResponse(
         clientConfig: ClientConfig,
         prefix: String,
         region: String,
         signature: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByoipPrefixCreateResponse> {
         return SdkClient.request<ByoipPrefixCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/byoip_prefixes",
                 config = clientConfig,
-                body = SdkClient.bodyMap("prefix" to prefix, "region" to region, "signature" to signature),
+                body =
+                    SdkClient.bodyMap(
+                        "prefix" to prefix,
+                        "region" to region,
+                        "signature" to signature,
+                    ),
                 operationId = "byoipPrefixesCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list
-     * of all BYOIP prefixes associated with the account.
+     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response
+     * will return a list of all BYOIP prefixes associated with the account.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -80,20 +90,27 @@ object ByoipPrefixes {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixList {
         return byoipPrefixesListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [byoipPrefixesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [byoipPrefixesList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun byoipPrefixesListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByoipPrefixList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -105,22 +122,27 @@ object ByoipPrefixes {
                 "GET",
                 "/v2/byoip_prefixes",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "byoipPrefixesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list
-     * of all BYOIP prefixes associated with the account.
+     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response
+     * will return a list of all BYOIP prefixes associated with the account.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -129,44 +151,47 @@ object ByoipPrefixes {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<ByoipPrefix> =
-        sdkItems(byoipPrefixesListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<ByoipPrefix> = sdkItems(byoipPrefixesListPages(clientConfig, perPage, page, options))
 
     /** The pages of [byoipPrefixesListPaginated], each with the answer it came in. */
     fun byoipPrefixesListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ByoipPrefixList, ByoipPrefix>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = byoipPrefixesList(clientConfig, perPage, count, options)
-        val found = answer.byoipPrefixes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ByoipPrefixList, ByoipPrefix>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = byoipPrefixesList(clientConfig, perPage, count, options)
+            val found = answer.byoipPrefixes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
-     * return the details of the specified BYOIP prefix.
+     * To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A
+     * successful response will return the details of the specified BYOIP prefix.
      *
      * @param byoipPrefixUuid The unique identifier for the BYOIP Prefix.
      */
     suspend fun byoipPrefixesGet(
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixGet {
         return byoipPrefixesGetWithRawResponse(clientConfig, byoipPrefixUuid, options).data
     }
 
-    /** [byoipPrefixesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [byoipPrefixesGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun byoipPrefixesGetWithRawResponse(
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByoipPrefixGet> {
         Validation.validateUuid("byoip_prefix_uuid", byoipPrefixUuid)
 
@@ -178,38 +203,43 @@ object ByoipPrefixes {
                 config = clientConfig,
                 operationId = "byoipPrefixesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To delete a BYOIP prefix and remove it from your account, send a DELETE request to
-     * `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
-     * response. This indicates that the request was accepted and the prefix is being deleted.
+     * `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code
+     * with no body in response. This indicates that the request was accepted and the prefix is
+     * being deleted.
      *
      * @param byoipPrefixUuid The unique identifier for the BYOIP Prefix.
      */
     suspend fun byoipPrefixesDelete(
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return byoipPrefixesDeleteWithRawResponse(clientConfig, byoipPrefixUuid, options).data
     }
 
-    /** [byoipPrefixesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [byoipPrefixesDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun byoipPrefixesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("byoip_prefix_uuid", byoipPrefixUuid)
 
@@ -222,21 +252,23 @@ object ByoipPrefixes {
                 operationId = "byoipPrefixesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can
-     * update the advertisement status of the prefix. The response will include the updated details of the prefix.
+     * To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`.
+     * Currently, you can update the advertisement status of the prefix. The response will include
+     * the updated details of the prefix.
      *
      * @param byoipPrefixUuid A unique identifier for a BYOIP prefix.
      * @param advertise Whether the BYOIP prefix should be advertised
@@ -245,17 +277,21 @@ object ByoipPrefixes {
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
         advertise: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixUpdateResponse {
-        return byoipPrefixesPatchWithRawResponse(clientConfig, byoipPrefixUuid, advertise, options).data
+        return byoipPrefixesPatchWithRawResponse(clientConfig, byoipPrefixUuid, advertise, options)
+            .data
     }
 
-    /** [byoipPrefixesPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [byoipPrefixesPatch], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun byoipPrefixesPatchWithRawResponse(
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
         advertise: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByoipPrefixUpdateResponse> {
         Validation.validateUuid("byoip_prefix_uuid", byoipPrefixUuid)
 
@@ -268,22 +304,23 @@ object ByoipPrefixes {
                 body = SdkClient.bodyMap("advertise" to SdkClient.omitIfNull(advertise)),
                 operationId = "byoipPrefixesPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list resources associated with BYOIP prefixes, send a GET request to
-     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
-     * with the specified BYOIP prefix.
+     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of
+     * resources associated with the specified BYOIP prefix.
      *
      * @param byoipPrefixUuid The unique identifier for the BYOIP Prefix.
      * @param perPage Number of items returned per page
@@ -294,25 +331,37 @@ object ByoipPrefixes {
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixListResources {
-        return byoipPrefixesListResourcesWithRawResponse(clientConfig, byoipPrefixUuid, perPage, page, options).data
+        return byoipPrefixesListResourcesWithRawResponse(
+                clientConfig,
+                byoipPrefixUuid,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [byoipPrefixesListResources], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [byoipPrefixesListResources], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun byoipPrefixesListResourcesWithRawResponse(
         clientConfig: ClientConfig,
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByoipPrefixListResources> {
         Validation.validateUuid("byoip_prefix_uuid", byoipPrefixUuid)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -325,24 +374,29 @@ object ByoipPrefixes {
                 "/v2/byoip_prefixes" +
                     "/${SdkClient.encodePathSegment(byoipPrefixUuid, name = "byoip_prefix_uuid")}/ips",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "byoipPrefixesListResources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To list resources associated with BYOIP prefixes, send a GET request to
-     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
-     * with the specified BYOIP prefix.
+     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of
+     * resources associated with the specified BYOIP prefix.
      *
      * @param byoipPrefixUuid The unique identifier for the BYOIP Prefix.
      * @param perPage Number of items returned per page
@@ -353,9 +407,11 @@ object ByoipPrefixes {
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ByoipPrefixResource> =
-        sdkItems(byoipPrefixesListResourcesPages(clientConfig, byoipPrefixUuid, perPage, page, options))
+        sdkItems(
+            byoipPrefixesListResourcesPages(clientConfig, byoipPrefixUuid, perPage, page, options)
+        )
 
     /** The pages of [byoipPrefixesListResourcesPaginated], each with the answer it came in. */
     fun byoipPrefixesListResourcesPages(
@@ -363,14 +419,15 @@ object ByoipPrefixes {
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ByoipPrefixListResources, ByoipPrefixResource>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = byoipPrefixesListResources(clientConfig, byoipPrefixUuid, perPage, count, options)
-        val found = answer.ips.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ByoipPrefixListResources, ByoipPrefixResource>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                byoipPrefixesListResources(clientConfig, byoipPrefixUuid, perPage, count, options)
+            val found = answer.ips.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

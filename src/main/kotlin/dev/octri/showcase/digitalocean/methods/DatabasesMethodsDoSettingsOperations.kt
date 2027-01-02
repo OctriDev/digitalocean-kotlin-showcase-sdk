@@ -15,23 +15,28 @@ import dev.octri.showcase.digitalocean.models.DoSettingsResponse
 internal object DatabasesMethodsDatabasesGetDoSettingsOperation {
     /**
      * To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
+     * `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current
+     * `service_cnames` configuration.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesGetDoSettings(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DoSettingsResponse {
-        return databasesGetDoSettingsWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesGetDoSettingsWithRawResponse(clientConfig, databaseClusterUuid, options)
+            .data
     }
 
-    /** [databasesGetDoSettings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetDoSettings], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesGetDoSettingsWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DoSettingsResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -44,13 +49,14 @@ internal object DatabasesMethodsDatabasesGetDoSettingsOperation {
                 config = clientConfig,
                 operationId = "databasesGetDoSettings",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -59,10 +65,11 @@ internal object DatabasesMethodsDatabasesGetDoSettingsOperation {
 internal object DatabasesMethodsDatabasesUpdateDoSettingsOperation {
     /**
      * To update the DigitalOcean-specific settings for a database cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is `service_cnames`, which allows
-     * you to specify custom DNS names (CNAMEs) to be included in the TLS certificate Subject Alternative Names (SANs)
-     * for the database cluster nodes. This enables TLS verification when connecting via a custom hostname. After
-     * updating, the database nodes will be replaced to apply…
+     * `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is
+     * `service_cnames`, which allows you to specify custom DNS names (CNAMEs) to be included in the
+     * TLS certificate Subject Alternative Names (SANs) for the database cluster nodes. This enables
+     * TLS verification when connecting via a custom hostname. After updating, the database nodes
+     * will be replaced to apply…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param doSettings DigitalOcean-specific settings for the database cluster.
@@ -71,19 +78,26 @@ internal object DatabasesMethodsDatabasesUpdateDoSettingsOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         doSettings: DoSettings,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateDoSettingsWithRawResponse(clientConfig, databaseClusterUuid, doSettings, options).data
+        return databasesUpdateDoSettingsWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                doSettings,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateDoSettings], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesUpdateDoSettings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateDoSettingsWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         doSettings: DoSettings,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -98,15 +112,16 @@ internal object DatabasesMethodsDatabasesUpdateDoSettingsOperation {
                 operationId = "databasesUpdateDoSettings",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

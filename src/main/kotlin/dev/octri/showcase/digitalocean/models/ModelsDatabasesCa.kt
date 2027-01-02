@@ -6,12 +6,8 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class Ca(
-    /**
-     * base64 encoding of the certificate used to secure database connections
-     */
+    /** base64 encoding of the certificate used to secure database connections */
     val certificate: String
 ) : SdkResource()
 
-data class CaResponse(
-    val ca: Ca
-) : SdkResource()
+data class CaResponse(val ca: Ca) : SdkResource()

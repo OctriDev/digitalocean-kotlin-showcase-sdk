@@ -5,12 +5,8 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class CancelEvent(
-    val event: AppEvent? = null
-) : SdkResource()
+data class CancelEvent(val event: AppEvent? = null) : SdkResource()
 
-data class GetEvent(
-    val event: AppEvent? = null
-) : SdkResource()
+data class GetEvent(val event: AppEvent? = null) : SdkResource()
 
 typealias Schema = String

@@ -13,19 +13,19 @@ import dev.octri.showcase.digitalocean.models.AppsGetLogsResponse
 
 internal object AppsGetLogsActiveDeploymentAggregateOperation {
     /**
-     * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
-     * logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will
-     * return logs associated with the current active deployment (being served). To view build logs associated with
-     * in-progress build, the query must explicitly reference the deployment id.
+     * Retrieve the logs of the active deployment if one exists. The response will include links to
+     * either real-time logs of an in-progress or active deployment or archived logs of a past
+     * deployment. Note log_type=BUILD logs will return logs associated with the current active
+     * deployment (being served). To view build logs associated with in-progress build, the query
+     * must explicitly reference the deployment id.
      *
      * @param appId The app ID
-     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY:
-     *   Deploy-time logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of
-     *   crashed/restarted instances during runtime - AUTOSCALE_EVENT: Logs of an
-     *   autoscaling event (requires event_id)
+     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY: Deploy-time
+     *   logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of crashed/restarted instances during
+     *   runtime - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
      * @param follow Whether the logs should follow live updates.
-     * @param podConnectionTimeout An optional time duration to wait if the
-     *   underlying component instance is not immediately available. Default: `3m`.
+     * @param podConnectionTimeout An optional time duration to wait if the underlying component
+     *   instance is not immediately available. Default: `3m`.
      */
     suspend fun appsGetLogsActiveDeploymentAggregate(
         clientConfig: ClientConfig,
@@ -33,21 +33,22 @@ internal object AppsGetLogsActiveDeploymentAggregateOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return appsGetLogsActiveDeploymentAggregateWithRawResponse(
-            clientConfig,
-            appId,
-            type,
-            follow,
-            podConnectionTimeout,
-            options
-        ).data
+                clientConfig,
+                appId,
+                type,
+                follow,
+                podConnectionTimeout,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsGetLogsActiveDeploymentAggregate], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [appsGetLogsActiveDeploymentAggregate], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun appsGetLogsActiveDeploymentAggregateWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,27 +56,29 @@ internal object AppsGetLogsActiveDeploymentAggregateOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetLogsResponse> {
         return SdkClient.request<AppsGetLogsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "follow" to SdkClient.queryValue(follow),
-                    "pod_connection_timeout" to
-                            SdkClient.queryValue(podConnectionTimeout)),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "follow" to SdkClient.queryValue(follow),
+                        "pod_connection_timeout" to SdkClient.queryValue(podConnectionTimeout),
+                    ),
                 operationId = "appsGetLogsActiveDeploymentAggregate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

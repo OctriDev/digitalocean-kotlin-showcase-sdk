@@ -8,16 +8,10 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiChunkingOptions(
     @JsonProperty("child_chunk_size") val childChunkSize: Long? = null,
-    /**
-     * Common options
-     */
+    /** Common options */
     @JsonProperty("max_chunk_size") val maxChunkSize: Long? = null,
-    /**
-     * Hierarchical options
-     */
+    /** Hierarchical options */
     @JsonProperty("parent_chunk_size") val parentChunkSize: Long? = null,
-    /**
-     * Semantic options
-     */
-    @JsonProperty("semantic_threshold") val semanticThreshold: Double? = null
+    /** Semantic options */
+    @JsonProperty("semantic_threshold") val semanticThreshold: Double? = null,
 ) : SdkResource()

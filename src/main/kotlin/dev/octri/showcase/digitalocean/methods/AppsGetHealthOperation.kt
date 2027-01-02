@@ -19,16 +19,19 @@ internal object AppsGetHealthOperation {
     suspend fun appsGetHealth(
         clientConfig: ClientConfig,
         appId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppHealthResponse {
         return appsGetHealthWithRawResponse(clientConfig, appId, options).data
     }
 
-    /** [appsGetHealth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetHealth], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsGetHealthWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppHealthResponse> {
         return SdkClient.request<AppHealthResponse>(
             SdkClient.RequestSpec(
@@ -37,13 +40,14 @@ internal object AppsGetHealthOperation {
                 config = clientConfig,
                 operationId = "appsGetHealth",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

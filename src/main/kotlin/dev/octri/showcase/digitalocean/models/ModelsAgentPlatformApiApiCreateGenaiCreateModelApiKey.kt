@@ -6,8 +6,6 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiCreateModelAPIKeyInputPublic(
-    /**
-     * A human friendly name to identify the key
-     */
+    /** A human friendly name to identify the key */
     val name: String? = null
 ) : SdkResource()

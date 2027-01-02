@@ -6,29 +6,21 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class LinkToFirstPage(
-    /**
-     * URI of the first page of the results.
-     */
+    /** URI of the first page of the results. */
     val first: String? = null
 ) : SdkResource()
 
 data class LinkToLastPage(
-    /**
-     * URI of the last page of the results.
-     */
+    /** URI of the last page of the results. */
     val last: String? = null
 ) : SdkResource()
 
 data class LinkToNextPage(
-    /**
-     * URI of the next page of the results.
-     */
+    /** URI of the next page of the results. */
     val next: String? = null
 ) : SdkResource()
 
 data class LinkToPrevPage(
-    /**
-     * URI of the previous page of the results.
-     */
+    /** URI of the previous page of the results. */
     val prev: String? = null
 ) : SdkResource()

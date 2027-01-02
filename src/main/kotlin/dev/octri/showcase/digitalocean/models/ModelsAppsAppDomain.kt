@@ -9,44 +9,43 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppDomainSpec(
-    /**
-     * The hostname for the domain
-     */
+    /** The hostname for the domain */
     val domain: String,
     /**
-     * - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app - PRIMARY: The primary domain for this
-     *   app that is displayed as the default in the control panel, used in bindable environment variables, and any
-     *   other places that reference an app's live URL. Only one domain may be set as primary. - ALIAS: A non-primary
-     *   domain
+     * - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app - PRIMARY: The
+     *   primary domain for this app that is displayed as the default in the control panel, used in
+     *   bindable environment variables, and any other places that reference an app's live URL. Only
+     *   one domain may be set as primary. - ALIAS: A non-primary domain
      */
     val type: AppDomainSpecTypeEnum? = null,
-    /**
-     * Indicates whether the domain includes all sub-domains, in addition to the given domain
-     */
+    /** Indicates whether the domain includes all sub-domains, in addition to the given domain */
     val wildcard: Boolean? = null,
     /**
-     * Optional. If the domain uses DigitalOcean DNS and you would like App Platform to automatically manage it for you,
-     * set this to the name of the domain on your account. For example, If the domain you are adding is
-     * `app.domain.com`, the zone could be `domain.com`.
+     * Optional. If the domain uses DigitalOcean DNS and you would like App Platform to
+     * automatically manage it for you, set this to the name of the domain on your account. For
+     * example, If the domain you are adding is `app.domain.com`, the zone could be `domain.com`.
      */
     val zone: String? = null,
     /**
-     * The minimum version of TLS a client application can use to access resources for the domain. Must be one of the
-     * following values wrapped within quotations: `"1.2"` or `"1.3"`.
+     * The minimum version of TLS a client application can use to access resources for the domain.
+     * Must be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
      */
-    @JsonProperty("minimum_tls_version") val minimumTlsVersion: AppDomainSpecMinimumTlsVersionEnum? = null
+    @JsonProperty("minimum_tls_version")
+    val minimumTlsVersion: AppDomainSpecMinimumTlsVersionEnum? = null,
 ) : SdkResource()
 
 /**
- * - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app - PRIMARY: The primary domain for this app
- *   that is displayed as the default in the control panel, used in bindable environment variables, and any other places
- *   that reference an app's live URL. Only one domain may be set as primary. - ALIAS: A non-primary domain
+ * - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app - PRIMARY: The primary
+ *   domain for this app that is displayed as the default in the control panel, used in bindable
+ *   environment variables, and any other places that reference an app's live URL. Only one domain
+ *   may be set as primary. - ALIAS: A non-primary domain
  */
-class AppDomainSpecTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppDomainSpecTypeEnum && value == other.value
+class AppDomainSpecTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppDomainSpecTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,19 +56,21 @@ class AppDomainSpecTypeEnum private constructor(
         @JvmField val ALIAS = AppDomainSpecTypeEnum("ALIAS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppDomainSpecTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppDomainSpecTypeEnum(value)
     }
 }
 
 /**
- * The minimum version of TLS a client application can use to access resources for the domain. Must be one of the
- * following values wrapped within quotations: `"1.2"` or `"1.3"`.
+ * The minimum version of TLS a client application can use to access resources for the domain. Must
+ * be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
  */
-class AppDomainSpecMinimumTlsVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppDomainSpecMinimumTlsVersionEnum && value == other.value
+class AppDomainSpecMinimumTlsVersionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppDomainSpecMinimumTlsVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,11 +79,12 @@ class AppDomainSpecMinimumTlsVersionEnum private constructor(
         @JvmField val V1_3 = AppDomainSpecMinimumTlsVersionEnum("1.3")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppDomainSpecMinimumTlsVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppDomainSpecMinimumTlsVersionEnum(value)
     }
 }
 
 data class AppDomainValidation(
     @JsonProperty("txt_name") val txtName: String? = null,
-    @JsonProperty("txt_value") val txtValue: String? = null
+    @JsonProperty("txt_value") val txtValue: String? = null,
 ) : SdkResource()

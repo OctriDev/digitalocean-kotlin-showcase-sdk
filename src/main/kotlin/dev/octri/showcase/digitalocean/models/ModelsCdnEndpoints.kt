@@ -10,30 +10,27 @@ import java.time.OffsetDateTime
 data class AllCdnEndpoints(
     val meta: MetaMeta,
     val endpoints: List<CdnEndpoint>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class CdnEndpoint(
     /**
-     * The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
-     * currently restricted to a Space.
+     * The fully qualified domain name (FQDN) for the origin server which provides the content for
+     * the CDN. This is currently restricted to a Space.
      */
     val origin: String,
-    /**
-     * A unique ID that can be used to identify and reference a CDN endpoint.
-     */
+    /** A unique ID that can be used to identify and reference a CDN endpoint. */
     val id: String? = null,
-    /**
-     * The fully qualified domain name (FQDN) from which the CDN-backed content is served.
-     */
+    /** The fully qualified domain name (FQDN) from which the CDN-backed content is served. */
     val endpoint: String? = null,
     /**
-     * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
-     * 86400, or 604800. Defaults to 3600 (one hour) when excluded.
+     * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be
+     * one of 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
      */
     val ttl: Long? = null,
     /**
-     * The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
+     * The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is
+     * provided.
      */
     @JsonProperty("certificate_id") val certificateId: String? = null,
     /**
@@ -41,55 +38,54 @@ data class CdnEndpoint(
      */
     @JsonProperty("custom_domain") val customDomain: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the CDN endpoint was created.
+     * A time value given in ISO8601 combined date and time format that represents when the CDN
+     * endpoint was created.
      */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class CdnEndpointRequest(
     /**
-     * The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
-     * currently restricted to a Space.
+     * The fully qualified domain name (FQDN) for the origin server which provides the content for
+     * the CDN. This is currently restricted to a Space.
      */
     val origin: String,
     /**
-     * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
-     * 86400, or 604800. Defaults to 3600 (one hour) when excluded.
+     * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be
+     * one of 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
      */
     val ttl: Long? = null,
     /**
-     * The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
+     * The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is
+     * provided.
      */
     @JsonProperty("certificate_id") val certificateId: String? = null,
     /**
      * The fully qualified domain name (FQDN) of the custom subdomain used with the CDN endpoint.
      */
-    @JsonProperty("custom_domain") val customDomain: String? = null
+    @JsonProperty("custom_domain") val customDomain: String? = null,
 ) : SdkResource()
 
-data class ExistingEndpoint(
-    val endpoint: CdnEndpoint? = null
-) : SdkResource()
+data class ExistingEndpoint(val endpoint: CdnEndpoint? = null) : SdkResource()
 
 data class PurgeCache(
-    /**
-     * An array of strings containing the path to the content to be purged from the CDN cache.
-     */
+    /** An array of strings containing the path to the content to be purged from the CDN cache. */
     val files: List<String>
 ) : SdkResource()
 
 data class UpdateEndpoint(
     /**
-     * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
-     * 86400, or 604800. Defaults to 3600 (one hour) when excluded.
+     * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be
+     * one of 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
      */
     val ttl: Long? = null,
     /**
-     * The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
+     * The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is
+     * provided.
      */
     @JsonProperty("certificate_id") val certificateId: String? = null,
     /**
      * The fully qualified domain name (FQDN) of the custom subdomain used with the CDN endpoint.
      */
-    @JsonProperty("custom_domain") val customDomain: String? = null
+    @JsonProperty("custom_domain") val customDomain: String? = null,
 ) : SdkResource()

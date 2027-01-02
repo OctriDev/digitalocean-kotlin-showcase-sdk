@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllRegions(
     val regions: List<Region>,
     val meta: MetaMeta,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

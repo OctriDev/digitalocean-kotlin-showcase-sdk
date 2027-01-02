@@ -23,18 +23,17 @@ import kotlinx.coroutines.flow.Flow
 object SpacesKeys {
 
     /**
-     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
-     * Direction.
+     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be
+     * used with Sort Direction.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      * @param sort The field to sort by.
-     * @param sortDirection The direction to sort by. Possible values are `asc` or
-     *   `desc`.
+     * @param sortDirection The direction to sort by. Possible values are `asc` or `desc`.
      * @param name The access key's name.
      * @param bucket The bucket's name.
-     * @param permission The permission of the access key. Possible values are
-     *   `read`, `readwrite`, `fullaccess`, or an empty string.
+     * @param permission The permission of the access key. Possible values are `read`, `readwrite`,
+     *   `fullaccess`, or an empty string.
      */
     suspend fun spacesKeyList(
         clientConfig: ClientConfig,
@@ -45,22 +44,26 @@ object SpacesKeys {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyList {
         return spacesKeyListWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            sort,
-            sortDirection,
-            name,
-            bucket,
-            permission,
-            options
-        ).data
+                clientConfig,
+                perPage,
+                page,
+                sort,
+                sortDirection,
+                name,
+                bucket,
+                permission,
+                options,
+            )
+            .data
     }
 
-    /** [spacesKeyList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [spacesKeyList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun spacesKeyListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
@@ -70,10 +73,14 @@ object SpacesKeys {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KeyList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -85,40 +92,41 @@ object SpacesKeys {
                 "GET",
                 "/v2/spaces/keys",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "sort" to SdkClient.queryValue(sort),
-                    "sort_direction" to SdkClient.queryValue(sortDirection),
-                    "name" to SdkClient.queryValue(name),
-                    "bucket" to SdkClient.queryValue(bucket),
-                    "permission" to SdkClient.queryValue(permission)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "sort" to SdkClient.queryValue(sort),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                        "name" to SdkClient.queryValue(name),
+                        "bucket" to SdkClient.queryValue(bucket),
+                        "permission" to SdkClient.queryValue(permission),
+                    ),
                 operationId = "spacesKeyList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
-     * Direction.
+     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be
+     * used with Sort Direction.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      * @param sort The field to sort by.
-     * @param sortDirection The direction to sort by. Possible values are `asc` or
-     *   `desc`.
+     * @param sortDirection The direction to sort by. Possible values are `asc` or `desc`.
      * @param name The access key's name.
      * @param bucket The bucket's name.
-     * @param permission The permission of the access key. Possible values are
-     *   `read`, `readwrite`, `fullaccess`, or an empty string.
+     * @param permission The permission of the access key. Possible values are `read`, `readwrite`,
+     *   `fullaccess`, or an empty string.
      */
     fun spacesKeyListPaginated(
         clientConfig: ClientConfig,
@@ -129,10 +137,20 @@ object SpacesKeys {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Key> =
         sdkItems(
-            spacesKeyListPages(clientConfig, perPage, page, sort, sortDirection, name, bucket, permission, options)
+            spacesKeyListPages(
+                clientConfig,
+                perPage,
+                page,
+                sort,
+                sortDirection,
+                name,
+                bucket,
+                permission,
+                options,
+            )
         )
 
     /** The pages of [spacesKeyListPaginated], each with the answer it came in. */
@@ -145,20 +163,32 @@ object SpacesKeys {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<KeyList, Key>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = spacesKeyList(clientConfig, perPage, count, sort, sortDirection, name, bucket, permission, options)
-        val found = answer.keys.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<KeyList, Key>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                spacesKeyList(
+                    clientConfig,
+                    perPage,
+                    count,
+                    sort,
+                    sortDirection,
+                    name,
+                    bucket,
+                    permission,
+                    options,
+                )
+            val found = answer.keys.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment, you cannot mix a
-     * fullaccess permission with scoped permissions. A fullaccess permission will be prioritized if fullaccess and
-     * scoped permissions are both added.
+     * To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment,
+     * you cannot mix a fullaccess permission with scoped permissions. A fullaccess permission will
+     * be prioritized if fullaccess and scoped permissions are both added.
      *
      * @param name The access key's name.
      * @param grants The list of permissions for the access key.
@@ -167,55 +197,67 @@ object SpacesKeys {
         clientConfig: ClientConfig,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyCreate {
         return spacesKeyCreateWithRawResponse(clientConfig, name, grants, options).data
     }
 
-    /** [spacesKeyCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [spacesKeyCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun spacesKeyCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KeyCreate> {
         return SdkClient.request<KeyCreate>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/spaces/keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "grants" to SdkClient.omitIfNull(grants)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "grants" to SdkClient.omitIfNull(grants),
+                    ),
                 operationId = "spacesKeyCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will return
-     * the Access Key.
+     * To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful
+     * request will return the Access Key.
      *
      * @param accessKey The access key's ID.
      */
-    suspend fun spacesKeyGet(clientConfig: ClientConfig, accessKey: String, options: RequestOptions? = null): KeyGet {
+    suspend fun spacesKeyGet(
+        clientConfig: ClientConfig,
+        accessKey: String,
+        options: RequestOptions? = null,
+    ): KeyGet {
         return spacesKeyGetWithRawResponse(clientConfig, accessKey, options).data
     }
 
-    /** [spacesKeyGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [spacesKeyGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun spacesKeyGetWithRawResponse(
         clientConfig: ClientConfig,
         accessKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KeyGet> {
         return SdkClient.request<KeyGet>(
             SdkClient.RequestSpec(
@@ -224,32 +266,40 @@ object SpacesKeys {
                 config = clientConfig,
                 operationId = "spacesKeyGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
-     * return a `204 No Content` status code.
+     * To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A
+     * successful request will return a `204 No Content` status code.
      *
      * @param accessKey The access key's ID.
      */
-    suspend fun spacesKeyDelete(clientConfig: ClientConfig, accessKey: String, options: RequestOptions? = null): Unit {
+    suspend fun spacesKeyDelete(
+        clientConfig: ClientConfig,
+        accessKey: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return spacesKeyDeleteWithRawResponse(clientConfig, accessKey, options).data
     }
 
-    /** [spacesKeyDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [spacesKeyDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun spacesKeyDeleteWithRawResponse(
         clientConfig: ClientConfig,
         accessKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -259,20 +309,22 @@ object SpacesKeys {
                 operationId = "spacesKeyDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
-     * cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At
+     * the moment, you cannot convert a fullaccess key to a scoped key or vice versa. You can only
+     * update the name of the key.
      *
      * @param accessKey The access key's ID.
      * @param name The access key's name.
@@ -283,45 +335,51 @@ object SpacesKeys {
         accessKey: String,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyUpdate {
         return spacesKeyUpdateWithRawResponse(clientConfig, accessKey, name, grants, options).data
     }
 
-    /** [spacesKeyUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [spacesKeyUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun spacesKeyUpdateWithRawResponse(
         clientConfig: ClientConfig,
         accessKey: String,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KeyUpdate> {
         return SdkClient.request<KeyUpdate>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/spaces/keys/${SdkClient.encodePathSegment(accessKey, name = "access_key")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "grants" to SdkClient.omitIfNull(grants)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "grants" to SdkClient.omitIfNull(grants),
+                    ),
                 operationId = "spacesKeyUpdate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
-     * cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At
+     * the moment, you cannot convert a fullaccess key to a scoped key or vice versa. You can only
+     * update the name of the key.
      *
      * @param accessKey The access key's ID.
      * @param name The access key's name.
@@ -332,40 +390,44 @@ object SpacesKeys {
         accessKey: String,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyUpdate {
         return spacesKeyPatchWithRawResponse(clientConfig, accessKey, name, grants, options).data
     }
 
-    /** [spacesKeyPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [spacesKeyPatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun spacesKeyPatchWithRawResponse(
         clientConfig: ClientConfig,
         accessKey: String,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KeyUpdate> {
         return SdkClient.request<KeyUpdate>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v2/spaces/keys/${SdkClient.encodePathSegment(accessKey, name = "access_key")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "grants" to SdkClient.omitIfNull(grants)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "grants" to SdkClient.omitIfNull(grants),
+                    ),
                 operationId = "spacesKeyPatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

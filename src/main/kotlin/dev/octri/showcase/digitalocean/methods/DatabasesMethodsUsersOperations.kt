@@ -17,27 +17,31 @@ import dev.octri.showcase.digitalocean.models.Users
 
 internal object DatabasesMethodsDatabasesListUsersOperation {
     /**
-     * To list all of the users for your database cluster, send a GET request to `/v2/databases/$DATABASE_ID/users`.
-     * Note: User management is not supported for Caching or Valkey clusters. The result will be a JSON object with a
-     * `users` key. This will be set to an array of database user objects, each of which will contain the standard
-     * database user attributes. User passwords will not show without the `database:view_credentials` scope. For MySQL
-     * clusters, additional options will be…
+     * To list all of the users for your database cluster, send a GET request to
+     * `/v2/databases/$DATABASE_ID/users`. Note: User management is not supported for Caching or
+     * Valkey clusters. The result will be a JSON object with a `users` key. This will be set to an
+     * array of database user objects, each of which will contain the standard database user
+     * attributes. User passwords will not show without the `database:view_credentials` scope. For
+     * MySQL clusters, additional options will be…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListUsers(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users {
         return databasesListUsersWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesListUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesListUsers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesListUsersWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -50,13 +54,14 @@ internal object DatabasesMethodsDatabasesListUsersOperation {
                 config = clientConfig,
                 operationId = "databasesListUsers",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -64,23 +69,24 @@ internal object DatabasesMethodsDatabasesListUsersOperation {
 
 internal object DatabasesMethodsDatabasesAddUserOperation {
     /**
-     * Creates a database user for a database cluster. Supply the required `name` and, where applicable, engine-specific
-     * options in `mysql_settings` or `settings`; PostgreSQL `pg_allow_replication` defaults to `false` when omitted.
-     * The response includes the new user and its randomly generated password, and user management is not supported for
-     * Caching or Valkey clusters.
+     * Creates a database user for a database cluster. Supply the required `name` and, where
+     * applicable, engine-specific options in `mysql_settings` or `settings`; PostgreSQL
+     * `pg_allow_replication` defaults to `false` when omitted. The response includes the new user
+     * and its randomly generated password, and user management is not supported for Caching or
+     * Valkey clusters.
      *
-     * To add a new database user, send a POST request to `/v2/databases/$DATABASE_ID/users` with the desired username.
-     * Note: User management is not supported for Caching or Valkey clusters. When adding a user to a MySQL cluster,
-     * additional options can be configured in the `mysql_settings` object. When adding a user to a PostgreSQL cluster,
-     * additional options can be configured in the `settings` object (for example, `pg_allow_replication`). When
+     * To add a new database user, send a POST request to `/v2/databases/$DATABASE_ID/users` with
+     * the desired username. Note: User management is not supported for Caching or Valkey clusters.
+     * When adding a user to a MySQL cluster, additional options can be configured in the
+     * `mysql_settings` object. When adding a user to a PostgreSQL cluster, additional options can
+     * be configured in the `settings` object (for example, `pg_allow_replication`). When
      * `pg_allow_replication` is omitted, it…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param name The name of a database user.
-     * @param readonly (To be deprecated: use settings.mongo_user_settings.role
-     *   instead for access controls to MongoDB databases). For MongoDB clusters, set
-     *   to `true` to create a read-only user. This option is not currently supported
-     *   for other database engines.
+     * @param readonly (To be deprecated: use settings.mongo_user_settings.role instead for access
+     *   controls to MongoDB databases). For MongoDB clusters, set to `true` to create a read-only
+     *   user. This option is not currently supported for other database engines.
      */
     suspend fun databasesAddUser(
         clientConfig: ClientConfig,
@@ -89,20 +95,24 @@ internal object DatabasesMethodsDatabasesAddUserOperation {
         mysqlSettings: MysqlSettings? = null,
         settings: UserSettings? = null,
         readonly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserResponse {
         return databasesAddUserWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            name,
-            mysqlSettings,
-            settings,
-            readonly,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                name,
+                mysqlSettings,
+                settings,
+                readonly,
+                options,
+            )
+            .data
     }
 
-    /** [databasesAddUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesAddUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesAddUserWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
@@ -110,7 +120,7 @@ internal object DatabasesMethodsDatabasesAddUserOperation {
         mysqlSettings: MysqlSettings? = null,
         settings: UserSettings? = null,
         readonly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -121,21 +131,23 @@ internal object DatabasesMethodsDatabasesAddUserOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/users",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "mysql_settings" to SdkClient.omitIfNull(mysqlSettings),
-                    "settings" to SdkClient.omitIfNull(settings),
-                    "readonly" to SdkClient.omitIfNull(readonly)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "mysql_settings" to SdkClient.omitIfNull(mysqlSettings),
+                        "settings" to SdkClient.omitIfNull(settings),
+                        "readonly" to SdkClient.omitIfNull(readonly),
+                    ),
                 operationId = "databasesAddUser",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -144,10 +156,11 @@ internal object DatabasesMethodsDatabasesAddUserOperation {
 internal object DatabasesMethodsDatabasesGetUserOperation {
     /**
      * To show information about an existing database user, send a GET request to
-     * `/v2/databases/$DATABASE_ID/users/$USERNAME`. Note: User management is not supported for Caching or Valkey
-     * clusters. The response will be a JSON object with a `user` key. This will be set to an object containing the
-     * standard database user attributes. The user's password will not show up unless the `database:view_credentials`
-     * scope is present. For MySQL clusters, additional options will be contained in…
+     * `/v2/databases/$DATABASE_ID/users/$USERNAME`. Note: User management is not supported for
+     * Caching or Valkey clusters. The response will be a JSON object with a `user` key. This will
+     * be set to an object containing the standard database user attributes. The user's password
+     * will not show up unless the `database:view_credentials` scope is present. For MySQL clusters,
+     * additional options will be contained in…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param username The name of the database user.
@@ -156,17 +169,21 @@ internal object DatabasesMethodsDatabasesGetUserOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserResponse {
-        return databasesGetUserWithRawResponse(clientConfig, databaseClusterUuid, username, options).data
+        return databasesGetUserWithRawResponse(clientConfig, databaseClusterUuid, username, options)
+            .data
     }
 
-    /** [databasesGetUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesGetUserWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -179,13 +196,14 @@ internal object DatabasesMethodsDatabasesGetUserOperation {
                 config = clientConfig,
                 operationId = "databasesGetUser",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -193,9 +211,10 @@ internal object DatabasesMethodsDatabasesGetUserOperation {
 
 internal object DatabasesMethodsDatabasesDeleteUserOperation {
     /**
-     * To remove a specific database user, send a DELETE request to `/v2/databases/$DATABASE_ID/users/$USERNAME`. A
-     * status of 204 will be given. This indicates that the request was processed successfully, but that no response
-     * body is needed. Note: User management is not supported for Caching or Valkey clusters.
+     * To remove a specific database user, send a DELETE request to
+     * `/v2/databases/$DATABASE_ID/users/$USERNAME`. A status of 204 will be given. This indicates
+     * that the request was processed successfully, but that no response body is needed. Note: User
+     * management is not supported for Caching or Valkey clusters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param username The name of the database user.
@@ -204,17 +223,26 @@ internal object DatabasesMethodsDatabasesDeleteUserOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteUserWithRawResponse(clientConfig, databaseClusterUuid, username, options).data
+        return databasesDeleteUserWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                username,
+                options,
+            )
+            .data
     }
 
-    /** [databasesDeleteUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesDeleteUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesDeleteUserWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -228,13 +256,14 @@ internal object DatabasesMethodsDatabasesDeleteUserOperation {
                 operationId = "databasesDeleteUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -242,37 +271,47 @@ internal object DatabasesMethodsDatabasesDeleteUserOperation {
 
 internal object DatabasesMethodsDatabasesUpdateUserOperation {
     /**
-     * To update an existing database user, send a PUT request to `/v2/databases/$DATABASE_ID/users/$USERNAME` with the
-     * desired settings. **Note**: only `settings` can be updated via this type of request. If you wish to change the
-     * name of a user, you must recreate a new user. For PostgreSQL clusters, you can update
-     * `settings.pg_allow_replication` to enable or disable replication privileges for the user. When omitted, the value
-     * defaults to `false`. For Kafka and OpenSearch clusters,…
+     * To update an existing database user, send a PUT request to
+     * `/v2/databases/$DATABASE_ID/users/$USERNAME` with the desired settings. **Note**: only
+     * `settings` can be updated via this type of request. If you wish to change the name of a user,
+     * you must recreate a new user. For PostgreSQL clusters, you can update
+     * `settings.pg_allow_replication` to enable or disable replication privileges for the user.
+     * When omitted, the value defaults to `false`. For Kafka and OpenSearch clusters,…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param username The name of the database user.
-     * @param settings User settings that can be updated via the Update a Database
-     *   User endpoint. Supported for PostgreSQL, Kafka, and OpenSearch clusters. For
-     *   other engines, the request returns a 422. MongoDB user roles and database
-     *   access (`mongo_user_settings`) cannot be updated after creation; recreate the
-     *   user to change them.
+     * @param settings User settings that can be updated via the Update a Database User endpoint.
+     *   Supported for PostgreSQL, Kafka, and OpenSearch clusters. For other engines, the request
+     *   returns a 422. MongoDB user roles and database access (`mongo_user_settings`) cannot be
+     *   updated after creation; recreate the user to change them.
      */
     suspend fun databasesUpdateUser(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
         settings: UserSettingsUpdate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserResponse {
-        return databasesUpdateUserWithRawResponse(clientConfig, databaseClusterUuid, username, settings, options).data
+        return databasesUpdateUserWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                username,
+                settings,
+                options,
+            )
+            .data
     }
 
-    /** [databasesUpdateUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesUpdateUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesUpdateUserWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
         settings: UserSettingsUpdate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -286,14 +325,15 @@ internal object DatabasesMethodsDatabasesUpdateUserOperation {
                 body = SdkClient.bodyMap("settings" to settings),
                 operationId = "databasesUpdateUser",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -301,15 +341,16 @@ internal object DatabasesMethodsDatabasesUpdateUserOperation {
 
 internal object DatabasesMethodsDatabasesResetAuthOperation {
     /**
-     * Resets the password or authentication method for a user in a database cluster. For MySQL users, supply
-     * `mysql_settings.auth_plugin` to choose the authentication method. The response includes the updated user object
-     * and its standard database user attributes.
+     * Resets the password or authentication method for a user in a database cluster. For MySQL
+     * users, supply `mysql_settings.auth_plugin` to choose the authentication method. The response
+     * includes the updated user object and its standard database user attributes.
      *
      * To reset the password for a database user, send a POST request to
-     * `/v2/databases/$DATABASE_ID/users/$USERNAME/reset_auth`. For `mysql` databases, the authentication method can be
-     * specifying by including a key in the JSON body called `mysql_settings` with the `auth_plugin` value specified.
-     * The response will be a JSON object with a `user` key. This will be set to an object containing the standard
-     * database user attributes.
+     * `/v2/databases/$DATABASE_ID/users/$USERNAME/reset_auth`. For `mysql` databases, the
+     * authentication method can be specifying by including a key in the JSON body called
+     * `mysql_settings` with the `auth_plugin` value specified. The response will be a JSON object
+     * with a `user` key. This will be set to an object containing the standard database user
+     * attributes.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param username The name of the database user.
@@ -319,24 +360,28 @@ internal object DatabasesMethodsDatabasesResetAuthOperation {
         databaseClusterUuid: String,
         username: String,
         mysqlSettings: MysqlSettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserResponse {
         return databasesResetAuthWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            username,
-            mysqlSettings,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                username,
+                mysqlSettings,
+                options,
+            )
+            .data
     }
 
-    /** [databasesResetAuth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesResetAuth], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesResetAuthWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         username: String,
         mysqlSettings: MysqlSettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -350,13 +395,14 @@ internal object DatabasesMethodsDatabasesResetAuthOperation {
                 body = SdkClient.bodyMap("mysql_settings" to SdkClient.omitIfNull(mysqlSettings)),
                 operationId = "databasesResetAuth",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

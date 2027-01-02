@@ -11,29 +11,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiDeleteAgentAPIKeyOutput(
-    /**
-     * Agent API Key Info
-     */
+    /** Agent API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiAgentAPIKeyInfo? = null
 ) : SdkResource()
 
-/**
- * Info about a deleted agent
- */
+/** Info about a deleted agent */
 data class ApiDeleteAgentOutput(
-    /**
-     * An Agent
-     */
+    /** An Agent */
     val agent: ApiAgent? = null
 ) : SdkResource()
 
-/**
- * DeleteAnthropicAPIKeyOutput is used to return the deleted Anthropic API key.
- */
+/** DeleteAnthropicAPIKeyOutput is used to return the deleted Anthropic API key. */
 data class ApiDeleteAnthropicAPIKeyOutput(
-    /**
-     * Anthropic API Key Info
-     */
+    /** Anthropic API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiAnthropicAPIKeyInfo? = null
 ) : SdkResource()
 
@@ -43,82 +33,64 @@ class ApiDeleteCustomEvaluationMetricOutput : SdkResource() {
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * Response containing delete operation status (public)
- */
+/** Response containing delete operation status (public) */
 data class ApiDeleteCustomModelOutputPublic(
-    /**
-     * Error message if deletion failed
-     */
+    /** Error message if deletion failed */
     val error: String? = null,
-    /**
-     * Status of delete operation
-     */
-    val status: ApiDeleteCustomModelStatus? = null
+    /** Status of delete operation */
+    val status: ApiDeleteCustomModelStatus? = null,
 ) : SdkResource()
 
-/**
- * Status of delete operation
- */
-class ApiDeleteCustomModelStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiDeleteCustomModelStatus && value == other.value
+/** Status of delete operation */
+class ApiDeleteCustomModelStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiDeleteCustomModelStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DELETE_CUSTOM_MODEL_STATUS_UNSPECIFIED = ApiDeleteCustomModelStatus(
-            "DELETE_CUSTOM_MODEL_STATUS_UNSPECIFIED"
-        )
+        val DELETE_CUSTOM_MODEL_STATUS_UNSPECIFIED =
+            ApiDeleteCustomModelStatus("DELETE_CUSTOM_MODEL_STATUS_UNSPECIFIED")
         @JvmField
-        val DELETE_CUSTOM_MODEL_STATUS_SUCCESS = ApiDeleteCustomModelStatus("DELETE_CUSTOM_MODEL_STATUS_SUCCESS")
-        @JvmField val DELETE_CUSTOM_MODEL_STATUS_FAIL = ApiDeleteCustomModelStatus("DELETE_CUSTOM_MODEL_STATUS_FAIL")
+        val DELETE_CUSTOM_MODEL_STATUS_SUCCESS =
+            ApiDeleteCustomModelStatus("DELETE_CUSTOM_MODEL_STATUS_SUCCESS")
+        @JvmField
+        val DELETE_CUSTOM_MODEL_STATUS_FAIL =
+            ApiDeleteCustomModelStatus("DELETE_CUSTOM_MODEL_STATUS_FAIL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiDeleteCustomModelStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiDeleteCustomModelStatus(value)
     }
 }
 
-/**
- * Response for a delete evaluation dataset request.
- */
+/** Response for a delete evaluation dataset request. */
 class ApiDeleteEvaluationDatasetOutput : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * Information about a newly deleted knowledge base data source
- */
+/** Information about a newly deleted knowledge base data source */
 data class ApiDeleteKnowledgeBaseDataSourceOutput(
-    /**
-     * Data source id
-     */
+    /** Data source id */
     @JsonProperty("data_source_uuid") val dataSourceUuid: String? = null,
-    /**
-     * Knowledge base id
-     */
-    @JsonProperty("knowledge_base_uuid") val knowledgeBaseUuid: String? = null
+    /** Knowledge base id */
+    @JsonProperty("knowledge_base_uuid") val knowledgeBaseUuid: String? = null,
 ) : SdkResource()
 
-/**
- * Information about a deleted knowledge base
- */
+/** Information about a deleted knowledge base */
 data class ApiDeleteKnowledgeBaseOutput(
-    /**
-     * The id of the deleted knowledge base
-     */
+    /** The id of the deleted knowledge base */
     val uuid: String? = null
 ) : SdkResource()
 
 data class ApiDeleteModelAPIKeyOutput(
-    /**
-     * Model API Key Info
-     */
+    /** Model API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiModelAPIKeyInfo? = null
 ) : SdkResource()
 
@@ -129,96 +101,69 @@ class ApiDeleteModelEvaluationPresetOutput : SdkResource() {
 }
 
 data class ApiDeleteModelEvaluationRunOutputPublic(
-    /**
-     * Error message if deletion failed
-     */
+    /** Error message if deletion failed */
     val error: String? = null,
-    /**
-     * Status of delete operation
-     */
-    val status: ApiDeleteModelEvaluationRunStatus? = null
+    /** Status of delete operation */
+    val status: ApiDeleteModelEvaluationRunStatus? = null,
 ) : SdkResource()
 
-/**
- * Status of delete operation
- */
-class ApiDeleteModelEvaluationRunStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiDeleteModelEvaluationRunStatus && value == other.value
+/** Status of delete operation */
+class ApiDeleteModelEvaluationRunStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiDeleteModelEvaluationRunStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DELETE_MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED = ApiDeleteModelEvaluationRunStatus(
-            "DELETE_MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED"
-        )
+        val DELETE_MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED =
+            ApiDeleteModelEvaluationRunStatus("DELETE_MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED")
         @JvmField
-        val DELETE_MODEL_EVALUATION_RUN_STATUS_SUCCESS = ApiDeleteModelEvaluationRunStatus(
-            "DELETE_MODEL_EVALUATION_RUN_STATUS_SUCCESS"
-        )
+        val DELETE_MODEL_EVALUATION_RUN_STATUS_SUCCESS =
+            ApiDeleteModelEvaluationRunStatus("DELETE_MODEL_EVALUATION_RUN_STATUS_SUCCESS")
         @JvmField
-        val DELETE_MODEL_EVALUATION_RUN_STATUS_FAIL = ApiDeleteModelEvaluationRunStatus(
-            "DELETE_MODEL_EVALUATION_RUN_STATUS_FAIL"
-        )
+        val DELETE_MODEL_EVALUATION_RUN_STATUS_FAIL =
+            ApiDeleteModelEvaluationRunStatus("DELETE_MODEL_EVALUATION_RUN_STATUS_FAIL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiDeleteModelEvaluationRunStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiDeleteModelEvaluationRunStatus(value)
     }
 }
 
-/**
- * Information about a deleted model router
- */
+/** Information about a deleted model router */
 data class ApiDeleteModelRouterOutput(
-    /**
-     * The id of the deleted model router
-     */
+    /** The id of the deleted model router */
     val uuid: String? = null
 ) : SdkResource()
 
-/**
- * DeleteOpenAIAPIKeyOutput is used to return the deleted OpenAI API key.
- */
+/** DeleteOpenAIAPIKeyOutput is used to return the deleted OpenAI API key. */
 data class ApiDeleteOpenAIAPIKeyOutput(
-    /**
-     * OpenAI API Key Info
-     */
+    /** OpenAI API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiOpenAIAPIKeyInfo? = null
 ) : SdkResource()
 
-/**
- * Output for deleting a scenario set.
- */
+/** Output for deleting a scenario set. */
 data class ApiDeleteScenarioSetOutput(
-    /**
-     * UUID of the deleted scenario set.
-     */
+    /** UUID of the deleted scenario set. */
     @JsonProperty("scenario_set_uuid") val scenarioSetUuid: String? = null
 ) : SdkResource()
 
 data class ApiDeleteScheduledIndexingOutput(
-    /**
-     * Metadata for scheduled indexing entries
-     */
+    /** Metadata for scheduled indexing entries */
     @JsonProperty("indexing_info") val indexingInfo: ApiScheduledIndexingInfo? = null
 ) : SdkResource()
 
-/**
- * Output for deleting a simulation run.
- */
+/** Output for deleting a simulation run. */
 data class ApiDeleteSimulationRunOutput(
-    /**
-     * UUID of the deleted run.
-     */
+    /** UUID of the deleted run. */
     @JsonProperty("run_uuid") val runUuid: String? = null
 ) : SdkResource()
 
 data class ApiDeleteWorkspaceOutput(
-    /**
-     * Workspace
-     */
+    /** Workspace */
     @JsonProperty("workspace_uuid") val workspaceUuid: String? = null
 ) : SdkResource()

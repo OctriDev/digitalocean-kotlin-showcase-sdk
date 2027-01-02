@@ -9,11 +9,11 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class InsightsListAlertRulesResponse(
     @JsonProperty("alert_rules") val alertRules: List<AlertRule>,
     val meta: MetaMeta,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class InsightsListNotificationChannelsResponse(
     @JsonProperty("notification_channels") val notificationChannels: List<NotificationChannel>,
     val meta: MetaMeta,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

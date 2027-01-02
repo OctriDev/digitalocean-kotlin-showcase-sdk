@@ -10,32 +10,23 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class AcceleratorConfigSpec(
-    /**
-     * Number of accelerator instances.
-     */
+    /** Number of accelerator instances. */
     val scale: Long,
-    /**
-     * Accelerator type (e.g. prefill_decode).
-     */
+    /** Accelerator type (e.g. prefill_decode). */
     val type: String,
-    /**
-     * DigitalOcean GPU slug.
-     */
+    /** DigitalOcean GPU slug. */
     @JsonProperty("accelerator_slug") val acceleratorSlug: String,
-    /**
-     * Current state of the Accelerator.
-     */
-    val status: AcceleratorConfigSpecStatusEnum? = null
+    /** Current state of the Accelerator. */
+    val status: AcceleratorConfigSpecStatusEnum? = null,
 ) : SdkResource()
 
-/**
- * Current state of the Accelerator.
- */
-class AcceleratorConfigSpecStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AcceleratorConfigSpecStatusEnum && value == other.value
+/** Current state of the Accelerator. */
+class AcceleratorConfigSpecStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AcceleratorConfigSpecStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,83 +36,56 @@ class AcceleratorConfigSpecStatusEnum private constructor(
         @JvmField val ACTIVE = AcceleratorConfigSpecStatusEnum("active")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AcceleratorConfigSpecStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AcceleratorConfigSpecStatusEnum(value)
     }
 }
 
 data class AcceleratorConfigSpecRequest(
-    /**
-     * Number of accelerator instances.
-     */
+    /** Number of accelerator instances. */
     val scale: Long,
-    /**
-     * Accelerator type (e.g. prefill_decode).
-     */
+    /** Accelerator type (e.g. prefill_decode). */
     val type: String,
-    /**
-     * DigitalOcean GPU slug.
-     */
-    @JsonProperty("accelerator_slug") val acceleratorSlug: String
+    /** DigitalOcean GPU slug. */
+    @JsonProperty("accelerator_slug") val acceleratorSlug: String,
 ) : SdkResource()
 
 data class DedicatedInferenceEndpoints(
-    /**
-     * Public FQDN of the Dedicated Inference instance.
-     */
+    /** Public FQDN of the Dedicated Inference instance. */
     @JsonProperty("public_endpoint_fqdn") val publicEndpointFqdn: String? = null,
-    /**
-     * Private VPC FQDN of the Dedicated Inference instance.
-     */
-    @JsonProperty("private_endpoint_fqdn") val privateEndpointFqdn: String? = null
+    /** Private VPC FQDN of the Dedicated Inference instance. */
+    @JsonProperty("private_endpoint_fqdn") val privateEndpointFqdn: String? = null,
 ) : SdkResource()
 
-/**
- * A Dedicated Inference instance.
- */
+/** A Dedicated Inference instance. */
 data class DedicatedInference(
-    /**
-     * Unique ID of the Dedicated Inference.
-     */
+    /** Unique ID of the Dedicated Inference. */
     val id: String? = null,
-    /**
-     * Current state of the Dedicated Inference.
-     */
+    /** Current state of the Dedicated Inference. */
     val status: DedicatedInferenceStatusEnum? = null,
-    /**
-     * DigitalOcean region where the Dedicated Inference is hosted.
-     */
+    /** DigitalOcean region where the Dedicated Inference is hosted. */
     val region: String? = null,
-    /**
-     * VPC UUID of the Dedicated Inference.
-     */
+    /** VPC UUID of the Dedicated Inference. */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
-    /**
-     * Structured configuration for a Dedicated Inference deployment.
-     */
+    /** Structured configuration for a Dedicated Inference deployment. */
     val spec: DedicatedInferenceSpec? = null,
-    /**
-     * Pending deployment when status is provisioning or updating.
-     */
-    @JsonProperty("pending_deployment_spec") val pendingDeploymentSpec: PendingDeploymentSpec? = null,
+    /** Pending deployment when status is provisioning or updating. */
+    @JsonProperty("pending_deployment_spec")
+    val pendingDeploymentSpec: PendingDeploymentSpec? = null,
     val endpoints: DedicatedInferenceEndpoints? = null,
-    /**
-     * When the Dedicated Inference was created.
-     */
+    /** When the Dedicated Inference was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * When the Dedicated Inference was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** When the Dedicated Inference was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Current state of the Dedicated Inference.
- */
-class DedicatedInferenceStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DedicatedInferenceStatusEnum && value == other.value
+/** Current state of the Dedicated Inference. */
+class DedicatedInferenceStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DedicatedInferenceStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,114 +98,76 @@ class DedicatedInferenceStatusEnum private constructor(
         @JvmField val ERROR = DedicatedInferenceStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DedicatedInferenceStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DedicatedInferenceStatusEnum(value)
     }
 }
 
-/**
- * A Dedicated Inference accelerator (GPU) in use by an instance.
- */
+/** A Dedicated Inference accelerator (GPU) in use by an instance. */
 data class DedicatedInferenceAccelerator(
-    /**
-     * Unique ID of the accelerator.
-     */
+    /** Unique ID of the accelerator. */
     val id: String? = null,
-    /**
-     * Name of the accelerator.
-     */
+    /** Name of the accelerator. */
     val name: String? = null,
-    /**
-     * DigitalOcean GPU slug.
-     */
+    /** DigitalOcean GPU slug. */
     val slug: String? = null,
-    /**
-     * Role of the accelerator (e.g. prefill_decode).
-     */
+    /** Role of the accelerator (e.g. prefill_decode). */
     val role: String? = null,
-    /**
-     * Status of the accelerator.
-     */
+    /** Status of the accelerator. */
     val status: String? = null,
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Access token for authenticating to Dedicated Inference endpoints.
- */
+/** Access token for authenticating to Dedicated Inference endpoints. */
 data class DedicatedInferenceAccessToken(
-    /**
-     * Unique ID of the token.
-     */
+    /** Unique ID of the token. */
     val id: String? = null,
-    /**
-     * Name of the token.
-     */
+    /** Name of the token. */
     val name: String? = null,
-    /**
-     * Token value; only returned once on create. Store securely.
-     */
+    /** Token value; only returned once on create. Store securely. */
     val value: String? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * When true, the token is managed by DigitalOcean (for example, system-provisioned). When false, the token was
-     * created by the user.
+     * When true, the token is managed by DigitalOcean (for example, system-provisioned). When
+     * false, the token was created by the user.
      */
-    @JsonProperty("is_managed") val isManaged: Boolean? = null
+    @JsonProperty("is_managed") val isManaged: Boolean? = null,
 ) : SdkResource()
 
 data class DedicatedInferenceCreateRequest(
-    /**
-     * Structured configuration for a Dedicated Inference deployment.
-     */
+    /** Structured configuration for a Dedicated Inference deployment. */
     val spec: DedicatedInferenceSpec,
-    /**
-     * Key-value pairs for provider tokens (e.g. Hugging Face).
-     */
-    @JsonProperty("access_tokens") val accessTokens: Map<String, String>? = null
+    /** Key-value pairs for provider tokens (e.g. Hugging Face). */
+    @JsonProperty("access_tokens") val accessTokens: Map<String, String>? = null,
 ) : SdkResource()
 
 data class DedicatedInferenceSpecVpc(
-    /**
-     * VPC UUID for the Dedicated Inference.
-     */
+    /** VPC UUID for the Dedicated Inference. */
     val uuid: String
 ) : SdkResource()
 
-/**
- * Structured configuration for a Dedicated Inference deployment.
- */
+/** Structured configuration for a Dedicated Inference deployment. */
 data class DedicatedInferenceSpec(
-    /**
-     * Spec version.
-     */
+    /** Spec version. */
     val version: Long,
-    /**
-     * Name of the Dedicated Inference. Must be unique within the team.
-     */
+    /** Name of the Dedicated Inference. Must be unique within the team. */
     val name: String,
-    /**
-     * DigitalOcean region where the Dedicated Inference is hosted.
-     */
+    /** DigitalOcean region where the Dedicated Inference is hosted. */
     val region: DedicatedInferenceSpecRegionEnum,
     val vpc: DedicatedInferenceSpecVpc,
-    /**
-     * Whether to expose a public LLM endpoint.
-     */
+    /** Whether to expose a public LLM endpoint. */
     @JsonProperty("enable_public_endpoint") val enablePublicEndpoint: Boolean,
-    /**
-     * At least one model deployment is required.
-     */
-    @JsonProperty("model_deployments") val modelDeployments: List<ModelDeploymentSpec>
+    /** At least one model deployment is required. */
+    @JsonProperty("model_deployments") val modelDeployments: List<ModelDeploymentSpec>,
 ) : SdkResource()
 
-/**
- * DigitalOcean region where the Dedicated Inference is hosted.
- */
-class DedicatedInferenceSpecRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DedicatedInferenceSpecRegionEnum && value == other.value
+/** DigitalOcean region where the Dedicated Inference is hosted. */
+class DedicatedInferenceSpecRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DedicatedInferenceSpecRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -251,52 +177,39 @@ class DedicatedInferenceSpecRegionEnum private constructor(
         @JvmField val TOR1 = DedicatedInferenceSpecRegionEnum("tor1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DedicatedInferenceSpecRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DedicatedInferenceSpecRegionEnum(value)
     }
 }
 
 data class DedicatedInferenceSpecRequestVpc(
-    /**
-     * VPC UUID for the Dedicated Inference.
-     */
+    /** VPC UUID for the Dedicated Inference. */
     val uuid: String
 ) : SdkResource()
 
-/**
- * Structured configuration for a Dedicated Inference deployment.
- */
+/** Structured configuration for a Dedicated Inference deployment. */
 data class DedicatedInferenceSpecRequest(
-    /**
-     * Spec version.
-     */
+    /** Spec version. */
     val version: Long,
-    /**
-     * Name of the Dedicated Inference. Must be unique within the team.
-     */
+    /** Name of the Dedicated Inference. Must be unique within the team. */
     val name: String,
-    /**
-     * DigitalOcean region where the Dedicated Inference is hosted.
-     */
+    /** DigitalOcean region where the Dedicated Inference is hosted. */
     val region: DedicatedInferenceSpecRequestRegionEnum,
     val vpc: DedicatedInferenceSpecRequestVpc,
-    /**
-     * Whether to expose a public LLM endpoint.
-     */
+    /** Whether to expose a public LLM endpoint. */
     @JsonProperty("enable_public_endpoint") val enablePublicEndpoint: Boolean,
-    /**
-     * At least one model deployment is required.
-     */
-    @JsonProperty("model_deployments") val modelDeployments: List<ModelDeploymentSpecRequest>
+    /** At least one model deployment is required. */
+    @JsonProperty("model_deployments") val modelDeployments: List<ModelDeploymentSpecRequest>,
 ) : SdkResource()
 
-/**
- * DigitalOcean region where the Dedicated Inference is hosted.
- */
-class DedicatedInferenceSpecRequestRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DedicatedInferenceSpecRequestRegionEnum && value == other.value
+/** DigitalOcean region where the Dedicated Inference is hosted. */
+class DedicatedInferenceSpecRequestRegionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DedicatedInferenceSpecRequestRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -306,65 +219,46 @@ class DedicatedInferenceSpecRequestRegionEnum private constructor(
         @JvmField val TOR1 = DedicatedInferenceSpecRequestRegionEnum("tor1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DedicatedInferenceSpecRequestRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DedicatedInferenceSpecRequestRegionEnum(value)
     }
 }
 
-/**
- * Provider tokens for model access (e.g. gated Hugging Face models).
- */
+/** Provider tokens for model access (e.g. gated Hugging Face models). */
 data class DedicatedInferenceUpdateRequestAccessTokens(
-    /**
-     * Hugging Face token required for gated models.
-     */
+    /** Hugging Face token required for gated models. */
     @JsonProperty("hugging_face_token") val huggingFaceToken: String? = null
 ) : SdkResource()
 
 data class DedicatedInferenceUpdateRequest(
-    /**
-     * Structured configuration for a Dedicated Inference deployment.
-     */
+    /** Structured configuration for a Dedicated Inference deployment. */
     val spec: DedicatedInferenceSpec? = null,
-    /**
-     * Provider tokens for model access (e.g. gated Hugging Face models).
-     */
-    @JsonProperty("access_tokens") val accessTokens: DedicatedInferenceUpdateRequestAccessTokens? = null
+    /** Provider tokens for model access (e.g. gated Hugging Face models). */
+    @JsonProperty("access_tokens")
+    val accessTokens: DedicatedInferenceUpdateRequestAccessTokens? = null,
 ) : SdkResource()
 
-/**
- * Configuration for a single model deployment.
- */
+/** Configuration for a single model deployment. */
 data class ModelDeploymentSpec(
-    /**
-     * Used to identify an existing deployment when updating; empty means create new.
-     */
+    /** Used to identify an existing deployment when updating; empty means create new. */
     @JsonProperty("model_id") val modelId: String? = null,
-    /**
-     * Model identifier (e.g. Hugging Face slug).
-     */
+    /** Model identifier (e.g. Hugging Face slug). */
     @JsonProperty("model_slug") val modelSlug: String? = null,
-    /**
-     * Model provider.
-     */
+    /** Model provider. */
     @JsonProperty("model_provider") val modelProvider: ModelDeploymentSpecModelProviderEnum? = null,
-    /**
-     * Workload-specific configuration (e.g. ISL/OSL in future).
-     */
+    /** Workload-specific configuration (e.g. ISL/OSL in future). */
     @JsonProperty("workload_config") val workloadConfig: Map<String, Any>? = null,
-    /**
-     * Accelerator configuration for this deployment.
-     */
-    val accelerators: List<AcceleratorConfigSpec>? = null
+    /** Accelerator configuration for this deployment. */
+    val accelerators: List<AcceleratorConfigSpec>? = null,
 ) : SdkResource()
 
-/**
- * Model provider.
- */
-class ModelDeploymentSpecModelProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ModelDeploymentSpecModelProviderEnum && value == other.value
+/** Model provider. */
+class ModelDeploymentSpecModelProviderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ModelDeploymentSpecModelProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -372,45 +266,34 @@ class ModelDeploymentSpecModelProviderEnum private constructor(
         @JvmField val HUGGING_FACE = ModelDeploymentSpecModelProviderEnum("hugging_face")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ModelDeploymentSpecModelProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ModelDeploymentSpecModelProviderEnum(value)
     }
 }
 
-/**
- * Configuration for a single model deployment.
- */
+/** Configuration for a single model deployment. */
 data class ModelDeploymentSpecRequest(
-    /**
-     * Used to identify an existing deployment when updating; empty means create new.
-     */
+    /** Used to identify an existing deployment when updating; empty means create new. */
     @JsonProperty("model_id") val modelId: String? = null,
-    /**
-     * Model identifier (e.g. Hugging Face slug).
-     */
+    /** Model identifier (e.g. Hugging Face slug). */
     @JsonProperty("model_slug") val modelSlug: String? = null,
-    /**
-     * Model provider.
-     */
-    @JsonProperty("model_provider") val modelProvider: ModelDeploymentSpecRequestModelProviderEnum? = null,
-    /**
-     * Workload-specific configuration (e.g. ISL/OSL in future).
-     */
+    /** Model provider. */
+    @JsonProperty("model_provider")
+    val modelProvider: ModelDeploymentSpecRequestModelProviderEnum? = null,
+    /** Workload-specific configuration (e.g. ISL/OSL in future). */
     @JsonProperty("workload_config") val workloadConfig: Map<String, Any>? = null,
-    /**
-     * Accelerator configuration for this deployment.
-     */
-    val accelerators: List<AcceleratorConfigSpecRequest>? = null
+    /** Accelerator configuration for this deployment. */
+    val accelerators: List<AcceleratorConfigSpecRequest>? = null,
 ) : SdkResource()
 
-/**
- * Model provider.
- */
-class ModelDeploymentSpecRequestModelProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Model provider. */
+class ModelDeploymentSpecRequestModelProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ModelDeploymentSpecRequestModelProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -418,52 +301,40 @@ class ModelDeploymentSpecRequestModelProviderEnum private constructor(
         @JvmField val HUGGING_FACE = ModelDeploymentSpecRequestModelProviderEnum("hugging_face")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ModelDeploymentSpecRequestModelProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ModelDeploymentSpecRequestModelProviderEnum(value)
     }
 }
 
 data class PendingDeploymentSpecVpc(
-    /**
-     * VPC UUID for the Dedicated Inference.
-     */
+    /** VPC UUID for the Dedicated Inference. */
     val uuid: String
 ) : SdkResource()
 
-/**
- * Pending deployment when status is provisioning or updating.
- */
+/** Pending deployment when status is provisioning or updating. */
 data class PendingDeploymentSpec(
-    /**
-     * Deployment UUID.
-     */
+    /** Deployment UUID. */
     val id: String? = null,
-    /**
-     * Spec version.
-     */
+    /** Spec version. */
     val version: Long? = null,
-    /**
-     * Name of the Dedicated Inference. Must be unique within the team.
-     */
+    /** Name of the Dedicated Inference. Must be unique within the team. */
     val name: String? = null,
     val status: PendingDeploymentSpecStatusEnum? = null,
     val vpc: PendingDeploymentSpecVpc? = null,
-    /**
-     * Whether to expose a public LLM endpoint.
-     */
+    /** Whether to expose a public LLM endpoint. */
     @JsonProperty("enable_public_endpoint") val enablePublicEndpoint: Boolean? = null,
-    /**
-     * At least one model deployment is required.
-     */
+    /** At least one model deployment is required. */
     @JsonProperty("model_deployments") val modelDeployments: List<ModelDeploymentSpec>? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-class PendingDeploymentSpecStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PendingDeploymentSpecStatusEnum && value == other.value
+class PendingDeploymentSpecStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PendingDeploymentSpecStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -472,6 +343,7 @@ class PendingDeploymentSpecStatusEnum private constructor(
         @JvmField val UPDATING = PendingDeploymentSpecStatusEnum("updating")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PendingDeploymentSpecStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PendingDeploymentSpecStatusEnum(value)
     }
 }

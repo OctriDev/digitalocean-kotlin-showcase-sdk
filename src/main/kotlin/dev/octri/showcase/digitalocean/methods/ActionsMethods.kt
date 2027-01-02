@@ -20,8 +20,9 @@ import kotlinx.coroutines.flow.Flow
 object ActionsMethods {
 
     /**
-     * This will be the entire list of actions taken on your account, so it will be quite large. As with any large
-     * collection returned by the API, the results will be paginated with only 20 on each page by default.
+     * This will be the entire list of actions taken on your account, so it will be quite large. As
+     * with any large collection returned by the API, the results will be paginated with only 20 on
+     * each page by default.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -30,20 +31,27 @@ object ActionsMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions {
         return actionsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [actionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun actionsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -55,22 +63,28 @@ object ActionsMethods {
                 "GET",
                 "/v2/actions",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * This will be the entire list of actions taken on your account, so it will be quite large. As with any large
-     * collection returned by the API, the results will be paginated with only 20 on each page by default.
+     * This will be the entire list of actions taken on your account, so it will be quite large. As
+     * with any large collection returned by the API, the results will be paginated with only 20 on
+     * each page by default.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -79,44 +93,46 @@ object ActionsMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Action> =
-        sdkItems(actionsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Action> = sdkItems(actionsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [actionsListPaginated], each with the answer it came in. */
     fun actionsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions, Action>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsList(clientConfig, perPage, count, options)
-        val found = answer.actions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions, Action>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = actionsList(clientConfig, perPage, count, options)
+            val found = answer.actions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
      *
-     * @param actionId A unique numeric ID that can be used to identify and reference
-     *   an action.
+     * @param actionId A unique numeric ID that can be used to identify and reference an action.
      */
     suspend fun actionsGet(
         clientConfig: ClientConfig,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionResponse {
         return actionsGetWithRawResponse(clientConfig, actionId, options).data
     }
 
-    /** [actionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun actionsGetWithRawResponse(
         clientConfig: ClientConfig,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionResponse> {
         Validation.validateRange("action_id", actionId, Validation.RangeOpts(min = 1.0))
 
@@ -127,15 +143,15 @@ object ActionsMethods {
                 config = clientConfig,
                 operationId = "actionsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -10,23 +10,20 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * An object containing a `state` attribute whose value is set to a string indicating the current status of the node.
+ * An object containing a `state` attribute whose value is set to a string indicating the current
+ * status of the node.
  */
 data class NodeStatus(
-    /**
-     * A string indicating the current status of the node.
-     */
+    /** A string indicating the current status of the node. */
     val state: NodeStatusStateEnum? = null
 ) : SdkResource()
 
-/**
- * A string indicating the current status of the node.
- */
-class NodeStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** A string indicating the current status of the node. */
+class NodeStatusStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is NodeStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,42 +34,37 @@ class NodeStatusStateEnum private constructor(
         @JvmField val DELETING = NodeStatusStateEnum("deleting")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NodeStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NodeStatusStateEnum(value)
     }
 }
 
 data class Node(
-    /**
-     * A unique ID that can be used to identify and reference the node.
-     */
+    /** A unique ID that can be used to identify and reference the node. */
     val id: String? = null,
-    /**
-     * An automatically generated, human-readable name for the node.
-     */
+    /** An automatically generated, human-readable name for the node. */
     val name: String? = null,
     /**
-     * An object containing a `state` attribute whose value is set to a string indicating the current status of the
-     * node.
+     * An object containing a `state` attribute whose value is set to a string indicating the
+     * current status of the node.
      */
     val status: NodeStatus? = null,
-    /**
-     * The ID of the Droplet used for the worker node.
-     */
+    /** The ID of the Droplet used for the worker node. */
     @JsonProperty("droplet_id") val dropletId: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the node was created.
+     * A time value given in ISO8601 combined date and time format that represents when the node was
+     * created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the node was last updated.
+     * A time value given in ISO8601 combined date and time format that represents when the node was
+     * last updated.
      */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-data class NodePoolCreate(
-    @JsonProperty("node_pool") val nodePool: KubernetesNodePool? = null
-) : SdkResource()
+data class NodePoolCreate(@JsonProperty("node_pool") val nodePool: KubernetesNodePool? = null) :
+    SdkResource()
 
-data class NodePoolUpdate(
-    @JsonProperty("node_pool") val nodePool: KubernetesNodePool? = null
-) : SdkResource()
+data class NodePoolUpdate(@JsonProperty("node_pool") val nodePool: KubernetesNodePool? = null) :
+    SdkResource()

@@ -8,27 +8,23 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class DatabaseLayoutOption(
     @JsonProperty("num_nodes") val numNodes: Long? = null,
-    /**
-     * An array of objects containing the slugs available with various node counts
-     */
-    val sizes: List<String>? = null
+    /** An array of objects containing the slugs available with various node counts */
+    val sizes: List<String>? = null,
 ) : SdkResource()
 
 typealias DatabaseVersionAvailabilities = List<DatabaseVersionAvailability>
 
 data class DatabaseVersionAvailability(
     /**
-     * A timestamp referring to the date when the particular version will no longer be supported. If null, the version
-     * does not have an end of life timeline.
+     * A timestamp referring to the date when the particular version will no longer be supported. If
+     * null, the version does not have an end of life timeline.
      */
     @JsonProperty("end_of_life") val endOfLife: String? = null,
     /**
-     * A timestamp referring to the date when the particular version will no longer be available for creating new
-     * clusters. If null, the version does not have an end of availability timeline.
+     * A timestamp referring to the date when the particular version will no longer be available for
+     * creating new clusters. If null, the version does not have an end of availability timeline.
      */
     @JsonProperty("end_of_availability") val endOfAvailability: String? = null,
-    /**
-     * The engine version.
-     */
-    val version: String? = null
+    /** The engine version. */
+    val version: String? = null,
 ) : SdkResource()

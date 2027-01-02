@@ -6,29 +6,19 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Request body for text-to-speech generation.
- */
+/** Request body for text-to-speech generation. */
 data class CreateSpeechRequest(
-    /**
-     * The text-to-speech model to use.
-     */
+    /** The text-to-speech model to use. */
     val model: String,
-    /**
-     * The text to convert to speech.
-     */
+    /** The text to convert to speech. */
     val input: String,
-    /**
-     * The voice to use for synthesis.
-     */
+    /** The voice to use for synthesis. */
     val voice: String? = null,
     /**
-     * The audio format to return. Supported values include `mp3` and `wav`. The API may return raw audio bytes or a
-     * JSON envelope with base64-encoded audio.
+     * The audio format to return. Supported values include `mp3` and `wav`. The API may return raw
+     * audio bytes or a JSON envelope with base64-encoded audio.
      */
     @JsonProperty("response_format") val responseFormat: String? = null,
-    /**
-     * Optional style or delivery instructions for the synthesizer.
-     */
-    val instructions: String? = null
+    /** Optional style or delivery instructions for the synthesizer. */
+    val instructions: String? = null,
 ) : SdkResource()

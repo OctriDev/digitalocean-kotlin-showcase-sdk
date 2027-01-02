@@ -44,20 +44,27 @@ object Uptime {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllChecks {
         return uptimeListChecksWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [uptimeListChecks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeListChecks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeListChecksWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllChecks> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -69,16 +76,21 @@ object Uptime {
                 "GET",
                 "/v2/uptime/checks",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "uptimeListChecks",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -93,36 +105,34 @@ object Uptime {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Check> =
-        sdkItems(uptimeListChecksPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Check> = sdkItems(uptimeListChecksPages(clientConfig, perPage, page, options))
 
     /** The pages of [uptimeListChecksPaginated], each with the answer it came in. */
     fun uptimeListChecksPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllChecks, Check>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = uptimeListChecks(clientConfig, perPage, count, options)
-        val found = answer.checks.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllChecks, Check>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = uptimeListChecks(clientConfig, perPage, count, options)
+            val found = answer.checks.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table
-     * below in the JSON body.
+     * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the
+     * attributes in the table below in the JSON body.
      *
      * @param name A human-friendly display name.
      * @param type The type of health check to perform.
      * @param target The endpoint to perform healthchecks on.
-     * @param regions An array containing the selected regions to perform
-     *   healthchecks from.
-     * @param enabled A boolean value indicating whether the check is
-     *   enabled/disabled.
+     * @param regions An array containing the selected regions to perform healthchecks from.
+     * @param enabled A boolean value indicating whether the check is enabled/disabled.
      */
     suspend fun uptimeCreateCheck(
         clientConfig: ClientConfig,
@@ -131,12 +141,24 @@ object Uptime {
         target: String,
         regions: List<UptimeCreateCheckRegionsItemEnum>,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCheck {
-        return uptimeCreateCheckWithRawResponse(clientConfig, name, type, target, regions, enabled, options).data
+        return uptimeCreateCheckWithRawResponse(
+                clientConfig,
+                name,
+                type,
+                target,
+                regions,
+                enabled,
+                options,
+            )
+            .data
     }
 
-    /** [uptimeCreateCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeCreateCheck], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeCreateCheckWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -144,50 +166,56 @@ object Uptime {
         target: String,
         regions: List<UptimeCreateCheckRegionsItemEnum>,
         enabled: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingCheck> {
         return SdkClient.request<ExistingCheck>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/uptime/checks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "type" to type,
-                    "target" to target,
-                    "regions" to regions,
-                    "enabled" to enabled
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "type" to type,
+                        "target" to target,
+                        "regions" to regions,
+                        "enabled" to enabled,
+                    ),
                 operationId = "uptimeCreateCheck",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
+     * To show information about an existing check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID`.
      *
      * @param checkId A unique identifier for a check.
      */
     suspend fun uptimeGetCheck(
         clientConfig: ClientConfig,
         checkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCheck {
         return uptimeGetCheckWithRawResponse(clientConfig, checkId, options).data
     }
 
-    /** [uptimeGetCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeGetCheck], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun uptimeGetCheckWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingCheck> {
         Validation.validateUuid("check_id", checkId)
 
@@ -198,28 +226,28 @@ object Uptime {
                 config = clientConfig,
                 operationId = "uptimeGetCheck",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
+     * To update the settings of an Uptime check, send a PUT request to
+     * `/v2/uptime/checks/$CHECK_ID`.
      *
      * @param checkId A unique identifier for a check.
      * @param name A human-friendly display name.
      * @param type The type of health check to perform.
      * @param target The endpoint to perform healthchecks on.
-     * @param regions An array containing the selected regions to perform
-     *   healthchecks from.
-     * @param enabled A boolean value indicating whether the check is
-     *   enabled/disabled.
+     * @param regions An array containing the selected regions to perform healthchecks from.
+     * @param enabled A boolean value indicating whether the check is enabled/disabled.
      */
     suspend fun uptimeUpdateCheck(
         clientConfig: ClientConfig,
@@ -229,21 +257,25 @@ object Uptime {
         target: String? = null,
         regions: List<UptimeUpdateCheckRegionsItemEnum>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCheck {
         return uptimeUpdateCheckWithRawResponse(
-            clientConfig,
-            checkId,
-            name,
-            type,
-            target,
-            regions,
-            enabled,
-            options
-        ).data
+                clientConfig,
+                checkId,
+                name,
+                type,
+                target,
+                regions,
+                enabled,
+                options,
+            )
+            .data
     }
 
-    /** [uptimeUpdateCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeUpdateCheck], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeUpdateCheckWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
@@ -252,7 +284,7 @@ object Uptime {
         target: String? = null,
         regions: List<UptimeUpdateCheckRegionsItemEnum>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingCheck> {
         Validation.validateUuid("check_id", checkId)
 
@@ -261,42 +293,51 @@ object Uptime {
                 "PUT",
                 "/v2/uptime/checks/${SdkClient.encodePathSegment(checkId, name = "check_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "type" to SdkClient.omitIfNull(type),
-                    "target" to SdkClient.omitIfNull(target),
-                    "regions" to SdkClient.omitIfNull(regions),
-                    "enabled" to SdkClient.omitIfNull(enabled)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "type" to SdkClient.omitIfNull(type),
+                        "target" to SdkClient.omitIfNull(target),
+                        "regions" to SdkClient.omitIfNull(regions),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                    ),
                 operationId = "uptimeUpdateCheck",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no body
-     * will be returned in response to a successful request. Deleting a check will also delete alerts associated with
-     * the check.
+     * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204
+     * status code with no body will be returned in response to a successful request. Deleting a
+     * check will also delete alerts associated with the check.
      *
      * @param checkId A unique identifier for a check.
      */
-    suspend fun uptimeDeleteCheck(clientConfig: ClientConfig, checkId: String, options: RequestOptions? = null): Unit {
+    suspend fun uptimeDeleteCheck(
+        clientConfig: ClientConfig,
+        checkId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return uptimeDeleteCheckWithRawResponse(clientConfig, checkId, options).data
     }
 
-    /** [uptimeDeleteCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeDeleteCheck], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeDeleteCheckWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("check_id", checkId)
 
@@ -308,35 +349,40 @@ object Uptime {
                 operationId = "uptimeDeleteCheck",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
+     * To show information about an existing check's state, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/state`.
      *
      * @param checkId A unique identifier for a check.
      */
     suspend fun uptimeGetCheckState(
         clientConfig: ClientConfig,
         checkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCheckState {
         return uptimeGetCheckStateWithRawResponse(clientConfig, checkId, options).data
     }
 
-    /** [uptimeGetCheckState], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeGetCheckState], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeGetCheckStateWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingCheckState> {
         Validation.validateUuid("check_id", checkId)
 
@@ -348,19 +394,21 @@ object Uptime {
                 config = clientConfig,
                 operationId = "uptimeGetCheckState",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+     * To list all of the alerts for an Uptime check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts`.
      *
      * @param checkId A unique identifier for a check.
      * @param perPage Number of items returned per page
@@ -371,23 +419,30 @@ object Uptime {
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllAlerts {
         return uptimeListAlertsWithRawResponse(clientConfig, checkId, perPage, page, options).data
     }
 
-    /** [uptimeListAlerts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeListAlerts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeListAlertsWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllAlerts> {
         Validation.validateUuid("check_id", checkId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -400,22 +455,28 @@ object Uptime {
                 "/v2/uptime/checks/${SdkClient.encodePathSegment(checkId, name = "check_id")}" +
                     "/alerts",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "uptimeListAlerts",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+     * To list all of the alerts for an Uptime check, send a GET request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts`.
      *
      * @param checkId A unique identifier for a check.
      * @param perPage Number of items returned per page
@@ -426,9 +487,8 @@ object Uptime {
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Alert> =
-        sdkItems(uptimeListAlertsPages(clientConfig, checkId, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Alert> = sdkItems(uptimeListAlertsPages(clientConfig, checkId, perPage, page, options))
 
     /** The pages of [uptimeListAlertsPaginated], each with the answer it came in. */
     fun uptimeListAlertsPages(
@@ -436,28 +496,28 @@ object Uptime {
         checkId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllAlerts, Alert>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = uptimeListAlerts(clientConfig, checkId, perPage, count, options)
-        val found = answer.alerts.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllAlerts, Alert>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = uptimeListAlerts(clientConfig, checkId, perPage, count, options)
+            val found = answer.alerts.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the attributes
-     * in the table below in the JSON body.
+     * To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts`
+     * specifying the attributes in the table below in the JSON body.
      *
      * @param checkId A unique identifier for a check.
      * @param name A human-friendly display name.
      * @param type The type of alert.
      * @param notifications The notification settings for a trigger alert.
-     * @param period Period of time the threshold must be exceeded to trigger the
-     *   alert.
-     * @param threshold The threshold at which the alert will enter a trigger state.
-     *   The specific threshold is dependent on the alert type.
+     * @param period Period of time the threshold must be exceeded to trigger the alert.
+     * @param threshold The threshold at which the alert will enter a trigger state. The specific
+     *   threshold is dependent on the alert type.
      * @param comparison The comparison operator used against the alert's threshold.
      */
     suspend fun uptimeCreateAlert(
@@ -469,22 +529,26 @@ object Uptime {
         period: UptimeCreateAlertPeriodEnum,
         threshold: Long? = null,
         comparison: UptimeCreateAlertComparisonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingAlert {
         return uptimeCreateAlertWithRawResponse(
-            clientConfig,
-            checkId,
-            name,
-            type,
-            notifications,
-            period,
-            threshold,
-            comparison,
-            options
-        ).data
+                clientConfig,
+                checkId,
+                name,
+                type,
+                notifications,
+                period,
+                threshold,
+                comparison,
+                options,
+            )
+            .data
     }
 
-    /** [uptimeCreateAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeCreateAlert], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeCreateAlertWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
@@ -494,7 +558,7 @@ object Uptime {
         period: UptimeCreateAlertPeriodEnum,
         threshold: Long? = null,
         comparison: UptimeCreateAlertComparisonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingAlert> {
         Validation.validateUuid("check_id", checkId)
 
@@ -504,23 +568,25 @@ object Uptime {
                 "/v2/uptime/checks/${SdkClient.encodePathSegment(checkId, name = "check_id")}" +
                     "/alerts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "type" to type,
-                    "notifications" to notifications,
-                    "period" to period,
-                    "threshold" to SdkClient.omitIfNull(threshold),
-                    "comparison" to SdkClient.omitIfNull(comparison)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "type" to type,
+                        "notifications" to notifications,
+                        "period" to period,
+                        "threshold" to SdkClient.omitIfNull(threshold),
+                        "comparison" to SdkClient.omitIfNull(comparison),
+                    ),
                 operationId = "uptimeCreateAlert",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -536,17 +602,20 @@ object Uptime {
         clientConfig: ClientConfig,
         checkId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingAlert {
         return uptimeGetAlertWithRawResponse(clientConfig, checkId, alertId, options).data
     }
 
-    /** [uptimeGetAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeGetAlert], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun uptimeGetAlertWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingAlert> {
         Validation.validateUuid("check_id", checkId)
 
@@ -560,29 +629,30 @@ object Uptime {
                 config = clientConfig,
                 operationId = "uptimeGetAlert",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
+     * To update the settings of an Uptime alert, send a PUT request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
      *
      * @param checkId A unique identifier for a check.
      * @param alertId A unique identifier for an alert.
      * @param name A human-friendly display name.
      * @param type The type of alert.
      * @param notifications The notification settings for a trigger alert.
-     * @param period Period of time the threshold must be exceeded to trigger the
-     *   alert.
-     * @param threshold The threshold at which the alert will enter a trigger state.
-     *   The specific threshold is dependent on the alert type.
+     * @param period Period of time the threshold must be exceeded to trigger the alert.
+     * @param threshold The threshold at which the alert will enter a trigger state. The specific
+     *   threshold is dependent on the alert type.
      * @param comparison The comparison operator used against the alert's threshold.
      */
     suspend fun uptimeUpdateAlert(
@@ -595,23 +665,27 @@ object Uptime {
         period: UptimeUpdateAlertPeriodEnum,
         threshold: Long? = null,
         comparison: UptimeUpdateAlertComparisonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingAlert {
         return uptimeUpdateAlertWithRawResponse(
-            clientConfig,
-            checkId,
-            alertId,
-            name,
-            type,
-            notifications,
-            period,
-            threshold,
-            comparison,
-            options
-        ).data
+                clientConfig,
+                checkId,
+                alertId,
+                name,
+                type,
+                notifications,
+                period,
+                threshold,
+                comparison,
+                options,
+            )
+            .data
     }
 
-    /** [uptimeUpdateAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeUpdateAlert], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeUpdateAlertWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
@@ -622,7 +696,7 @@ object Uptime {
         period: UptimeUpdateAlertPeriodEnum,
         threshold: Long? = null,
         comparison: UptimeUpdateAlertComparisonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingAlert> {
         Validation.validateUuid("check_id", checkId)
 
@@ -634,30 +708,33 @@ object Uptime {
                 "/v2/uptime/checks/${SdkClient.encodePathSegment(checkId, name = "check_id")}" +
                     "/alerts/${SdkClient.encodePathSegment(alertId, name = "alert_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "type" to type,
-                    "notifications" to notifications,
-                    "period" to period,
-                    "threshold" to SdkClient.omitIfNull(threshold),
-                    "comparison" to SdkClient.omitIfNull(comparison)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "type" to type,
+                        "notifications" to notifications,
+                        "period" to period,
+                        "threshold" to SdkClient.omitIfNull(threshold),
+                        "comparison" to SdkClient.omitIfNull(comparison),
+                    ),
                 operationId = "uptimeUpdateAlert",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
-     * code with no body will be returned in response to a successful request.
+     * To delete an Uptime alert, send a DELETE request to
+     * `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status code with no body will be
+     * returned in response to a successful request.
      *
      * @param checkId A unique identifier for a check.
      * @param alertId A unique identifier for an alert.
@@ -666,17 +743,20 @@ object Uptime {
         clientConfig: ClientConfig,
         checkId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return uptimeDeleteAlertWithRawResponse(clientConfig, checkId, alertId, options).data
     }
 
-    /** [uptimeDeleteAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uptimeDeleteAlert], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uptimeDeleteAlertWithRawResponse(
         clientConfig: ClientConfig,
         checkId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("check_id", checkId)
 
@@ -691,15 +771,15 @@ object Uptime {
                 operationId = "uptimeDeleteAlert",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

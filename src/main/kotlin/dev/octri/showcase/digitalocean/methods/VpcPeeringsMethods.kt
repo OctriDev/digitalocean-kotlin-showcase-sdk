@@ -27,29 +27,35 @@ object VpcPeeringsMethods {
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param region The slug identifier for the region where the resource is
-     *   available.
+     * @param region The slug identifier for the region where the resource is available.
      */
     suspend fun vpcPeeringsList(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcPeerings {
         return vpcPeeringsListWithRawResponse(clientConfig, perPage, page, region, options).data
     }
 
-    /** [vpcPeeringsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcPeeringsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcPeeringsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllVpcPeerings> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -61,20 +67,22 @@ object VpcPeeringsMethods {
                 "GET",
                 "/v2/vpc_peerings",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "region" to SdkClient.queryValue(region)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "region" to SdkClient.queryValue(region),
+                    ),
                 operationId = "vpcPeeringsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -84,15 +92,14 @@ object VpcPeeringsMethods {
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param region The slug identifier for the region where the resource is
-     *   available.
+     * @param region The slug identifier for the region where the resource is available.
      */
     fun vpcPeeringsListPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcPeering> =
         sdkItems(vpcPeeringsListPages(clientConfig, perPage, page, region, options))
 
@@ -102,40 +109,44 @@ object VpcPeeringsMethods {
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllVpcPeerings, VpcPeering>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcPeeringsList(clientConfig, perPage, count, region, options)
-        val found = answer.vpcPeerings.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllVpcPeerings, VpcPeering>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = vpcPeeringsList(clientConfig, perPage, count, region, options)
+            val found = answer.vpcPeerings.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and a list of two VPC
-     * IDs to peer. The response code, 202 Accepted, does not indicate the success or failure of the operation, just
-     * that the request has been accepted for processing.
+     * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and
+     * a list of two VPC IDs to peer. The response code, 202 Accepted, does not indicate the success
+     * or failure of the operation, just that the request has been accepted for processing.
      *
-     * @param name The name of the VPC peering. Must be unique within the team and
-     *   may only contain alphanumeric characters and dashes.
+     * @param name The name of the VPC peering. Must be unique within the team and may only contain
+     *   alphanumeric characters and dashes.
      * @param vpcIds An array of the two peered VPCs IDs.
      */
     suspend fun vpcPeeringsCreate(
         clientConfig: ClientConfig,
         name: String,
         vpcIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProvisioningVpcPeering {
         return vpcPeeringsCreateWithRawResponse(clientConfig, name, vpcIds, options).data
     }
 
-    /** [vpcPeeringsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcPeeringsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcPeeringsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         vpcIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProvisioningVpcPeering> {
         Validation.validatePattern("name", name, "^[a-zA-Z0-9\\-]+$")
 
@@ -149,34 +160,39 @@ object VpcPeeringsMethods {
                 body = SdkClient.bodyMap("name" to name, "vpc_ids" to vpcIds),
                 operationId = "vpcPeeringsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
+     * To show information about an existing VPC Peering, send a GET request to
+     * `/v2/vpc_peerings/$VPC_PEERING_ID`.
      *
      * @param vpcPeeringId A unique identifier for a VPC peering.
      */
     suspend fun vpcPeeringsGet(
         clientConfig: ClientConfig,
         vpcPeeringId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActiveVpcPeering {
         return vpcPeeringsGetWithRawResponse(clientConfig, vpcPeeringId, options).data
     }
 
-    /** [vpcPeeringsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcPeeringsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun vpcPeeringsGetWithRawResponse(
         clientConfig: ClientConfig,
         vpcPeeringId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActiveVpcPeering> {
         Validation.validateUuid("vpc_peering_id", vpcPeeringId)
 
@@ -188,40 +204,44 @@ object VpcPeeringsMethods {
                 config = clientConfig,
                 operationId = "vpcPeeringsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new
-     * `name` in the request body.
+     * To update the name of a VPC peering, send a PATCH request to
+     * `/v2/vpc_peerings/$VPC_PEERING_ID` with the new `name` in the request body.
      *
      * @param vpcPeeringId A unique identifier for a VPC peering.
-     * @param name The name of the VPC peering. Must be unique within the team and
-     *   may only contain alphanumeric characters and dashes.
+     * @param name The name of the VPC peering. Must be unique within the team and may only contain
+     *   alphanumeric characters and dashes.
      */
     suspend fun vpcPeeringsPatch(
         clientConfig: ClientConfig,
         vpcPeeringId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActiveVpcPeering {
         return vpcPeeringsPatchWithRawResponse(clientConfig, vpcPeeringId, name, options).data
     }
 
-    /** [vpcPeeringsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcPeeringsPatch], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcPeeringsPatchWithRawResponse(
         clientConfig: ClientConfig,
         vpcPeeringId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActiveVpcPeering> {
         Validation.validateUuid("vpc_peering_id", vpcPeeringId)
 
@@ -236,13 +256,14 @@ object VpcPeeringsMethods {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "vpcPeeringsPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -255,16 +276,19 @@ object VpcPeeringsMethods {
     suspend fun vpcPeeringsDelete(
         clientConfig: ClientConfig,
         vpcPeeringId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletingVpcPeering {
         return vpcPeeringsDeleteWithRawResponse(clientConfig, vpcPeeringId, options).data
     }
 
-    /** [vpcPeeringsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcPeeringsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcPeeringsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         vpcPeeringId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletingVpcPeering> {
         Validation.validateUuid("vpc_peering_id", vpcPeeringId)
 
@@ -276,15 +300,15 @@ object VpcPeeringsMethods {
                 config = clientConfig,
                 operationId = "vpcPeeringsDelete",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

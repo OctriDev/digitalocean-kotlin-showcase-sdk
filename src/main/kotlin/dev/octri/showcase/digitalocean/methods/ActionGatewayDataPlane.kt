@@ -28,19 +28,19 @@ import kotlinx.coroutines.flow.Flow
 object ActionGatewayDataPlane {
 
     /**
-     * Lists the catalog tools that a session can call, ordered by name. The list applies the session's `tools`
-     * selection and omits tools that its policy always denies. Each page includes an `ETag` header. Send it in
-     * `If-None-Match` to receive `304 Not Modified` while the page is unchanged.
+     * Lists the catalog tools that a session can call, ordered by name. The list applies the
+     * session's `tools` selection and omits tools that its policy always denies. Each page includes
+     * an `ETag` header. Send it in `If-None-Match` to receive `304 Not Modified` while the page is
+     * unchanged.
      *
-     * @param xSessionId The session to act in: the UUID at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
-     * @param pageSize The number of tools returned per page, from 1 to 100. Defaults
-     *   to 20 when omitted. Other values are rejected with 400.
-     * @param pageToken The `next_page_token` from the previous response. A token is
-     *   only valid for the session that received it.
-     * @param ifNoneMatch The `ETag` from a previous response for the same page. If
-     *   the page is unchanged, the response is `304 Not Modified` with no body.
+     * @param xSessionId The session to act in: the UUID at the end of the session's `sessionUrn`
+     *   and `mcpUrl`. The session must belong to the authenticated user and team.
+     * @param pageSize The number of tools returned per page, from 1 to 100. Defaults to 20 when
+     *   omitted. Other values are rejected with 400.
+     * @param pageToken The `next_page_token` from the previous response. A token is only valid for
+     *   the session that received it.
+     * @param ifNoneMatch The `ETag` from a previous response for the same page. If the page is
+     *   unchanged, the response is `304 Not Modified` with no body.
      */
     suspend fun gatewayToolsList(
         clientConfig: ClientConfig,
@@ -48,24 +48,39 @@ object ActionGatewayDataPlane {
         pageSize: Long? = null,
         pageToken: String? = null,
         ifNoneMatch: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionToolsResponse {
-        return gatewayToolsListWithRawResponse(clientConfig, xSessionId, pageSize, pageToken, ifNoneMatch, options).data
+        return gatewayToolsListWithRawResponse(
+                clientConfig,
+                xSessionId,
+                pageSize,
+                pageToken,
+                ifNoneMatch,
+                options,
+            )
+            .data
     }
 
-    /** [gatewayToolsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gatewayToolsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gatewayToolsListWithRawResponse(
         clientConfig: ClientConfig,
         xSessionId: String,
         pageSize: Long? = null,
         pageToken: String? = null,
         ifNoneMatch: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionToolsResponse> {
         Validation.validateUuid("X-Session-Id", xSessionId)
 
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListSessionToolsResponse>(
@@ -73,43 +88,46 @@ object ActionGatewayDataPlane {
                 "GET",
                 "/tools",
                 config = clientConfig,
-                query = mapOf(
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "gatewayToolsList",
-                extraHeaders = SdkClient.headers(
-                    "X-Session-Id" to SdkClient.headerValue(xSessionId, false),
-                    "If-None-Match" to SdkClient.headerValue(ifNoneMatch, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "X-Session-Id" to SdkClient.headerValue(xSessionId, false),
+                        "If-None-Match" to SdkClient.headerValue(ifNoneMatch, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ToolResultError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to Forbidden::class.java,
-                    "412" to ToolResultError::class.java,
-                    "429" to ToolResultError::class.java,
-                    "500" to ToolResultError::class.java,
-                    "503" to ToolResultError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ToolResultError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to Forbidden::class.java,
+                        "412" to ToolResultError::class.java,
+                        "429" to ToolResultError::class.java,
+                        "500" to ToolResultError::class.java,
+                        "503" to ToolResultError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the catalog tools that a session can call, ordered by name. The list applies the session's `tools`
-     * selection and omits tools that its policy always denies. Each page includes an `ETag` header. Send it in
-     * `If-None-Match` to receive `304 Not Modified` while the page is unchanged.
+     * Lists the catalog tools that a session can call, ordered by name. The list applies the
+     * session's `tools` selection and omits tools that its policy always denies. Each page includes
+     * an `ETag` header. Send it in `If-None-Match` to receive `304 Not Modified` while the page is
+     * unchanged.
      *
-     * @param xSessionId The session to act in: the UUID at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
-     * @param pageSize The number of tools returned per page, from 1 to 100. Defaults
-     *   to 20 when omitted. Other values are rejected with 400.
-     * @param pageToken The `next_page_token` from the previous response. A token is
-     *   only valid for the session that received it.
-     * @param ifNoneMatch The `ETag` from a previous response for the same page. If
-     *   the page is unchanged, the response is `304 Not Modified` with no body.
+     * @param xSessionId The session to act in: the UUID at the end of the session's `sessionUrn`
+     *   and `mcpUrl`. The session must belong to the authenticated user and team.
+     * @param pageSize The number of tools returned per page, from 1 to 100. Defaults to 20 when
+     *   omitted. Other values are rejected with 400.
+     * @param pageToken The `next_page_token` from the previous response. A token is only valid for
+     *   the session that received it.
+     * @param ifNoneMatch The `ETag` from a previous response for the same page. If the page is
+     *   unchanged, the response is `304 Not Modified` with no body.
      */
     fun gatewayToolsListPaginated(
         clientConfig: ClientConfig,
@@ -117,9 +135,18 @@ object ActionGatewayDataPlane {
         pageSize: Long? = null,
         pageToken: String? = null,
         ifNoneMatch: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTool> =
-        sdkItems(gatewayToolsListPages(clientConfig, xSessionId, pageSize, pageToken, ifNoneMatch, options))
+        sdkItems(
+            gatewayToolsListPages(
+                clientConfig,
+                xSessionId,
+                pageSize,
+                pageToken,
+                ifNoneMatch,
+                options,
+            )
+        )
 
     /** The pages of [gatewayToolsListPaginated], each with the answer it came in. */
     fun gatewayToolsListPages(
@@ -128,32 +155,33 @@ object ActionGatewayDataPlane {
         pageSize: Long? = null,
         pageToken: String? = null,
         ifNoneMatch: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSessionToolsResponse, SessionTool>> = sdkPages(pageToken) { position ->
-        val answer = gatewayToolsList(clientConfig, xSessionId, pageSize, position, ifNoneMatch, options)
-        val found = answer.tools.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListSessionToolsResponse, SessionTool>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                gatewayToolsList(clientConfig, xSessionId, pageSize, position, ifNoneMatch, options)
+            val found = answer.tools.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Finds the catalog tools that fit one or more use cases. This is the REST form of the `action_search` MCP tool.
-     * Each query is searched independently and returns its own result group, so you can see which tools serve which
-     * goal. Results include each tool's `inputSchema`, so you can call a tool with `POST /tools/invoke` without another
-     * lookup. Results include only tools that the session can call. If the session policy requires approval for
-     * `action_search`, the response is a…
+     * Finds the catalog tools that fit one or more use cases. This is the REST form of the
+     * `action_search` MCP tool. Each query is searched independently and returns its own result
+     * group, so you can see which tools serve which goal. Results include each tool's
+     * `inputSchema`, so you can call a tool with `POST /tools/invoke` without another lookup.
+     * Results include only tools that the session can call. If the session policy requires approval
+     * for `action_search`, the response is a…
      *
-     * @param xSessionId The session to act in: the UUID at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
-     * @param queries Independent search queries. Split separate actions into
-     *   separate queries. Each query is searched on its own and gets its own result
-     *   group.
+     * @param xSessionId The session to act in: the UUID at the end of the session's `sessionUrn`
+     *   and `mcpUrl`. The session must belong to the authenticated user and team.
+     * @param queries Independent search queries. Split separate actions into separate queries. Each
+     *   query is searched on its own and gets its own result group.
      * @param providers Restricts every query to these providers.
      * @param tags Restricts every query to tools with these tags.
-     * @param limit The maximum number of tools returned per query. Values above 50
-     *   are capped at 50.
+     * @param limit The maximum number of tools returned per query. Values above 50 are capped
+     *   at 50.
      */
     suspend fun gatewayToolsListSearch(
         clientConfig: ClientConfig,
@@ -162,20 +190,24 @@ object ActionGatewayDataPlane {
         providers: List<String>? = null,
         tags: List<String>? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataPlaneSearchToolsResponse {
         return gatewayToolsListSearchWithRawResponse(
-            clientConfig,
-            xSessionId,
-            queries,
-            providers,
-            tags,
-            limit,
-            options
-        ).data
+                clientConfig,
+                xSessionId,
+                queries,
+                providers,
+                tags,
+                limit,
+                options,
+            )
+            .data
     }
 
-    /** [gatewayToolsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gatewayToolsListSearch], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun gatewayToolsListSearchWithRawResponse(
         clientConfig: ClientConfig,
         xSessionId: String,
@@ -183,7 +215,7 @@ object ActionGatewayDataPlane {
         providers: List<String>? = null,
         tags: List<String>? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataPlaneSearchToolsResponse> {
         Validation.validateUuid("X-Session-Id", xSessionId)
 
@@ -198,60 +230,67 @@ object ActionGatewayDataPlane {
                 "POST",
                 "/tools/search",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "queries" to queries,
-                    "providers" to SdkClient.omitIfNull(providers),
-                    "tags" to SdkClient.omitIfNull(tags),
-                    "limit" to SdkClient.omitIfNull(limit)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "queries" to queries,
+                        "providers" to SdkClient.omitIfNull(providers),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "limit" to SdkClient.omitIfNull(limit),
+                    ),
                 operationId = "gatewayToolsListSearch",
-                extraHeaders = SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
                 options = options,
-                errors = mapOf(
-                    "400" to ToolResultError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to Forbidden::class.java,
-                    "412" to ToolResultError::class.java,
-                    "413" to ToolResultError::class.java,
-                    "429" to ToolResultError::class.java,
-                    "500" to ToolResultError::class.java,
-                    "503" to ToolResultError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ToolResultError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to Forbidden::class.java,
+                        "412" to ToolResultError::class.java,
+                        "413" to ToolResultError::class.java,
+                        "429" to ToolResultError::class.java,
+                        "500" to ToolResultError::class.java,
+                        "503" to ToolResultError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Runs 1 to 10 tool calls in parallel and returns one result per call, in request order. This is the REST form of
-     * the `action_invoke` MCP tool. Each call is checked against the session's tool selection and policy, uses the
-     * session actor's connections, and applies any output view bound to the tool in the session. A well-formed request
-     * returns `200` even when some calls fail. Check each item's `result.status`, and use `success_count` and
-     * `error_count` to branch without scanning…
+     * Runs 1 to 10 tool calls in parallel and returns one result per call, in request order. This
+     * is the REST form of the `action_invoke` MCP tool. Each call is checked against the session's
+     * tool selection and policy, uses the session actor's connections, and applies any output view
+     * bound to the tool in the session. A well-formed request returns `200` even when some calls
+     * fail. Check each item's `result.status`, and use `success_count` and `error_count` to branch
+     * without scanning…
      *
-     * @param xSessionId The session to act in: the UUID at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
+     * @param xSessionId The session to act in: the UUID at the end of the session's `sessionUrn`
+     *   and `mcpUrl`. The session must belong to the authenticated user and team.
      * @param tools The tool calls to run in parallel.
-     * @param rationale One sentence explaining why the tools are being called.
-     *   Values longer than 512 characters are truncated.
+     * @param rationale One sentence explaining why the tools are being called. Values longer than
+     *   512 characters are truncated.
      */
     suspend fun gatewayToolsRun(
         clientConfig: ClientConfig,
         xSessionId: String,
         tools: List<ToolCall>,
         rationale: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InvokeToolsResponse {
-        return gatewayToolsRunWithRawResponse(clientConfig, xSessionId, tools, rationale, options).data
+        return gatewayToolsRunWithRawResponse(clientConfig, xSessionId, tools, rationale, options)
+            .data
     }
 
-    /** [gatewayToolsRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gatewayToolsRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gatewayToolsRunWithRawResponse(
         clientConfig: ClientConfig,
         xSessionId: String,
         tools: List<ToolCall>,
         rationale: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InvokeToolsResponse> {
         Validation.validateUuid("X-Session-Id", xSessionId)
 
@@ -262,54 +301,63 @@ object ActionGatewayDataPlane {
                 "POST",
                 "/tools/invoke",
                 config = clientConfig,
-                body = SdkClient.bodyMap("tools" to tools, "rationale" to SdkClient.omitIfNull(rationale)),
+                body =
+                    SdkClient.bodyMap(
+                        "tools" to tools,
+                        "rationale" to SdkClient.omitIfNull(rationale),
+                    ),
                 operationId = "gatewayToolsRun",
-                extraHeaders = SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
                 options = options,
-                errors = mapOf(
-                    "400" to ToolResultError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ToolResultError::class.java,
-                    "403" to Forbidden::class.java,
-                    "412" to ToolResultError::class.java,
-                    "413" to ToolResultError::class.java,
-                    "429" to ToolResultError::class.java,
-                    "500" to ToolResultError::class.java,
-                    "503" to ToolResultError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ToolResultError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ToolResultError::class.java,
+                        "403" to Forbidden::class.java,
+                        "412" to ToolResultError::class.java,
+                        "413" to ToolResultError::class.java,
+                        "429" to ToolResultError::class.java,
+                        "500" to ToolResultError::class.java,
+                        "503" to ToolResultError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Runs Python code in an ephemeral sandbox and returns its `stdout`, `stderr`, and `exit_code`. This is the REST
-     * form of the `action_code` MCP tool. Use it for computation, parsing, and data processing, or to chain several
-     * catalog tools in one request. The sandbox provides `invoke_digitalocean_tool(name, arguments)`, which calls a
-     * catalog tool and returns a tool result. Those calls follow the session's tool selection and policy. Each request
-     * runs in a fresh sandbox, so state…
+     * Runs Python code in an ephemeral sandbox and returns its `stdout`, `stderr`, and `exit_code`.
+     * This is the REST form of the `action_code` MCP tool. Use it for computation, parsing, and
+     * data processing, or to chain several catalog tools in one request. The sandbox provides
+     * `invoke_digitalocean_tool(name, arguments)`, which calls a catalog tool and returns a tool
+     * result. Those calls follow the session's tool selection and policy. Each request runs in a
+     * fresh sandbox, so state…
      *
-     * @param xSessionId The session to act in: the UUID at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
-     * @param code Python source to run. The sandbox provides
-     *   `invoke_digitalocean_tool(name: str, arguments: dict) -> dict`, which calls a
-     *   catalog tool under the session's policy and returns a tool result.
+     * @param xSessionId The session to act in: the UUID at the end of the session's `sessionUrn`
+     *   and `mcpUrl`. The session must belong to the authenticated user and team.
+     * @param code Python source to run. The sandbox provides `invoke_digitalocean_tool(name: str,
+     *   arguments: dict) -> dict`, which calls a catalog tool under the session's policy and
+     *   returns a tool result.
      */
     suspend fun gatewayCodeRun(
         clientConfig: ClientConfig,
         xSessionId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExecuteCodeResponse {
         return gatewayCodeRunWithRawResponse(clientConfig, xSessionId, code, options).data
     }
 
-    /** [gatewayCodeRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gatewayCodeRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gatewayCodeRunWithRawResponse(
         clientConfig: ClientConfig,
         xSessionId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExecuteCodeResponse> {
         Validation.validateUuid("X-Session-Id", xSessionId)
 
@@ -320,33 +368,35 @@ object ActionGatewayDataPlane {
                 config = clientConfig,
                 body = SdkClient.bodyMap("code" to code),
                 operationId = "gatewayCodeRun",
-                extraHeaders = SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
                 options = options,
-                errors = mapOf(
-                    "400" to ToolResultError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to Forbidden::class.java,
-                    "412" to ToolResultError::class.java,
-                    "413" to ToolResultError::class.java,
-                    "429" to ToolResultError::class.java,
-                    "500" to ToolResultError::class.java,
-                    "503" to ToolResultError::class.java,
-                    "504" to ToolResultError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ToolResultError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to Forbidden::class.java,
+                        "412" to ToolResultError::class.java,
+                        "413" to ToolResultError::class.java,
+                        "429" to ToolResultError::class.java,
+                        "500" to ToolResultError::class.java,
+                        "503" to ToolResultError::class.java,
+                        "504" to ToolResultError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Approves or denies a tool call that is waiting for approval. A tool result returns `_meta.status` set to
-     * `requires_approval` when the session policy sets `ask` for the call, and its `_meta.decide` gives this request's
-     * path. Send the decision with the session owner's token. Approval is a separate control request, not a tool, so an
-     * agent cannot approve its own calls. After approving, repeat the original call with the same arguments before
-     * `expires_at`. An approval applies only…
+     * Approves or denies a tool call that is waiting for approval. A tool result returns
+     * `_meta.status` set to `requires_approval` when the session policy sets `ask` for the call,
+     * and its `_meta.decide` gives this request's path. Send the decision with the session owner's
+     * token. Approval is a separate control request, not a tool, so an agent cannot approve its own
+     * calls. After approving, repeat the original call with the same arguments before `expires_at`.
+     * An approval applies only…
      *
-     * @param sessionId The session UUID: the value at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
+     * @param sessionId The session UUID: the value at the end of the session's `sessionUrn` and
+     *   `mcpUrl`. The session must belong to the authenticated user and team.
      * @param approvalId The `approval_id` from a tool result whose `_meta.status` is
      *   `requires_approval`.
      * @param decision Whether to let the pending call run.
@@ -356,21 +406,28 @@ object ActionGatewayDataPlane {
         sessionId: String,
         approvalId: String,
         decision: ApprovalDecisionDecisionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApprovalDecisionResponse {
-        return gatewaySessionApprovalsUpdateWithRawResponse(clientConfig, sessionId, approvalId, decision, options).data
+        return gatewaySessionApprovalsUpdateWithRawResponse(
+                clientConfig,
+                sessionId,
+                approvalId,
+                decision,
+                options,
+            )
+            .data
     }
 
     /**
-     * [gatewaySessionApprovalsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [gatewaySessionApprovalsUpdate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun gatewaySessionApprovalsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         approvalId: String,
         decision: ApprovalDecisionDecisionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApprovalDecisionResponse> {
         Validation.validateUuid("session_id", sessionId)
 
@@ -386,31 +443,32 @@ object ActionGatewayDataPlane {
                 body = SdkClient.bodyMap("decision" to decision),
                 operationId = "gatewaySessionApprovalsUpdate",
                 options = options,
-                errors = mapOf(
-                    "400" to ToolResultError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to Forbidden::class.java,
-                    "404" to ToolResultError::class.java,
-                    "409" to ToolResultError::class.java,
-                    "412" to ToolResultError::class.java,
-                    "429" to ToolResultError::class.java,
-                    "500" to ToolResultError::class.java,
-                    "503" to ToolResultError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ToolResultError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to Forbidden::class.java,
+                        "404" to ToolResultError::class.java,
+                        "409" to ToolResultError::class.java,
+                        "412" to ToolResultError::class.java,
+                        "429" to ToolResultError::class.java,
+                        "500" to ToolResultError::class.java,
+                        "503" to ToolResultError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Approves or denies a tool call that is waiting for approval, identifying the session with the `X-Session-Id`
-     * header. It behaves the same as `POST /approvals/session/{session_id}/{approval_id}`, which is the path returned
-     * in a result's `_meta.decide`.
+     * Approves or denies a tool call that is waiting for approval, identifying the session with the
+     * `X-Session-Id` header. It behaves the same as `POST
+     * /approvals/session/{session_id}/{approval_id}`, which is the path returned in a result's
+     * `_meta.decide`.
      *
      * @param approvalId The `approval_id` from a tool result whose `_meta.status` is
      *   `requires_approval`.
-     * @param xSessionId The session to act in: the UUID at the end of the session's
-     *   `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
-     *   and team.
+     * @param xSessionId The session to act in: the UUID at the end of the session's `sessionUrn`
+     *   and `mcpUrl`. The session must belong to the authenticated user and team.
      * @param decision Whether to let the pending call run.
      */
     suspend fun gatewayApprovalsUpdate(
@@ -418,18 +476,28 @@ object ActionGatewayDataPlane {
         approvalId: String,
         xSessionId: String,
         decision: ApprovalDecisionDecisionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApprovalDecisionResponse {
-        return gatewayApprovalsUpdateWithRawResponse(clientConfig, approvalId, xSessionId, decision, options).data
+        return gatewayApprovalsUpdateWithRawResponse(
+                clientConfig,
+                approvalId,
+                xSessionId,
+                decision,
+                options,
+            )
+            .data
     }
 
-    /** [gatewayApprovalsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gatewayApprovalsUpdate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun gatewayApprovalsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         approvalId: String,
         xSessionId: String,
         decision: ApprovalDecisionDecisionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApprovalDecisionResponse> {
         Validation.validateUuid("approval_id", approvalId)
 
@@ -442,21 +510,22 @@ object ActionGatewayDataPlane {
                 config = clientConfig,
                 body = SdkClient.bodyMap("decision" to decision),
                 operationId = "gatewayApprovalsUpdate",
-                extraHeaders = SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Session-Id" to SdkClient.headerValue(xSessionId, false)),
                 options = options,
-                errors = mapOf(
-                    "400" to ToolResultError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to Forbidden::class.java,
-                    "404" to ToolResultError::class.java,
-                    "409" to ToolResultError::class.java,
-                    "412" to ToolResultError::class.java,
-                    "429" to ToolResultError::class.java,
-                    "500" to ToolResultError::class.java,
-                    "503" to ToolResultError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ToolResultError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to Forbidden::class.java,
+                        "404" to ToolResultError::class.java,
+                        "409" to ToolResultError::class.java,
+                        "412" to ToolResultError::class.java,
+                        "429" to ToolResultError::class.java,
+                        "500" to ToolResultError::class.java,
+                        "503" to ToolResultError::class.java,
+                    ),
             )
         )
     }
-
 }

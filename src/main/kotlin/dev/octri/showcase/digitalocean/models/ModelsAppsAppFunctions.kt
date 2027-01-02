@@ -9,26 +9,27 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem(
     @JsonProperty("metric_label") val metricLabel: String? = null,
     @JsonProperty("metric_value") val metricValue: Double? = null,
-    @JsonProperty("time_window") val timeWindow: String? = null
+    @JsonProperty("time_window") val timeWindow: String? = null,
 ) : SdkResource()
 
 data class AppFunctionsComponentHealth(
     val name: String? = null,
     @JsonProperty("functions_component_health_metrics")
-    val functionsComponentHealthMetrics: List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>? = null
+    val functionsComponentHealthMetrics:
+        List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>? =
+        null,
 ) : SdkResource()
 
 data class AppFunctionsSpecCors(
-    /**
-     * The set of allowed CORS origins.
-     */
+    /** The set of allowed CORS origins. */
     @JsonProperty("allow_origins") val allowOrigins: List<AppsStringMatch>? = null,
     /**
      * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
      */
     @JsonProperty("allow_methods") val allowMethods: List<String>? = null,
     /**
-     * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+     * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers`
+     * header.
      */
     @JsonProperty("allow_headers") val allowHeaders: List<String>? = null,
     /**
@@ -37,43 +38,40 @@ data class AppFunctionsSpecCors(
      */
     @JsonProperty("expose_headers") val exposeHeaders: List<String>? = null,
     /**
-     * An optional duration specifying how long browsers can cache the results of a preflight request. This configures
-     * the `Access-Control-Max-Age` header.
+     * An optional duration specifying how long browsers can cache the results of a preflight
+     * request. This configures the `Access-Control-Max-Age` header.
      */
     @JsonProperty("max_age") val maxAge: String? = null,
     /**
-     * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials
-     * mode is include. This configures the `Access-Control-Allow-Credentials` header.
+     * Whether browsers should expose the response to the client-side JavaScript code when the
+     * request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials`
+     * header.
      */
-    @JsonProperty("allow_credentials") val allowCredentials: Boolean? = null
+    @JsonProperty("allow_credentials") val allowCredentials: Boolean? = null,
 ) : SdkResource()
 
 data class AppFunctionsSpec(
-    /**
-     * The name. Must be unique across all components within the same app.
-     */
+    /** The name. Must be unique across all components within the same app. */
     val name: String,
     val cors: AppFunctionsSpecCors? = null,
     /**
-     * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+     * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this
+     * component.
      */
     val routes: List<AppRouteSpec>? = null,
     /**
-     * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
-     * build context. Must be relative to the root of the repo.
+     * An optional path to the working directory to use for the build. For Dockerfile builds, this
+     * will be used as the build context. Must be relative to the root of the repo.
      */
     @JsonProperty("source_dir") val sourceDir: String? = null,
     val alerts: List<AppAlertSpec>? = null,
-    /**
-     * A list of environment variables made available to the component.
-     */
+    /** A list of environment variables made available to the component. */
     val envs: List<AppVariableDefinition>? = null,
     val git: AppsGitSourceSpec? = null,
     val github: AppsGithubSourceSpec? = null,
     val gitlab: AppsGitlabSourceSpec? = null,
     val bitbucket: AppsBitbucketSourceSpec? = null,
-    /**
-     * A list of configured log forwarding destinations.
-     */
-    @JsonProperty("log_destinations") val logDestinations: List<AppLogDestinationDefinition>? = null
+    /** A list of configured log forwarding destinations. */
+    @JsonProperty("log_destinations")
+    val logDestinations: List<AppLogDestinationDefinition>? = null,
 ) : SdkResource()

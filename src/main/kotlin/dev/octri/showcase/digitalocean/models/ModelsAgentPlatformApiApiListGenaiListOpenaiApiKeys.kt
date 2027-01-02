@@ -6,20 +6,12 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * ListOpenAIAPIKeysOutput is used to return the list of OpenAI API keys for a specific agent.
- */
+/** ListOpenAIAPIKeysOutput is used to return the list of OpenAI API keys for a specific agent. */
 data class ApiListOpenAIAPIKeysOutput(
-    /**
-     * Api key infos
-     */
+    /** Api key infos */
     @JsonProperty("api_key_infos") val apiKeyInfos: List<ApiOpenAIAPIKeyInfo>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
-    val meta: ApiMeta? = null
+    /** Meta information about the data set */
+    val meta: ApiMeta? = null,
 ) : SdkResource()

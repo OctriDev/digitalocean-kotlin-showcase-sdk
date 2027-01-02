@@ -8,126 +8,136 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Output for listing scenario sets.
- */
+/** Output for listing scenario sets. */
 data class ApiListScenarioSetsOutput(
-    /**
-     * Sort-by values available for this list request.
-     */
+    /** Sort-by values available for this list request. */
     @JsonProperty("available_sort_by") val availableSortBy: List<ApiScenarioSetSortField>? = null,
-    /**
-     * Sort-direction values available for this list request.
-     */
-    @JsonProperty("available_sort_directions") val availableSortDirections: List<ApiSortDirection>? = null,
-    /**
-     * Source kinds available for filtering this list request.
-     */
-    @JsonProperty("available_source_kinds") val availableSourceKinds: List<ApiScenarioSetSourceKind>? = null,
-    /**
-     * Statuses available for filtering this list request.
-     */
+    /** Sort-direction values available for this list request. */
+    @JsonProperty("available_sort_directions")
+    val availableSortDirections: List<ApiSortDirection>? = null,
+    /** Source kinds available for filtering this list request. */
+    @JsonProperty("available_source_kinds")
+    val availableSourceKinds: List<ApiScenarioSetSourceKind>? = null,
+    /** Statuses available for filtering this list request. */
     @JsonProperty("available_statuses") val availableStatuses: List<ApiScenarioSetStatus>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
+    /** Meta information about the data set */
     val meta: ApiMeta? = null,
-    /**
-     * The scenario sets for the current page.
-     */
-    @JsonProperty("scenario_sets") val scenarioSets: List<ApiScenarioSet>? = null
+    /** The scenario sets for the current page. */
+    @JsonProperty("scenario_sets") val scenarioSets: List<ApiScenarioSet>? = null,
 ) : SdkResource()
 
 /**
- * Sortable fields for listing scenario sets. - SCENARIO_SET_SORT_FIELD_CREATED_AT: Sort by creation date. Default. -
- * SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name (case-insensitive). - SCENARIO_SET_SORT_FIELD_STATUS:
- * Sort by status using lifecycle order (generating → ready → terminal). - SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort
- * by scenario_count. - SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
+ * Sortable fields for listing scenario sets. - SCENARIO_SET_SORT_FIELD_CREATED_AT: Sort by creation
+ * date. Default. - SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name
+ * (case-insensitive). - SCENARIO_SET_SORT_FIELD_STATUS: Sort by status using lifecycle order
+ * (generating → ready → terminal). - SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by
+ * scenario_count. - SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
  */
-class ApiScenarioSetSortField private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiScenarioSetSortField && value == other.value
+class ApiScenarioSetSortField private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiScenarioSetSortField && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SCENARIO_SET_SORT_FIELD_UNSPECIFIED = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_UNSPECIFIED")
-        @JvmField val SCENARIO_SET_SORT_FIELD_CREATED_AT = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_CREATED_AT")
-        @JvmField val SCENARIO_SET_SORT_FIELD_NAME = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_NAME")
-        @JvmField val SCENARIO_SET_SORT_FIELD_STATUS = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_STATUS")
+        val SCENARIO_SET_SORT_FIELD_UNSPECIFIED =
+            ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_UNSPECIFIED")
         @JvmField
-        val SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT")
-        @JvmField val SCENARIO_SET_SORT_FIELD_UPDATED_AT = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_UPDATED_AT")
+        val SCENARIO_SET_SORT_FIELD_CREATED_AT =
+            ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_CREATED_AT")
+        @JvmField
+        val SCENARIO_SET_SORT_FIELD_NAME = ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_NAME")
+        @JvmField
+        val SCENARIO_SET_SORT_FIELD_STATUS =
+            ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_STATUS")
+        @JvmField
+        val SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT =
+            ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT")
+        @JvmField
+        val SCENARIO_SET_SORT_FIELD_UPDATED_AT =
+            ApiScenarioSetSortField("SCENARIO_SET_SORT_FIELD_UPDATED_AT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiScenarioSetSortField(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiScenarioSetSortField(value)
     }
 }
 
 /**
- * How a scenario set was created. - SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from uploaded or inline scenarios. -
- * SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED: Produced by goal-driven generation. - SCENARIO_SET_SOURCE_KIND_LIBRARY:
- * Copied from a platform-curated library entry. - SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed
- * Signals export.
+ * How a scenario set was created. - SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from uploaded or
+ * inline scenarios. - SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED: Produced by goal-driven
+ * generation. - SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied from a platform-curated library entry. -
+ * SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals export.
  */
-class ApiScenarioSetSourceKind private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiScenarioSetSourceKind && value == other.value
+class ApiScenarioSetSourceKind private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiScenarioSetSourceKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SCENARIO_SET_SOURCE_KIND_UNSPECIFIED = ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_UNSPECIFIED")
+        val SCENARIO_SET_SOURCE_KIND_UNSPECIFIED =
+            ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_UNSPECIFIED")
         @JvmField
-        val SCENARIO_SET_SOURCE_KIND_USER_UPLOAD = ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_USER_UPLOAD")
+        val SCENARIO_SET_SOURCE_KIND_USER_UPLOAD =
+            ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_USER_UPLOAD")
         @JvmField
-        val SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED = ApiScenarioSetSourceKind(
-            "SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED"
-        )
-        @JvmField val SCENARIO_SET_SOURCE_KIND_LIBRARY = ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_LIBRARY")
+        val SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED =
+            ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED")
         @JvmField
-        val SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED = ApiScenarioSetSourceKind(
-            "SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED"
-        )
+        val SCENARIO_SET_SOURCE_KIND_LIBRARY =
+            ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_LIBRARY")
+        @JvmField
+        val SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED =
+            ApiScenarioSetSourceKind("SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiScenarioSetSourceKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiScenarioSetSourceKind(value)
     }
 }
 
 /**
- * Lifecycle status of a scenario set. Uploaded sets are created as ready. Generated sets start as generating and then
- * become ready, failed, or cancelled. - SCENARIO_SET_STATUS_GENERATING: Generation is in progress. The scenarios are
- * not ready yet. - SCENARIO_SET_STATUS_READY: The scenario set is ready to use. - SCENARIO_SET_STATUS_FAILED:
- * Generation failed. The scenario set has no readable scenarios. - SCENARIO_SET_STATUS_CANCELLED: Generation was
- * cancelled before completion.
+ * Lifecycle status of a scenario set. Uploaded sets are created as ready. Generated sets start as
+ * generating and then become ready, failed, or cancelled. - SCENARIO_SET_STATUS_GENERATING:
+ * Generation is in progress. The scenarios are not ready yet. - SCENARIO_SET_STATUS_READY: The
+ * scenario set is ready to use. - SCENARIO_SET_STATUS_FAILED: Generation failed. The scenario set
+ * has no readable scenarios. - SCENARIO_SET_STATUS_CANCELLED: Generation was cancelled before
+ * completion.
  */
-class ApiScenarioSetStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiScenarioSetStatus && value == other.value
+class ApiScenarioSetStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiScenarioSetStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SCENARIO_SET_STATUS_UNSPECIFIED = ApiScenarioSetStatus("SCENARIO_SET_STATUS_UNSPECIFIED")
-        @JvmField val SCENARIO_SET_STATUS_GENERATING = ApiScenarioSetStatus("SCENARIO_SET_STATUS_GENERATING")
+        @JvmField
+        val SCENARIO_SET_STATUS_UNSPECIFIED =
+            ApiScenarioSetStatus("SCENARIO_SET_STATUS_UNSPECIFIED")
+        @JvmField
+        val SCENARIO_SET_STATUS_GENERATING = ApiScenarioSetStatus("SCENARIO_SET_STATUS_GENERATING")
         @JvmField val SCENARIO_SET_STATUS_READY = ApiScenarioSetStatus("SCENARIO_SET_STATUS_READY")
-        @JvmField val SCENARIO_SET_STATUS_FAILED = ApiScenarioSetStatus("SCENARIO_SET_STATUS_FAILED")
-        @JvmField val SCENARIO_SET_STATUS_CANCELLED = ApiScenarioSetStatus("SCENARIO_SET_STATUS_CANCELLED")
+        @JvmField
+        val SCENARIO_SET_STATUS_FAILED = ApiScenarioSetStatus("SCENARIO_SET_STATUS_FAILED")
+        @JvmField
+        val SCENARIO_SET_STATUS_CANCELLED = ApiScenarioSetStatus("SCENARIO_SET_STATUS_CANCELLED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiScenarioSetStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiScenarioSetStatus(value)
     }
 }

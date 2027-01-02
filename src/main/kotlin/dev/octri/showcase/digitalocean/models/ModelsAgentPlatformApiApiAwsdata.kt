@@ -6,40 +6,24 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * AWS S3 Data Source
- */
+/** AWS S3 Data Source */
 data class ApiAWSDataSource(
-    /**
-     * Spaces bucket name
-     */
+    /** Spaces bucket name */
     @JsonProperty("bucket_name") val bucketName: String? = null,
     @JsonProperty("item_path") val itemPath: String? = null,
-    /**
-     * The AWS Key ID
-     */
+    /** The AWS Key ID */
     @JsonProperty("key_id") val keyId: String? = null,
-    /**
-     * Region of bucket
-     */
+    /** Region of bucket */
     val region: String? = null,
-    /**
-     * The AWS Secret Key
-     */
-    @JsonProperty("secret_key") val secretKey: String? = null
+    /** The AWS Secret Key */
+    @JsonProperty("secret_key") val secretKey: String? = null,
 ) : SdkResource()
 
-/**
- * AWS S3 Data Source for Display
- */
+/** AWS S3 Data Source for Display */
 data class ApiAWSDataSourceDisplay(
-    /**
-     * Spaces bucket name
-     */
+    /** Spaces bucket name */
     @JsonProperty("bucket_name") val bucketName: String? = null,
     @JsonProperty("item_path") val itemPath: String? = null,
-    /**
-     * Region of bucket
-     */
-    val region: String? = null
+    /** Region of bucket */
+    val region: String? = null,
 ) : SdkResource()

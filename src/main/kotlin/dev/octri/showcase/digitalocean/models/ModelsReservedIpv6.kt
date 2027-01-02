@@ -18,40 +18,32 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class ReservedIpv6(
-    /**
-     * The public IP address of the reserved IPv6. It also serves as its identifier.
-     */
+    /** The public IP address of the reserved IPv6. It also serves as its identifier. */
     val ip: String? = null,
-    /**
-     * The date and time when the reserved IPv6 was reserved.
-     */
+    /** The date and time when the reserved IPv6 was reserved. */
     @JsonProperty("reserved_at") val reservedAt: OffsetDateTime? = null,
     /**
-     * The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be
-     * returned.
+     * The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the
+     * region_slug will be returned.
      */
     @JsonProperty("region_slug") val regionSlug: String? = null,
-    val droplet: ReservedIpv6Droplet? = null
+    val droplet: ReservedIpv6Droplet? = null,
 ) : SdkResource()
 
 data class ReservedIpv6Create(
-    /**
-     * The slug identifier for the region the reserved IPv6 will be reserved to.
-     */
+    /** The slug identifier for the region the reserved IPv6 will be reserved to. */
     @JsonProperty("region_slug") val regionSlug: String
 ) : SdkResource()
 
 data class ReservedIpv6CreateResponseReservedIpv6(
-    /**
-     * The public IP address of the reserved IPv6. It also serves as its identifier.
-     */
+    /** The public IP address of the reserved IPv6. It also serves as its identifier. */
     val ip: String? = null,
     /**
-     * The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be
-     * returned.
+     * The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the
+     * region_slug will be returned.
      */
     @JsonProperty("region_slug") val regionSlug: String? = null,
-    @JsonProperty("reserved_at") val reservedAt: OffsetDateTime? = null
+    @JsonProperty("reserved_at") val reservedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class ReservedIpv6CreateResponse(
@@ -77,14 +69,22 @@ sealed interface ReservedIpv6Droplet {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ReservedIpv6Droplet::class.java, "no ReservedIpv6Droplet branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReservedIpv6Droplet::class.java,
+                        "no ReservedIpv6Droplet branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ReservedIpv6Droplet
 
     companion object {
@@ -93,29 +93,24 @@ sealed interface ReservedIpv6Droplet {
 }
 
 data class ReservedIpv6ListReservedIpv6sItem(
-    /**
-     * The public IP address of the reserved IPv6. It also serves as its identifier.
-     */
+    /** The public IP address of the reserved IPv6. It also serves as its identifier. */
     val ip: String? = null,
     /**
-     * The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be
-     * returned.
+     * The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the
+     * region_slug will be returned.
      */
     @JsonProperty("region_slug") val regionSlug: String? = null,
     @JsonProperty("reserved_at") val reservedAt: OffsetDateTime? = null,
-    /**
-     * Requires `droplet:read` scope.
-     */
-    val droplet: ReservedIpv6ListReservedIpv6sItemDroplet? = null
+    /** Requires `droplet:read` scope. */
+    val droplet: ReservedIpv6ListReservedIpv6sItemDroplet? = null,
 ) : SdkResource()
 
 data class ReservedIpv6List(
-    @JsonProperty("reserved_ipv6s") val reservedIpv6s: List<ReservedIpv6ListReservedIpv6sItem>? = null
+    @JsonProperty("reserved_ipv6s")
+    val reservedIpv6s: List<ReservedIpv6ListReservedIpv6sItem>? = null
 ) : SdkResource()
 
-/**
- * Requires `droplet:read` scope.
- */
+/** Requires `droplet:read` scope. */
 @JsonDeserialize(using = ReservedIpv6ListReservedIpv6sItemDroplet.Deserializer::class)
 sealed interface ReservedIpv6ListReservedIpv6sItemDroplet {
     /** Chooses the branch this payload is shaped like. */
@@ -126,7 +121,8 @@ sealed interface ReservedIpv6ListReservedIpv6sItemDroplet {
         ): ReservedIpv6ListReservedIpv6sItemDroplet {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReservedIpv6ListReservedIpv6sItemDroplet>> = listOf(Droplet::class.java)
+            val objectTypes: List<Class<out ReservedIpv6ListReservedIpv6sItemDroplet>> =
+                listOf(Droplet::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -135,17 +131,24 @@ sealed interface ReservedIpv6ListReservedIpv6sItemDroplet {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReservedIpv6ListReservedIpv6sItemDroplet::class.java,
-                    "no ReservedIpv6ListReservedIpv6sItemDroplet branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReservedIpv6ListReservedIpv6sItemDroplet::class.java,
+                        "no ReservedIpv6ListReservedIpv6sItemDroplet branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : ReservedIpv6ListReservedIpv6sItemDroplet
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        ReservedIpv6ListReservedIpv6sItemDroplet
 
     companion object {
         fun of(value: Map<String, Any>): ReservedIpv6ListReservedIpv6sItemDroplet = MapValue(value)
@@ -154,8 +157,9 @@ sealed interface ReservedIpv6ListReservedIpv6sItemDroplet {
 
 data class ReservedIPv6ListResponse(
     val meta: MetaMeta,
-    @JsonProperty("reserved_ipv6s") val reservedIpv6s: List<ReservedIpv6ListReservedIpv6sItem>? = null,
-    val links: PageLinks? = null
+    @JsonProperty("reserved_ipv6s")
+    val reservedIpv6s: List<ReservedIpv6ListReservedIpv6sItem>? = null,
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class ReservedIpv6Response(

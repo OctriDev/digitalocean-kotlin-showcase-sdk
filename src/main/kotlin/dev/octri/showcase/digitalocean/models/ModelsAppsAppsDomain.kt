@@ -16,14 +16,14 @@ data class AppsDomain(
     val spec: AppDomainSpec? = null,
     val validations: List<AppDomainValidation>? = null,
     @JsonProperty("rotate_validation_records") val rotateValidationRecords: Boolean? = null,
-    @JsonProperty("certificate_expires_at") val certificateExpiresAt: OffsetDateTime? = null
+    @JsonProperty("certificate_expires_at") val certificateExpiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-class AppsDomainPhase private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppsDomainPhase private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppsDomainPhase && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -35,10 +35,9 @@ class AppsDomainPhase private constructor(
         @JvmField val ERROR = AppsDomainPhase("ERROR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsDomainPhase(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsDomainPhase(value)
     }
 }
 
-data class AppsDomainProgress(
-    val steps: List<Map<String, Any>>? = null
-) : SdkResource()
+data class AppsDomainProgress(val steps: List<Map<String, Any>>? = null) : SdkResource()

@@ -6,8 +6,6 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListWorkspacesOutput(
-    /**
-     * Workspaces
-     */
+    /** Workspaces */
     val workspaces: List<ApiWorkspace>? = null
 ) : SdkResource()

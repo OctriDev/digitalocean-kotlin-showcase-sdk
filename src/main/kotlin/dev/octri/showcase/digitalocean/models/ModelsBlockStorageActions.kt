@@ -20,49 +20,39 @@ import kotlin.reflect.KProperty1
 
 data class VolumeAction(
     /**
-     * This is the type of action that the object represents. For example, this could be "transfer" to represent the
-     * state of an image transfer action.
+     * This is the type of action that the object represents. For example, this could be "transfer"
+     * to represent the state of an image transfer action.
      */
     val type: String? = null,
-    /**
-     * A unique identifier for the resource that the action is associated with.
-     */
+    /** A unique identifier for the resource that the action is associated with. */
     @JsonProperty("resource_id") val resourceId: Long? = null,
-    /**
-     * A unique numeric ID that can be used to identify and reference an action.
-     */
+    /** A unique numeric ID that can be used to identify and reference an action. */
     val id: Long? = null,
-    /**
-     * The current status of the action. This can be "in-progress", "completed", or "errored".
-     */
+    /** The current status of the action. This can be "in-progress", "completed", or "errored". */
     val status: ActionStatusEnum? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was initiated.
      */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was completed.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * The type of resource that the action is associated with.
-     */
+    /** The type of resource that the action is associated with. */
     @JsonProperty("resource_type") val resourceType: String? = null,
     val region: Region? = null,
-    /**
-     * A human-readable string that is used as a unique identifier for each region.
-     */
-    @JsonProperty("region_slug") val regionSlug: String? = null
+    /** A human-readable string that is used as a unique identifier for each region. */
+    @JsonProperty("region_slug") val regionSlug: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the action. This can be "in-progress", "completed", or "errored".
- */
-class ActionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status of the action. This can be "in-progress", "completed", or "errored". */
+class ActionStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ActionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,42 +62,37 @@ class ActionStatusEnum private constructor(
         @JvmField val ERRORED = ActionStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionStatusEnum(value)
     }
 }
 
 typealias VolumeActionDropletId = Long
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VolumeActionPostAttach(
-    /**
-     * The volume action to initiate.
-     */
+    /** The volume action to initiate. */
     val type: VolumeActionPostBaseTypeEnum,
-    /**
-     * The unique identifier for the Droplet the volume will be attached or detached from.
-     */
+    /** The unique identifier for the Droplet the volume will be attached or detached from. */
     @JsonProperty("droplet_id") val dropletId: VolumeActionDropletId,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
+    /** The slug identifier for the region where the resource will initially be available. */
     val region: RegionSlug? = null,
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
-     * tags. Requires `tag:create` scope.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for
+     * either existing or new tags. Requires `tag:create` scope.
      */
     val tags: TagsArray? = null,
-    /** The fields to send as null, such as `VolumeActionPostAttach::tags`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VolumeActionPostAttach, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VolumeActionPostAttach::tags`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VolumeActionPostAttach, Any?>> = emptySet(),
 ) : SdkResource(), VolumeActionsPostBody, VolumeActionsPostByIdBody {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The volume action to initiate.
- */
+/** The volume action to initiate. */
 enum class VolumeActionPostBaseTypeEnum(@JsonValue val value: String) {
     ATTACH("attach"),
     DETACH("detach"),
@@ -118,82 +103,69 @@ enum class VolumeActionPostBaseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class VolumeActionPostBase(
-    /**
-     * The volume action to initiate.
-     */
+    /** The volume action to initiate. */
     val type: VolumeActionPostBaseTypeEnum,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
-    val region: RegionSlug? = null
+    /** The slug identifier for the region where the resource will initially be available. */
+    val region: RegionSlug? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VolumeActionPostDetach(
-    /**
-     * The volume action to initiate.
-     */
+    /** The volume action to initiate. */
     val type: VolumeActionPostBaseTypeEnum,
-    /**
-     * The unique identifier for the Droplet the volume will be attached or detached from.
-     */
+    /** The unique identifier for the Droplet the volume will be attached or detached from. */
     @JsonProperty("droplet_id") val dropletId: VolumeActionDropletId,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
-    val region: RegionSlug? = null
+    /** The slug identifier for the region where the resource will initially be available. */
+    val region: RegionSlug? = null,
 ) : SdkResource(), VolumeActionsPostBody, VolumeActionsPostByIdBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VolumeActionPostResize(
-    /**
-     * The volume action to initiate.
-     */
+    /** The volume action to initiate. */
     val type: VolumeActionPostBaseTypeEnum,
-    /**
-     * The new size of the block storage volume in GiB (1024^3).
-     */
+    /** The new size of the block storage volume in GiB (1024^3). */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
-    val region: RegionSlug? = null
+    /** The slug identifier for the region where the resource will initially be available. */
+    val region: RegionSlug? = null,
 ) : SdkResource(), VolumeActionsPostByIdBody
 
-data class VolumeActionResponse(
-    val action: VolumeAction? = null
-) : SdkResource()
+data class VolumeActionResponse(val action: VolumeAction? = null) : SdkResource()
 
 data class VolumeActions(
     val meta: MetaMeta,
     val actions: List<VolumeAction>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = VolumeActionsPostBody.Unknown::class
+    defaultImpl = VolumeActionsPostBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VolumeActionPostAttach::class, name = "attach"),
-    JsonSubTypes.Type(value = VolumeActionPostDetach::class, name = "detach")
+    JsonSubTypes.Type(value = VolumeActionPostDetach::class, name = "detach"),
 )
 sealed interface VolumeActionsPostBody {
     /** A [VolumeActionsPostBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : VolumeActionsPostBody {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : VolumeActionsPostBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -201,20 +173,24 @@ sealed interface VolumeActionsPostBody {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = VolumeActionsPostByIdBody.Unknown::class
+    defaultImpl = VolumeActionsPostByIdBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VolumeActionPostAttach::class, name = "attach"),
     JsonSubTypes.Type(value = VolumeActionPostDetach::class, name = "detach"),
-    JsonSubTypes.Type(value = VolumeActionPostResize::class, name = "resize")
+    JsonSubTypes.Type(value = VolumeActionPostResize::class, name = "resize"),
 )
 sealed interface VolumeActionsPostByIdBody {
-    /** A [VolumeActionsPostByIdBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : VolumeActionsPostByIdBody {
+    /**
+     * A [VolumeActionsPostByIdBody] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : VolumeActionsPostByIdBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

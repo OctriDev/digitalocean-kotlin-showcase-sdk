@@ -8,37 +8,27 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class AppMetricsBandwidthUsage(
-    /**
-     * A list of bandwidth usage details by app.
-     */
-    @JsonProperty("app_bandwidth_usage") val appBandwidthUsage: List<AppMetricsBandwidthUsageDetails>? = null,
-    /**
-     * The date for the metrics data.
-     */
-    val date: OffsetDateTime? = null
+    /** A list of bandwidth usage details by app. */
+    @JsonProperty("app_bandwidth_usage")
+    val appBandwidthUsage: List<AppMetricsBandwidthUsageDetails>? = null,
+    /** The date for the metrics data. */
+    val date: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Bandwidth usage for an app.
- */
+/** Bandwidth usage for an app. */
 data class AppMetricsBandwidthUsageDetails(
-    /**
-     * The ID of the app.
-     */
+    /** The ID of the app. */
     @JsonProperty("app_id") val appId: String? = null,
-    /**
-     * The used bandwidth amount in bytes.
-     */
-    @JsonProperty("bandwidth_bytes") val bandwidthBytes: String? = null
+    /** The used bandwidth amount in bytes. */
+    @JsonProperty("bandwidth_bytes") val bandwidthBytes: String? = null,
 ) : SdkResource()
 
 data class AppMetricsBandwidthUsageRequest(
-    /**
-     * A list of app IDs to query bandwidth metrics for.
-     */
+    /** A list of app IDs to query bandwidth metrics for. */
     @JsonProperty("app_ids") val appIds: List<String>,
     /**
-     * Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday.
+     * Optional day to query. Only the date component of the timestamp will be considered. Default:
+     * yesterday.
      */
-    val date: OffsetDateTime? = null
+    val date: OffsetDateTime? = null,
 ) : SdkResource()

@@ -23,126 +23,128 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * The details of the network that are configured for the Droplet instance. This is an object that contains keys for
- * IPv4 and IPv6. The value of each of these is an array that contains objects describing an individual IP resource
- * allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the specific
- * network depending on the type of network it is.
+ * The details of the network that are configured for the Droplet instance. This is an object that
+ * contains keys for IPv4 and IPv6. The value of each of these is an array that contains objects
+ * describing an individual IP resource allocated to the Droplet. These will define attributes like
+ * the IP address, netmask, and gateway of the specific network depending on the type of network it
+ * is.
  */
 data class DropletNetworks(
     val v4: List<NetworkV4>? = null,
-    val v6: List<NetworkV6>? = null
+    val v6: List<NetworkV6>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Droplet(
     /**
-     * A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
+     * A unique identifier for each Droplet instance. This is automatically generated upon Droplet
+     * creation.
      */
     val id: Long,
-    /**
-     * The human-readable name set for the Droplet instance.
-     */
+    /** The human-readable name set for the Droplet instance. */
     val name: String,
-    /**
-     * Memory of the Droplet in megabytes.
-     */
+    /** Memory of the Droplet in megabytes. */
     val memory: Long,
-    /**
-     * The number of virtual CPUs.
-     */
+    /** The number of virtual CPUs. */
     val vcpus: Long,
-    /**
-     * The size of the Droplet's disk in gigabytes.
-     */
+    /** The size of the Droplet's disk in gigabytes. */
     val disk: Long,
     /**
      * A boolean value indicating whether the Droplet has been locked, preventing actions by users.
      */
     val locked: Boolean,
     /**
-     * A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
+     * A status string indicating the state of the Droplet instance. This may be "new", "active",
+     * "off", or "archive".
      */
     val status: DropletStatusEnum,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the Droplet was created.
+     * A time value given in ISO8601 combined date and time format that represents when the Droplet
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * An array of features enabled on this Droplet.
-     */
+    /** An array of features enabled on this Droplet. */
     val features: List<String>,
     /**
-     * An array of backup IDs of any backups that have been taken of the Droplet instance. Droplet backups are enabled
-     * at the time of the instance creation. Requires `image:read` scope.
+     * An array of backup IDs of any backups that have been taken of the Droplet instance. Droplet
+     * backups are enabled at the time of the instance creation. Requires `image:read` scope.
      */
     @JsonProperty("backup_ids") val backupIds: List<Long>,
     /**
-     * The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains
-     * keys for the start and end times of the window during which the backup will start.
+     * The details of the Droplet's backups feature, if backups are configured for the Droplet. This
+     * object contains keys for the start and end times of the window during which the backup will
+     * start.
      */
-    @get:JsonInclude @JsonProperty("next_backup_window") val nextBackupWindow: DropletNextBackupWindow?,
+    @get:JsonInclude
+    @JsonProperty("next_backup_window")
+    val nextBackupWindow: DropletNextBackupWindow?,
     /**
-     * An array of snapshot IDs of any snapshots created from the Droplet instance. Requires `image:read` scope.
+     * An array of snapshot IDs of any snapshots created from the Droplet instance. Requires
+     * `image:read` scope.
      */
     @JsonProperty("snapshot_ids") val snapshotIds: List<Long>,
-    /**
-     * The Droplet's image. Requires `image:read` scope.
-     */
+    /** The Droplet's image. Requires `image:read` scope. */
     val image: Image,
     /**
-     * A flat array including the unique identifier for each Block Storage volume attached to the Droplet. Requires
-     * `block_storage:read` scope.
+     * A flat array including the unique identifier for each Block Storage volume attached to the
+     * Droplet. Requires `block_storage:read` scope.
      */
     @JsonProperty("volume_ids") val volumeIds: List<String>,
     val size: Size,
-    /**
-     * The unique slug identifier for the size of this Droplet.
-     */
+    /** The unique slug identifier for the size of this Droplet. */
     @JsonProperty("size_slug") val sizeSlug: String,
     /**
-     * The details of the network that are configured for the Droplet instance. This is an object that contains keys for
-     * IPv4 and IPv6. The value of each of these is an array that contains objects describing an individual IP resource
-     * allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the specific
-     * network depending on the type of network it is.
+     * The details of the network that are configured for the Droplet instance. This is an object
+     * that contains keys for IPv4 and IPv6. The value of each of these is an array that contains
+     * objects describing an individual IP resource allocated to the Droplet. These will define
+     * attributes like the IP address, netmask, and gateway of the specific network depending on the
+     * type of network it is.
      */
     val networks: DropletNetworks,
     val region: Region,
-    /**
-     * An array of Tags the Droplet has been tagged with. Requires `tag:read` scope.
-     */
+    /** An array of Tags the Droplet has been tagged with. Requires `tag:read` scope. */
     val tags: List<String>,
-    /**
-     * An array of objects containing information about the disks available to the Droplet.
-     */
+    /** An array of objects containing information about the disks available to the Droplet. */
     @JsonProperty("disk_info") val diskInfo: List<DiskInfo>? = null,
     /**
-     * **Note**: All Droplets created after March 2017 use internal kernels by default. These Droplets will have this
-     * attribute set to `null`. The current kernel for Droplets with externally managed kernels. This will initially be
-     * set to the kernel of the base image when the Droplet is created.
+     * **Note**: All Droplets created after March 2017 use internal kernels by default. These
+     * Droplets will have this attribute set to `null`. The current kernel for Droplets with
+     * externally managed kernels. This will initially be set to the kernel of the base image when
+     * the Droplet is created.
      */
     val kernel: Kernel? = null,
     /**
-     * A string specifying the UUID of the VPC to which the Droplet is assigned. Requires `vpc:read` scope.
+     * A string specifying the UUID of the VPC to which the Droplet is assigned. Requires `vpc:read`
+     * scope.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * A string specifying the UUID of the VPC subnet to which the Droplet is assigned. Requires `vpc:read` scope.
+     * A string specifying the UUID of the VPC subnet to which the Droplet is assigned. Requires
+     * `vpc:read` scope.
      */
     @JsonProperty("subnet_uuid") val subnetUuid: String? = null,
     /**
-     * An object containing information about the GPU capabilities of Droplets created with this size.
+     * An object containing information about the GPU capabilities of Droplets created with this
+     * size.
      */
-    @JsonProperty("gpu_info") val gpuInfo: GpuInfo? = null
-) : SdkResource(), FloatingIpDroplet, ReservedIpDroplet, ReservedIpv6ListReservedIpv6sItemDroplet, ReservedIpv6Droplet
+    @JsonProperty("gpu_info") val gpuInfo: GpuInfo? = null,
+) :
+    SdkResource(),
+    FloatingIpDroplet,
+    ReservedIpDroplet,
+    ReservedIpv6ListReservedIpv6sItemDroplet,
+    ReservedIpv6Droplet
 
 /**
- * A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
+ * A status string indicating the state of the Droplet instance. This may be "new", "active", "off",
+ * or "archive".
  */
-class DropletStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DropletStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DropletStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,32 +155,30 @@ class DropletStatusEnum private constructor(
         @JvmField val ARCHIVE = DropletStatusEnum("archive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DropletStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DropletStatusEnum(value)
     }
 }
 
 data class FloatingIpRegion(
     /**
-     * The display name of the region. This will be a full name that is used in the control panel and other interfaces.
+     * The display name of the region. This will be a full name that is used in the control panel
+     * and other interfaces.
      */
     val name: String,
-    /**
-     * A human-readable string that is used as a unique identifier for each region.
-     */
+    /** A human-readable string that is used as a unique identifier for each region. */
     val slug: String,
-    /**
-     * This attribute is set to an array which contains features available in this region
-     */
+    /** This attribute is set to an array which contains features available in this region */
     val features: List<String>,
     /**
      * This is a boolean value that represents whether new Droplets can be created in this region.
      */
     val available: Boolean,
     /**
-     * This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
-     * sizes:read is required to view.
+     * This attribute is set to an array which contains the identifying slugs for the sizes
+     * available in this region. sizes:read is required to view.
      */
-    val sizes: List<String>
+    val sizes: List<String>,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -186,69 +186,64 @@ data class FloatingIpRegion(
 }
 
 data class FloatingIp(
-    /**
-     * The public IP address of the floating IP. It also serves as its identifier.
-     */
+    /** The public IP address of the floating IP. It also serves as its identifier. */
     val ip: String? = null,
     val region: FloatingIpRegion? = null,
     /**
-     * The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is assigned to a
-     * Droplet, the entire Droplet object will be returned. If it is not assigned, the value will be null. Requires
-     * `droplet:read` scope.
+     * The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is
+     * assigned to a Droplet, the entire Droplet object will be returned. If it is not assigned, the
+     * value will be null. Requires `droplet:read` scope.
      */
     val droplet: FloatingIpDroplet? = null,
     /**
-     * A boolean value indicating whether or not the floating IP has pending actions preventing new ones from being
-     * submitted.
+     * A boolean value indicating whether or not the floating IP has pending actions preventing new
+     * ones from being submitted.
      */
     val locked: Boolean? = null,
     /**
-     * The UUID of the project to which the reserved IP currently belongs. Requires `project:read` scope.
+     * The UUID of the project to which the reserved IP currently belongs. Requires `project:read`
+     * scope.
      */
-    @JsonProperty("project_id") val projectId: String? = null
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FloatingIpCreateAssignToDroplet(
-    /**
-     * The ID of the Droplet that the floating IP will be assigned to.
-     */
+    /** The ID of the Droplet that the floating IP will be assigned to. */
     @JsonProperty("droplet_id") val dropletId: Long
 ) : SdkResource(), FloatingIpCreate
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FloatingIpCreateReserveToRegion(
-    /**
-     * The slug identifier for the region the floating IP will be reserved to.
-     */
+    /** The slug identifier for the region the floating IP will be reserved to. */
     val region: String,
-    /**
-     * The UUID of the project to which the floating IP will be assigned.
-     */
-    @JsonProperty("project_id") val projectId: String? = null
+    /** The UUID of the project to which the floating IP will be assigned. */
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource(), FloatingIpCreate
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = FloatingIpCreateAssignToDroplet::class),
-    JsonSubTypes.Type(value = FloatingIpCreateReserveToRegion::class)
+    JsonSubTypes.Type(value = FloatingIpCreateReserveToRegion::class),
 )
 sealed interface FloatingIpCreate
 
 data class FloatingIpCreatedLinks(
     val droplets: List<ActionLink>? = null,
-    val actions: List<ActionLink>? = null
+    val actions: List<ActionLink>? = null,
 ) : SdkResource()
 
 data class FloatingIpCreated(
     @JsonProperty("floating_ip") val floatingIp: FloatingIp? = null,
-    val links: FloatingIpCreatedLinks? = null
+    val links: FloatingIpCreatedLinks? = null,
 ) : SdkResource()
 
 /**
- * The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is assigned to a Droplet,
- * the entire Droplet object will be returned. If it is not assigned, the value will be null. Requires `droplet:read`
- * scope.
+ * The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is
+ * assigned to a Droplet, the entire Droplet object will be returned. If it is not assigned, the
+ * value will be null. Requires `droplet:read` scope.
  */
 @JsonDeserialize(using = FloatingIpDroplet.Deserializer::class)
 sealed interface FloatingIpDroplet {
@@ -269,14 +264,22 @@ sealed interface FloatingIpDroplet {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, FloatingIpDroplet::class.java, "no FloatingIpDroplet branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FloatingIpDroplet::class.java,
+                        "no FloatingIpDroplet branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : FloatingIpDroplet
 
     companion object {
@@ -287,9 +290,8 @@ sealed interface FloatingIpDroplet {
 data class FloatingIpList(
     val meta: MetaMeta,
     @JsonProperty("floating_ips") val floatingIps: List<FloatingIp>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class FloatingIpResponse(
-    @JsonProperty("floating_ip") val floatingIp: FloatingIp? = null
-) : SdkResource()
+data class FloatingIpResponse(@JsonProperty("floating_ip") val floatingIp: FloatingIp? = null) :
+    SdkResource()

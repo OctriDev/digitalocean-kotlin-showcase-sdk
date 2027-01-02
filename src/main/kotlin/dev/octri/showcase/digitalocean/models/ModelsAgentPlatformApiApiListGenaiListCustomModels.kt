@@ -6,24 +6,14 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Response containing a list of custom models (public)
- */
+/** Response containing a list of custom models (public) */
 data class ApiListCustomModelsOutputPublic(
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Maximum number of custom models allowed for this team's tier
-     */
+    /** Maximum number of custom models allowed for this team's tier */
     @JsonProperty("max_threshold") val maxThreshold: Long? = null,
-    /**
-     * Meta information about the data set
-     */
+    /** Meta information about the data set */
     val meta: ApiMeta? = null,
-    /**
-     * List of custom models
-     */
-    val models: List<ApiCustomModel>? = null
+    /** List of custom models */
+    val models: List<ApiCustomModel>? = null,
 ) : SdkResource()

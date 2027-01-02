@@ -13,30 +13,33 @@ import dev.octri.showcase.digitalocean.models.AppSpecRequest
 
 internal object AppsValidateAppSpecOperation {
     /**
-     * To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose` endpoint.
-     * The request returns some information about the proposed app, including app cost and upgrade cost. If an existing
-     * app ID is specified, the app spec is treated as a proposed update to the existing app.
+     * To propose and validate a spec for a new or existing app, send a POST request to the
+     * `/v2/apps/propose` endpoint. The request returns some information about the proposed app,
+     * including app cost and upgrade cost. If an existing app ID is specified, the app spec is
+     * treated as a proposed update to the existing app.
      *
      * @param spec The desired configuration of an application.
-     * @param appId An optional ID of an existing app. If set, the spec will be
-     *   treated as a proposed update to the specified app. The existing app is not
-     *   modified using this method.
+     * @param appId An optional ID of an existing app. If set, the spec will be treated as a
+     *   proposed update to the specified app. The existing app is not modified using this method.
      */
     suspend fun appsValidateAppSpec(
         clientConfig: ClientConfig,
         spec: AppSpecRequest,
         appId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppProposeResponse {
         return appsValidateAppSpecWithRawResponse(clientConfig, spec, appId, options).data
     }
 
-    /** [appsValidateAppSpec], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsValidateAppSpec], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsValidateAppSpecWithRawResponse(
         clientConfig: ClientConfig,
         spec: AppSpecRequest,
         appId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppProposeResponse> {
         return SdkClient.request<AppProposeResponse>(
             SdkClient.RequestSpec(
@@ -46,12 +49,13 @@ internal object AppsValidateAppSpecOperation {
                 body = SdkClient.bodyMap("spec" to spec, "app_id" to SdkClient.omitIfNull(appId)),
                 operationId = "appsValidateAppSpec",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

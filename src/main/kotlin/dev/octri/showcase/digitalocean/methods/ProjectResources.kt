@@ -21,9 +21,10 @@ import kotlinx.coroutines.flow.Flow
 object ProjectResources {
 
     /**
-     * To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`. This
-     * endpoint will only return resources that you are authorized to see. For example, to see Droplets in a project,
-     * include the `droplet:read` scope.
+     * To list all your resources in a project, send a GET request to
+     * `/v2/projects/$PROJECT_ID/resources`. This endpoint will only return resources that you are
+     * authorized to see. For example, to see Droplets in a project, include the `droplet:read`
+     * scope.
      *
      * @param projectId A unique identifier for a project.
      * @param perPage Number of items returned per page
@@ -34,23 +35,31 @@ object ProjectResources {
         projectId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ResourcesList {
-        return projectsListResourcesWithRawResponse(clientConfig, projectId, perPage, page, options).data
+        return projectsListResourcesWithRawResponse(clientConfig, projectId, perPage, page, options)
+            .data
     }
 
-    /** [projectsListResources], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsListResources], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsListResourcesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ResourcesList> {
         Validation.validateUuid("project_id", projectId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -63,24 +72,30 @@ object ProjectResources {
                 "/v2/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/resources",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "projectsListResources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`. This
-     * endpoint will only return resources that you are authorized to see. For example, to see Droplets in a project,
-     * include the `droplet:read` scope.
+     * To list all your resources in a project, send a GET request to
+     * `/v2/projects/$PROJECT_ID/resources`. This endpoint will only return resources that you are
+     * authorized to see. For example, to see Droplets in a project, include the `droplet:read`
+     * scope.
      *
      * @param projectId A unique identifier for a project.
      * @param perPage Number of items returned per page
@@ -91,7 +106,7 @@ object ProjectResources {
         projectId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Resource> =
         sdkItems(projectsListResourcesPages(clientConfig, projectId, perPage, page, options))
 
@@ -101,43 +116,47 @@ object ProjectResources {
         projectId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ResourcesList, Resource>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = projectsListResources(clientConfig, projectId, perPage, count, options)
-        val found = answer.resources.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ResourcesList, Resource>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = projectsListResources(clientConfig, projectId, perPage, count, options)
+            val found = answer.resources.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To assign resources to a project, send a POST request to `/v2/projects/$PROJECT_ID/resources`. You must have both
-     * `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign a Droplet
-     * to a project, include both the `project:assign_resource` and `droplet:read` scopes. The `project:update` scope
-     * also grants `project:assign_resource`.
+     * To assign resources to a project, send a POST request to
+     * `/v2/projects/$PROJECT_ID/resources`. You must have both `project:assign_resource` and
+     * `<resource>:read` scopes to assign new resources. For example, to assign a Droplet to a
+     * project, include both the `project:assign_resource` and `droplet:read` scopes. The
+     * `project:update` scope also grants `project:assign_resource`.
      *
      * @param projectId A unique identifier for a project.
-     * @param resources A list of uniform resource names (URNs) to be added to a
-     *   project. Only resources that you are authorized to see will be returned.
+     * @param resources A list of uniform resource names (URNs) to be added to a project. Only
+     *   resources that you are authorized to see will be returned.
      */
     suspend fun projectsAssignResources(
         clientConfig: ClientConfig,
         projectId: String,
         resources: List<Urn>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssignedResourcesList {
-        return projectsAssignResourcesWithRawResponse(clientConfig, projectId, resources, options).data
+        return projectsAssignResourcesWithRawResponse(clientConfig, projectId, resources, options)
+            .data
     }
 
     /**
-     * [projectsAssignResources], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsAssignResources], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsAssignResourcesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         resources: List<Urn>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssignedResourcesList> {
         Validation.validateUuid("project_id", projectId)
 
@@ -150,36 +169,37 @@ object ProjectResources {
                 body = SdkClient.bodyMap("resources" to SdkClient.omitIfNull(resources)),
                 operationId = "projectsAssignResources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all your resources in your default project, send a GET request to `/v2/projects/default/resources`. Only
-     * resources that you are authorized to see will be returned. For example, to see Droplets in a project, include the
-     * `droplet:read` scope.
+     * To list all your resources in your default project, send a GET request to
+     * `/v2/projects/default/resources`. Only resources that you are authorized to see will be
+     * returned. For example, to see Droplets in a project, include the `droplet:read` scope.
      */
     suspend fun projectsListResourcesDefault(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ResourcesList {
         return projectsListResourcesDefaultWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [projectsListResourcesDefault], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [projectsListResourcesDefault], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListResourcesDefaultWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ResourcesList> {
         return SdkClient.request<ResourcesList>(
             SdkClient.RequestSpec(
@@ -188,42 +208,44 @@ object ProjectResources {
                 config = clientConfig,
                 operationId = "projectsListResourcesDefault",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must
-     * have both `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign
-     * a Droplet to the default project, include both the `project:assign_resource` and `droplet:read` scopes. The
+     * To assign resources to your default project, send a POST request to
+     * `/v2/projects/default/resources`. You must have both `project:assign_resource` and
+     * `<resource>:read` scopes to assign new resources. For example, to assign a Droplet to the
+     * default project, include both the `project:assign_resource` and `droplet:read` scopes. The
      * `project:update` scope also grants `project:assign_resource`.
      *
-     * @param resources A list of uniform resource names (URNs) to be added to a
-     *   project. Only resources that you are authorized to see will be returned.
+     * @param resources A list of uniform resource names (URNs) to be added to a project. Only
+     *   resources that you are authorized to see will be returned.
      */
     suspend fun projectsAssignResourcesDefault(
         clientConfig: ClientConfig,
         resources: List<Urn>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssignedResourcesList {
         return projectsAssignResourcesDefaultWithRawResponse(clientConfig, resources, options).data
     }
 
     /**
-     * [projectsAssignResourcesDefault], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [projectsAssignResourcesDefault], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsAssignResourcesDefaultWithRawResponse(
         clientConfig: ClientConfig,
         resources: List<Urn>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssignedResourcesList> {
         return SdkClient.request<AssignedResourcesList>(
             SdkClient.RequestSpec(
@@ -233,15 +255,15 @@ object ProjectResources {
                 body = SdkClient.bodyMap("resources" to SdkClient.omitIfNull(resources)),
                 operationId = "projectsAssignResourcesDefault",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

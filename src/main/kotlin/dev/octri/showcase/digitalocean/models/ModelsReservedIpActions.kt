@@ -15,54 +15,43 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class ReservedIpActionAction(
-    /**
-     * A unique numeric ID that can be used to identify and reference an action.
-     */
+    /** A unique numeric ID that can be used to identify and reference an action. */
     val id: Long? = null,
-    /**
-     * The current status of the action. This can be "in-progress", "completed", or "errored".
-     */
+    /** The current status of the action. This can be "in-progress", "completed", or "errored". */
     val status: ReservedIpActionActionStatusEnum? = null,
     /**
-     * This is the type of action that the object represents. For example, this could be "transfer" to represent the
-     * state of an image transfer action.
+     * This is the type of action that the object represents. For example, this could be "transfer"
+     * to represent the state of an image transfer action.
      */
     val type: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was initiated.
      */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the action was completed.
+     * A time value given in ISO8601 combined date and time format that represents when the action
+     * was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * A unique identifier for the resource that the action is associated with.
-     */
+    /** A unique identifier for the resource that the action is associated with. */
     @JsonProperty("resource_id") val resourceId: Long? = null,
-    /**
-     * The type of resource that the action is associated with.
-     */
+    /** The type of resource that the action is associated with. */
     @JsonProperty("resource_type") val resourceType: String? = null,
     val region: Region? = null,
-    /**
-     * A human-readable string that is used as a unique identifier for each region.
-     */
+    /** A human-readable string that is used as a unique identifier for each region. */
     @JsonProperty("region_slug") val regionSlug: String? = null,
-    /**
-     * The UUID of the project to which the reserved IP currently belongs.
-     */
-    @JsonProperty("project_id") val projectId: String? = null
+    /** The UUID of the project to which the reserved IP currently belongs. */
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the action. This can be "in-progress", "completed", or "errored".
- */
-class ReservedIpActionActionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReservedIpActionActionStatusEnum && value == other.value
+/** The current status of the action. This can be "in-progress", "completed", or "errored". */
+class ReservedIpActionActionStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReservedIpActionActionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,29 +61,23 @@ class ReservedIpActionActionStatusEnum private constructor(
         @JvmField val ERRORED = ReservedIpActionActionStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReservedIpActionActionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReservedIpActionActionStatusEnum(value)
     }
 }
 
-data class ReservedIpAction(
-    val action: ReservedIpActionAction? = null
-) : SdkResource()
+data class ReservedIpAction(val action: ReservedIpActionAction? = null) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReservedIpActionAssign(
-    /**
-     * The type of action to initiate for the reserved IP.
-     */
+    /** The type of action to initiate for the reserved IP. */
     val type: ReservedIpActionTypeTypeEnum,
-    /**
-     * The ID of the Droplet that the reserved IP will be assigned to.
-     */
-    @JsonProperty("droplet_id") val dropletId: Long
+    /** The ID of the Droplet that the reserved IP will be assigned to. */
+    @JsonProperty("droplet_id") val dropletId: Long,
 ) : SdkResource(), ReservedIPsActionsPostBody
 
-/**
- * The type of action to initiate for the reserved IP.
- */
+/** The type of action to initiate for the reserved IP. */
 enum class ReservedIpActionTypeTypeEnum(@JsonValue val value: String) {
     ASSIGN("assign"),
     UNASSIGN("unassign");
@@ -104,29 +87,27 @@ enum class ReservedIpActionTypeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ReservedIpActions(
     val meta: MetaMeta,
     val actions: List<Action>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class ReservedIpActionType(
-    /**
-     * The type of action to initiate for the reserved IP.
-     */
+    /** The type of action to initiate for the reserved IP. */
     val type: ReservedIpActionTypeTypeEnum
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReservedIpActionUnassign(
-    /**
-     * The type of action to initiate for the reserved IP.
-     */
+    /** The type of action to initiate for the reserved IP. */
     val type: ReservedIpActionTypeTypeEnum
 ) : SdkResource(), ReservedIPsActionsPostBody
 
@@ -134,19 +115,23 @@ data class ReservedIpActionUnassign(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ReservedIPsActionsPostBody.Unknown::class
+    defaultImpl = ReservedIPsActionsPostBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ReservedIpActionUnassign::class, name = "unassign"),
-    JsonSubTypes.Type(value = ReservedIpActionAssign::class, name = "assign")
+    JsonSubTypes.Type(value = ReservedIpActionAssign::class, name = "assign"),
 )
 sealed interface ReservedIPsActionsPostBody {
-    /** A [ReservedIPsActionsPostBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ReservedIPsActionsPostBody {
+    /**
+     * A [ReservedIPsActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ReservedIPsActionsPostBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

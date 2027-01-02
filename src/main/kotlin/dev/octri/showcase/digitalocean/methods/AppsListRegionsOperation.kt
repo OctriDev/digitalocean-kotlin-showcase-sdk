@@ -12,19 +12,25 @@ import dev.octri.showcase.digitalocean.models.AppsListRegionsResponse
 
 internal object AppsListRegionsOperation {
     /**
-     * Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
-     * region when configuring an app.
+     * Lists the regions supported by App Platform. Use the returned region slugs and availability
+     * details to choose a region when configuring an app.
      *
      * List all regions supported by App Platform.
      */
-    suspend fun appsListRegions(clientConfig: ClientConfig, options: RequestOptions? = null): AppsListRegionsResponse {
+    suspend fun appsListRegions(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): AppsListRegionsResponse {
         return appsListRegionsWithRawResponse(clientConfig, options).data
     }
 
-    /** [appsListRegions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListRegions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsListRegionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsListRegionsResponse> {
         return SdkClient.request<AppsListRegionsResponse>(
             SdkClient.RequestSpec(
@@ -33,12 +39,13 @@ internal object AppsListRegionsOperation {
                 config = clientConfig,
                 operationId = "appsListRegions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

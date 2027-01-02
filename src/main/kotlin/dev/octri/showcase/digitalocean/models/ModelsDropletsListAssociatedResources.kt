@@ -6,43 +6,31 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * An objects containing information about a resource associated with a Droplet.
- */
+/** An objects containing information about a resource associated with a Droplet. */
 data class AssociatedResource(
-    /**
-     * The unique identifier for the resource associated with the Droplet.
-     */
+    /** The unique identifier for the resource associated with the Droplet. */
     val id: String? = null,
-    /**
-     * The name of the resource associated with the Droplet.
-     */
+    /** The name of the resource associated with the Droplet. */
     val name: String? = null,
     /**
-     * The cost of the resource in USD per month if the resource is retained after the Droplet is destroyed.
+     * The cost of the resource in USD per month if the resource is retained after the Droplet is
+     * destroyed.
      */
-    val cost: String? = null
+    val cost: String? = null,
 ) : SdkResource()
 
 data class AssociatedResourcesList(
-    /**
-     * Reserved IPs that are associated with this Droplet. Requires `reserved_ip:read` scope.
-     */
+    /** Reserved IPs that are associated with this Droplet. Requires `reserved_ip:read` scope. */
     @JsonProperty("reserved_ips") val reservedIps: List<AssociatedResource>? = null,
-    /**
-     * Floating IPs that are associated with this Droplet. Requires `reserved_ip:read` scope.
-     */
+    /** Floating IPs that are associated with this Droplet. Requires `reserved_ip:read` scope. */
     @JsonProperty("floating_ips") val floatingIps: List<AssociatedResource>? = null,
-    /**
-     * Snapshots that are associated with this Droplet. Requires `image:read` scope.
-     */
+    /** Snapshots that are associated with this Droplet. Requires `image:read` scope. */
     val snapshots: List<AssociatedResource>? = null,
-    /**
-     * Volumes that are associated with this Droplet. Requires `block_storage:read` scope.
-     */
+    /** Volumes that are associated with this Droplet. Requires `block_storage:read` scope. */
     val volumes: List<AssociatedResource>? = null,
     /**
-     * Volume Snapshots that are associated with this Droplet. Requires `block_storage_snapshot:read` scope.
+     * Volume Snapshots that are associated with this Droplet. Requires
+     * `block_storage_snapshot:read` scope.
      */
-    @JsonProperty("volume_snapshots") val volumeSnapshots: List<AssociatedResource>? = null
+    @JsonProperty("volume_snapshots") val volumeSnapshots: List<AssociatedResource>? = null,
 ) : SdkResource()

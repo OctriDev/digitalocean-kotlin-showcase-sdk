@@ -9,104 +9,69 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Set for `digitalocean_oauth` and `private_oauth` connections.
- */
+/** Set for `digitalocean_oauth` and `private_oauth` connections. */
 data class ConnectionOauth(
-    /**
-     * Provider scopes granted, or requested while pending.
-     */
+    /** Provider scopes granted, or requested while pending. */
     val scopes: List<String>? = null,
-    /**
-     * When the user completed authorization.
-     */
-    @JsonProperty("granted_at") val grantedAt: OffsetDateTime? = null
+    /** When the user completed authorization. */
+    @JsonProperty("granted_at") val grantedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 /**
- * One connection of any kind. Everything every kind has stays on the envelope, so a reader takes an ID, a status or a
- * provider without first asking what kind it is; only the members a kind alone has move into details.
+ * One connection of any kind. Everything every kind has stays on the envelope, so a reader takes an
+ * ID, a status or a provider without first asking what kind it is; only the members a kind alone
+ * has move into details.
  */
 data class Connection(
-    /**
-     * Opaque connection ID.
-     */
+    /** Opaque connection ID. */
     val id: String? = null,
-    /**
-     * Provider slug, for example `jira`.
-     */
+    /** Provider slug, for example `jira`. */
     val provider: String? = null,
-    /**
-     * Human-readable provider name, for example `Jira`.
-     */
+    /** Human-readable provider name, for example `Jira`. */
     @JsonProperty("provider_display_name") val providerDisplayName: String? = null,
-    /**
-     * Your identifier for the user the connection acts for.
-     */
+    /** Your identifier for the user the connection acts for. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * pending, active, revoked, or expired.
-     */
+    /** pending, active, revoked, or expired. */
     val status: ConnectionStatusEnum? = null,
-    /**
-     * When the connection was created.
-     */
+    /** When the connection was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * When the connection was last modified.
-     */
+    /** When the connection was last modified. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * When the connection was revoked.
-     */
+    /** When the connection was revoked. */
     @JsonProperty("revoked_at") val revokedAt: OffsetDateTime? = null,
-    /**
-     * Non-sensitive provider configuration.
-     */
+    /** Non-sensitive provider configuration. */
     @JsonProperty("connection_parameters") val connectionParameters: Map<String, Any>? = null,
-    /**
-     * `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
-     */
+    /** `digitalocean_oauth`, `private_oauth`, or `team_api_key`. */
     @JsonProperty("credential_kind") val credentialKind: ConnectionCredentialKindEnum? = null,
     /**
-     * Empty for `digitalocean_oauth`; otherwise the ID of the team provider credential the connection uses.
+     * Empty for `digitalocean_oauth`; otherwise the ID of the team provider credential the
+     * connection uses.
      */
     @JsonProperty("credential_id") val credentialId: String? = null,
-    /**
-     * Private network the connection's calls use, when configured.
-     */
+    /** Private network the connection's calls use, when configured. */
     val network: ConnectionNetwork? = null,
-    /**
-     * Set for `digitalocean_oauth` and `private_oauth` connections.
-     */
+    /** Set for `digitalocean_oauth` and `private_oauth` connections. */
     val oauth: ConnectionOauth? = null,
-    /**
-     * Set for `team_api_key` connections.
-     */
+    /** Set for `team_api_key` connections. */
     @JsonProperty("api_key") val apiKey: Map<String, Any>? = null,
     /**
-     * Deprecated: read `oauth.scopes`. Duplicated here so a reader of the pre-union shape keeps working; empty for a
-     * kind with no OAuth grant.
+     * Deprecated: read `oauth.scopes`. Duplicated here so a reader of the pre-union shape keeps
+     * working; empty for a kind with no OAuth grant.
      */
     val scopes: List<String>? = null,
-    /**
-     * Deprecated: read `oauth.granted_at`.
-     */
+    /** Deprecated: read `oauth.granted_at`. */
     @JsonProperty("granted_at") val grantedAt: OffsetDateTime? = null,
-    /**
-     * DigitalOcean user ID of the user who created the connection, when recorded.
-     */
-    @JsonProperty("owning_user_id") val owningUserId: String? = null
+    /** DigitalOcean user ID of the user who created the connection, when recorded. */
+    @JsonProperty("owning_user_id") val owningUserId: String? = null,
 ) : SdkResource()
 
-/**
- * pending, active, revoked, or expired.
- */
-class ConnectionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConnectionStatusEnum && value == other.value
+/** pending, active, revoked, or expired. */
+class ConnectionStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConnectionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,18 +82,18 @@ class ConnectionStatusEnum private constructor(
         @JvmField val EXPIRED = ConnectionStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectionStatusEnum(value)
     }
 }
 
-/**
- * `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
- */
-class ConnectionCredentialKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConnectionCredentialKindEnum && value == other.value
+/** `digitalocean_oauth`, `private_oauth`, or `team_api_key`. */
+class ConnectionCredentialKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConnectionCredentialKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,133 +103,105 @@ class ConnectionCredentialKindEnum private constructor(
         @JvmField val TEAM_API_KEY = ConnectionCredentialKindEnum("team_api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectionCredentialKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectionCredentialKindEnum(value)
     }
 }
 
 /**
- * Present only while a connection is pending. Send the user to `connect_url`, then read the connection until it becomes
- * active or expired.
+ * Present only while a connection is pending. Send the user to `connect_url`, then read the
+ * connection until it becomes active or expired.
  */
 data class ConnectionAuthorization(
-    /**
-     * Currently always `requires_authorization`.
-     */
+    /** Currently always `requires_authorization`. */
     val status: ConnectionAuthorizationStatusEnum? = null,
-    /**
-     * Browser URL, on a DigitalOcean Cloud origin, where the user authorizes the connection.
-     */
+    /** Browser URL, on a DigitalOcean Cloud origin, where the user authorizes the connection. */
     @JsonProperty("connect_url") val connectUrl: String? = null,
-    /**
-     * Verification code issued with `connect_url`.
-     */
+    /** Verification code issued with `connect_url`. */
     @JsonProperty("verification_code") val verificationCode: String? = null,
     /**
-     * When the authorization expires. The link can stop working earlier; if the connection becomes expired, create it
-     * again for a new link.
+     * When the authorization expires. The link can stop working earlier; if the connection becomes
+     * expired, create it again for a new link.
      */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Currently always `requires_authorization`.
- */
-class ConnectionAuthorizationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConnectionAuthorizationStatusEnum && value == other.value
+/** Currently always `requires_authorization`. */
+class ConnectionAuthorizationStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConnectionAuthorizationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REQUIRES_AUTHORIZATION = ConnectionAuthorizationStatusEnum("requires_authorization")
+        @JvmField
+        val REQUIRES_AUTHORIZATION = ConnectionAuthorizationStatusEnum("requires_authorization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectionAuthorizationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectionAuthorizationStatusEnum(value)
     }
 }
 
-/**
- * Use one of your team's provider credentials.
- */
+/** Use one of your team's provider credentials. */
 data class ConnectionCreateCredentialTeamCredential(
-    /**
-     * Required. ID of an active provider credential for the same provider that you can use.
-     */
+    /** Required. ID of an active provider credential for the same provider that you can use. */
     @JsonProperty("credential_id") val credentialId: String? = null
 ) : SdkResource()
 
-/**
- * Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application.
- */
+/** Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application. */
 data class ConnectionCreateCredential(
-    /**
-     * Use DigitalOcean's shared OAuth application.
-     */
+    /** Use DigitalOcean's shared OAuth application. */
     @JsonProperty("digitalocean_oauth") val digitaloceanOauth: Map<String, Any>? = null,
-    /**
-     * Use one of your team's provider credentials.
-     */
-    @JsonProperty("team_credential") val teamCredential: ConnectionCreateCredentialTeamCredential? = null
+    /** Use one of your team's provider credentials. */
+    @JsonProperty("team_credential")
+    val teamCredential: ConnectionCreateCredentialTeamCredential? = null,
 ) : SdkResource()
 
 data class ConnectionCreateNetworkVpcDestinationsItem(
-    /**
-     * Host name or IP address. It must resolve only to private addresses.
-     */
+    /** Host name or IP address. It must resolve only to private addresses. */
     val host: String? = null,
-    /**
-     * Port, 1 to 65535.
-     */
+    /** Port, 1 to 65535. */
     val port: Long? = null,
     /**
-     * Optional CIDR ranges; when set, every address the host resolves to must fall within one of them.
+     * Optional CIDR ranges; when set, every address the host resolves to must fall within one of
+     * them.
      */
-    @JsonProperty("allowed_ip_cidrs") val allowedIpCidrs: List<String>? = null
+    @JsonProperty("allowed_ip_cidrs") val allowedIpCidrs: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Route through a VPC.
- */
+/** Route through a VPC. */
 data class ConnectionCreateNetworkVpc(
-    /**
-     * UUID of a VPC owned by your team.
-     */
+    /** UUID of a VPC owned by your team. */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
-    /**
-     * Private hosts the connection's calls may reach through the VPC. At least one is required.
-     */
-    val destinations: List<ConnectionCreateNetworkVpcDestinationsItem>? = null
+    /** Private hosts the connection's calls may reach through the VPC. At least one is required. */
+    val destinations: List<ConnectionCreateNetworkVpcDestinationsItem>? = null,
 ) : SdkResource()
 
 /**
- * Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403
- * otherwise).
+ * Optional private network for the connection's calls. Requires VPC networking to be enabled for
+ * your account (403 otherwise).
  */
 data class ConnectionCreateNetwork(
-    /**
-     * Route through a VPC.
-     */
+    /** Route through a VPC. */
     val vpc: ConnectionCreateNetworkVpc? = null
 ) : SdkResource()
 
-/**
- * Describes a connection to create.
- */
+/** Describes a connection to create. */
 data class ConnectionCreate(
-    /**
-     * Required provider slug, from the provider list.
-     */
+    /** Required provider slug, from the provider list. */
     val provider: String,
     /**
-     * Required. Your identifier for the user the connection acts for: 1 to 64 characters from `[A-Za-z0-9._-]`. A
-     * session whose `actor_id` equals it uses this connection.
+     * Required. Your identifier for the user the connection acts for: 1 to 64 characters from
+     * `[A-Za-z0-9._-]`. A session whose `actor_id` equals it uses this connection.
      */
     @JsonProperty("user_id") val userId: String,
     /**
-     * Optional OAuth scopes to request. Defaults to every scope the provider offers; scopes outside that set are
-     * rejected. Ignored for API-key credentials.
+     * Optional OAuth scopes to request. Defaults to every scope the provider offers; scopes outside
+     * that set are rejected. Ignored for API-key credentials.
      */
     val scopes: List<String>? = null,
     /**
@@ -276,110 +213,77 @@ data class ConnectionCreate(
      */
     val credential: ConnectionCreateCredential? = null,
     /**
-     * Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403
-     * otherwise).
+     * Optional private network for the connection's calls. Requires VPC networking to be enabled
+     * for your account (403 otherwise).
      */
-    val network: ConnectionCreateNetwork? = null
+    val network: ConnectionCreateNetwork? = null,
 ) : SdkResource()
 
 data class ConnectionNetworkVpcDestinationsItem(
-    /**
-     * Host name or IP address. It must resolve only to private addresses.
-     */
+    /** Host name or IP address. It must resolve only to private addresses. */
     val host: String? = null,
-    /**
-     * Port, 1 to 65535.
-     */
+    /** Port, 1 to 65535. */
     val port: Long? = null,
     /**
-     * Optional CIDR ranges; when set, every address the host resolves to must fall within one of them.
+     * Optional CIDR ranges; when set, every address the host resolves to must fall within one of
+     * them.
      */
-    @JsonProperty("allowed_ip_cidrs") val allowedIpCidrs: List<String>? = null
+    @JsonProperty("allowed_ip_cidrs") val allowedIpCidrs: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Route through a VPC.
- */
+/** Route through a VPC. */
 data class ConnectionNetworkVpc(
-    /**
-     * UUID of a VPC owned by your team.
-     */
+    /** UUID of a VPC owned by your team. */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
-    /**
-     * Region of the VPC. Set by DigitalOcean; do not send it.
-     */
+    /** Region of the VPC. Set by DigitalOcean; do not send it. */
     val region: String? = null,
-    /**
-     * Private hosts the connection's calls may reach through the VPC. At least one is required.
-     */
-    val destinations: List<ConnectionNetworkVpcDestinationsItem>? = null
+    /** Private hosts the connection's calls may reach through the VPC. At least one is required. */
+    val destinations: List<ConnectionNetworkVpcDestinationsItem>? = null,
 ) : SdkResource()
 
-/**
- * Routes a connection's calls through a private network instead of the public internet.
- */
+/** Routes a connection's calls through a private network instead of the public internet. */
 data class ConnectionNetwork(
-    /**
-     * Route through a VPC.
-     */
+    /** Route through a VPC. */
     val vpc: ConnectionNetworkVpc? = null
 ) : SdkResource()
 
 /**
- * Describes one non-sensitive value collected while configuring a provider connection. Clients can render these
- * specifications generically.
+ * Describes one non-sensitive value collected while configuring a provider connection. Clients can
+ * render these specifications generically.
  */
 data class ConnectionParameterSpec(
-    /**
-     * Key of the value in `connection_parameters` or `credential_parameters`.
-     */
+    /** Key of the value in `connection_parameters` or `credential_parameters`. */
     val key: String? = null,
-    /**
-     * Display label.
-     */
+    /** Display label. */
     val label: String? = null,
-    /**
-     * Help text.
-     */
+    /** Help text. */
     val description: String? = null,
-    /**
-     * How the value is entered: string, `https_origin`, or enum.
-     */
+    /** How the value is entered: string, `https_origin`, or enum. */
     @JsonProperty("input_kind") val inputKind: ConnectionParameterSpecInputKindEnum? = null,
-    /**
-     * Whether the value must be supplied.
-     */
+    /** Whether the value must be supplied. */
     val required: Boolean? = null,
     /**
-     * How the value is normalized before it is validated and stored: trim, lowercase, uppercase, or `https_origin`.
+     * How the value is normalized before it is validated and stored: trim, lowercase, uppercase, or
+     * `https_origin`.
      */
     val normalization: String? = null,
-    /**
-     * For enum inputs, the accepted values.
-     */
+    /** For enum inputs, the accepted values. */
     @JsonProperty("allowed_values") val allowedValues: List<String>? = null,
-    /**
-     * For `https_origin` inputs, the host suffixes the origin's host must match.
-     */
+    /** For `https_origin` inputs, the host suffixes the origin's host must match. */
     @JsonProperty("allowed_host_suffixes") val allowedHostSuffixes: List<String>? = null,
-    /**
-     * Maximum length of the value. 0 means the default maximum of 4096.
-     */
+    /** Maximum length of the value. 0 means the default maximum of 4096. */
     @JsonProperty("max_length") val maxLength: Int? = null,
-    /**
-     * Optional RE2 expression matched against the whole normalized value.
-     */
-    val pattern: String? = null
+    /** Optional RE2 expression matched against the whole normalized value. */
+    val pattern: String? = null,
 ) : SdkResource()
 
-/**
- * How the value is entered: string, `https_origin`, or enum.
- */
-class ConnectionParameterSpecInputKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConnectionParameterSpecInputKindEnum && value == other.value
+/** How the value is entered: string, `https_origin`, or enum. */
+class ConnectionParameterSpecInputKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConnectionParameterSpecInputKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,20 +293,15 @@ class ConnectionParameterSpecInputKindEnum private constructor(
         @JvmField val ENUM = ConnectionParameterSpecInputKindEnum("enum")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectionParameterSpecInputKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectionParameterSpecInputKindEnum(value)
     }
 }
 
-/**
- * Returns the connection and any authorization still needed.
- */
+/** Returns the connection and any authorization still needed. */
 data class ConnectionResponse(
-    /**
-     * The connection.
-     */
+    /** The connection. */
     val connection: Connection? = null,
-    /**
-     * Present only while the connection is pending.
-     */
-    val authorization: ConnectionAuthorization? = null
+    /** Present only while the connection is pending. */
+    val authorization: ConnectionAuthorization? = null,
 ) : SdkResource()

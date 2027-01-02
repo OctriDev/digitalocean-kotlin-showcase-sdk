@@ -19,14 +19,14 @@ class VpcPeeringsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllVpcPeerings {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsList(
             clientConfig,
             perPage,
             page,
             region,
-            options
+            options,
         )
     }
 
@@ -37,14 +37,14 @@ class VpcPeeringsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcPeering> {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsListPaginated(
             clientConfig,
             perPage,
             page,
             region,
-            options
+            options,
         )
     }
 
@@ -55,145 +55,169 @@ class VpcPeeringsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         region: RegionSlug? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllVpcPeerings, VpcPeering>> {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsListPages(
             clientConfig,
             perPage,
             page,
             region,
-            options
+            options,
         )
     }
 
     /**
-     * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and a list of two VPC
-     * IDs to peer. The response code, 202 Accepted, does not indicate the success or failure of the operation, just
-     * that the request has been accepted for processing.
+     * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and
+     * a list of two VPC IDs to peer. The response code, 202 Accepted, does not indicate the success
+     * or failure of the operation, just that the request has been accepted for processing.
      */
-    suspend fun create(name: String, vpcIds: List<String>, options: RequestOptions? = null): ProvisioningVpcPeering {
+    suspend fun create(
+        name: String,
+        vpcIds: List<String>,
+        options: RequestOptions? = null,
+    ): ProvisioningVpcPeering {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsCreate(
             clientConfig,
             name,
             vpcIds,
-            options
+            options,
         )
     }
 
     /**
-     * To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
+     * To show information about an existing VPC Peering, send a GET request to
+     * `/v2/vpc_peerings/$VPC_PEERING_ID`.
      */
     suspend fun get(vpcPeeringId: String, options: RequestOptions? = null): ActiveVpcPeering {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsGet(
             clientConfig,
             vpcPeeringId,
-            options
+            options,
         )
     }
 
     /**
-     * To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new
-     * `name` in the request body.
+     * To update the name of a VPC peering, send a PATCH request to
+     * `/v2/vpc_peerings/$VPC_PEERING_ID` with the new `name` in the request body.
      */
-    suspend fun patch(vpcPeeringId: String, name: String, options: RequestOptions? = null): ActiveVpcPeering {
+    suspend fun patch(
+        vpcPeeringId: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): ActiveVpcPeering {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsPatch(
             clientConfig,
             vpcPeeringId,
             name,
-            options
+            options,
         )
     }
 
-    /**
-     * To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
-     */
+    /** To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`. */
     suspend fun delete(vpcPeeringId: String, options: RequestOptions? = null): DeletingVpcPeering {
         return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsDelete(
             clientConfig,
             vpcPeeringId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [VpcPeeringsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [VpcPeeringsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the VPC peerings on your account, send a GET request to `/v2/vpc_peerings`.
+         * To list all of the VPC peerings on your account, send a GET request to
+         * `/v2/vpc_peerings`.
          */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
             region: RegionSlug? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllVpcPeerings> {
-            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsListWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                region,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods
+                .vpcPeeringsListWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    region,
+                    options,
+                )
         }
 
         /**
-         * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and a list of two
-         * VPC IDs to peer. The response code, 202 Accepted, does not indicate the success or failure of the operation,
-         * just that the request has been accepted for processing.
+         * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name
+         * and a list of two VPC IDs to peer. The response code, 202 Accepted, does not indicate the
+         * success or failure of the operation, just that the request has been accepted for
+         * processing.
          */
         suspend fun create(
             name: String,
             vpcIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProvisioningVpcPeering> {
-            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsCreateWithRawResponse(
-                clientConfig,
-                name,
-                vpcIds,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods
+                .vpcPeeringsCreateWithRawResponse(
+                    clientConfig,
+                    name,
+                    vpcIds,
+                    options,
+                )
         }
 
         /**
-         * To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
+         * To show information about an existing VPC Peering, send a GET request to
+         * `/v2/vpc_peerings/$VPC_PEERING_ID`.
          */
-        suspend fun get(vpcPeeringId: String, options: RequestOptions? = null): SdkResponse<ActiveVpcPeering> {
-            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsGetWithRawResponse(
-                clientConfig,
-                vpcPeeringId,
-                options
-            )
+        suspend fun get(
+            vpcPeeringId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ActiveVpcPeering> {
+            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods
+                .vpcPeeringsGetWithRawResponse(
+                    clientConfig,
+                    vpcPeeringId,
+                    options,
+                )
         }
 
         /**
-         * To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new
-         * `name` in the request body.
+         * To update the name of a VPC peering, send a PATCH request to
+         * `/v2/vpc_peerings/$VPC_PEERING_ID` with the new `name` in the request body.
          */
         suspend fun patch(
             vpcPeeringId: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActiveVpcPeering> {
-            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsPatchWithRawResponse(
-                clientConfig,
-                vpcPeeringId,
-                name,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods
+                .vpcPeeringsPatchWithRawResponse(
+                    clientConfig,
+                    vpcPeeringId,
+                    name,
+                    options,
+                )
         }
 
-        /**
-         * To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
-         */
-        suspend fun delete(vpcPeeringId: String, options: RequestOptions? = null): SdkResponse<DeletingVpcPeering> {
-            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods.vpcPeeringsDeleteWithRawResponse(
-                clientConfig,
-                vpcPeeringId,
-                options
-            )
+        /** To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`. */
+        suspend fun delete(
+            vpcPeeringId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletingVpcPeering> {
+            return dev.octri.showcase.digitalocean.methods.VpcPeeringsMethods
+                .vpcPeeringsDeleteWithRawResponse(
+                    clientConfig,
+                    vpcPeeringId,
+                    options,
+                )
         }
-
     }
 }

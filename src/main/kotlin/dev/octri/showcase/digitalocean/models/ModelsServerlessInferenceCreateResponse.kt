@@ -22,44 +22,33 @@ import dev.octri.showcase.digitalocean.SdkResource
 import dev.octri.showcase.digitalocean.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Options for streaming response. Only set this when you set stream to true.
- */
+/** Options for streaming response. Only set this when you set stream to true. */
 data class CreateResponseRequestStreamOptions(
     /**
-     * If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the
-     * entire request.
+     * If set, an additional chunk will be streamed before the data: [DONE] message with token usage
+     * statistics for the entire request.
      */
     @JsonProperty("include_usage") val includeUsage: Boolean? = null
 ) : SdkResource()
 
 data class CreateResponseRequestToolsItem(
-    /**
-     * The type of the tool.
-     */
+    /** The type of the tool. */
     val type: CreateResponseRequestToolsItemTypeEnum,
-    /**
-     * The name of the function to be called.
-     */
+    /** The name of the function to be called. */
     val name: String? = null,
-    /**
-     * A description of what the function does.
-     */
+    /** A description of what the function does. */
     val description: String? = null,
-    /**
-     * The parameters the function accepts, described as a JSON Schema object.
-     */
-    val parameters: Map<String, Any>? = null
+    /** The parameters the function accepts, described as a JSON Schema object. */
+    val parameters: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The type of the tool.
- */
-class CreateResponseRequestToolsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateResponseRequestToolsItemTypeEnum && value == other.value
+/** The type of the tool. */
+class CreateResponseRequestToolsItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateResponseRequestToolsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,80 +56,66 @@ class CreateResponseRequestToolsItemTypeEnum private constructor(
         @JvmField val FUNCTION = CreateResponseRequestToolsItemTypeEnum("function")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseRequestToolsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseRequestToolsItemTypeEnum(value)
     }
 }
 
-/**
- * Request body for sending a prompt to a model using the Responses API.
- */
+/** Request body for sending a prompt to a model using the Responses API. */
 data class CreateResponseRequest(
     /**
-     * The model ID of the model you want to use. Get the model ID using `/v1/models` or on the available models page.
+     * The model ID of the model you want to use. Get the model ID using `/v1/models` or on the
+     * available models page.
      */
     val model: String,
     /**
-     * The prompt or input content you want the model to respond to. Can be a simple text string or an array of message
-     * objects for conversation context.
+     * The prompt or input content you want the model to respond to. Can be a simple text string or
+     * an array of message objects for conversation context.
      */
     val input: CreateResponseRequestInput,
-    /**
-     * The maximum number of tokens to generate in the response.
-     */
+    /** The maximum number of tokens to generate in the response. */
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
     /**
-     * A value between 0.0 and 2.0 to control randomness and creativity. Lower values like 0.2 make the output more
-     * focused and deterministic, while higher values like 0.8 make it more random.
+     * A value between 0.0 and 2.0 to control randomness and creativity. Lower values like 0.2 make
+     * the output more focused and deterministic, while higher values like 0.8 make it more random.
      */
     val temperature: Double? = null,
-    /**
-     * Set to true to stream partial responses as Server-Sent Events.
-     */
+    /** Set to true to stream partial responses as Server-Sent Events. */
     val stream: Boolean? = null,
     /**
-     * System-level instructions for the model. This sets the behavior and context for the response generation.
+     * System-level instructions for the model. This sets the behavior and context for the response
+     * generation.
      */
     val instructions: String? = null,
     /**
-     * An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of
-     * the tokens with top_p probability mass.
+     * An alternative to sampling with temperature, called nucleus sampling, where the model
+     * considers the results of the tokens with top_p probability mass.
      */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * Options for streaming response. Only set this when you set stream to true.
-     */
+    /** Options for streaming response. Only set this when you set stream to true. */
     @JsonProperty("stream_options") val streamOptions: CreateResponseRequestStreamOptions? = null,
-    /**
-     * A list of tools the model may call.
-     */
+    /** A list of tools the model may call. */
     val tools: List<CreateResponseRequestToolsItem>? = null,
-    /**
-     * Controls which (if any) tool is called by the model.
-     */
+    /** Controls which (if any) tool is called by the model. */
     @JsonProperty("tool_choice") val toolChoice: CreateResponseRequestToolChoice? = null,
-    /**
-     * Up to 4 sequences where the API will stop generating further tokens.
-     */
+    /** Up to 4 sequences where the API will stop generating further tokens. */
     val stop: List<String>? = null,
-    /**
-     * Set of key-value pairs that can be attached to the request.
-     */
+    /** Set of key-value pairs that can be attached to the request. */
     val metadata: Map<String, String>? = null,
-    /**
-     * A unique identifier representing your end-user.
-     */
+    /** A unique identifier representing your end-user. */
     val user: String? = null,
-    /** The fields to send as null, such as `CreateResponseRequest::maxOutputTokens`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateResponseRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateResponseRequest::maxOutputTokens`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateResponseRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The prompt or input content you want the model to respond to. Can be a simple text string or an array of message
- * objects for conversation context.
+ * The prompt or input content you want the model to respond to. Can be a simple text string or an
+ * array of message objects for conversation context.
  */
 @JsonDeserialize(using = CreateResponseRequestInput.Deserializer::class)
 sealed interface CreateResponseRequestInput {
@@ -153,49 +128,60 @@ sealed interface CreateResponseRequestInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateResponseRequestInput::class.java,
-                    "no CreateResponseRequestInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateResponseRequestInput::class.java,
+                        "no CreateResponseRequestInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateResponseRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : CreateResponseRequestInput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        CreateResponseRequestInput
 
     companion object {
         fun of(value: String): CreateResponseRequestInput = StringValue(value)
+
         fun of(value: List<Map<String, Any>>): CreateResponseRequestInput = ListValue(value)
     }
 }
 
 data class CreateResponseRequestToolChoiceFunctionFunction(
-    /**
-     * The name of the function to call.
-     */
+    /** The name of the function to call. */
     val name: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateResponseRequestToolChoiceFunction(
     val type: CreateResponseRequestToolChoiceFunctionTypeEnum,
-    val function: CreateResponseRequestToolChoiceFunctionFunction
+    val function: CreateResponseRequestToolChoiceFunctionFunction,
 ) : SdkResource(), CreateResponseRequestToolChoice
 
-class CreateResponseRequestToolChoiceFunctionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateResponseRequestToolChoiceFunctionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateResponseRequestToolChoiceFunctionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -203,13 +189,12 @@ class CreateResponseRequestToolChoiceFunctionTypeEnum private constructor(
         @JvmField val FUNCTION = CreateResponseRequestToolChoiceFunctionTypeEnum("function")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseRequestToolChoiceFunctionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseRequestToolChoiceFunctionTypeEnum(value)
     }
 }
 
-/**
- * Controls which (if any) tool is called by the model.
- */
+/** Controls which (if any) tool is called by the model. */
 @JsonDeserialize(using = CreateResponseRequestToolChoice.Deserializer::class)
 sealed interface CreateResponseRequestToolChoice {
     /** Chooses the branch this payload is shaped like. */
@@ -220,9 +205,8 @@ sealed interface CreateResponseRequestToolChoice {
         ): CreateResponseRequestToolChoice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateResponseRequestToolChoice>> = listOf(
-                CreateResponseRequestToolChoiceFunction::class.java
-            )
+            val objectTypes: List<Class<out CreateResponseRequestToolChoice>> =
+                listOf(CreateResponseRequestToolChoiceFunction::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -231,16 +215,20 @@ sealed interface CreateResponseRequestToolChoice {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateResponseRequestToolChoice::class.java,
-                    "no CreateResponseRequestToolChoice branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateResponseRequestToolChoice::class.java,
+                        "no CreateResponseRequestToolChoice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateResponseRequestToolChoice
 
     companion object {
@@ -250,81 +238,70 @@ sealed interface CreateResponseRequestToolChoice {
 
 data class CreateResponseResponseOutputItemContentItem(
     /**
-     * The type of content part. `reasoning_text` for reasoning content, `output_text` for final output text.
+     * The type of content part. `reasoning_text` for reasoning content, `output_text` for final
+     * output text.
      */
     val type: CreateResponseResponseOutputItemContentItemTypeEnum,
-    /**
-     * The text content.
-     */
-    val text: String
+    /** The text content. */
+    val text: String,
 ) : SdkResource()
 
 /**
- * The type of content part. `reasoning_text` for reasoning content, `output_text` for final output text.
+ * The type of content part. `reasoning_text` for reasoning content, `output_text` for final output
+ * text.
  */
-class CreateResponseResponseOutputItemContentItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateResponseResponseOutputItemContentItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateResponseResponseOutputItemContentItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REASONING_TEXT = CreateResponseResponseOutputItemContentItemTypeEnum("reasoning_text")
-        @JvmField val OUTPUT_TEXT = CreateResponseResponseOutputItemContentItemTypeEnum("output_text")
+        @JvmField
+        val REASONING_TEXT = CreateResponseResponseOutputItemContentItemTypeEnum("reasoning_text")
+        @JvmField
+        val OUTPUT_TEXT = CreateResponseResponseOutputItemContentItemTypeEnum("output_text")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseResponseOutputItemContentItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseResponseOutputItemContentItemTypeEnum(value)
     }
 }
 
 data class CreateResponseResponseOutputItem(
-    /**
-     * The type of output item. One of `reasoning`, `message`, or `function_call`.
-     */
+    /** The type of output item. One of `reasoning`, `message`, or `function_call`. */
     val type: CreateResponseResponseOutputItemTypeEnum,
     /**
-     * Array of content parts for this output item. Each part has a type and text. Content types include
-     * `reasoning_text` for reasoning items and `output_text` for final output.
+     * Array of content parts for this output item. Each part has a type and text. Content types
+     * include `reasoning_text` for reasoning items and `output_text` for final output.
      */
     val content: List<CreateResponseResponseOutputItemContentItem>,
-    /**
-     * The unique ID of the output item.
-     */
+    /** The unique ID of the output item. */
     val id: String? = null,
-    /**
-     * Status of the item.
-     */
+    /** Status of the item. */
     val status: String? = null,
-    /**
-     * The role associated with this output item (typically `assistant`).
-     */
+    /** The role associated with this output item (typically `assistant`). */
     val role: String? = null,
-    /**
-     * The unique ID of the function tool call (present when type is `function_call`).
-     */
+    /** The unique ID of the function tool call (present when type is `function_call`). */
     @JsonProperty("call_id") val callId: String? = null,
-    /**
-     * The name of the function to call (present when type is `function_call`).
-     */
+    /** The name of the function to call (present when type is `function_call`). */
     val name: String? = null,
-    /**
-     * JSON string of function arguments (present when type is `function_call`).
-     */
-    val arguments: String? = null
+    /** JSON string of function arguments (present when type is `function_call`). */
+    val arguments: String? = null,
 ) : SdkResource()
 
-/**
- * The type of output item. One of `reasoning`, `message`, or `function_call`.
- */
-class CreateResponseResponseOutputItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of output item. One of `reasoning`, `message`, or `function_call`. */
+class CreateResponseResponseOutputItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateResponseResponseOutputItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -334,37 +311,30 @@ class CreateResponseResponseOutputItemTypeEnum private constructor(
         @JvmField val FUNCTION_CALL = CreateResponseResponseOutputItemTypeEnum("function_call")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseResponseOutputItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseResponseOutputItemTypeEnum(value)
     }
 }
 
 data class CreateResponseResponseToolsItem(
-    /**
-     * The type of the tool.
-     */
+    /** The type of the tool. */
     val type: CreateResponseResponseToolsItemTypeEnum,
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String? = null,
-    /**
-     * A description of what the function does.
-     */
+    /** A description of what the function does. */
     val description: String? = null,
-    /**
-     * The parameters the function accepts.
-     */
-    val parameters: Map<String, Any>? = null
+    /** The parameters the function accepts. */
+    val parameters: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The type of the tool.
- */
-class CreateResponseResponseToolsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateResponseResponseToolsItemTypeEnum && value == other.value
+/** The type of the tool. */
+class CreateResponseResponseToolsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateResponseResponseToolsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -372,82 +342,56 @@ class CreateResponseResponseToolsItemTypeEnum private constructor(
         @JvmField val FUNCTION = CreateResponseResponseToolsItemTypeEnum("function")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseResponseToolsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseResponseToolsItemTypeEnum(value)
     }
 }
 
-/**
- * The response includes structured output and token usage details.
- */
+/** The response includes structured output and token usage details. */
 data class CreateResponseResponse(
-    /**
-     * A unique identifier for the response.
-     */
+    /** A unique identifier for the response. */
     val id: String,
-    /**
-     * The object type, which is always `response`.
-     */
+    /** The object type, which is always `response`. */
     @JsonProperty("object") val `object`: CreateResponseResponseObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) of when the response was created.
-     */
+    /** The Unix timestamp (in seconds) of when the response was created. */
     val created: Long,
-    /**
-     * The model used to generate the response.
-     */
+    /** The model used to generate the response. */
     val model: String,
     /**
-     * An array of content items generated by the model. Each item has a type and a content array. Types include
-     * reasoning and output text.
+     * An array of content items generated by the model. Each item has a type and a content array.
+     * Types include reasoning and output text.
      */
     val output: List<CreateResponseResponseOutputItem>,
     /**
-     * Detailed usage statistics for the Responses API request, including input/output token counts and detailed
-     * breakdowns.
+     * Detailed usage statistics for the Responses API request, including input/output token counts
+     * and detailed breakdowns.
      */
     val usage: ResponseUsage,
-    /**
-     * Whether parallel tool calls are enabled.
-     */
+    /** Whether parallel tool calls are enabled. */
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
-    /**
-     * Temperature setting used for the response.
-     */
+    /** Temperature setting used for the response. */
     val temperature: Double? = null,
-    /**
-     * Tool choice setting used for the response.
-     */
+    /** Tool choice setting used for the response. */
     @JsonProperty("tool_choice") val toolChoice: String? = null,
-    /**
-     * Tools available for the response.
-     */
+    /** Tools available for the response. */
     val tools: List<CreateResponseResponseToolsItem>? = null,
-    /**
-     * Top-p setting used for the response.
-     */
+    /** Top-p setting used for the response. */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * Maximum output tokens setting.
-     */
+    /** Maximum output tokens setting. */
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
-    /**
-     * Status of the response.
-     */
+    /** Status of the response. */
     val status: String? = null,
-    /**
-     * User identifier.
-     */
-    val user: String? = null
+    /** User identifier. */
+    val user: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `response`.
- */
-class CreateResponseResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateResponseResponseObjectEnum && value == other.value
+/** The object type, which is always `response`. */
+class CreateResponseResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateResponseResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -455,86 +399,79 @@ class CreateResponseResponseObjectEnum private constructor(
         @JvmField val RESPONSE = CreateResponseResponseObjectEnum("response")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseResponseObjectEnum(value)
     }
 }
 
 data class CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction(
-    /**
-     * The name of the function to call.
-     */
+    /** The name of the function to call. */
     val name: String,
-    /**
-     * The arguments to call the function with, as a JSON string.
-     */
-    val arguments: String
+    /** The arguments to call the function with, as a JSON string. */
+    val arguments: String,
 ) : SdkResource()
 
 data class CreateResponseStreamResponseChoicesItemDeltaToolCallsItem(
-    /**
-     * The ID of the tool call.
-     */
+    /** The ID of the tool call. */
     val id: String,
-    /**
-     * The type of the tool call.
-     */
+    /** The type of the tool call. */
     val type: CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum,
-    val function: CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction
+    val function: CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction,
 ) : SdkResource()
 
-/**
- * The type of the tool call.
- */
-class CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the tool call. */
+class CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum && value == other.value
+        other is CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FUNCTION = CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum("function")
+        @JvmField
+        val FUNCTION = CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum("function")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateResponseStreamResponseChoicesItemDeltaToolCallsItemTypeEnum(value)
     }
 }
 
-/**
- * A chunk of the response message generated by the model.
- */
+/** A chunk of the response message generated by the model. */
 data class CreateResponseStreamResponseChoicesItemDelta(
-    /**
-     * The role of the message author. Only present in the first chunk.
-     */
+    /** The role of the message author. Only present in the first chunk. */
     val role: CreateResponseStreamResponseChoicesItemDeltaRoleEnum? = null,
     /**
-     * The contents of the chunk message. Can be null for chunks with tool calls or other non-text content.
+     * The contents of the chunk message. Can be null for chunks with tool calls or other non-text
+     * content.
      */
     val content: String? = null,
     /**
-     * The reasoning content generated by the model. Only present when the model generates reasoning text.
+     * The reasoning content generated by the model. Only present when the model generates reasoning
+     * text.
      */
     @JsonProperty("reasoning_content") val reasoningContent: String? = null,
     /**
-     * The tool calls generated by the model, such as function calls. Only present when the model decides to call a
-     * tool.
+     * The tool calls generated by the model, such as function calls. Only present when the model
+     * decides to call a tool.
      */
-    @JsonProperty("tool_calls") val toolCalls: List<CreateResponseStreamResponseChoicesItemDeltaToolCallsItem>? = null
+    @JsonProperty("tool_calls")
+    val toolCalls: List<CreateResponseStreamResponseChoicesItemDeltaToolCallsItem>? = null,
 ) : SdkResource()
 
-/**
- * The role of the message author. Only present in the first chunk.
- */
-class CreateResponseStreamResponseChoicesItemDeltaRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role of the message author. Only present in the first chunk. */
+class CreateResponseStreamResponseChoicesItemDeltaRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateResponseStreamResponseChoicesItemDeltaRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -542,103 +479,92 @@ class CreateResponseStreamResponseChoicesItemDeltaRoleEnum private constructor(
         @JvmField val ASSISTANT = CreateResponseStreamResponseChoicesItemDeltaRoleEnum("assistant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseStreamResponseChoicesItemDeltaRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseStreamResponseChoicesItemDeltaRoleEnum(value)
     }
 }
 
-/**
- * Log probability information for the choice.
- */
+/** Log probability information for the choice. */
 data class CreateResponseStreamResponseChoicesItemLogprobs(
-    /**
-     * A list of message content tokens with log probability information.
-     */
+    /** A list of message content tokens with log probability information. */
     @get:JsonInclude val content: List<ChatCompletionTokenLogprob>?
 ) : SdkResource()
 
 data class CreateResponseStreamResponseChoicesItem(
-    /**
-     * The index of the choice in the list of choices.
-     */
+    /** The index of the choice in the list of choices. */
     val index: Long,
-    /**
-     * A chunk of the response message generated by the model.
-     */
+    /** A chunk of the response message generated by the model. */
     val delta: CreateResponseStreamResponseChoicesItemDelta,
-    /**
-     * The reason the model stopped generating tokens. Only present in the final chunk.
-     */
-    @JsonProperty("finish_reason") val finishReason: CreateResponseStreamResponseChoicesItemFinishReasonEnum? = null,
-    /**
-     * Log probability information for the choice.
-     */
-    val logprobs: CreateResponseStreamResponseChoicesItemLogprobs? = null
+    /** The reason the model stopped generating tokens. Only present in the final chunk. */
+    @JsonProperty("finish_reason")
+    val finishReason: CreateResponseStreamResponseChoicesItemFinishReasonEnum? = null,
+    /** Log probability information for the choice. */
+    val logprobs: CreateResponseStreamResponseChoicesItemLogprobs? = null,
 ) : SdkResource()
 
-/**
- * The reason the model stopped generating tokens. Only present in the final chunk.
- */
-class CreateResponseStreamResponseChoicesItemFinishReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reason the model stopped generating tokens. Only present in the final chunk. */
+class CreateResponseStreamResponseChoicesItemFinishReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateResponseStreamResponseChoicesItemFinishReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val STOP = CreateResponseStreamResponseChoicesItemFinishReasonEnum("stop")
         @JvmField val LENGTH = CreateResponseStreamResponseChoicesItemFinishReasonEnum("length")
-        @JvmField val TOOL_CALLS = CreateResponseStreamResponseChoicesItemFinishReasonEnum("tool_calls")
-        @JvmField val CONTENT_FILTER = CreateResponseStreamResponseChoicesItemFinishReasonEnum("content_filter")
+        @JvmField
+        val TOOL_CALLS = CreateResponseStreamResponseChoicesItemFinishReasonEnum("tool_calls")
+        @JvmField
+        val CONTENT_FILTER =
+            CreateResponseStreamResponseChoicesItemFinishReasonEnum("content_filter")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseStreamResponseChoicesItemFinishReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateResponseStreamResponseChoicesItemFinishReasonEnum(value)
     }
 }
 
 /**
- * Represents a streamed chunk of a text-to-text response returned by the model, based on the provided input.
+ * Represents a streamed chunk of a text-to-text response returned by the model, based on the
+ * provided input.
  */
 data class CreateResponseStreamResponse(
-    /**
-     * A unique identifier for the response. Each chunk has the same ID.
-     */
+    /** A unique identifier for the response. Each chunk has the same ID. */
     val id: String,
-    /**
-     * The object type, which is always `response.chunk`.
-     */
+    /** The object type, which is always `response.chunk`. */
     @JsonProperty("object") val `object`: CreateResponseStreamResponseObjectEnum,
     /**
-     * The Unix timestamp (in seconds) of when the response was created. Each chunk has the same timestamp.
+     * The Unix timestamp (in seconds) of when the response was created. Each chunk has the same
+     * timestamp.
      */
     val created: Long,
-    /**
-     * The model used to generate the response.
-     */
+    /** The model used to generate the response. */
     val model: String,
     /**
-     * A list of response choice chunks. Can contain more than one element if `n` is greater than 1. Can also be empty
-     * for the last chunk if you set `stream_options: {"include_usage": true}`.
+     * A list of response choice chunks. Can contain more than one element if `n` is greater than 1.
+     * Can also be empty for the last chunk if you set `stream_options: {"include_usage": true}`.
      */
     val choices: List<CreateResponseStreamResponseChoicesItem>,
     /**
-     * An optional field that will only be present when you set `stream_options: {"include_usage": true}` in your
-     * request. When present, it contains a null value except for the last chunk which contains the token usage
-     * statistics for the entire request.
+     * An optional field that will only be present when you set `stream_options: {"include_usage":
+     * true}` in your request. When present, it contains a null value except for the last chunk
+     * which contains the token usage statistics for the entire request.
      */
-    val usage: ResponseUsage? = null
+    val usage: ResponseUsage? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `response.chunk`.
- */
-class CreateResponseStreamResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateResponseStreamResponseObjectEnum && value == other.value
+/** The object type, which is always `response.chunk`. */
+class CreateResponseStreamResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateResponseStreamResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -646,6 +572,7 @@ class CreateResponseStreamResponseObjectEnum private constructor(
         @JvmField val RESPONSE_CHUNK = CreateResponseStreamResponseObjectEnum("response.chunk")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateResponseStreamResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateResponseStreamResponseObjectEnum(value)
     }
 }

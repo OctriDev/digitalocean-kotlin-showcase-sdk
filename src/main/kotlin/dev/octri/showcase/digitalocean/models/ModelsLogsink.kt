@@ -9,29 +9,30 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class LogsinkCreate(
-    /**
-     * The name of the Logsink
-     */
+    /** The name of the Logsink */
     @JsonProperty("sink_name") val sinkName: String? = null,
     /**
-     * Type of logsink integration. - Use `datadog` for Datadog integration **only with MongoDB clusters**. - For
-     * non-MongoDB clusters, use `rsyslog` for general syslog forwarding. - Other supported types include
-     * `elasticsearch` and `opensearch`. More details about the configuration can be found in the `config` property.
+     * Type of logsink integration. - Use `datadog` for Datadog integration **only with MongoDB
+     * clusters**. - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding. - Other
+     * supported types include `elasticsearch` and `opensearch`. More details about the
+     * configuration can be found in the `config` property.
      */
     @JsonProperty("sink_type") val sinkType: LogsinkBaseSinkTypeEnum? = null,
-    val config: LogsinkCreateConfig? = null
+    val config: LogsinkCreateConfig? = null,
 ) : SdkResource()
 
 /**
- * Type of logsink integration. - Use `datadog` for Datadog integration **only with MongoDB clusters**. - For
- * non-MongoDB clusters, use `rsyslog` for general syslog forwarding. - Other supported types include `elasticsearch`
- * and `opensearch`. More details about the configuration can be found in the `config` property.
+ * Type of logsink integration. - Use `datadog` for Datadog integration **only with MongoDB
+ * clusters**. - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding. - Other
+ * supported types include `elasticsearch` and `opensearch`. More details about the configuration
+ * can be found in the `config` property.
  */
-class LogsinkBaseSinkTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LogsinkBaseSinkTypeEnum && value == other.value
+class LogsinkBaseSinkTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LogsinkBaseSinkTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,28 +43,26 @@ class LogsinkBaseSinkTypeEnum private constructor(
         @JvmField val DATADOG = LogsinkBaseSinkTypeEnum("datadog")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LogsinkBaseSinkTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LogsinkBaseSinkTypeEnum(value)
     }
 }
 
 data class LogsinkVerbose(
-    /**
-     * A unique identifier for Logsink
-     */
+    /** A unique identifier for Logsink */
     @JsonProperty("sink_id") val sinkId: String? = null,
-    /**
-     * The name of the Logsink
-     */
+    /** The name of the Logsink */
     @JsonProperty("sink_name") val sinkName: String? = null,
     @JsonProperty("sink_type") val sinkType: LogsinkBaseVerboseSinkTypeEnum? = null,
-    val config: LogsinkVerboseConfig? = null
+    val config: LogsinkVerboseConfig? = null,
 ) : SdkResource()
 
-class LogsinkBaseVerboseSinkTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LogsinkBaseVerboseSinkTypeEnum && value == other.value
+class LogsinkBaseVerboseSinkTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LogsinkBaseVerboseSinkTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,6 +72,7 @@ class LogsinkBaseVerboseSinkTypeEnum private constructor(
         @JvmField val OPENSEARCH = LogsinkBaseVerboseSinkTypeEnum("opensearch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LogsinkBaseVerboseSinkTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LogsinkBaseVerboseSinkTypeEnum(value)
     }
 }

@@ -31,53 +31,51 @@ import kotlinx.coroutines.flow.Flow
 
 object ContainerRegistry {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about your container registry, send a GET
-     * request to `/v2/registry`.
-     * This operation is not compatible with multiple registries in a DO account. You should use
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about your container registry, send a GET request to `/v2/registry`. This
+     * operation is not compatible with multiple registries in a DO account. You should use
      * `/v2/registries/{registry_name}` instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun registryGet(clientConfig: ClientConfig, options: RequestOptions? = null): RegistryInfo =
+    suspend fun registryGet(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): RegistryInfo =
         dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOperation.registryGet(
             clientConfig,
             options,
         )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about your container registry, send a GET
-     * request to `/v2/registry`.
-     * This operation is not compatible with multiple registries in a DO account. You should use
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about your container registry, send a GET request to `/v2/registry`. This
+     * operation is not compatible with multiple registries in a DO account. You should use
      * `/v2/registries/{registry_name}` instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RegistryInfo> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOperation.registryGetWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOperation
+            .registryGetWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To create your container registry, send a POST request to `/v2/registry`.
-     * The `name` becomes part of the URL for images stored in the registry. For
-     * example, if your registry is called `example`, an image in it will have the
-     * URL `registry.digitalocean.com/example/image:tag`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * create your container registry, send a POST request to `/v2/registry`. The `name` becomes
+     * part of the URL for images stored in the registry. For example, if your registry is called
+     * `example`, an image in it will have the URL `registry.digitalocean.com/example/image:tag`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -86,25 +84,24 @@ object ContainerRegistry {
         name: String,
         subscriptionTierSlug: RegistryCreateSubscriptionTierSlugEnum,
         region: RegistryCreateRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RegistryInfo =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryCreateOperation.registryCreate(
-            clientConfig,
-            name,
-            subscriptionTierSlug,
-            region,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryCreateOperation
+            .registryCreate(
+                clientConfig,
+                name,
+                subscriptionTierSlug,
+                region,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To create your container registry, send a POST request to `/v2/registry`.
-     * The `name` becomes part of the URL for images stored in the registry. For
-     * example, if your registry is called `example`, an image in it will have the
-     * URL `registry.digitalocean.com/example/image:tag`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * create your container registry, send a POST request to `/v2/registry`. The `name` becomes
+     * part of the URL for images stored in the registry. For example, if your registry is called
+     * `example`, an image in it will have the URL `registry.digitalocean.com/example/image:tag`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -113,162 +110,151 @@ object ContainerRegistry {
         name: String,
         subscriptionTierSlug: RegistryCreateSubscriptionTierSlugEnum,
         region: RegistryCreateRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RegistryInfo> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryCreateOperation.registryCreateWithRawResponse(
-            clientConfig,
-            name,
-            subscriptionTierSlug,
-            region,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryCreateOperation
+            .registryCreateWithRawResponse(
+                clientConfig,
+                name,
+                subscriptionTierSlug,
+                region,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To delete your container registry, destroying all container image
-     * data stored in it, send a DELETE request to `/v2/registry`.
-     * This operation is not compatible with multiple registries in a DO account. You should use
-     * `/v2/registries/{registry_name}` instead.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete your container registry, destroying all container image data stored in it, send a
+     * DELETE request to `/v2/registry`. This operation is not compatible with multiple registries
+     * in a DO account. You should use `/v2/registries/{registry_name}` instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryDelete(clientConfig: ClientConfig, options: RequestOptions? = null): Unit =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteOperation.registryDelete(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteOperation
+            .registryDelete(
+                clientConfig,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To delete your container registry, destroying all container image
-     * data stored in it, send a DELETE request to `/v2/registry`.
-     * This operation is not compatible with multiple registries in a DO account. You should use
-     * `/v2/registries/{registry_name}` instead.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete your container registry, destroying all container image data stored in it, send a
+     * DELETE request to `/v2/registry`. This operation is not compatible with multiple registries
+     * in a DO account. You should use `/v2/registries/{registry_name}` instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryDeleteWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteOperation.registryDeleteWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteOperation
+            .registryDeleteWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * A subscription is automatically created when you configure your
-     * container registry. To get information about your subscription, send a GET
-     * request to `/v2/registry/subscription`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A
+     * subscription is automatically created when you configure your container registry. To get
+     * information about your subscription, send a GET request to `/v2/registry/subscription`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetSubscription(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubscriptionResponse =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetSubscriptionOperation.registryGetSubscription(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetSubscriptionOperation
+            .registryGetSubscription(
+                clientConfig,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * A subscription is automatically created when you configure your
-     * container registry. To get information about your subscription, send a GET
-     * request to `/v2/registry/subscription`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A
+     * subscription is automatically created when you configure your container registry. To get
+     * information about your subscription, send a GET request to `/v2/registry/subscription`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubscriptionResponse> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetSubscriptionOperation.registryGetSubscriptionWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetSubscriptionOperation
+            .registryGetSubscriptionWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
      * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * After creating your registry, you can switch to a different
-     * subscription tier to better suit your needs. To do this, send a POST request
-     * to `/v2/registry/subscription`.
+     * After creating your registry, you can switch to a different subscription tier to better suit
+     * your needs. To do this, send a POST request to `/v2/registry/subscription`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryUpdateSubscription(
         clientConfig: ClientConfig,
         tierSlug: RegistryUpdateSubscriptionTierSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubscriptionResponse =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryUpdateSubscriptionOperation.registryUpdateSubscription(
-            clientConfig,
-            tierSlug,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryUpdateSubscriptionOperation
+            .registryUpdateSubscription(
+                clientConfig,
+                tierSlug,
+                options,
+            )
 
     /**
      * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * After creating your registry, you can switch to a different
-     * subscription tier to better suit your needs. To do this, send a POST request
-     * to `/v2/registry/subscription`.
+     * After creating your registry, you can switch to a different subscription tier to better suit
+     * your needs. To do this, send a POST request to `/v2/registry/subscription`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryUpdateSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         tierSlug: RegistryUpdateSubscriptionTierSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubscriptionResponse> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryUpdateSubscriptionOperation.registryUpdateSubscriptionWithRawResponse(
-            clientConfig,
-            tierSlug,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryUpdateSubscriptionOperation
+            .registryUpdateSubscriptionWithRawResponse(
+                clientConfig,
+                tierSlug,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * In order to access your container registry with the Docker client or from a
-     * Kubernetes cluster, you will need to configure authentication. The necessary
-     * JSON configuration can be retrieved by sending a GET request to
-     * `/v2/registry/docker-credentials`.
-     * The response will be in the format of a Docker `config.json` file. To use the
-     * config in your Kubernetes cluster, create a Secret with:
-     *     kubectl create secret generic docr \
-     *       --from-file=.dockerconfigjson=config.json \
-     *       --type=kubernetes.io/dockerconfigjson
-     * By default, the returned credentials have read-only access to your registry
-     * and cannot be used to push images. This is appropriate for most Kubernetes
-     * clusters. To retrieve read/write credentials, suitable for use with the Docker
-     * client or in a CI system, read_write may be provided as query parameter. For
-     * example: `/v2/registry/docker-credentials?read_write=true`
-     * By default, the returned credentials will not expire. To retrieve credentials
-     * with an expiry set, expiry_seconds may be provided as a query parameter. For
-     * example: `/v2/registry/docker-credentials?expiry_seconds=3600` will return
-     * credentials that expire after one hour.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In
+     * order to access your container registry with the Docker client or from a Kubernetes cluster,
+     * you will need to configure authentication. The necessary JSON configuration can be retrieved
+     * by sending a GET request to `/v2/registry/docker-credentials`. The response will be in the
+     * format of a Docker `config.json` file. To use the config in your Kubernetes cluster, create a
+     * Secret with: kubectl create secret generic docr \ --from-file=.dockerconfigjson=config.json \
+     * --type=kubernetes.io/dockerconfigjson By default, the returned credentials have read-only
+     * access to your registry and cannot be used to push images. This is appropriate for most
+     * Kubernetes clusters. To retrieve read/write credentials, suitable for use with the Docker
+     * client or in a CI system, read_write may be provided as query parameter. For example:
+     * `/v2/registry/docker-credentials?read_write=true` By default, the returned credentials will
+     * not expire. To retrieve credentials with an expiry set, expiry_seconds may be provided as a
+     * query parameter. For example: `/v2/registry/docker-credentials?expiry_seconds=3600` will
+     * return credentials that expire after one hour.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -276,38 +262,34 @@ object ContainerRegistry {
         clientConfig: ClientConfig,
         expirySeconds: Long? = null,
         readWrite: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DockerCredentials =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetDockerCredentialsOperation.registryGetDockerCredentials(
-            clientConfig,
-            expirySeconds,
-            readWrite,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryGetDockerCredentialsOperation
+            .registryGetDockerCredentials(
+                clientConfig,
+                expirySeconds,
+                readWrite,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * In order to access your container registry with the Docker client or from a
-     * Kubernetes cluster, you will need to configure authentication. The necessary
-     * JSON configuration can be retrieved by sending a GET request to
-     * `/v2/registry/docker-credentials`.
-     * The response will be in the format of a Docker `config.json` file. To use the
-     * config in your Kubernetes cluster, create a Secret with:
-     *     kubectl create secret generic docr \
-     *       --from-file=.dockerconfigjson=config.json \
-     *       --type=kubernetes.io/dockerconfigjson
-     * By default, the returned credentials have read-only access to your registry
-     * and cannot be used to push images. This is appropriate for most Kubernetes
-     * clusters. To retrieve read/write credentials, suitable for use with the Docker
-     * client or in a CI system, read_write may be provided as query parameter. For
-     * example: `/v2/registry/docker-credentials?read_write=true`
-     * By default, the returned credentials will not expire. To retrieve credentials
-     * with an expiry set, expiry_seconds may be provided as a query parameter. For
-     * example: `/v2/registry/docker-credentials?expiry_seconds=3600` will return
-     * credentials that expire after one hour.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In
+     * order to access your container registry with the Docker client or from a Kubernetes cluster,
+     * you will need to configure authentication. The necessary JSON configuration can be retrieved
+     * by sending a GET request to `/v2/registry/docker-credentials`. The response will be in the
+     * format of a Docker `config.json` file. To use the config in your Kubernetes cluster, create a
+     * Secret with: kubectl create secret generic docr \ --from-file=.dockerconfigjson=config.json \
+     * --type=kubernetes.io/dockerconfigjson By default, the returned credentials have read-only
+     * access to your registry and cannot be used to push images. This is appropriate for most
+     * Kubernetes clusters. To retrieve read/write credentials, suitable for use with the Docker
+     * client or in a CI system, read_write may be provided as query parameter. For example:
+     * `/v2/registry/docker-credentials?read_write=true` By default, the returned credentials will
+     * not expire. To retrieve credentials with an expiry set, expiry_seconds may be provided as a
+     * query parameter. For example: `/v2/registry/docker-credentials?expiry_seconds=3600` will
+     * return credentials that expire after one hour.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -315,67 +297,70 @@ object ContainerRegistry {
         clientConfig: ClientConfig,
         expirySeconds: Long? = null,
         readWrite: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DockerCredentials> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetDockerCredentialsOperation.registryGetDockerCredentialsWithRawResponse(
-            clientConfig,
-            expirySeconds,
-            readWrite,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryGetDockerCredentialsOperation
+            .registryGetDockerCredentialsWithRawResponse(
+                clientConfig,
+                expirySeconds,
+                readWrite,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     *  To validate that a container registry name is available for use, send a POST
-     *  request to `/v2/registry/validate-name`.
-     *  If the name is both formatted correctly and available, the response code will
-     *  be 204 and contain no body. If the name is already in use, the response will
-     *  be a 409 Conflict.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * validate that a container registry name is available for use, send a POST request to
+     * `/v2/registry/validate-name`. If the name is both formatted correctly and available, the
+     * response code will be 204 and contain no body. If the name is already in use, the response
+     * will be a 409 Conflict.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun registryValidateName(clientConfig: ClientConfig, name: String, options: RequestOptions? = null): Unit =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryValidateNameOperation.registryValidateName(
-            clientConfig,
-            name,
-            options,
-        )
+    suspend fun registryValidateName(
+        clientConfig: ClientConfig,
+        name: String,
+        options: RequestOptions? = null,
+    ): Unit =
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryValidateNameOperation
+            .registryValidateName(
+                clientConfig,
+                name,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     *  To validate that a container registry name is available for use, send a POST
-     *  request to `/v2/registry/validate-name`.
-     *  If the name is both formatted correctly and available, the response code will
-     *  be 204 and contain no body. If the name is already in use, the response will
-     *  be a 409 Conflict.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * validate that a container registry name is available for use, send a POST request to
+     * `/v2/registry/validate-name`. If the name is both formatted correctly and available, the
+     * response code will be 204 and contain no body. If the name is already in use, the response
+     * will be a 409 Conflict.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryValidateNameWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryValidateNameOperation.registryValidateNameWithRawResponse(
-            clientConfig,
-            name,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryValidateNameOperation
+            .registryValidateNameWithRawResponse(
+                clientConfig,
+                name,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * This endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint.
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This
+     * endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_
+     * endpoint. To list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -384,24 +369,24 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllRepositories =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation.registryListRepositories(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation
+            .registryListRepositories(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * This endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint.
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This
+     * endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_
+     * endpoint. To list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -410,25 +395,24 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllRepositories> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation.registryListRepositoriesWithRawResponse(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation
+            .registryListRepositoriesWithRawResponse(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
-     * instead.**
-     * This endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint.
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories`.
+     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the
+     * `/v2/registries` endpoint instead.** This endpoint has been deprecated in favor of the _List
+     * All Container Registry Repositories [V2]_ endpoint. To list all repositories in your
+     * container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositories`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -437,24 +421,24 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation.registryListRepositoriesPaginated(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation
+            .registryListRepositoriesPaginated(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * This endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint.
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This
+     * endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_
+     * endpoint. To list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -463,23 +447,23 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllRepositories, Repository>> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation.registryListRepositoriesPages(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesOperation
+            .registryListRepositoriesPages(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -489,24 +473,24 @@ object ContainerRegistry {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllRepositoriesV2 =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation.registryListRepositoriesV2(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            pageToken,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation
+            .registryListRepositoriesV2(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                pageToken,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -516,25 +500,24 @@ object ContainerRegistry {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllRepositoriesV2> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation.registryListRepositoriesV2WithRawResponse(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            pageToken,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation
+            .registryListRepositoriesV2WithRawResponse(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                pageToken,
+                options,
+            )
 
     /**
-     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
-     * instead.**
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
+     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the
+     * `/v2/registries` endpoint instead.** To list all repositories in your container registry,
+     * send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -544,24 +527,24 @@ object ContainerRegistry {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryV2> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation.registryListRepositoriesV2Paginated(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            pageToken,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation
+            .registryListRepositoriesV2Paginated(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                pageToken,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all repositories in your container registry, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -571,28 +554,27 @@ object ContainerRegistry {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllRepositoriesV2, RepositoryV2>> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation.registryListRepositoriesV2Pages(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            pageToken,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoriesV2Operation
+            .registryListRepositoriesV2Pages(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                pageToken,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all tags in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list tags for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all tags in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list tags for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/tags`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -602,28 +584,27 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryTags =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation.registryListRepositoryTags(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation
+            .registryListRepositoryTags(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all tags in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list tags for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all tags in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list tags for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/tags`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -633,29 +614,27 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryTags> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation.registryListRepositoryTagsWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation
+            .registryListRepositoryTagsWithRawResponse(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
-     * instead.**
-     * To list all tags in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list tags for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
-     * `/v2/registry/example/repositories/my%2Frepo/tags`.
+     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the
+     * `/v2/registries` endpoint instead.** To list all tags in your container registry repository,
+     * send a GET request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note
+     * that if your repository name contains `/` characters, it must be URL-encoded in the request
+     * URL. For example, to list tags for `registry.digitalocean.com/example/my/repo`, the path
+     * would be `/v2/registry/example/repositories/my%2Frepo/tags`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -665,28 +644,27 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryTag> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation.registryListRepositoryTagsPaginated(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation
+            .registryListRepositoryTagsPaginated(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all tags in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list tags for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all tags in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list tags for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/tags`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -696,30 +674,29 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<RepositoryTags, RepositoryTag>> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation.registryListRepositoryTagsPages(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryTagsOperation
+            .registryListRepositoryTagsPages(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To delete a container repository tag, send a DELETE request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to delete
-     * `registry.digitalocean.com/example/my/repo:mytag`, the path would be
-     * `/v2/registry/example/repositories/my%2Frepo/tags/mytag`.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete a container repository tag, send a DELETE request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to delete `registry.digitalocean.com/example/my/repo:mytag`, the path would be
+     * `/v2/registry/example/repositories/my%2Frepo/tags/mytag`. A successful request will receive a
+     * 204 status code with no body in response. This indicates that the request was processed
+     * successfully.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -728,29 +705,29 @@ object ContainerRegistry {
         registryName: String,
         repositoryName: String,
         repositoryTag: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteRepositoryTagOperation.registryDeleteRepositoryTag(
-            clientConfig,
-            registryName,
-            repositoryName,
-            repositoryTag,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryDeleteRepositoryTagOperation
+            .registryDeleteRepositoryTag(
+                clientConfig,
+                registryName,
+                repositoryName,
+                repositoryTag,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To delete a container repository tag, send a DELETE request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to delete
-     * `registry.digitalocean.com/example/my/repo:mytag`, the path would be
-     * `/v2/registry/example/repositories/my%2Frepo/tags/mytag`.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete a container repository tag, send a DELETE request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to delete `registry.digitalocean.com/example/my/repo:mytag`, the path would be
+     * `/v2/registry/example/repositories/my%2Frepo/tags/mytag`. A successful request will receive a
+     * 204 status code with no body in response. This indicates that the request was processed
+     * successfully.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -759,27 +736,27 @@ object ContainerRegistry {
         registryName: String,
         repositoryName: String,
         repositoryTag: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteRepositoryTagOperation.registryDeleteRepositoryTagWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            repositoryTag,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryDeleteRepositoryTagOperation
+            .registryDeleteRepositoryTagWithRawResponse(
+                clientConfig,
+                registryName,
+                repositoryName,
+                repositoryTag,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all manifests in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list manifests for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all manifests in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list manifests for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/digests`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -789,28 +766,28 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryManifests =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryManifestsOperation.registryListRepositoryManifests(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListRepositoryManifestsOperation
+            .registryListRepositoryManifests(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all manifests in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list manifests for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all manifests in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list manifests for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/digests`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -820,29 +797,29 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryManifests> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryManifestsOperation.registryListRepositoryManifestsWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListRepositoryManifestsOperation
+            .registryListRepositoryManifestsWithRawResponse(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
-     * instead.**
-     * To list all manifests in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list manifests for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the
+     * `/v2/registries` endpoint instead.** To list all manifests in your container registry
+     * repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list manifests for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/digests`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -852,28 +829,28 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryManifest> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryManifestsOperation.registryListRepositoryManifestsPaginated(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListRepositoryManifestsOperation
+            .registryListRepositoryManifestsPaginated(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To list all manifests in your container registry repository, send a GET
-     * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to list manifests for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all manifests in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list manifests for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/digests`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -883,30 +860,30 @@ object ContainerRegistry {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<RepositoryManifests, RepositoryManifest>> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListRepositoryManifestsOperation.registryListRepositoryManifestsPages(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListRepositoryManifestsOperation
+            .registryListRepositoryManifestsPages(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To delete a container repository manifest by digest, send a DELETE request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to delete
-     * `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path would be
-     * `/v2/registry/example/repositories/my%2Frepo/digests/sha256:abcd`.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete a container repository manifest by digest, send a DELETE request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note
+     * that if your repository name contains `/` characters, it must be URL-encoded in the request
+     * URL. For example, to delete `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path
+     * would be `/v2/registry/example/repositories/my%2Frepo/digests/sha256:abcd`. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -915,29 +892,29 @@ object ContainerRegistry {
         registryName: String,
         repositoryName: String,
         manifestDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteRepositoryManifestOperation.registryDeleteRepositoryManifest(
-            clientConfig,
-            registryName,
-            repositoryName,
-            manifestDigest,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryDeleteRepositoryManifestOperation
+            .registryDeleteRepositoryManifest(
+                clientConfig,
+                registryName,
+                repositoryName,
+                manifestDigest,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To delete a container repository manifest by digest, send a DELETE request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`.
-     * Note that if your repository name contains `/` characters, it must be
-     * URL-encoded in the request URL. For example, to delete
-     * `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path would be
-     * `/v2/registry/example/repositories/my%2Frepo/digests/sha256:abcd`.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete a container repository manifest by digest, send a DELETE request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note
+     * that if your repository name contains `/` characters, it must be URL-encoded in the request
+     * URL. For example, to delete `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path
+     * would be `/v2/registry/example/repositories/my%2Frepo/digests/sha256:abcd`. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -946,41 +923,41 @@ object ContainerRegistry {
         registryName: String,
         repositoryName: String,
         manifestDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryDeleteRepositoryManifestOperation.registryDeleteRepositoryManifestWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            manifestDigest,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryDeleteRepositoryManifestOperation
+            .registryDeleteRepositoryManifestWithRawResponse(
+                clientConfig,
+                registryName,
+                repositoryName,
+                manifestDigest,
+                options,
+            )
 
     /**
      * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * Garbage collection enables users to clear out unreferenced blobs (layer &
-     * manifest data) after deleting one or more manifests from a repository. If
-     * there are no unreferenced blobs resulting from the deletion of one or more
-     * manifests, garbage collection is effectively a noop.
-     * [See here for more
-     * information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
-     * about how and why you should clean up your container registry periodically.
-     * To request a garbage collection run on your registry, send a POST request to
-     * `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate the
-     * following sequence of events on your registry.
-     * * Set the registry to read-only mode, meaning no further write-scoped
-     *   JWTs will be issued to registry clients. Existing write-scoped JWTs will
-     *   continue to work until they expire which can take up to 15 minutes.
+     * Garbage collection enables users to clear out unreferenced blobs (layer & manifest data)
+     * after deleting one or more manifests from a repository. If there are no unreferenced blobs
+     * resulting from the deletion of one or more manifests, garbage collection is effectively a
+     * noop.
+     * [See here for more information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
+     * about how and why you should clean up your container registry periodically. To request a
+     * garbage collection run on your registry, send a POST request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate the following sequence
+     * of events on your registry.
+     * * Set the registry to read-only mode, meaning no further write-scoped JWTs will be issued to
+     *   registry clients. Existing write-scoped JWTs will continue to work until they expire which
+     *   can take up to 15 minutes.
      * * Wait until all existing write-scoped JWTs have expired.
      * * Scan all registry manifests to determine which blobs are unreferenced.
      * * Delete all unreferenced blobs from the registry.
-     * * Record the number of blobs deleted and bytes freed, mark the garbage
-     *   collection status as `success`.
-     * * Remove the read-only mode restriction from the registry, meaning write-scoped
-     *   JWTs will once again be issued to registry clients.
+     * * Record the number of blobs deleted and bytes freed, mark the garbage collection status as
+     *   `success`.
+     * * Remove the read-only mode restriction from the registry, meaning write-scoped JWTs will
+     *   once again be issued to registry clients.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -988,40 +965,40 @@ object ContainerRegistry {
         clientConfig: ClientConfig,
         registryName: String,
         type: RegistryRunGcTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollectionResponse =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryRunGarbageCollectionOperation.registryRunGarbageCollection(
-            clientConfig,
-            registryName,
-            type,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryRunGarbageCollectionOperation
+            .registryRunGarbageCollection(
+                clientConfig,
+                registryName,
+                type,
+                options,
+            )
 
     /**
      * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * Garbage collection enables users to clear out unreferenced blobs (layer &
-     * manifest data) after deleting one or more manifests from a repository. If
-     * there are no unreferenced blobs resulting from the deletion of one or more
-     * manifests, garbage collection is effectively a noop.
-     * [See here for more
-     * information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
-     * about how and why you should clean up your container registry periodically.
-     * To request a garbage collection run on your registry, send a POST request to
-     * `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate the
-     * following sequence of events on your registry.
-     * * Set the registry to read-only mode, meaning no further write-scoped
-     *   JWTs will be issued to registry clients. Existing write-scoped JWTs will
-     *   continue to work until they expire which can take up to 15 minutes.
+     * Garbage collection enables users to clear out unreferenced blobs (layer & manifest data)
+     * after deleting one or more manifests from a repository. If there are no unreferenced blobs
+     * resulting from the deletion of one or more manifests, garbage collection is effectively a
+     * noop.
+     * [See here for more information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
+     * about how and why you should clean up your container registry periodically. To request a
+     * garbage collection run on your registry, send a POST request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate the following sequence
+     * of events on your registry.
+     * * Set the registry to read-only mode, meaning no further write-scoped JWTs will be issued to
+     *   registry clients. Existing write-scoped JWTs will continue to work until they expire which
+     *   can take up to 15 minutes.
      * * Wait until all existing write-scoped JWTs have expired.
      * * Scan all registry manifests to determine which blobs are unreferenced.
      * * Delete all unreferenced blobs from the registry.
-     * * Record the number of blobs deleted and bytes freed, mark the garbage
-     *   collection status as `success`.
-     * * Remove the read-only mode restriction from the registry, meaning write-scoped
-     *   JWTs will once again be issued to registry clients.
+     * * Record the number of blobs deleted and bytes freed, mark the garbage collection status as
+     *   `success`.
+     * * Remove the read-only mode restriction from the registry, meaning write-scoped JWTs will
+     *   once again be issued to registry clients.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1029,64 +1006,67 @@ object ContainerRegistry {
         clientConfig: ClientConfig,
         registryName: String,
         type: RegistryRunGcTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollectionResponse> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryRunGarbageCollectionOperation.registryRunGarbageCollectionWithRawResponse(
-            clientConfig,
-            registryName,
-            type,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryRunGarbageCollectionOperation
+            .registryRunGarbageCollectionWithRawResponse(
+                clientConfig,
+                registryName,
+                type,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about the currently-active garbage collection
-     * for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collection`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about the currently-active garbage collection for a registry, send a GET
+     * request to `/v2/registry/$REGISTRY_NAME/garbage-collection`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetGarbageCollection(
         clientConfig: ClientConfig,
         registryName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollectionResponse =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetGarbageCollectionOperation.registryGetGarbageCollection(
-            clientConfig,
-            registryName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryGetGarbageCollectionOperation
+            .registryGetGarbageCollection(
+                clientConfig,
+                registryName,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about the currently-active garbage collection
-     * for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collection`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about the currently-active garbage collection for a registry, send a GET
+     * request to `/v2/registry/$REGISTRY_NAME/garbage-collection`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetGarbageCollectionWithRawResponse(
         clientConfig: ClientConfig,
         registryName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollectionResponse> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetGarbageCollectionOperation.registryGetGarbageCollectionWithRawResponse(
-            clientConfig,
-            registryName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryGetGarbageCollectionOperation
+            .registryGetGarbageCollectionWithRawResponse(
+                clientConfig,
+                registryName,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about past garbage collections for a registry,
-     * send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about past garbage collections for a registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1095,23 +1075,24 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollections =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListGarbageCollectionsOperation.registryListGarbageCollections(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListGarbageCollectionsOperation
+            .registryListGarbageCollections(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about past garbage collections for a registry,
-     * send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about past garbage collections for a registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1120,24 +1101,24 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollections> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListGarbageCollectionsOperation.registryListGarbageCollectionsWithRawResponse(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListGarbageCollectionsOperation
+            .registryListGarbageCollectionsWithRawResponse(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
-     * instead.**
-     * To get information about past garbage collections for a registry,
-     * send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
+     * Iterates through all pages: **Note: This endpoint is deprecated. Please use the
+     * `/v2/registries` endpoint instead.** To get information about past garbage collections for a
+     * registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1146,23 +1127,24 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GarbageCollection> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListGarbageCollectionsOperation.registryListGarbageCollectionsPaginated(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListGarbageCollectionsOperation
+            .registryListGarbageCollectionsPaginated(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To get information about past garbage collections for a registry,
-     * send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about past garbage collections for a registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1171,24 +1153,25 @@ object ContainerRegistry {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GarbageCollections, GarbageCollection>> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryListGarbageCollectionsOperation.registryListGarbageCollectionsPages(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryListGarbageCollectionsOperation
+            .registryListGarbageCollectionsPages(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To cancel the currently-active garbage collection for a registry,
-     * send a PUT request to `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID`
-     * and specify one or more of the attributes below.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * cancel the currently-active garbage collection for a registry, send a PUT request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the
+     * attributes below.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1197,24 +1180,25 @@ object ContainerRegistry {
         registryName: String,
         garbageCollectionUuid: String,
         cancel: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollectionResponse =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryUpdateGarbageCollectionOperation.registryUpdateGarbageCollection(
-            clientConfig,
-            registryName,
-            garbageCollectionUuid,
-            cancel,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryUpdateGarbageCollectionOperation
+            .registryUpdateGarbageCollection(
+                clientConfig,
+                registryName,
+                garbageCollectionUuid,
+                cancel,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * To cancel the currently-active garbage collection for a registry,
-     * send a PUT request to `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID`
-     * and specify one or more of the attributes below.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * cancel the currently-active garbage collection for a registry, send a PUT request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the
+     * attributes below.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1223,67 +1207,63 @@ object ContainerRegistry {
         registryName: String,
         garbageCollectionUuid: String,
         cancel: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollectionResponse> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryUpdateGarbageCollectionOperation.registryUpdateGarbageCollectionWithRawResponse(
-            clientConfig,
-            registryName,
-            garbageCollectionUuid,
-            cancel,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .ContainerRegistryRegistryUpdateGarbageCollectionOperation
+            .registryUpdateGarbageCollectionWithRawResponse(
+                clientConfig,
+                registryName,
+                garbageCollectionUuid,
+                cancel,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated and may be removed in a future version. There is no alternative.****Note:
-     * This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * This endpoint serves to provide additional information as to which option values
-     * are available when creating a container registry.
-     * There are multiple subscription tiers available for container registry. Each
-     * tier allows a different number of image repositories to be created in your
-     * registry, and has a different amount of storage and transfer included.
-     * There are multiple regions available for container registry and controls
-     * where your data is stored.
-     * To list the available options, send a GET request to
-     * `/v2/registry/options`.
+     * **Note: This endpoint is deprecated and may be removed in a future version. There is no
+     * alternative.****Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
+     * instead.** This endpoint serves to provide additional information as to which option values
+     * are available when creating a container registry. There are multiple subscription tiers
+     * available for container registry. Each tier allows a different number of image repositories
+     * to be created in your registry, and has a different amount of storage and transfer included.
+     * There are multiple regions available for container registry and controls where your data is
+     * stored. To list the available options, send a GET request to `/v2/registry/options`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetOptions(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RegistryOptionsResponse =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOptionsOperation.registryGetOptions(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOptionsOperation
+            .registryGetOptions(
+                clientConfig,
+                options,
+            )
 
     /**
-     * **Note: This endpoint is deprecated and may be removed in a future version. There is no alternative.****Note:
-     * This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
-     * This endpoint serves to provide additional information as to which option values
-     * are available when creating a container registry.
-     * There are multiple subscription tiers available for container registry. Each
-     * tier allows a different number of image repositories to be created in your
-     * registry, and has a different amount of storage and transfer included.
-     * There are multiple regions available for container registry and controls
-     * where your data is stored.
-     * To list the available options, send a GET request to
-     * `/v2/registry/options`.
+     * **Note: This endpoint is deprecated and may be removed in a future version. There is no
+     * alternative.****Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
+     * instead.** This endpoint serves to provide additional information as to which option values
+     * are available when creating a container registry. There are multiple subscription tiers
+     * available for container registry. Each tier allows a different number of image repositories
+     * to be created in your registry, and has a different amount of storage and transfer included.
+     * There are multiple regions available for container registry and controls where your data is
+     * stored. To list the available options, send a GET request to `/v2/registry/options`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetOptionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RegistryOptionsResponse> =
-        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOptionsOperation.registryGetOptionsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.ContainerRegistryRegistryGetOptionsOperation
+            .registryGetOptionsWithRawResponse(
+                clientConfig,
+                options,
+            )
 }

@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DedicatedInferenceResponse(
-    /**
-     * A Dedicated Inference instance.
-     */
+    /** A Dedicated Inference instance. */
     @JsonProperty("dedicated_inference") val dedicatedInference: DedicatedInference? = null
 ) : SdkResource()

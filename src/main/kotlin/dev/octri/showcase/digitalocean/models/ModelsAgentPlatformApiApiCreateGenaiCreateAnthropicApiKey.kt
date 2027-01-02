@@ -10,22 +10,14 @@ import dev.octri.showcase.digitalocean.SdkResource
  * CreateAnthropicAPIKeyInputPublic is used to create a new Anthropic API key for a specific agent.
  */
 data class ApiCreateAnthropicAPIKeyInputPublic(
-    /**
-     * Anthropic API key
-     */
+    /** Anthropic API key */
     @JsonProperty("api_key") val apiKey: String? = null,
-    /**
-     * Name of the key
-     */
-    val name: String? = null
+    /** Name of the key */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * CreateAnthropicAPIKeyOutput is used to return the newly created Anthropic API key.
- */
+/** CreateAnthropicAPIKeyOutput is used to return the newly created Anthropic API key. */
 data class ApiCreateAnthropicAPIKeyOutput(
-    /**
-     * Anthropic API Key Info
-     */
+    /** Anthropic API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiAnthropicAPIKeyInfo? = null
 ) : SdkResource()

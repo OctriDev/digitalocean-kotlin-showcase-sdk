@@ -15,27 +15,31 @@ import dev.octri.showcase.digitalocean.models.OneClicksListType
 object N1ClickApplications {
 
     /**
-     * To list all available 1-Click applications, send a GET request to `/v2/1-clicks`. The `type` may be provided as
-     * query paramater in order to restrict results to a certain type of 1-Click, for example:
-     * `/v2/1-clicks?type=droplet`. Current supported types are `kubernetes` and `droplet`. The response will be a JSON
-     * object with a key called `1_clicks`. This will be set to an array of 1-Click application data, each of which will
-     * contain the the slug and type for the 1-Click.
+     * To list all available 1-Click applications, send a GET request to `/v2/1-clicks`. The `type`
+     * may be provided as query paramater in order to restrict results to a certain type of 1-Click,
+     * for example: `/v2/1-clicks?type=droplet`. Current supported types are `kubernetes` and
+     * `droplet`. The response will be a JSON object with a key called `1_clicks`. This will be set
+     * to an array of 1-Click application data, each of which will contain the the slug and type for
+     * the 1-Click.
      *
      * @param type Restrict results to a certain type of 1-Click.
      */
     suspend fun oneClicksList(
         clientConfig: ClientConfig,
         type: OneClicksListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OneClicksAll {
         return oneClicksListWithRawResponse(clientConfig, type, options).data
     }
 
-    /** [oneClicksList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [oneClicksList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun oneClicksListWithRawResponse(
         clientConfig: ClientConfig,
         type: OneClicksListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OneClicksAll> {
         return SdkClient.request<OneClicksAll>(
             SdkClient.RequestSpec(
@@ -45,61 +49,70 @@ object N1ClickApplications {
                 query = mapOf("type" to SdkClient.queryValue(type)),
                 operationId = "oneClicksList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To install a Kubernetes 1-Click application on a cluster, send a POST request to `/v2/1-clicks/kubernetes`. The
-     * `addon_slugs` and `cluster_uuid` must be provided as body parameter in order to specify which 1-Click
-     * application(s) to install. To list all available 1-Click Kubernetes applications, send a request to
-     * `/v2/1-clicks?type=kubernetes`.
+     * To install a Kubernetes 1-Click application on a cluster, send a POST request to
+     * `/v2/1-clicks/kubernetes`. The `addon_slugs` and `cluster_uuid` must be provided as body
+     * parameter in order to specify which 1-Click application(s) to install. To list all available
+     * 1-Click Kubernetes applications, send a request to `/v2/1-clicks?type=kubernetes`.
      *
-     * @param addonSlugs An array of 1-Click Application slugs to be installed to the
-     *   Kubernetes cluster.
-     * @param clusterUuid A unique ID for the Kubernetes cluster to which the 1-Click
-     *   Applications will be installed.
+     * @param addonSlugs An array of 1-Click Application slugs to be installed to the Kubernetes
+     *   cluster.
+     * @param clusterUuid A unique ID for the Kubernetes cluster to which the 1-Click Applications
+     *   will be installed.
      */
     suspend fun oneClicksInstallKubernetes(
         clientConfig: ClientConfig,
         addonSlugs: List<String>,
         clusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OneClicksCreateResponse {
-        return oneClicksInstallKubernetesWithRawResponse(clientConfig, addonSlugs, clusterUuid, options).data
+        return oneClicksInstallKubernetesWithRawResponse(
+                clientConfig,
+                addonSlugs,
+                clusterUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oneClicksInstallKubernetes], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [oneClicksInstallKubernetes], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun oneClicksInstallKubernetesWithRawResponse(
         clientConfig: ClientConfig,
         addonSlugs: List<String>,
         clusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OneClicksCreateResponse> {
         return SdkClient.request<OneClicksCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/1-clicks/kubernetes",
                 config = clientConfig,
-                body = SdkClient.bodyMap("addon_slugs" to addonSlugs, "cluster_uuid" to clusterUuid),
+                body =
+                    SdkClient.bodyMap("addon_slugs" to addonSlugs, "cluster_uuid" to clusterUuid),
                 operationId = "oneClicksInstallKubernetes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

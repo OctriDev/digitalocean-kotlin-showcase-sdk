@@ -9,125 +9,115 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class CreateCheckpointRequest(
-    /**
-     * Optional human-readable label stored on the checkpoint; "" if omitted.
-     */
+    /** Optional human-readable label stored on the checkpoint; "" if omitted. */
     val label: String? = null
 ) : SdkResource()
 
 /**
- * Terminal result of the synchronous capture: checkpoint.status is READY on success. Failures are reported through the
- * error envelope, never as a FAILED checkpoint here.
+ * Terminal result of the synchronous capture: checkpoint.status is READY on success. Failures are
+ * reported through the error envelope, never as a FAILED checkpoint here.
  */
 data class CreateCheckpointResponse(
     /**
-     * Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at the
-     * cut. READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate checkpoint
-     * id, event_seq) are never serialized.
+     * Checkpoint is a durable capture of a session's live sandbox machine state bound to the
+     * event-log cursor at the cut. READY checkpoints seed forks (ForkSession) and rollback.
+     * Internal fields (team_id, the substrate checkpoint id, event_seq) are never serialized.
      */
     val checkpoint: Checkpoint? = null
 ) : SdkResource()
 
-/**
- * cron block on create.
- */
+/** cron block on create. */
 data class CreateCronConfig(
     @JsonProperty("cron_expr") val cronExpr: String,
-    /**
-     * IANA timezone.
-     */
-    val timezone: String
+    /** IANA timezone. */
+    val timezone: String,
 ) : SdkResource()
 
 /**
- * Strict application/json CreateSession form. Loads config_id, resolves the config's single internal secret binding,
- * and creates the session. Body capped at 16 KiB; no inline secrets.
+ * Strict application/json CreateSession form. Loads config_id, resolves the config's single
+ * internal secret binding, and creates the session. Body capped at 16 KiB; no inline secrets.
  */
 data class CreateSessionConfigRequest(
     /**
-     * Session name, independent of the config name. Must satisfy the existing environment-spec metadata.name rules and
-     * must not be UUID-shaped.
+     * Session name, independent of the config name. Must satisfy the existing environment-spec
+     * metadata.name rules and must not be UUID-shaped.
      */
     val name: String,
     @JsonProperty("config_id") val configId: String,
     /**
-     * Opt the new session in to automatic resumption when the team's prepayment balance is restored. Defaults to false.
-     * Session-scoped, not config-scoped: the referenced config never confers this, so one shared config cannot enrol
-     * every session created from it. Omit to leave the default (or to let the ?resume_on_topoff= query parameter supply
-     * it).
+     * Opt the new session in to automatic resumption when the team's prepayment balance is
+     * restored. Defaults to false. Session-scoped, not config-scoped: the referenced config never
+     * confers this, so one shared config cannot enrol every session created from it. Omit to leave
+     * the default (or to let the ?resume_on_topoff= query parameter supply it).
      */
-    @JsonProperty("resume_on_topoff") val resumeOnTopoff: Boolean? = null
+    @JsonProperty("resume_on_topoff") val resumeOnTopoff: Boolean? = null,
 ) : SdkResource()
 
 data class CreateTemplateRequest(
     val name: String,
     /**
-     * Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode,
-     * langgraph.
+     * Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes,
+     * coding-opencode, langgraph.
      */
     @JsonProperty("base_template") val baseTemplate: String,
-    @JsonProperty("source_oci_ref") val sourceOciRef: String
+    @JsonProperty("source_oci_ref") val sourceOciRef: String,
 ) : SdkResource()
 
-data class CreateTemplateResponse(
-    val template: SandboxTemplate? = null
-) : SdkResource()
+data class CreateTemplateResponse(val template: SandboxTemplate? = null) : SdkResource()
 
 /**
- * See the CreateTrigger operation description for the conditional-requirement matrix. team_id is NOT accepted here - it
- * is derived from the authenticated principal.
+ * See the CreateTrigger operation description for the conditional-requirement matrix. team_id is
+ * NOT accepted here - it is derived from the authenticated principal.
  */
 data class CreateTriggerRequest(
     /**
-     * How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after create.
+     * How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after
+     * create.
      */
     val kind: TriggerKind,
     /**
-     * Team-unique (among non-deleted triggers) trigger name. Same rules as session names; not UUID-form.
+     * Team-unique (among non-deleted triggers) trigger name. Same rules as session names; not
+     * UUID-form.
      */
     val name: String,
     /**
-     * fresh = a new session is created from the trigger's spec on every firing and destroyed after. reuse = the trigger
-     * binds an existing PAUSED session, resumed on each firing and paused after; multiple triggers may bind one
-     * session.
+     * fresh = a new session is created from the trigger's spec on every firing and destroyed after.
+     * reuse = the trigger binds an existing PAUSED session, resumed on each firing and paused
+     * after; multiple triggers may bind one session.
      */
     @JsonProperty("session_mode") val sessionMode: TriggerSessionMode,
     /**
-     * The prompt sent on each fire. For cron it must not contain payload-interpolation placeholders.
+     * The prompt sent on each fire. For cron it must not contain payload-interpolation
+     * placeholders.
      */
     @JsonProperty("prompt_template") val promptTemplate: String,
     /**
-     * Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode
-     * and forbidden otherwise; destinations are stored encrypted and never returned.
+     * Output-delivery configuration on create/update. Exactly one of email / slack is required for
+     * the matching mode and forbidden otherwise; destinations are stored encrypted and never
+     * returned.
      */
     val output: TriggerOutputWrite,
     /**
-     * fresh only. Full agents.yaml Agent manifest (YAML or JSON). Any embedded env values are split out and encrypted
-     * server-side.
+     * fresh only. Full agents.yaml Agent manifest (YAML or JSON). Any embedded env values are split
+     * out and encrypted server-side.
      */
     @JsonProperty("session_template") val sessionTemplate: String? = null,
-    /**
-     * reuse only. UUID of an existing session owned by the team.
-     */
+    /** reuse only. UUID of an existing session owned by the team. */
     @JsonProperty("bound_session_id") val boundSessionId: String? = null,
-    /**
-     * webhook block on create. Omitting provider defaults to custom.
-     */
+    /** webhook block on create. Omitting provider defaults to custom. */
     val webhook: CreateWebhookConfig? = null,
-    /**
-     * cron block on create.
-     */
-    val cron: CreateCronConfig? = null
+    /** cron block on create. */
+    val cron: CreateCronConfig? = null,
 ) : SdkResource()
 
 /**
  * How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after create.
  */
-class TriggerKind private constructor(
-    @get:JsonValue val value: String,
-) {
+class TriggerKind private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TriggerKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -136,19 +126,21 @@ class TriggerKind private constructor(
         @JvmField val CRON = TriggerKind("cron")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TriggerKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = TriggerKind(value)
     }
 }
 
 /**
- * fresh = a new session is created from the trigger's spec on every firing and destroyed after. reuse = the trigger
- * binds an existing PAUSED session, resumed on each firing and paused after; multiple triggers may bind one session.
+ * fresh = a new session is created from the trigger's spec on every firing and destroyed after.
+ * reuse = the trigger binds an existing PAUSED session, resumed on each firing and paused after;
+ * multiple triggers may bind one session.
  */
-class TriggerSessionMode private constructor(
-    @get:JsonValue val value: String,
-) {
+class TriggerSessionMode private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TriggerSessionMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,28 +149,28 @@ class TriggerSessionMode private constructor(
         @JvmField val REUSE = TriggerSessionMode("reuse")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TriggerSessionMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = TriggerSessionMode(value)
     }
 }
 
 data class CreateTriggerResponse(
     /**
-     * A single automation bound to exactly one agent/session (agent == session in v1). The nested block present depends
-     * on `kind` (webhook xor cron) and `session_mode` (fresh => session_template; reuse => bound_session_id).
-     * `agent_kind` is read-only and derived; the webhook secret, the output email address / Slack webhook URL, and any
-     * env values inside session_template are write-only and never returned.
+     * A single automation bound to exactly one agent/session (agent == session in v1). The nested
+     * block present depends on `kind` (webhook xor cron) and `session_mode` (fresh =>
+     * session_template; reuse => bound_session_id). `agent_kind` is read-only and derived; the
+     * webhook secret, the output email address / Slack webhook URL, and any env values inside
+     * session_template are write-only and never returned.
      */
     val trigger: Trigger? = null,
     /**
-     * The generated webhook secret. Present for webhook triggers only and shown EXACTLY ONCE - it is never returned
-     * again. Paste it into the external system's webhook configuration.
+     * The generated webhook secret. Present for webhook triggers only and shown EXACTLY ONCE - it
+     * is never returned again. Paste it into the external system's webhook configuration.
      */
-    @JsonProperty("webhook_secret") val webhookSecret: String? = null
+    @JsonProperty("webhook_secret") val webhookSecret: String? = null,
 ) : SdkResource()
 
-/**
- * webhook block on create. Omitting provider defaults to custom.
- */
+/** webhook block on create. Omitting provider defaults to custom. */
 data class CreateWebhookConfig(
     /**
      * Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
@@ -186,14 +178,12 @@ data class CreateWebhookConfig(
     val provider: WebhookProviderKey? = null
 ) : SdkResource()
 
-/**
- * Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
- */
-class WebhookProviderKey private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Signature-verification scheme applied to a delivery. Omitted on create defaults to custom. */
+class WebhookProviderKey private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is WebhookProviderKey && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -203,6 +193,7 @@ class WebhookProviderKey private constructor(
         @JvmField val CUSTOM = WebhookProviderKey("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProviderKey(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProviderKey(value)
     }
 }

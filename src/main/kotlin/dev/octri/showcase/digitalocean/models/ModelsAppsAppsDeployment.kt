@@ -20,21 +20,19 @@ data class AppsDeployment(
     @JsonProperty("phase_last_updated_at") val phaseLastUpdatedAt: OffsetDateTime? = null,
     val progress: AppsDeploymentProgress? = null,
     val services: List<AppsDeploymentService>? = null,
-    /**
-     * The desired configuration of an application.
-     */
+    /** The desired configuration of an application. */
     val spec: AppSpec? = null,
     @JsonProperty("static_sites") val staticSites: List<AppsDeploymentStaticSite>? = null,
     @JsonProperty("tier_slug") val tierSlug: String? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    val workers: List<AppsDeploymentWorker>? = null
+    val workers: List<AppsDeploymentWorker>? = null,
 ) : SdkResource()
 
-class AppsDeploymentPhase private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppsDeploymentPhase private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppsDeploymentPhase && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -50,25 +48,22 @@ class AppsDeploymentPhase private constructor(
         @JvmField val CANCELED = AppsDeploymentPhase("CANCELED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsDeploymentPhase(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsDeploymentPhase(value)
     }
 }
 
 data class AppsDeploymentFunctions(
     val name: String? = null,
-    /**
-     * The commit hash of the repository that was used to build this functions component.
-     */
+    /** The commit hash of the repository that was used to build this functions component. */
     @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null,
-    /**
-     * The namespace where the functions are deployed.
-     */
-    val namespace: String? = null
+    /** The namespace where the functions are deployed. */
+    val namespace: String? = null,
 ) : SdkResource()
 
 data class AppsDeploymentJob(
     val name: String? = null,
-    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null
+    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null,
 ) : SdkResource()
 
 data class AppsDeploymentProgress(
@@ -78,29 +73,31 @@ data class AppsDeploymentProgress(
     val steps: List<AppsDeploymentProgressStep>? = null,
     @JsonProperty("success_steps") val successSteps: Int? = null,
     @JsonProperty("summary_steps") val summarySteps: List<AppsDeploymentProgressStep>? = null,
-    @JsonProperty("total_steps") val totalSteps: Int? = null
+    @JsonProperty("total_steps") val totalSteps: Int? = null,
 ) : SdkResource()
 
 data class AppsDeploymentProgressStep(
     @JsonProperty("component_name") val componentName: String? = null,
     @JsonProperty("ended_at") val endedAt: OffsetDateTime? = null,
     /**
-     * The base of a human-readable description of the step intended to be combined with the component name for
-     * presentation. For example: `message_base` = "Building service" `component_name` = "api"
+     * The base of a human-readable description of the step intended to be combined with the
+     * component name for presentation. For example: `message_base` = "Building service"
+     * `component_name` = "api"
      */
     @JsonProperty("message_base") val messageBase: String? = null,
     val name: String? = null,
     val reason: AppsDeploymentProgressStepReason? = null,
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     val status: AppsDeploymentProgressStepStatus? = null,
-    val steps: List<Map<String, Any>>? = null
+    val steps: List<Map<String, Any>>? = null,
 ) : SdkResource()
 
-class AppsDeploymentProgressStepStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsDeploymentProgressStepStatus && value == other.value
+class AppsDeploymentProgressStepStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsDeploymentProgressStepStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,30 +109,29 @@ class AppsDeploymentProgressStepStatus private constructor(
         @JvmField val SUCCESS = AppsDeploymentProgressStepStatus("SUCCESS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsDeploymentProgressStepStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsDeploymentProgressStepStatus(value)
     }
 }
 
 data class AppsDeploymentProgressStepReason(
     val code: String? = null,
-    val message: String? = null
+    val message: String? = null,
 ) : SdkResource()
 
-data class AppsDeploymentResponse(
-    val deployment: AppsDeployment? = null
-) : SdkResource()
+data class AppsDeploymentResponse(val deployment: AppsDeployment? = null) : SdkResource()
 
 data class AppsDeploymentService(
     val name: String? = null,
-    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null
+    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null,
 ) : SdkResource()
 
 data class AppsDeploymentStaticSite(
     val name: String? = null,
-    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null
+    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null,
 ) : SdkResource()
 
 data class AppsDeploymentWorker(
     val name: String? = null,
-    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null
+    @JsonProperty("source_commit_hash") val sourceCommitHash: String? = null,
 ) : SdkResource()

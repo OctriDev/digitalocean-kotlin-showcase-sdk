@@ -9,32 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class KafkaSchema(
-    /**
-     * The id for schema.
-     */
+    /** The id for schema. */
     @JsonProperty("schema_id") val schemaId: Long,
-    /**
-     * The name of the schema subject.
-     */
+    /** The name of the schema subject. */
     @JsonProperty("subject_name") val subjectName: String,
-    /**
-     * The type of the schema.
-     */
+    /** The type of the schema. */
     @JsonProperty("schema_type") val schemaType: KafkaSchemaSchemaTypeEnum,
-    /**
-     * The schema definition in the specified format.
-     */
-    val schema: String
+    /** The schema definition in the specified format. */
+    val schema: String,
 ) : SdkResource()
 
-/**
- * The type of the schema.
- */
-class KafkaSchemaSchemaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaSchemaSchemaTypeEnum && value == other.value
+/** The type of the schema. */
+class KafkaSchemaSchemaTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaSchemaSchemaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,41 +35,31 @@ class KafkaSchemaSchemaTypeEnum private constructor(
         @JvmField val PROTOBUF = KafkaSchemaSchemaTypeEnum("PROTOBUF")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaSchemaSchemaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaSchemaSchemaTypeEnum(value)
     }
 }
 
-data class KafkaSchemas(
-    val subjects: List<KafkaSchemaVerbose>? = null
-) : SdkResource()
+data class KafkaSchemas(val subjects: List<KafkaSchemaVerbose>? = null) : SdkResource()
 
 data class KafkaSchemaVerbose(
-    /**
-     * The id for schema.
-     */
+    /** The id for schema. */
     @JsonProperty("schema_id") val schemaId: Long? = null,
-    /**
-     * The name of the schema subject.
-     */
+    /** The name of the schema subject. */
     @JsonProperty("subject_name") val subjectName: String? = null,
-    /**
-     * The type of the schema.
-     */
+    /** The type of the schema. */
     @JsonProperty("schema_type") val schemaType: KafkaSchemaVerboseSchemaTypeEnum? = null,
-    /**
-     * The schema definition in the specified format.
-     */
-    val schema: String? = null
+    /** The schema definition in the specified format. */
+    val schema: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the schema.
- */
-class KafkaSchemaVerboseSchemaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaSchemaVerboseSchemaTypeEnum && value == other.value
+/** The type of the schema. */
+class KafkaSchemaVerboseSchemaTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaSchemaVerboseSchemaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,41 +69,31 @@ class KafkaSchemaVerboseSchemaTypeEnum private constructor(
         @JvmField val PROTOBUF = KafkaSchemaVerboseSchemaTypeEnum("PROTOBUF")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaSchemaVerboseSchemaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaSchemaVerboseSchemaTypeEnum(value)
     }
 }
 
 data class KafkaSchemaVersion(
-    /**
-     * The id for schema.
-     */
+    /** The id for schema. */
     @JsonProperty("schema_id") val schemaId: Long,
-    /**
-     * The version of the schema.
-     */
+    /** The version of the schema. */
     val version: String,
-    /**
-     * The name of the schema subject.
-     */
+    /** The name of the schema subject. */
     @JsonProperty("subject_name") val subjectName: String,
-    /**
-     * The type of the schema.
-     */
+    /** The type of the schema. */
     @JsonProperty("schema_type") val schemaType: KafkaSchemaVersionSchemaTypeEnum,
-    /**
-     * The schema definition in the specified format.
-     */
-    val schema: String
+    /** The schema definition in the specified format. */
+    val schema: String,
 ) : SdkResource()
 
-/**
- * The type of the schema.
- */
-class KafkaSchemaVersionSchemaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaSchemaVersionSchemaTypeEnum && value == other.value
+/** The type of the schema. */
+class KafkaSchemaVersionSchemaTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaSchemaVersionSchemaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -132,37 +103,31 @@ class KafkaSchemaVersionSchemaTypeEnum private constructor(
         @JvmField val PROTOBUF = KafkaSchemaVersionSchemaTypeEnum("PROTOBUF")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaSchemaVersionSchemaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaSchemaVersionSchemaTypeEnum(value)
     }
 }
 
 data class KafkaTopic(
-    /**
-     * The name of the Kafka topic.
-     */
+    /** The name of the Kafka topic. */
     val name: String? = null,
-    /**
-     * The number of nodes to replicate data across the cluster.
-     */
+    /** The number of nodes to replicate data across the cluster. */
     @JsonProperty("replication_factor") val replicationFactor: Long? = null,
     /**
-     * The number of partitions available for the topic. On update, this value can only be increased.
+     * The number of partitions available for the topic. On update, this value can only be
+     * increased.
      */
     @JsonProperty("partition_count") val partitionCount: Long? = null,
-    /**
-     * The state of the Kafka topic.
-     */
-    val state: KafkaTopicStateEnum? = null
+    /** The state of the Kafka topic. */
+    val state: KafkaTopicStateEnum? = null,
 ) : SdkResource()
 
-/**
- * The state of the Kafka topic.
- */
-class KafkaTopicStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The state of the Kafka topic. */
+class KafkaTopicStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is KafkaTopicStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -173,141 +138,146 @@ class KafkaTopicStateEnum private constructor(
         @JvmField val UNKNOWN = KafkaTopicStateEnum("unknown")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaTopicStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaTopicStateEnum(value)
     }
 }
 
 data class KafkaTopicBase(
-    /**
-     * The name of the Kafka topic.
-     */
+    /** The name of the Kafka topic. */
     val name: String? = null,
-    /**
-     * The number of nodes to replicate data across the cluster.
-     */
+    /** The number of nodes to replicate data across the cluster. */
     @JsonProperty("replication_factor") val replicationFactor: Long? = null,
     /**
-     * The number of partitions available for the topic. On update, this value can only be increased.
+     * The number of partitions available for the topic. On update, this value can only be
+     * increased.
      */
-    @JsonProperty("partition_count") val partitionCount: Long? = null
+    @JsonProperty("partition_count") val partitionCount: Long? = null,
 ) : SdkResource()
 
 data class KafkaTopicConfig(
     /**
-     * The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when
-     * retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the
-     * latest value for each key.
+     * The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard
+     * old segments when retention time/size limits are reached. 'compact' will enable log
+     * compaction, resulting in retention of the latest value for each key.
      */
     @JsonProperty("cleanup_policy") val cleanupPolicy: KafkaTopicConfigCleanupPolicyEnum? = null,
+    /** The compression_type specifies the compression type of the topic. */
+    @JsonProperty("compression_type")
+    val compressionType: KafkaTopicConfigCompressionTypeEnum? = null,
     /**
-     * The compression_type specifies the compression type of the topic.
-     */
-    @JsonProperty("compression_type") val compressionType: KafkaTopicConfigCompressionTypeEnum? = null,
-    /**
-     * The delete_retention_ms specifies how long (in ms) to retain delete tombstone markers for topics.
+     * The delete_retention_ms specifies how long (in ms) to retain delete tombstone markers for
+     * topics.
      */
     @JsonProperty("delete_retention_ms") val deleteRetentionMs: Long? = null,
     /**
-     * The file_delete_delay_ms specifies the time (in ms) to wait before deleting a file from the filesystem.
+     * The file_delete_delay_ms specifies the time (in ms) to wait before deleting a file from the
+     * filesystem.
      */
     @JsonProperty("file_delete_delay_ms") val fileDeleteDelayMs: Long? = null,
     /**
-     * The flush_messages specifies the number of messages to accumulate on a log partition before messages are flushed
-     * to disk.
+     * The flush_messages specifies the number of messages to accumulate on a log partition before
+     * messages are flushed to disk.
      */
     @JsonProperty("flush_messages") val flushMessages: Long? = null,
     /**
-     * The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being flushed to disk.
+     * The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being
+     * flushed to disk.
      */
     @JsonProperty("flush_ms") val flushMs: Long? = null,
     /**
-     * The index_interval_bytes specifies the number of bytes between entries being added into te offset index.
+     * The index_interval_bytes specifies the number of bytes between entries being added into te
+     * offset index.
      */
     @JsonProperty("index_interval_bytes") val indexIntervalBytes: Long? = null,
     /**
-     * The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will remain uncompacted.
-     * This is only applicable if the logs are have compaction enabled.
+     * The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will
+     * remain uncompacted. This is only applicable if the logs are have compaction enabled.
      */
     @JsonProperty("max_compaction_lag_ms") val maxCompactionLagMs: Long? = null,
     /**
-     * The max_messages_bytes specifies the largest record batch size (in bytes) that can be sent to the server. This is
-     * calculated after compression if compression is enabled.
+     * The max_messages_bytes specifies the largest record batch size (in bytes) that can be sent to
+     * the server. This is calculated after compression if compression is enabled.
      */
     @JsonProperty("max_message_bytes") val maxMessageBytes: Long? = null,
     /**
-     * The message_down_conversion_enable specifies whether down-conversion of message formats is enabled to satisfy
-     * consumer requests. When 'false', the broker will not perform conversion for consumers expecting older message
-     * formats. The broker will respond with an `UNSUPPORTED_VERSION` error for consume requests from these older
-     * clients.
+     * The message_down_conversion_enable specifies whether down-conversion of message formats is
+     * enabled to satisfy consumer requests. When 'false', the broker will not perform conversion
+     * for consumers expecting older message formats. The broker will respond with an
+     * `UNSUPPORTED_VERSION` error for consume requests from these older clients.
      */
-    @JsonProperty("message_down_conversion_enable") val messageDownConversionEnable: Boolean? = null,
+    @JsonProperty("message_down_conversion_enable")
+    val messageDownConversionEnable: Boolean? = null,
     /**
-     * The message_format_version specifies the message format version used by the broker to append messages to the
-     * logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By
-     * setting a particular message format version, all existing messages on disk must be smaller or equal to the
-     * specified version.
+     * The message_format_version specifies the message format version used by the broker to append
+     * messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker
+     * protocol version is 3.0 or higher. By setting a particular message format version, all
+     * existing messages on disk must be smaller or equal to the specified version.
      */
-    @JsonProperty("message_format_version") val messageFormatVersion: KafkaTopicConfigMessageFormatVersionEnum? = null,
+    @JsonProperty("message_format_version")
+    val messageFormatVersion: KafkaTopicConfigMessageFormatVersionEnum? = null,
     /**
-     * The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp
-     * on a message.
+     * The message_timestamp_type specifies whether to use the message create time or log append
+     * time as the timestamp on a message.
      */
-    @JsonProperty("message_timestamp_type") val messageTimestampType: KafkaTopicConfigMessageTimestampTypeEnum? = null,
+    @JsonProperty("message_timestamp_type")
+    val messageTimestampType: KafkaTopicConfigMessageTimestampTypeEnum? = null,
     /**
-     * The min_cleanable_dirty_ratio specifies the frequency of log compaction (if enabled) in relation to duplicates
-     * present in the logs. For example, at 0.5, at most 50% of the log could be duplicates before compaction would
-     * begin.
+     * The min_cleanable_dirty_ratio specifies the frequency of log compaction (if enabled) in
+     * relation to duplicates present in the logs. For example, at 0.5, at most 50% of the log could
+     * be duplicates before compaction would begin.
      */
     @JsonProperty("min_cleanable_dirty_ratio") val minCleanableDirtyRatio: Double? = null,
     /**
-     * The min_compaction_lag_ms specifies the minimum time (in ms) that a message will remain uncompacted in the log.
-     * Only relevant if log compaction is enabled.
+     * The min_compaction_lag_ms specifies the minimum time (in ms) that a message will remain
+     * uncompacted in the log. Only relevant if log compaction is enabled.
      */
     @JsonProperty("min_compaction_lag_ms") val minCompactionLagMs: Long? = null,
     /**
-     * The min_insync_replicas specifies the number of replicas that must ACK a write for the write to be considered
-     * successful.
+     * The min_insync_replicas specifies the number of replicas that must ACK a write for the write
+     * to be considered successful.
      */
     @JsonProperty("min_insync_replicas") val minInsyncReplicas: Long? = null,
     /**
-     * The preallocate specifies whether a file should be preallocated on disk when creating a new log segment.
+     * The preallocate specifies whether a file should be preallocated on disk when creating a new
+     * log segment.
      */
     val preallocate: Boolean? = null,
     /**
-     * The retention_bytes specifies the maximum size of the log (in bytes) before deleting messages. -1 indicates that
-     * there is no limit.
+     * The retention_bytes specifies the maximum size of the log (in bytes) before deleting
+     * messages. -1 indicates that there is no limit.
      */
     @JsonProperty("retention_bytes") val retentionBytes: Long? = null,
     /**
-     * The retention_ms specifies the maximum amount of time (in ms) to keep a message before deleting it.
+     * The retention_ms specifies the maximum amount of time (in ms) to keep a message before
+     * deleting it.
      */
     @JsonProperty("retention_ms") val retentionMs: Long? = null,
-    /**
-     * The segment_bytes specifies the maximum size of a single log file (in bytes).
-     */
+    /** The segment_bytes specifies the maximum size of a single log file (in bytes). */
     @JsonProperty("segment_bytes") val segmentBytes: Long? = null,
     /**
-     * The segment_jitter_ms specifies the maximum random jitter subtracted from the scheduled segment roll time to
-     * avoid thundering herds of segment rolling.
+     * The segment_jitter_ms specifies the maximum random jitter subtracted from the scheduled
+     * segment roll time to avoid thundering herds of segment rolling.
      */
     @JsonProperty("segment_jitter_ms") val segmentJitterMs: Long? = null,
     /**
-     * The segment_ms specifies the period of time after which the log will be forced to roll if the segment file isn't
-     * full. This ensures that retention can delete or compact old data.
+     * The segment_ms specifies the period of time after which the log will be forced to roll if the
+     * segment file isn't full. This ensures that retention can delete or compact old data.
      */
-    @JsonProperty("segment_ms") val segmentMs: Long? = null
+    @JsonProperty("segment_ms") val segmentMs: Long? = null,
 ) : SdkResource()
 
 /**
- * The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when
- * retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest
- * value for each key.
+ * The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old
+ * segments when retention time/size limits are reached. 'compact' will enable log compaction,
+ * resulting in retention of the latest value for each key.
  */
-class KafkaTopicConfigCleanupPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaTopicConfigCleanupPolicyEnum && value == other.value
+class KafkaTopicConfigCleanupPolicyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaTopicConfigCleanupPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -317,18 +287,18 @@ class KafkaTopicConfigCleanupPolicyEnum private constructor(
         @JvmField val COMPACT_DELETE = KafkaTopicConfigCleanupPolicyEnum("compact_delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaTopicConfigCleanupPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaTopicConfigCleanupPolicyEnum(value)
     }
 }
 
-/**
- * The compression_type specifies the compression type of the topic.
- */
-class KafkaTopicConfigCompressionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaTopicConfigCompressionTypeEnum && value == other.value
+/** The compression_type specifies the compression type of the topic. */
+class KafkaTopicConfigCompressionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaTopicConfigCompressionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -341,21 +311,24 @@ class KafkaTopicConfigCompressionTypeEnum private constructor(
         @JvmField val UNCOMPRESSED = KafkaTopicConfigCompressionTypeEnum("uncompressed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaTopicConfigCompressionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaTopicConfigCompressionTypeEnum(value)
     }
 }
 
 /**
- * The message_format_version specifies the message format version used by the broker to append messages to the logs.
- * The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a
- * particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+ * The message_format_version specifies the message format version used by the broker to append
+ * messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol
+ * version is 3.0 or higher. By setting a particular message format version, all existing messages
+ * on disk must be smaller or equal to the specified version.
  */
-class KafkaTopicConfigMessageFormatVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class KafkaTopicConfigMessageFormatVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is KafkaTopicConfigMessageFormatVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -403,20 +376,22 @@ class KafkaTopicConfigMessageFormatVersionEnum private constructor(
         @JvmField val V3_3_IV3 = KafkaTopicConfigMessageFormatVersionEnum("3.3-IV3")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaTopicConfigMessageFormatVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaTopicConfigMessageFormatVersionEnum(value)
     }
 }
 
 /**
- * The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a
- * message.
+ * The message_timestamp_type specifies whether to use the message create time or log append time as
+ * the timestamp on a message.
  */
-class KafkaTopicConfigMessageTimestampTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class KafkaTopicConfigMessageTimestampTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is KafkaTopicConfigMessageTimestampTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -425,74 +400,53 @@ class KafkaTopicConfigMessageTimestampTypeEnum private constructor(
         @JvmField val LOG_APPEND_TIME = KafkaTopicConfigMessageTimestampTypeEnum("log_append_time")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaTopicConfigMessageTimestampTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaTopicConfigMessageTimestampTypeEnum(value)
     }
 }
 
 data class KafkaTopicPartitionConsumerGroupsItem(
-    /**
-     * Name of the consumer group.
-     */
+    /** Name of the consumer group. */
     @JsonProperty("group_name") val groupName: String? = null,
-    /**
-     * The current offset of the consumer group.
-     */
-    val offset: Long? = null
+    /** The current offset of the consumer group. */
+    val offset: Long? = null,
 ) : SdkResource()
 
 data class KafkaTopicPartition(
-    /**
-     * Size of the topic partition in bytes.
-     */
+    /** Size of the topic partition in bytes. */
     val size: Long? = null,
-    /**
-     * An identifier for the partition.
-     */
+    /** An identifier for the partition. */
     val id: Long? = null,
-    /**
-     * The number of nodes that are in-sync (have the latest data) for the given partition
-     */
+    /** The number of nodes that are in-sync (have the latest data) for the given partition */
     @JsonProperty("in_sync_replicas") val inSyncReplicas: Long? = null,
-    /**
-     * The earliest consumer offset amongst consumer groups.
-     */
+    /** The earliest consumer offset amongst consumer groups. */
     @JsonProperty("earliest_offset") val earliestOffset: Long? = null,
-    @JsonProperty("consumer_groups") val consumerGroups: List<KafkaTopicPartitionConsumerGroupsItem>? = null
+    @JsonProperty("consumer_groups")
+    val consumerGroups: List<KafkaTopicPartitionConsumerGroupsItem>? = null,
 ) : SdkResource()
 
-data class KafkaTopicResponse(
-    val topic: KafkaTopicVerbose? = null
-) : SdkResource()
+data class KafkaTopicResponse(val topic: KafkaTopicVerbose? = null) : SdkResource()
 
-data class KafkaTopics(
-    val topics: List<KafkaTopic>? = null
-) : SdkResource()
+data class KafkaTopics(val topics: List<KafkaTopic>? = null) : SdkResource()
 
 data class KafkaTopicVerbose(
-    /**
-     * The name of the Kafka topic.
-     */
+    /** The name of the Kafka topic. */
     val name: String? = null,
-    /**
-     * The state of the Kafka topic.
-     */
+    /** The state of the Kafka topic. */
     val state: KafkaTopicVerboseStateEnum? = null,
-    /**
-     * The number of nodes to replicate data across the cluster.
-     */
+    /** The number of nodes to replicate data across the cluster. */
     @JsonProperty("replication_factor") val replicationFactor: Long? = null,
     val partitions: List<KafkaTopicPartition>? = null,
-    val config: KafkaTopicConfig? = null
+    val config: KafkaTopicConfig? = null,
 ) : SdkResource()
 
-/**
- * The state of the Kafka topic.
- */
-class KafkaTopicVerboseStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KafkaTopicVerboseStateEnum && value == other.value
+/** The state of the Kafka topic. */
+class KafkaTopicVerboseStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KafkaTopicVerboseStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -503,6 +457,7 @@ class KafkaTopicVerboseStateEnum private constructor(
         @JvmField val UNKNOWN = KafkaTopicVerboseStateEnum("unknown")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KafkaTopicVerboseStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KafkaTopicVerboseStateEnum(value)
     }
 }

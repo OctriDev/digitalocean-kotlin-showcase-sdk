@@ -22,7 +22,8 @@ import kotlinx.coroutines.flow.Flow
 object CdnEndpoints {
 
     /**
-     * To list all of the CDN endpoints available on your account, send a GET request to `/v2/cdn/endpoints`.
+     * To list all of the CDN endpoints available on your account, send a GET request to
+     * `/v2/cdn/endpoints`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -31,20 +32,27 @@ object CdnEndpoints {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllCdnEndpoints {
         return cdnListEndpointsWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [cdnListEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cdnListEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun cdnListEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllCdnEndpoints> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -56,21 +64,27 @@ object CdnEndpoints {
                 "GET",
                 "/v2/cdn/endpoints",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "cdnListEndpoints",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the CDN endpoints available on your account, send a GET request to `/v2/cdn/endpoints`.
+     * To list all of the CDN endpoints available on your account, send a GET request to
+     * `/v2/cdn/endpoints`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -79,41 +93,39 @@ object CdnEndpoints {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<CdnEndpoint> =
-        sdkItems(cdnListEndpointsPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<CdnEndpoint> = sdkItems(cdnListEndpointsPages(clientConfig, perPage, page, options))
 
     /** The pages of [cdnListEndpointsPaginated], each with the answer it came in. */
     fun cdnListEndpointsPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllCdnEndpoints, CdnEndpoint>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = cdnListEndpoints(clientConfig, perPage, count, options)
-        val found = answer.endpoints.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllCdnEndpoints, CdnEndpoint>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = cdnListEndpoints(clientConfig, perPage, count, options)
+            val found = answer.endpoints.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new CDN endpoint, send a POST request to `/v2/cdn/endpoints`. The origin attribute must be set to the
-     * fully qualified domain name (FQDN) of a DigitalOcean Space. Optionally, the TTL may be configured by setting the
-     * `ttl` attribute. A custom subdomain may be configured by specifying the `custom_domain` and `certificate_id`
-     * attributes.
+     * To create a new CDN endpoint, send a POST request to `/v2/cdn/endpoints`. The origin
+     * attribute must be set to the fully qualified domain name (FQDN) of a DigitalOcean Space.
+     * Optionally, the TTL may be configured by setting the `ttl` attribute. A custom subdomain may
+     * be configured by specifying the `custom_domain` and `certificate_id` attributes.
      *
-     * @param origin The fully qualified domain name (FQDN) for the origin server
-     *   which provides the content for the CDN. This is currently restricted to a
-     *   Space.
-     * @param ttl The amount of time the content is cached by the CDN's edge servers
-     *   in seconds. TTL must be one of 60, 600, 3600, 86400, or 604800. Defaults to
-     *   3600 (one hour) when excluded.
-     * @param certificateId The ID of a DigitalOcean managed TLS certificate used for
-     *   SSL when a custom subdomain is provided.
-     * @param customDomain The fully qualified domain name (FQDN) of the custom
-     *   subdomain used with the CDN endpoint.
+     * @param origin The fully qualified domain name (FQDN) for the origin server which provides the
+     *   content for the CDN. This is currently restricted to a Space.
+     * @param ttl The amount of time the content is cached by the CDN's edge servers in seconds. TTL
+     *   must be one of 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
+     * @param certificateId The ID of a DigitalOcean managed TLS certificate used for SSL when a
+     *   custom subdomain is provided.
+     * @param customDomain The fully qualified domain name (FQDN) of the custom subdomain used with
+     *   the CDN endpoint.
      */
     suspend fun cdnCreateEndpoint(
         clientConfig: ClientConfig,
@@ -121,19 +133,30 @@ object CdnEndpoints {
         ttl: CdnEndpointRequestTtlEnum? = null,
         certificateId: String? = null,
         customDomain: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingEndpoint {
-        return cdnCreateEndpointWithRawResponse(clientConfig, origin, ttl, certificateId, customDomain, options).data
+        return cdnCreateEndpointWithRawResponse(
+                clientConfig,
+                origin,
+                ttl,
+                certificateId,
+                customDomain,
+                options,
+            )
+            .data
     }
 
-    /** [cdnCreateEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cdnCreateEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun cdnCreateEndpointWithRawResponse(
         clientConfig: ClientConfig,
         origin: String,
         ttl: CdnEndpointRequestTtlEnum? = null,
         certificateId: String? = null,
         customDomain: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingEndpoint> {
         if (certificateId != null) {
             Validation.validateUuid("certificate_id", certificateId)
@@ -144,42 +167,48 @@ object CdnEndpoints {
                 "POST",
                 "/v2/cdn/endpoints",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "origin" to origin,
-                    "ttl" to SdkClient.omitIfNull(ttl),
-                    "certificate_id" to SdkClient.omitIfNull(certificateId),
-                    "custom_domain" to SdkClient.omitIfNull(customDomain)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "origin" to origin,
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                        "certificate_id" to SdkClient.omitIfNull(certificateId),
+                        "custom_domain" to SdkClient.omitIfNull(customDomain),
+                    ),
                 operationId = "cdnCreateEndpoint",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing CDN endpoint, send a GET request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
+     * To show information about an existing CDN endpoint, send a GET request to
+     * `/v2/cdn/endpoints/$ENDPOINT_ID`.
      *
      * @param cdnId A unique identifier for a CDN endpoint.
      */
     suspend fun cdnGetEndpoint(
         clientConfig: ClientConfig,
         cdnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingEndpoint {
         return cdnGetEndpointWithRawResponse(clientConfig, cdnId, options).data
     }
 
-    /** [cdnGetEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cdnGetEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun cdnGetEndpointWithRawResponse(
         clientConfig: ClientConfig,
         cdnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingEndpoint> {
         Validation.validateUuid("cdn_id", cdnId)
 
@@ -190,29 +219,29 @@ object CdnEndpoints {
                 config = clientConfig,
                 operationId = "cdnGetEndpoint",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update the TTL, certificate ID, or the FQDN of the custom subdomain for an existing CDN endpoint, send a PUT
-     * request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
+     * To update the TTL, certificate ID, or the FQDN of the custom subdomain for an existing CDN
+     * endpoint, send a PUT request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
      *
      * @param cdnId A unique identifier for a CDN endpoint.
-     * @param ttl The amount of time the content is cached by the CDN's edge servers
-     *   in seconds. TTL must be one of 60, 600, 3600, 86400, or 604800. Defaults to
-     *   3600 (one hour) when excluded.
-     * @param certificateId The ID of a DigitalOcean managed TLS certificate used for
-     *   SSL when a custom subdomain is provided.
-     * @param customDomain The fully qualified domain name (FQDN) of the custom
-     *   subdomain used with the CDN endpoint.
+     * @param ttl The amount of time the content is cached by the CDN's edge servers in seconds. TTL
+     *   must be one of 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
+     * @param certificateId The ID of a DigitalOcean managed TLS certificate used for SSL when a
+     *   custom subdomain is provided.
+     * @param customDomain The fully qualified domain name (FQDN) of the custom subdomain used with
+     *   the CDN endpoint.
      */
     suspend fun cdnUpdateEndpoints(
         clientConfig: ClientConfig,
@@ -220,19 +249,30 @@ object CdnEndpoints {
         ttl: UpdateEndpointTtlEnum? = null,
         certificateId: String? = null,
         customDomain: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingEndpoint {
-        return cdnUpdateEndpointsWithRawResponse(clientConfig, cdnId, ttl, certificateId, customDomain, options).data
+        return cdnUpdateEndpointsWithRawResponse(
+                clientConfig,
+                cdnId,
+                ttl,
+                certificateId,
+                customDomain,
+                options,
+            )
+            .data
     }
 
-    /** [cdnUpdateEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cdnUpdateEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun cdnUpdateEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         cdnId: String,
         ttl: UpdateEndpointTtlEnum? = null,
         certificateId: String? = null,
         customDomain: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingEndpoint> {
         Validation.validateUuid("cdn_id", cdnId)
 
@@ -245,39 +285,49 @@ object CdnEndpoints {
                 "PUT",
                 "/v2/cdn/endpoints/${SdkClient.encodePathSegment(cdnId, name = "cdn_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "ttl" to SdkClient.omitIfNull(ttl),
-                    "certificate_id" to SdkClient.omitIfNull(certificateId),
-                    "custom_domain" to SdkClient.omitIfNull(customDomain)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                        "certificate_id" to SdkClient.omitIfNull(certificateId),
+                        "custom_domain" to SdkClient.omitIfNull(customDomain),
+                    ),
                 operationId = "cdnUpdateEndpoints",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a specific CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID`. A status of 204
-     * will be given. This indicates that the request was processed successfully, but that no response body is needed.
+     * To delete a specific CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
+     * A status of 204 will be given. This indicates that the request was processed successfully,
+     * but that no response body is needed.
      *
      * @param cdnId A unique identifier for a CDN endpoint.
      */
-    suspend fun cdnDeleteEndpoint(clientConfig: ClientConfig, cdnId: String, options: RequestOptions? = null): Unit {
+    suspend fun cdnDeleteEndpoint(
+        clientConfig: ClientConfig,
+        cdnId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return cdnDeleteEndpointWithRawResponse(clientConfig, cdnId, options).data
     }
 
-    /** [cdnDeleteEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cdnDeleteEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun cdnDeleteEndpointWithRawResponse(
         clientConfig: ClientConfig,
         cdnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cdn_id", cdnId)
 
@@ -289,43 +339,48 @@ object CdnEndpoints {
                 operationId = "cdnDeleteEndpoint",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To purge cached content from a CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID/cache`. The
-     * body of the request should include a `files` attribute containing a list of cached file paths to be purged. A
-     * path may be for a single file or may contain a wildcard (`*`) to recursively purge all files under a directory.
-     * When only a wildcard is provided, all cached files will be purged. There is a rate limit of 50 files per 20
-     * seconds that can be purged. CDN…
+     * To purge cached content from a CDN endpoint, send a DELETE request to
+     * `/v2/cdn/endpoints/$ENDPOINT_ID/cache`. The body of the request should include a `files`
+     * attribute containing a list of cached file paths to be purged. A path may be for a single
+     * file or may contain a wildcard (`*`) to recursively purge all files under a directory. When
+     * only a wildcard is provided, all cached files will be purged. There is a rate limit of 50
+     * files per 20 seconds that can be purged. CDN…
      *
      * @param cdnId A unique identifier for a CDN endpoint.
-     * @param files An array of strings containing the path to the content to be
-     *   purged from the CDN cache.
+     * @param files An array of strings containing the path to the content to be purged from the CDN
+     *   cache.
      */
     suspend fun cdnPurgeCache(
         clientConfig: ClientConfig,
         cdnId: String,
         files: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return cdnPurgeCacheWithRawResponse(clientConfig, cdnId, files, options).data
     }
 
-    /** [cdnPurgeCache], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cdnPurgeCache], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun cdnPurgeCacheWithRawResponse(
         clientConfig: ClientConfig,
         cdnId: String,
         files: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cdn_id", cdnId)
 
@@ -338,15 +393,15 @@ object CdnEndpoints {
                 operationId = "cdnPurgeCache",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

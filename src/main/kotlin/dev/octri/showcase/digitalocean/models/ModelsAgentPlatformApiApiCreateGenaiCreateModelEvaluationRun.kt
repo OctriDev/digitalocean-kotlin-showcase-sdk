@@ -9,119 +9,129 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiCreateModelEvaluationRunInputPublic(
+    /** Inference configuration for the candidate model during evaluation. */
+    @JsonProperty("candidate_inference_config")
+    val candidateInferenceConfig: ApiCandidateInferenceConfig? = null,
     /**
-     * Inference configuration for the candidate model during evaluation.
-     */
-    @JsonProperty("candidate_inference_config") val candidateInferenceConfig: ApiCandidateInferenceConfig? = null,
-    /**
-     * Model slug used to call the candidate model API. For dedicated inference, this is the model slug from the
-     * deployment. For serverless, this should match the model's internal name.
+     * Model slug used to call the candidate model API. For dedicated inference, this is the model
+     * slug from the deployment. For serverless, this should match the model's internal name.
      */
     @JsonProperty("candidate_model_name") val candidateModelName: String? = null,
     /**
-     * Whether the candidate is a served model (serverless platform, a dedicated deployment, or a model router) or an
-     * OHS-hosted agent config.
+     * Whether the candidate is a served model (serverless platform, a dedicated deployment, or a
+     * model router) or an OHS-hosted agent config.
      */
-    @JsonProperty("candidate_model_source") val candidateModelSource: ApiCandidateModelSource? = null,
-    /**
-     * UUID of the candidate model to evaluate.
-     */
+    @JsonProperty("candidate_model_source")
+    val candidateModelSource: ApiCandidateModelSource? = null,
+    /** UUID of the candidate model to evaluate. */
     @JsonProperty("candidate_model_uuid") val candidateModelUuid: String? = null,
-    /**
-     * UUID of the dataset to use for evaluation.
-     */
+    /** UUID of the dataset to use for evaluation. */
     @JsonProperty("dataset_uuid") val datasetUuid: String? = null,
     /**
-     * Number of times to evaluate each dataset row (n-pass/epochs), so the result reports avg@k/pass@k/cons@k instead
-     * of a single score. Defaults to 1 when unset. Capped at 3 until throughput/sharding work lands, since each extra
-     * epoch roughly multiplies wall-clock run time. Not persisted on presets.
+     * Number of times to evaluate each dataset row (n-pass/epochs), so the result reports
+     * avg@k/pass@k/cons@k instead of a single score. Defaults to 1 when unset. Capped at 3 until
+     * throughput/sharding work lands, since each extra epoch roughly multiplies wall-clock run
+     * time. Not persisted on presets.
      */
     val epochs: Long? = null,
     @JsonProperty("eval_preset_uuid") val evalPresetUuid: String? = null,
-    /**
-     * UUID of the judge model used to score responses.
-     */
+    /** UUID of the judge model used to score responses. */
     @JsonProperty("judge_model_uuid") val judgeModelUuid: String? = null,
-    /**
-     * UUIDs of metrics to evaluate (selected from ListModelEvaluationMetrics).
-     */
+    /** UUIDs of metrics to evaluate (selected from ListModelEvaluationMetrics). */
     @JsonProperty("metric_uuids") val metricUuids: List<String>? = null,
     val name: String? = null,
     @JsonProperty("preset_name") val presetName: String? = null,
     /**
-     * Which sections of this run's resolved configuration to persist as a reusable preset. Each selected section saves
-     * only its own fields; the remaining sections stay empty on the preset and must be supplied inline on future runs
-     * that reference it. Empty means do not save a preset (unless the deprecated `save_as_preset` boolean is true, in
-     * which case all sections are saved). Ignored when `eval_preset_uuid` is set. Use `preset_name` to label the saved
+     * Which sections of this run's resolved configuration to persist as a reusable preset. Each
+     * selected section saves only its own fields; the remaining sections stay empty on the preset
+     * and must be supplied inline on future runs that reference it. Empty means do not save a
+     * preset (unless the deprecated `save_as_preset` boolean is true, in which case all sections
+     * are saved). Ignored when `eval_preset_uuid` is set. Use `preset_name` to label the saved
      * preset.
      */
-    @JsonProperty("preset_save_sections") val presetSaveSections: List<ApiPresetSaveSection>? = null,
+    @JsonProperty("preset_save_sections")
+    val presetSaveSections: List<ApiPresetSaveSection>? = null,
     /**
-     * Deprecated: use `preset_save_sections`. When `true` and `preset_save_sections` is empty, all five sections of the
-     * resolved configuration are saved as a reusable preset (legacy behavior). Ignored when `eval_preset_uuid` is set.
+     * Deprecated: use `preset_save_sections`. When `true` and `preset_save_sections` is empty, all
+     * five sections of the resolved configuration are saved as a reusable preset (legacy behavior).
+     * Ignored when `eval_preset_uuid` is set.
      */
     @JsonProperty("save_as_preset") val saveAsPreset: Boolean? = null,
-    /**
-     * Source of the run creation (api, sdk, cli).
-     */
+    /** Source of the run creation (api, sdk, cli). */
     val source: String? = null,
-    @JsonProperty("star_metric") val starMetric: ApiStarMetric? = null
+    @JsonProperty("star_metric") val starMetric: ApiStarMetric? = null,
 ) : SdkResource()
 
 /**
- * Whether the candidate is a served model (serverless platform, a dedicated deployment, or a model router) or an
- * OHS-hosted agent config.
+ * Whether the candidate is a served model (serverless platform, a dedicated deployment, or a model
+ * router) or an OHS-hosted agent config.
  */
-class ApiCandidateModelSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiCandidateModelSource && value == other.value
+class ApiCandidateModelSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiCandidateModelSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANDIDATE_MODEL_SOURCE_SERVERLESS = ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_SERVERLESS")
-        @JvmField val CANDIDATE_MODEL_SOURCE_DEDICATED = ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_DEDICATED")
-        @JvmField val CANDIDATE_MODEL_SOURCE_ROUTER = ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_ROUTER")
-        @JvmField val CANDIDATE_MODEL_SOURCE_AGENT = ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_AGENT")
+        @JvmField
+        val CANDIDATE_MODEL_SOURCE_SERVERLESS =
+            ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_SERVERLESS")
+        @JvmField
+        val CANDIDATE_MODEL_SOURCE_DEDICATED =
+            ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_DEDICATED")
+        @JvmField
+        val CANDIDATE_MODEL_SOURCE_ROUTER = ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_ROUTER")
+        @JvmField
+        val CANDIDATE_MODEL_SOURCE_AGENT = ApiCandidateModelSource("CANDIDATE_MODEL_SOURCE_AGENT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiCandidateModelSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiCandidateModelSource(value)
     }
 }
 
 /**
- * Sections of an inline evaluation config that can be persisted as a reusable preset. Each value names a self-contained
- * group of fields; selecting a section saves exactly the fields it owns and leaves the rest of the preset empty so it
- * can be merged with inline values on a future run. - PRESET_SAVE_SECTION_CANDIDATE: Candidate model identity
- * (`candidate_model_uuid`, `candidate_model_source`, `candidate_model_name`) and the non-prompt inference params
+ * Sections of an inline evaluation config that can be persisted as a reusable preset. Each value
+ * names a self-contained group of fields; selecting a section saves exactly the fields it owns and
+ * leaves the rest of the preset empty so it can be merged with inline values on a future run. -
+ * PRESET_SAVE_SECTION_CANDIDATE: Candidate model identity (`candidate_model_uuid`,
+ * `candidate_model_source`, `candidate_model_name`) and the non-prompt inference params
  * (`max_tokens`,…
  */
-class ApiPresetSaveSection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiPresetSaveSection && value == other.value
+class ApiPresetSaveSection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiPresetSaveSection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PRESET_SAVE_SECTION_UNSPECIFIED = ApiPresetSaveSection("PRESET_SAVE_SECTION_UNSPECIFIED")
-        @JvmField val PRESET_SAVE_SECTION_CANDIDATE = ApiPresetSaveSection("PRESET_SAVE_SECTION_CANDIDATE")
-        @JvmField val PRESET_SAVE_SECTION_METRICS = ApiPresetSaveSection("PRESET_SAVE_SECTION_METRICS")
+        @JvmField
+        val PRESET_SAVE_SECTION_UNSPECIFIED =
+            ApiPresetSaveSection("PRESET_SAVE_SECTION_UNSPECIFIED")
+        @JvmField
+        val PRESET_SAVE_SECTION_CANDIDATE = ApiPresetSaveSection("PRESET_SAVE_SECTION_CANDIDATE")
+        @JvmField
+        val PRESET_SAVE_SECTION_METRICS = ApiPresetSaveSection("PRESET_SAVE_SECTION_METRICS")
         @JvmField val PRESET_SAVE_SECTION_JUDGE = ApiPresetSaveSection("PRESET_SAVE_SECTION_JUDGE")
-        @JvmField val PRESET_SAVE_SECTION_DATASET = ApiPresetSaveSection("PRESET_SAVE_SECTION_DATASET")
-        @JvmField val PRESET_SAVE_SECTION_SYSTEM_PROMPT = ApiPresetSaveSection("PRESET_SAVE_SECTION_SYSTEM_PROMPT")
+        @JvmField
+        val PRESET_SAVE_SECTION_DATASET = ApiPresetSaveSection("PRESET_SAVE_SECTION_DATASET")
+        @JvmField
+        val PRESET_SAVE_SECTION_SYSTEM_PROMPT =
+            ApiPresetSaveSection("PRESET_SAVE_SECTION_SYSTEM_PROMPT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiPresetSaveSection(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiPresetSaveSection(value)
     }
 }
 
 data class ApiCreateModelEvaluationRunOutput(
-    /**
-     * UUID of the created evaluation run.
-     */
+    /** UUID of the created evaluation run. */
     @JsonProperty("eval_run_uuid") val evalRunUuid: String? = null
 ) : SdkResource()

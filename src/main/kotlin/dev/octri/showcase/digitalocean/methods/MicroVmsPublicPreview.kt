@@ -32,15 +32,15 @@ import kotlinx.coroutines.flow.Flow
 object MicroVmsPublicPreview {
 
     /**
-     * To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`, `name`, and
-     * `tag_name` filters combine with AND.
+     * To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`,
+     * `name`, and `tag_name` filters combine with AND.
      *
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page.
      * @param region Only return MicroVMs in this region.
      * @param name Only return the MicroVM with this exact name.
-     * @param tagName Only return MicroVMs with this tag. A tag that matches no
-     *   MicroVMs returns an empty list.
+     * @param tagName Only return MicroVMs with this tag. A tag that matches no MicroVMs returns an
+     *   empty list.
      */
     suspend fun microvmsList(
         clientConfig: ClientConfig,
@@ -49,12 +49,24 @@ object MicroVmsPublicPreview {
         region: String? = null,
         name: String? = null,
         tagName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllMicrovms {
-        return microvmsListWithRawResponse(clientConfig, page, perPage, region, name, tagName, options).data
+        return microvmsListWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                region,
+                name,
+                tagName,
+                options,
+            )
+            .data
     }
 
-    /** [microvmsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun microvmsListWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
@@ -62,14 +74,18 @@ object MicroVmsPublicPreview {
         region: String? = null,
         name: String? = null,
         tagName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllMicrovms> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         return SdkClient.request<AllMicrovms>(
@@ -77,35 +93,37 @@ object MicroVmsPublicPreview {
                 "GET",
                 "/v2/microvms",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "region" to SdkClient.queryValue(region),
-                    "name" to SdkClient.queryValue(name),
-                    "tag_name" to SdkClient.queryValue(tagName)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "region" to SdkClient.queryValue(region),
+                        "name" to SdkClient.queryValue(name),
+                        "tag_name" to SdkClient.queryValue(tagName),
+                    ),
                 operationId = "microvmsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`, `name`, and
-     * `tag_name` filters combine with AND.
+     * To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`,
+     * `name`, and `tag_name` filters combine with AND.
      *
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page.
      * @param region Only return MicroVMs in this region.
      * @param name Only return the MicroVM with this exact name.
-     * @param tagName Only return MicroVMs with this tag. A tag that matches no
-     *   MicroVMs returns an empty list.
+     * @param tagName Only return MicroVMs with this tag. A tag that matches no MicroVMs returns an
+     *   empty list.
      */
     fun microvmsListPaginated(
         clientConfig: ClientConfig,
@@ -114,7 +132,7 @@ object MicroVmsPublicPreview {
         region: String? = null,
         name: String? = null,
         tagName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Microvm> =
         sdkItems(microvmsListPages(clientConfig, page, perPage, region, name, tagName, options))
 
@@ -126,49 +144,50 @@ object MicroVmsPublicPreview {
         region: String? = null,
         name: String? = null,
         tagName: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllMicrovms, Microvm>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = microvmsList(clientConfig, count, perPage, region, name, tagName, options)
-        val found = answer.microvms.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllMicrovms, Microvm>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = microvmsList(clientConfig, count, perPage, region, name, tagName, options)
+            val found = answer.microvms.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a MicroVM, send a POST request to `/v2/microvms`. `name` and `source` are required. Set
-     * `source.oci_ref` to create the MicroVM from a `linux/amd64` container image, or `source.checkpoint_id` to create
-     * it from a checkpoint. With `oci_ref`, `region` and `size` are also required. A MicroVM created from an image is
-     * returned with `state` set to `creating`. Poll `GET /v2/microvms/{microvm_id}` until `state` is `running`. A
-     * MicroVM created from a checkpoint is usually…
+     * To create a MicroVM, send a POST request to `/v2/microvms`. `name` and `source` are required.
+     * Set `source.oci_ref` to create the MicroVM from a `linux/amd64` container image, or
+     * `source.checkpoint_id` to create it from a checkpoint. With `oci_ref`, `region` and `size`
+     * are also required. A MicroVM created from an image is returned with `state` set to
+     * `creating`. Poll `GET /v2/microvms/{microvm_id}` until `state` is `running`. A MicroVM
+     * created from a checkpoint is usually…
      *
-     * @param name The name of the MicroVM. Must be unique in the region and contain
-     *   1 to 63 lowercase letters, digits, and hyphens.
-     * @param source What the MicroVM runs. Set exactly one of `oci_ref` or
-     *   `checkpoint_id`.
+     * @param name The name of the MicroVM. Must be unique in the region and contain 1 to 63
+     *   lowercase letters, digits, and hyphens.
+     * @param source What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
      * @param region The slug of the region to create the MicroVM in. Required with
      *   `source.oci_ref`.
-     * @param size The MicroVM's size. `cpu` and `memory` must be one of the pairs
-     *   `1`/`2048`, `2`/`4096`, `8`/`16384`, or `16`/`32768`. The size sets the disk,
-     *   which is returned in responses.
-     * @param networking `public` sends outbound traffic through a shared NAT
-     *   gateway. `vpc` places the MicroVM in the VPC network set by `vpc_uuid`.
-     * @param vpcUuid The ID of a VPC network in the same region that belongs to your
-     *   team. Required when `networking` is `vpc`.
-     * @param autoPause Automatic pause settings. A MicroVM always pauses after it is
-     *   idle for `idle_timeout`. Sending `enabled` set to `false` is rejected.
-     * @param autoResume Whether an HTTP request, command, or console session resumes
-     *   the MicroVM when it is paused. Set to `false` to require a manual resume.
-     * @param httpPort The guest port the workload serves HTTP on. Defaults to
-     *   `8080`. Not returned in responses. When creating from a checkpoint without
-     *   `ports`, must be one of the checkpoint's ports.
+     * @param size The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`,
+     *   `2`/`4096`, `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in
+     *   responses.
+     * @param networking `public` sends outbound traffic through a shared NAT gateway. `vpc` places
+     *   the MicroVM in the VPC network set by `vpc_uuid`.
+     * @param vpcUuid The ID of a VPC network in the same region that belongs to your team. Required
+     *   when `networking` is `vpc`.
+     * @param autoPause Automatic pause settings. A MicroVM always pauses after it is idle for
+     *   `idle_timeout`. Sending `enabled` set to `false` is rejected.
+     * @param autoResume Whether an HTTP request, command, or console session resumes the MicroVM
+     *   when it is paused. Set to `false` to require a manual resume.
+     * @param httpPort The guest port the workload serves HTTP on. Defaults to `8080`. Not returned
+     *   in responses. When creating from a checkpoint without `ports`, must be one of the
+     *   checkpoint's ports.
      * @param httpProtocol The protocol the HTTP port serves.
-     * @param ports The guest ports to declare, up to five. Must include `http_port`.
-     *   Defaults to only the HTTP port. During the public preview, only the HTTP port
-     *   is reachable through the MicroVM's endpoint.
-     * @param environment Environment variables passed into the MicroVM at boot, as
-     *   key and value pairs. Not returned in responses.
+     * @param ports The guest ports to declare, up to five. Must include `http_port`. Defaults to
+     *   only the HTTP port. During the public preview, only the HTTP port is reachable through the
+     *   MicroVM's endpoint.
+     * @param environment Environment variables passed into the MicroVM at boot, as key and value
+     *   pairs. Not returned in responses.
      * @param tags Tags to apply to the MicroVM.
      */
     suspend fun microvmsCreate(
@@ -186,28 +205,32 @@ object MicroVmsPublicPreview {
         ports: List<Long>? = null,
         environment: Map<String, String>? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MicrovmCreated {
         return microvmsCreateWithRawResponse(
-            clientConfig,
-            name,
-            source,
-            region,
-            size,
-            networking,
-            vpcUuid,
-            autoPause,
-            autoResume,
-            httpPort,
-            httpProtocol,
-            ports,
-            environment,
-            tags,
-            options
-        ).data
+                clientConfig,
+                name,
+                source,
+                region,
+                size,
+                networking,
+                vpcUuid,
+                autoPause,
+                autoResume,
+                httpPort,
+                httpProtocol,
+                ports,
+                environment,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [microvmsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun microvmsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -223,7 +246,7 @@ object MicroVmsPublicPreview {
         ports: List<Long>? = null,
         environment: Map<String, String>? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MicrovmCreated> {
         Validation.validatePattern("name", name, "^[a-z0-9-]{1,63}$")
 
@@ -240,47 +263,55 @@ object MicroVmsPublicPreview {
                 "POST",
                 "/v2/microvms",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "source" to source,
-                    "region" to SdkClient.omitIfNull(region),
-                    "size" to SdkClient.omitIfNull(size),
-                    "networking" to SdkClient.omitIfNull(networking),
-                    "vpc_uuid" to SdkClient.omitIfNull(vpcUuid),
-                    "auto_pause" to SdkClient.omitIfNull(autoPause),
-                    "auto_resume" to SdkClient.omitIfNull(autoResume),
-                    "http_port" to SdkClient.omitIfNull(httpPort),
-                    "http_protocol" to SdkClient.omitIfNull(httpProtocol),
-                    "ports" to SdkClient.omitIfNull(ports),
-                    "environment" to SdkClient.omitIfNull(environment),
-                    "tags" to SdkClient.omitIfNull(tags)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "source" to source,
+                        "region" to SdkClient.omitIfNull(region),
+                        "size" to SdkClient.omitIfNull(size),
+                        "networking" to SdkClient.omitIfNull(networking),
+                        "vpc_uuid" to SdkClient.omitIfNull(vpcUuid),
+                        "auto_pause" to SdkClient.omitIfNull(autoPause),
+                        "auto_resume" to SdkClient.omitIfNull(autoResume),
+                        "http_port" to SdkClient.omitIfNull(httpPort),
+                        "http_protocol" to SdkClient.omitIfNull(httpProtocol),
+                        "ports" to SdkClient.omitIfNull(ports),
+                        "environment" to SdkClient.omitIfNull(environment),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "microvmsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to MicrovmError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to MicrovmError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list the default region, sizes, prices, account limits, and features available to your team, send a GET
-     * request to `/v2/microvms/options`.
+     * To list the default region, sizes, prices, account limits, and features available to your
+     * team, send a GET request to `/v2/microvms/options`.
      */
-    suspend fun microvmsGetOptions(clientConfig: ClientConfig, options: RequestOptions? = null): MicrovmOptions {
+    suspend fun microvmsGetOptions(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): MicrovmOptions {
         return microvmsGetOptionsWithRawResponse(clientConfig, options).data
     }
 
-    /** [microvmsGetOptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsGetOptions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun microvmsGetOptionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MicrovmOptions> {
         return SdkClient.request<MicrovmOptions>(
             SdkClient.RequestSpec(
@@ -289,19 +320,21 @@ object MicroVmsPublicPreview {
                 config = clientConfig,
                 operationId = "microvmsGetOptions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
-     * MicroVM's checkpoints, add the `microvm_id` query parameter.
+     * To list your team's checkpoints, newest first, send a GET request to
+     * `/v2/microvms/checkpoints`. To list one MicroVM's checkpoints, add the `microvm_id` query
+     * parameter.
      *
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page.
@@ -312,25 +345,39 @@ object MicroVmsPublicPreview {
         page: Long? = null,
         perPage: Long? = null,
         microvmId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllCheckpoints {
-        return microvmCheckpointsListWithRawResponse(clientConfig, page, perPage, microvmId, options).data
+        return microvmCheckpointsListWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                microvmId,
+                options,
+            )
+            .data
     }
 
-    /** [microvmCheckpointsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmCheckpointsList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun microvmCheckpointsListWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         microvmId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllCheckpoints> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (microvmId != null) {
@@ -342,26 +389,29 @@ object MicroVmsPublicPreview {
                 "GET",
                 "/v2/microvms/checkpoints",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "microvm_id" to SdkClient.queryValue(microvmId)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "microvm_id" to SdkClient.queryValue(microvmId),
+                    ),
                 operationId = "microvmCheckpointsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
-     * MicroVM's checkpoints, add the `microvm_id` query parameter.
+     * To list your team's checkpoints, newest first, send a GET request to
+     * `/v2/microvms/checkpoints`. To list one MicroVM's checkpoints, add the `microvm_id` query
+     * parameter.
      *
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page.
@@ -372,7 +422,7 @@ object MicroVmsPublicPreview {
         page: Long? = null,
         perPage: Long? = null,
         microvmId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Checkpoint2> =
         sdkItems(microvmCheckpointsListPages(clientConfig, page, perPage, microvmId, options))
 
@@ -382,34 +432,39 @@ object MicroVmsPublicPreview {
         page: Long? = null,
         perPage: Long? = null,
         microvmId: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllCheckpoints, Checkpoint2>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = microvmCheckpointsList(clientConfig, count, perPage, microvmId, options)
-        val found = answer.checkpoints.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllCheckpoints, Checkpoint2>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = microvmCheckpointsList(clientConfig, count, perPage, microvmId, options)
+            val found = answer.checkpoints.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To show information about a checkpoint, send a GET request to `/v2/microvms/checkpoints/{checkpoint_id}`.
+     * To show information about a checkpoint, send a GET request to
+     * `/v2/microvms/checkpoints/{checkpoint_id}`.
      *
      * @param checkpointId The unique ID of the checkpoint.
      */
     suspend fun microvmCheckpointsGet(
         clientConfig: ClientConfig,
         checkpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckpointResponse {
         return microvmCheckpointsGetWithRawResponse(clientConfig, checkpointId, options).data
     }
 
-    /** [microvmCheckpointsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmCheckpointsGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun microvmCheckpointsGetWithRawResponse(
         clientConfig: ClientConfig,
         checkpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckpointResponse> {
         Validation.validateUuid("checkpoint_id", checkpointId)
 
@@ -421,39 +476,42 @@ object MicroVmsPublicPreview {
                 config = clientConfig,
                 operationId = "microvmCheckpointsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`. You can no longer
-     * create MicroVMs from a deleted checkpoint. The request returns HTTP 400 while the checkpoint is still being
-     * captured. A successful request returns a `204 No Content` status code.
+     * To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`.
+     * You can no longer create MicroVMs from a deleted checkpoint. The request returns HTTP 400
+     * while the checkpoint is still being captured. A successful request returns a `204 No Content`
+     * status code.
      *
      * @param checkpointId The unique ID of the checkpoint.
      */
     suspend fun microvmCheckpointsDelete(
         clientConfig: ClientConfig,
         checkpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return microvmCheckpointsDeleteWithRawResponse(clientConfig, checkpointId, options).data
     }
 
     /**
-     * [microvmCheckpointsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [microvmCheckpointsDelete], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun microvmCheckpointsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         checkpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("checkpoint_id", checkpointId)
 
@@ -466,38 +524,42 @@ object MicroVmsPublicPreview {
                 operationId = "microvmCheckpointsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to MicrovmError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to MicrovmError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about a MicroVM, send a GET request to `/v2/microvms/{microvm_id}`. The endpoint is in the
-     * `urls` entry with `default` set to `true`. Its `hostname` is empty and its `status` is `PENDING` until
-     * provisioning finishes.
+     * To show information about a MicroVM, send a GET request to `/v2/microvms/{microvm_id}`. The
+     * endpoint is in the `urls` entry with `default` set to `true`. Its `hostname` is empty and its
+     * `status` is `PENDING` until provisioning finishes.
      *
      * @param microvmId The unique ID of the MicroVM.
      */
     suspend fun microvmsGet(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MicrovmResponse {
         return microvmsGetWithRawResponse(clientConfig, microvmId, options).data
     }
 
-    /** [microvmsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun microvmsGetWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MicrovmResponse> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -508,32 +570,41 @@ object MicroVmsPublicPreview {
                 config = clientConfig,
                 operationId = "microvmsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a MicroVM and the data on its disk, send a DELETE request to `/v2/microvms/{microvm_id}`. The MicroVM's
-     * checkpoints are not deleted. A successful request returns a `204 No Content` status code.
+     * To delete a MicroVM and the data on its disk, send a DELETE request to
+     * `/v2/microvms/{microvm_id}`. The MicroVM's checkpoints are not deleted. A successful request
+     * returns a `204 No Content` status code.
      *
      * @param microvmId The unique ID of the MicroVM.
      */
-    suspend fun microvmsDelete(clientConfig: ClientConfig, microvmId: String, options: RequestOptions? = null): Unit {
+    suspend fun microvmsDelete(
+        clientConfig: ClientConfig,
+        microvmId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return microvmsDeleteWithRawResponse(clientConfig, microvmId, options).data
     }
 
-    /** [microvmsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun microvmsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -545,38 +616,43 @@ object MicroVmsPublicPreview {
                 operationId = "microvmsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
-     * processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The
-     * request returns when the change completes. Pausing a MicroVM that is already paused succeeds. The request returns
-     * HTTP 400 when the MicroVM is `creating`, `terminated`, or `failed`.
+     * To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing
+     * suspends the MicroVM's processes and preserves its memory, files, and processes. A paused
+     * MicroVM incurs storage charges only. The request returns when the change completes. Pausing a
+     * MicroVM that is already paused succeeds. The request returns HTTP 400 when the MicroVM is
+     * `creating`, `terminated`, or `failed`.
      *
      * @param microvmId The unique ID of the MicroVM.
      */
     suspend fun microvmsPostPause(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MicrovmResponse {
         return microvmsPostPauseWithRawResponse(clientConfig, microvmId, options).data
     }
 
-    /** [microvmsPostPause], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsPostPause], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun microvmsPostPauseWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MicrovmResponse> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -588,38 +664,43 @@ object MicroVmsPublicPreview {
                 config = clientConfig,
                 operationId = "microvmsPostPause",
                 options = options,
-                errors = mapOf(
-                    "400" to MicrovmError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to MicrovmError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The request returns when
-     * the change completes. Resuming a MicroVM that is already running succeeds. The request returns HTTP 400 when the
-     * MicroVM is `creating`, `terminated`, or `failed`.
+     * To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The
+     * request returns when the change completes. Resuming a MicroVM that is already running
+     * succeeds. The request returns HTTP 400 when the MicroVM is `creating`, `terminated`, or
+     * `failed`.
      *
      * @param microvmId The unique ID of the MicroVM.
      */
     suspend fun microvmsPostResume(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MicrovmResponse {
         return microvmsPostResumeWithRawResponse(clientConfig, microvmId, options).data
     }
 
-    /** [microvmsPostResume], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsPostResume], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun microvmsPostResumeWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MicrovmResponse> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -631,23 +712,25 @@ object MicroVmsPublicPreview {
                 config = clientConfig,
                 operationId = "microvmsPostResume",
                 options = options,
-                errors = mapOf(
-                    "400" to MicrovmError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to MicrovmError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To run a command in a MicroVM's workload container, send a POST request to `/v2/microvms/{microvm_id}/exec`.
-     * `argv` runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume
-     * is on, the request resumes it and waits until it is running. A command has 60 seconds to finish. Your team can
-     * run 32 commands at once and 60 commands per minute. Rejected requests count toward the per-minute limit.
+     * To run a command in a MicroVM's workload container, send a POST request to
+     * `/v2/microvms/{microvm_id}/exec`. `argv` runs directly, not through a shell, with standard
+     * input closed. If the MicroVM is paused and auto-resume is on, the request resumes it and
+     * waits until it is running. A command has 60 seconds to finish. Your team can run 32 commands
+     * at once and 60 commands per minute. Rejected requests count toward the per-minute limit.
      *
      * @param microvmId The unique ID of the MicroVM.
      * @param argv The command and its arguments.
@@ -658,18 +741,21 @@ object MicroVmsPublicPreview {
         microvmId: String,
         argv: List<String>,
         cwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExecResponse {
         return microvmsRunCommandWithRawResponse(clientConfig, microvmId, argv, cwd, options).data
     }
 
-    /** [microvmsRunCommand], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsRunCommand], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun microvmsRunCommandWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
         argv: List<String>,
         cwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExecResponse> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -683,26 +769,28 @@ object MicroVmsPublicPreview {
                 body = SdkClient.bodyMap("argv" to argv, "cwd" to SdkClient.omitIfNull(cwd)),
                 operationId = "microvmsRunCommand",
                 options = options,
-                errors = mapOf(
-                    "400" to MicrovmError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to MicrovmError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "502" to MicrovmError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to MicrovmError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to MicrovmError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "502" to MicrovmError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To open an interactive `/bin/sh` console in a MicroVM's workload container, open a WebSocket connection to
-     * `wss://api.digitalocean.com/v2/microvms/{microvm_id}/console`. Send the API token in the `Authorization` header
-     * of the handshake. Browsers cannot set this header, so you cannot open the console from browser JavaScript. The
-     * image must include `/bin/sh`. A MicroVM can have four consoles open at a time. If the MicroVM is paused and
-     * auto-resume is on, opening a console…
+     * To open an interactive `/bin/sh` console in a MicroVM's workload container, open a WebSocket
+     * connection to `wss://api.digitalocean.com/v2/microvms/{microvm_id}/console`. Send the API
+     * token in the `Authorization` header of the handshake. Browsers cannot set this header, so you
+     * cannot open the console from browser JavaScript. The image must include `/bin/sh`. A MicroVM
+     * can have four consoles open at a time. If the MicroVM is paused and auto-resume is on,
+     * opening a console…
      *
      * @param microvmId The unique ID of the MicroVM.
      * @param rows The initial number of terminal rows.
@@ -713,18 +801,21 @@ object MicroVmsPublicPreview {
         microvmId: String,
         rows: Long? = null,
         cols: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return microvmsGetConsoleWithRawResponse(clientConfig, microvmId, rows, cols, options).data
     }
 
-    /** [microvmsGetConsole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [microvmsGetConsole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun microvmsGetConsoleWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
         rows: Long? = null,
         cols: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -742,25 +833,31 @@ object MicroVmsPublicPreview {
                 "/v2/microvms/${SdkClient.encodePathSegment(microvmId, name = "microvm_id")}" +
                     "/console",
                 config = clientConfig,
-                query = mapOf("rows" to SdkClient.queryValue(rows), "cols" to SdkClient.queryValue(cols)),
+                query =
+                    mapOf(
+                        "rows" to SdkClient.queryValue(rows),
+                        "cols" to SdkClient.queryValue(cols),
+                    ),
                 operationId = "microvmsGetConsole",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to MicrovmError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to MicrovmError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To create a checkpoint of a running or paused MicroVM, send a POST request to
-     * `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's
-     * state. Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until `status` is `CHECKPOINT_AVAILABLE`.
+     * `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not
+     * change the MicroVM's state. Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until
+     * `status` is `CHECKPOINT_AVAILABLE`.
      *
      * @param microvmId The unique ID of the MicroVM.
      * @param name A name for the checkpoint. If you omit it, a name such as
@@ -770,19 +867,20 @@ object MicroVmsPublicPreview {
         clientConfig: ClientConfig,
         microvmId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckpointResponse {
         return microvmCheckpointsCreateWithRawResponse(clientConfig, microvmId, name, options).data
     }
 
     /**
-     * [microvmCheckpointsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [microvmCheckpointsCreate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun microvmCheckpointsCreateWithRawResponse(
         clientConfig: ClientConfig,
         microvmId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckpointResponse> {
         Validation.validateUuid("microvm_id", microvmId)
 
@@ -795,16 +893,16 @@ object MicroVmsPublicPreview {
                 body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
                 operationId = "microvmCheckpointsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to MicrovmError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to MicrovmError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to MicrovmError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to MicrovmError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

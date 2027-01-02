@@ -7,15 +7,11 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiRegenerateAgentAPIKeyOutput(
-    /**
-     * Agent API Key Info
-     */
+    /** Agent API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiAgentAPIKeyInfo? = null
 ) : SdkResource()
 
 data class ApiRegenerateModelAPIKeyOutput(
-    /**
-     * Model API Key Info
-     */
+    /** Model API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiModelAPIKeyInfo? = null
 ) : SdkResource()

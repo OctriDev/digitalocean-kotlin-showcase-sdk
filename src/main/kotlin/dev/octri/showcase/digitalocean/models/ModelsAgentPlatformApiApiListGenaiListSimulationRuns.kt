@@ -8,94 +8,103 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Output for listing simulation runs.
- */
+/** Output for listing simulation runs. */
 data class ApiListSimulationRunsOutput(
-    /**
-     * Sort-by values available for this list request.
-     */
+    /** Sort-by values available for this list request. */
     @JsonProperty("available_sort_by") val availableSortBy: List<ApiSimulationRunSortField>? = null,
-    /**
-     * Sort-direction values available for this list request.
-     */
-    @JsonProperty("available_sort_directions") val availableSortDirections: List<ApiSortDirection>? = null,
-    /**
-     * Statuses available for filtering this list request.
-     */
+    /** Sort-direction values available for this list request. */
+    @JsonProperty("available_sort_directions")
+    val availableSortDirections: List<ApiSortDirection>? = null,
+    /** Statuses available for filtering this list request. */
     @JsonProperty("available_statuses") val availableStatuses: List<ApiSimulationRunStatus>? = null,
-    /**
-     * Links to other pages
-     */
+    /** Links to other pages */
     val links: ApiLinks? = null,
-    /**
-     * Meta information about the data set
-     */
+    /** Meta information about the data set */
     val meta: ApiMeta? = null,
-    /**
-     * The simulation runs for the current page.
-     */
-    @JsonProperty("simulation_runs") val simulationRuns: List<ApiSimulationRun>? = null
+    /** The simulation runs for the current page. */
+    @JsonProperty("simulation_runs") val simulationRuns: List<ApiSimulationRun>? = null,
 ) : SdkResource()
 
 /**
- * Sortable fields for listing simulation runs. - SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by creation date. Default. -
- * SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name (case-insensitive). -
- * SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order (pending → running → terminal). -
- * SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
+ * Sortable fields for listing simulation runs. - SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by
+ * creation date. Default. - SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name
+ * (case-insensitive). - SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order
+ * (pending → running → terminal). - SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
  */
-class ApiSimulationRunSortField private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiSimulationRunSortField && value == other.value
+class ApiSimulationRunSortField private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiSimulationRunSortField && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SIMULATION_RUN_SORT_FIELD_UNSPECIFIED = ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_UNSPECIFIED")
+        val SIMULATION_RUN_SORT_FIELD_UNSPECIFIED =
+            ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_UNSPECIFIED")
         @JvmField
-        val SIMULATION_RUN_SORT_FIELD_CREATED_AT = ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_CREATED_AT")
-        @JvmField val SIMULATION_RUN_SORT_FIELD_NAME = ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_NAME")
-        @JvmField val SIMULATION_RUN_SORT_FIELD_STATUS = ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_STATUS")
+        val SIMULATION_RUN_SORT_FIELD_CREATED_AT =
+            ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_CREATED_AT")
         @JvmField
-        val SIMULATION_RUN_SORT_FIELD_UPDATED_AT = ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_UPDATED_AT")
+        val SIMULATION_RUN_SORT_FIELD_NAME =
+            ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_NAME")
+        @JvmField
+        val SIMULATION_RUN_SORT_FIELD_STATUS =
+            ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_STATUS")
+        @JvmField
+        val SIMULATION_RUN_SORT_FIELD_UPDATED_AT =
+            ApiSimulationRunSortField("SIMULATION_RUN_SORT_FIELD_UPDATED_AT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiSimulationRunSortField(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiSimulationRunSortField(value)
     }
 }
 
 /**
- * Lifecycle status of a simulation run. - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing. -
- * SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. - SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished
- * successfully. - SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout or workflow error. -
- * SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. - SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and an
- * attached evaluation…
+ * Lifecycle status of a simulation run. - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not
+ * yet executing. - SIMULATION_RUN_STATUS_RUNNING: Episodes are executing. -
+ * SIMULATION_RUN_STATUS_SUCCEEDED: All episodes finished successfully. -
+ * SIMULATION_RUN_STATUS_FAILED: The run failed, for example because of a timeout or workflow
+ * error. - SIMULATION_RUN_STATUS_CANCELLED: The run was cancelled. -
+ * SIMULATION_RUN_STATUS_EVALUATING: Episodes finished and an attached evaluation…
  */
-class ApiSimulationRunStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiSimulationRunStatus && value == other.value
+class ApiSimulationRunStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiSimulationRunStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SIMULATION_RUN_STATUS_UNSPECIFIED = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_UNSPECIFIED")
-        @JvmField val SIMULATION_RUN_STATUS_PENDING = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_PENDING")
-        @JvmField val SIMULATION_RUN_STATUS_RUNNING = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_RUNNING")
-        @JvmField val SIMULATION_RUN_STATUS_SUCCEEDED = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_SUCCEEDED")
-        @JvmField val SIMULATION_RUN_STATUS_FAILED = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_FAILED")
-        @JvmField val SIMULATION_RUN_STATUS_CANCELLED = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_CANCELLED")
-        @JvmField val SIMULATION_RUN_STATUS_EVALUATING = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_EVALUATING")
         @JvmField
-        val SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL = ApiSimulationRunStatus(
-            "SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL"
-        )
+        val SIMULATION_RUN_STATUS_UNSPECIFIED =
+            ApiSimulationRunStatus("SIMULATION_RUN_STATUS_UNSPECIFIED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_PENDING = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_PENDING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_RUNNING = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_RUNNING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_SUCCEEDED =
+            ApiSimulationRunStatus("SIMULATION_RUN_STATUS_SUCCEEDED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_FAILED = ApiSimulationRunStatus("SIMULATION_RUN_STATUS_FAILED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_CANCELLED =
+            ApiSimulationRunStatus("SIMULATION_RUN_STATUS_CANCELLED")
+        @JvmField
+        val SIMULATION_RUN_STATUS_EVALUATING =
+            ApiSimulationRunStatus("SIMULATION_RUN_STATUS_EVALUATING")
+        @JvmField
+        val SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL =
+            ApiSimulationRunStatus("SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiSimulationRunStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiSimulationRunStatus(value)
     }
 }

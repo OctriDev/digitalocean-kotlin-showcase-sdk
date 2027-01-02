@@ -16,50 +16,52 @@ import kotlin.reflect.KProperty1
 data class FirewallPendingChangesItem(
     @JsonProperty("droplet_id") val dropletId: Long? = null,
     val removing: Boolean? = null,
-    val status: String? = null
+    val status: String? = null,
 ) : SdkResource()
 
 data class Firewall(
-    /**
-     * A unique ID that can be used to identify and reference a firewall.
-     */
+    /** A unique ID that can be used to identify and reference a firewall. */
     val id: String? = null,
     /**
-     * A status string indicating the current state of the firewall. This can be "waiting", "succeeded", or "failed".
+     * A status string indicating the current state of the firewall. This can be "waiting",
+     * "succeeded", or "failed".
      */
     val status: FirewallStatusEnum? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the firewall was created.
+     * A time value given in ISO8601 combined date and time format that represents when the firewall
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * An array of objects each containing the fields "droplet_id", "removing", and "status". It is provided to detail
-     * exactly which Droplets are having their security policies updated. When empty, all changes have been successfully
-     * applied.
+     * An array of objects each containing the fields "droplet_id", "removing", and "status". It is
+     * provided to detail exactly which Droplets are having their security policies updated. When
+     * empty, all changes have been successfully applied.
      */
     @JsonProperty("pending_changes") val pendingChanges: List<FirewallPendingChangesItem>? = null,
     /**
-     * A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters
-     * must either be alphanumeric characters, a period (.), or a dash (-).
+     * A human-readable name for a firewall. The name must begin with an alphanumeric character.
+     * Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
      */
     val name: String? = null,
     /**
-     * An array containing the IDs of the Droplets assigned to the firewall. Requires `droplet:read` scope.
+     * An array containing the IDs of the Droplets assigned to the firewall. Requires `droplet:read`
+     * scope.
      */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
     val tags: ExistingTagsArray? = null,
     @JsonProperty("inbound_rules") val inboundRules: List<FirewallRulesInboundRulesItem>? = null,
-    @JsonProperty("outbound_rules") val outboundRules: List<FirewallRulesOutboundRulesItem>? = null
+    @JsonProperty("outbound_rules") val outboundRules: List<FirewallRulesOutboundRulesItem>? = null,
 ) : SdkResource()
 
 /**
- * A status string indicating the current state of the firewall. This can be "waiting", "succeeded", or "failed".
+ * A status string indicating the current state of the firewall. This can be "waiting", "succeeded",
+ * or "failed".
  */
-class FirewallStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FirewallStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FirewallStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,41 +71,37 @@ class FirewallStatusEnum private constructor(
         @JvmField val FAILED = FirewallStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallStatusEnum(value)
     }
 }
 
 data class FirewallRulesInboundRulesItem(
-    /**
-     * The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
-     */
+    /** The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`. */
     val protocol: FirewallRulesInboundRulesItemProtocolEnum,
     /**
-     * The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g.
-     * "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return
-     * "0".
+     * The ports on which traffic will be allowed specified as a string containing a single port, a
+     * range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this
+     * parameter will always return "0".
      */
     val ports: String,
-    /**
-     * An object specifying locations from which inbound traffic will be accepted.
-     */
+    /** An object specifying locations from which inbound traffic will be accepted. */
     val sources: FirewallRuleTarget,
     /**
-     * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
-     * compatibility, this field is optional. When not set, it defaults to `allow`.
+     * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`.
+     * For backward compatibility, this field is optional. When not set, it defaults to `allow`.
      */
-    val action: FirewallRulesInboundRulesItemActionEnum? = null
+    val action: FirewallRulesInboundRulesItemActionEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
- */
-class FirewallRulesInboundRulesItemProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`. */
+class FirewallRulesInboundRulesItemProtocolEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FirewallRulesInboundRulesItemProtocolEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,19 +111,22 @@ class FirewallRulesInboundRulesItemProtocolEnum private constructor(
         @JvmField val ICMP = FirewallRulesInboundRulesItemProtocolEnum("icmp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallRulesInboundRulesItemProtocolEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallRulesInboundRulesItemProtocolEnum(value)
     }
 }
 
 /**
- * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
- * compatibility, this field is optional. When not set, it defaults to `allow`.
+ * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For
+ * backward compatibility, this field is optional. When not set, it defaults to `allow`.
  */
-class FirewallRulesInboundRulesItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FirewallRulesInboundRulesItemActionEnum && value == other.value
+class FirewallRulesInboundRulesItemActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FirewallRulesInboundRulesItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,41 +135,37 @@ class FirewallRulesInboundRulesItemActionEnum private constructor(
         @JvmField val DENY = FirewallRulesInboundRulesItemActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallRulesInboundRulesItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallRulesInboundRulesItemActionEnum(value)
     }
 }
 
 data class FirewallRulesOutboundRulesItem(
-    /**
-     * The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
-     */
+    /** The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`. */
     val protocol: FirewallRulesOutboundRulesItemProtocolEnum,
     /**
-     * The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g.
-     * "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return
-     * "0".
+     * The ports on which traffic will be allowed specified as a string containing a single port, a
+     * range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this
+     * parameter will always return "0".
      */
     val ports: String,
-    /**
-     * An object specifying locations to which outbound traffic that will be allowed.
-     */
+    /** An object specifying locations to which outbound traffic that will be allowed. */
     val destinations: FirewallRuleTarget,
     /**
-     * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
-     * compatibility, this field is optional. When not set, it defaults to `allow`.
+     * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`.
+     * For backward compatibility, this field is optional. When not set, it defaults to `allow`.
      */
-    val action: FirewallRulesOutboundRulesItemActionEnum? = null
+    val action: FirewallRulesOutboundRulesItemActionEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
- */
-class FirewallRulesOutboundRulesItemProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`. */
+class FirewallRulesOutboundRulesItemProtocolEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FirewallRulesOutboundRulesItemProtocolEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,20 +175,22 @@ class FirewallRulesOutboundRulesItemProtocolEnum private constructor(
         @JvmField val ICMP = FirewallRulesOutboundRulesItemProtocolEnum("icmp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallRulesOutboundRulesItemProtocolEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallRulesOutboundRulesItemProtocolEnum(value)
     }
 }
 
 /**
- * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
- * compatibility, this field is optional. When not set, it defaults to `allow`.
+ * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For
+ * backward compatibility, this field is optional. When not set, it defaults to `allow`.
  */
-class FirewallRulesOutboundRulesItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FirewallRulesOutboundRulesItemActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FirewallRulesOutboundRulesItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -200,38 +199,39 @@ class FirewallRulesOutboundRulesItemActionEnum private constructor(
         @JvmField val DENY = FirewallRulesOutboundRulesItemActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallRulesOutboundRulesItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallRulesOutboundRulesItemActionEnum(value)
     }
 }
 
 data class FirewallRules(
     @JsonProperty("inbound_rules") val inboundRules: List<FirewallRulesInboundRulesItem>? = null,
     @JsonProperty("outbound_rules") val outboundRules: List<FirewallRulesOutboundRulesItem>? = null,
-    /** The fields to send as null, such as `FirewallRules::inboundRules`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FirewallRules, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `FirewallRules::inboundRules`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FirewallRules, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class FirewallRuleTarget(
     /**
-     * An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
-     * firewall will allow traffic.
+     * An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6
+     * CIDRs to which the firewall will allow traffic.
      */
     val addresses: List<String>? = null,
-    /**
-     * An array containing the IDs of the Droplets to which the firewall will allow traffic.
-     */
+    /** An array containing the IDs of the Droplets to which the firewall will allow traffic. */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
     /**
      * An array containing the IDs of the load balancers to which the firewall will allow traffic.
      */
     @JsonProperty("load_balancer_uids") val loadBalancerUids: List<String>? = null,
     /**
-     * An array containing the IDs of the Kubernetes clusters to which the firewall will allow traffic.
+     * An array containing the IDs of the Kubernetes clusters to which the firewall will allow
+     * traffic.
      */
     @JsonProperty("kubernetes_ids") val kubernetesIds: List<String>? = null,
-    val tags: ExistingTagsArray? = null
+    val tags: ExistingTagsArray? = null,
 ) : SdkResource()

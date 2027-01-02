@@ -8,39 +8,33 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class UpdateTemplateRequest(
     @JsonProperty("source_oci_ref") val sourceOciRef: String? = null,
-    @JsonProperty("base_template") val baseTemplate: String? = null
+    @JsonProperty("base_template") val baseTemplate: String? = null,
 ) : SdkResource()
 
 /**
- * Partial update. Only the supplied fields change. kind and webhook.provider are immutable. Sending status alone is how
- * pause/re-enable work.
+ * Partial update. Only the supplied fields change. kind and webhook.provider are immutable. Sending
+ * status alone is how pause/re-enable work.
  */
 data class UpdateTriggerRequest(
-    /**
-     * New team-unique trigger name. Same charset/length rules as create.
-     */
+    /** New team-unique trigger name. Same charset/length rules as create. */
     val name: String? = null,
-    /**
-     * Trigger lifecycle state. Soft-deleted triggers are never returned (404).
-     */
+    /** Trigger lifecycle state. Soft-deleted triggers are never returned (404). */
     val status: TriggerStatus? = null,
     @JsonProperty("prompt_template") val promptTemplate: String? = null,
     /**
-     * Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode
-     * and forbidden otherwise; destinations are stored encrypted and never returned.
+     * Output-delivery configuration on create/update. Exactly one of email / slack is required for
+     * the matching mode and forbidden otherwise; destinations are stored encrypted and never
+     * returned.
      */
     val output: TriggerOutputWrite? = null,
     /**
-     * fresh triggers only. A session_template PATCH is a full replacement of the stored template; you must resupply
-     * every spec.secrets slot value the new manifest declares, or the request is a 400.
+     * fresh triggers only. A session_template PATCH is a full replacement of the stored template;
+     * you must resupply every spec.secrets slot value the new manifest declares, or the request is
+     * a 400.
      */
     @JsonProperty("session_template") val sessionTemplate: String? = null,
-    /**
-     * reuse triggers only. UUID of an existing session owned by the team.
-     */
+    /** reuse triggers only. UUID of an existing session owned by the team. */
     @JsonProperty("bound_session_id") val boundSessionId: String? = null,
-    /**
-     * cron block on create.
-     */
-    val cron: CreateCronConfig? = null
+    /** cron block on create. */
+    val cron: CreateCronConfig? = null,
 ) : SdkResource()

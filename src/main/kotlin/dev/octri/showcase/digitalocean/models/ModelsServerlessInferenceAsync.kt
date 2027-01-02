@@ -15,49 +15,44 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 /**
- * The input parameters for the model invocation. Fields vary by model type. For **image generation** models (e.g.,
- * `fal-ai/flux/schnell`, `fal-ai/fast-sdxl`), use `prompt` along with optional image parameters like `output_format`,
- * `num_inference_steps`, `guidance_scale`, `num_images`, and `enable_safety_checker`. For **audio generation** models
- * (e.g., `fal-ai/stable-audio-25/text-to-audio`), use `prompt` along with `seconds_total` to control the duration. For…
+ * The input parameters for the model invocation. Fields vary by model type. For **image
+ * generation** models (e.g., `fal-ai/flux/schnell`, `fal-ai/fast-sdxl`), use `prompt` along with
+ * optional image parameters like `output_format`, `num_inference_steps`, `guidance_scale`,
+ * `num_images`, and `enable_safety_checker`. For **audio generation** models (e.g.,
+ * `fal-ai/stable-audio-25/text-to-audio`), use `prompt` along with `seconds_total` to control the
+ * duration. For…
  */
 data class AsyncInvokeRequestInput(
     /**
-     * The text prompt describing the desired output. Used for image generation and audio generation models.
+     * The text prompt describing the desired output. Used for image generation and audio generation
+     * models.
      */
     val prompt: String? = null,
-    /**
-     * The text content to convert to speech. Used for text-to-speech models.
-     */
+    /** The text content to convert to speech. Used for text-to-speech models. */
     val text: String? = null,
-    /**
-     * The desired output format or aspect ratio for image generation.
-     */
+    /** The desired output format or aspect ratio for image generation. */
     @JsonProperty("output_format") val outputFormat: String? = null,
     /**
-     * The number of inference steps to use during image generation. More steps generally produce higher quality output
-     * but take longer.
+     * The number of inference steps to use during image generation. More steps generally produce
+     * higher quality output but take longer.
      */
     @JsonProperty("num_inference_steps") val numInferenceSteps: Long? = null,
     /**
-     * Controls how closely the image generation model follows the prompt. Higher values produce output more closely
-     * matching the prompt.
+     * Controls how closely the image generation model follows the prompt. Higher values produce
+     * output more closely matching the prompt.
      */
     @JsonProperty("guidance_scale") val guidanceScale: Double? = null,
-    /**
-     * The number of images to generate.
-     */
+    /** The number of images to generate. */
     @JsonProperty("num_images") val numImages: Long? = null,
-    /**
-     * Whether to enable the safety checker for generated content.
-     */
+    /** Whether to enable the safety checker for generated content. */
     @JsonProperty("enable_safety_checker") val enableSafetyChecker: Boolean? = null,
-    /**
-     * The total duration in seconds for generated audio. Used for audio generation models.
-     */
+    /** The total duration in seconds for generated audio. Used for audio generation models. */
     @JsonProperty("seconds_total") val secondsTotal: Long? = null,
-    /** The fields to send as null, such as `AsyncInvokeRequestInput::outputFormat`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AsyncInvokeRequestInput, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `AsyncInvokeRequestInput::outputFormat`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<AsyncInvokeRequestInput, Any?>> = emptySet(),
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonIgnore
@@ -68,92 +63,77 @@ data class AsyncInvokeRequestInput(
 }
 
 data class AsyncInvokeRequestTagsItem(
-    /**
-     * The tag key.
-     */
+    /** The tag key. */
     val key: String,
-    /**
-     * The tag value.
-     */
-    val value: String
+    /** The tag value. */
+    val value: String,
 ) : SdkResource()
 
 /**
- * Request body for asynchronously invoking a model. Supports image generation, audio generation, and text-to-speech
- * models. The `input` object fields vary depending on the model type.
+ * Request body for asynchronously invoking a model. Supports image generation, audio generation,
+ * and text-to-speech models. The `input` object fields vary depending on the model type.
  */
 data class AsyncInvokeRequest(
-    /**
-     * The ID of the model to invoke asynchronously.
-     */
+    /** The ID of the model to invoke asynchronously. */
     @JsonProperty("model_id") val modelId: String,
     /**
-     * The input parameters for the model invocation. Fields vary by model type. For **image generation** models (e.g.,
-     * `fal-ai/flux/schnell`, `fal-ai/fast-sdxl`), use `prompt` along with optional image parameters like
-     * `output_format`, `num_inference_steps`, `guidance_scale`, `num_images`, and `enable_safety_checker`. For **audio
-     * generation** models (e.g., `fal-ai/stable-audio-25/text-to-audio`), use `prompt` along with `seconds_total` to
-     * control the duration. For…
+     * The input parameters for the model invocation. Fields vary by model type. For **image
+     * generation** models (e.g., `fal-ai/flux/schnell`, `fal-ai/fast-sdxl`), use `prompt` along
+     * with optional image parameters like `output_format`, `num_inference_steps`, `guidance_scale`,
+     * `num_images`, and `enable_safety_checker`. For **audio generation** models (e.g.,
+     * `fal-ai/stable-audio-25/text-to-audio`), use `prompt` along with `seconds_total` to control
+     * the duration. For…
      */
     val input: AsyncInvokeRequestInput,
     /**
-     * An optional list of key-value tags to attach to the invocation request for tracking or categorization.
+     * An optional list of key-value tags to attach to the invocation request for tracking or
+     * categorization.
      */
     val tags: List<AsyncInvokeRequestTagsItem>? = null,
-    /** The fields to send as null, such as `AsyncInvokeRequest::tags`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AsyncInvokeRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `AsyncInvokeRequest::tags`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<AsyncInvokeRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Response returned when an asynchronous invocation request is accepted. The job status is QUEUED initially. Use the
- * request_id to poll for the result.
+ * Response returned when an asynchronous invocation request is accepted. The job status is QUEUED
+ * initially. Use the request_id to poll for the result.
  */
 data class AsyncInvokeResponse(
     /**
-     * A unique identifier for the async invocation request. Use this ID to check the status and retrieve the result.
+     * A unique identifier for the async invocation request. Use this ID to check the status and
+     * retrieve the result.
      */
     @JsonProperty("request_id") val requestId: String,
-    /**
-     * The current status of the async invocation.
-     */
+    /** The current status of the async invocation. */
     val status: AsyncInvokeResponseStatusEnum,
-    /**
-     * The model ID that was invoked.
-     */
+    /** The model ID that was invoked. */
     @JsonProperty("model_id") val modelId: String,
-    /**
-     * The timestamp when the request was created.
-     */
+    /** The timestamp when the request was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The timestamp when the job started processing. Null while queued.
-     */
+    /** The timestamp when the job started processing. Null while queued. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    /**
-     * The timestamp when the job completed. Null until finished.
-     */
+    /** The timestamp when the job completed. Null until finished. */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
     /**
-     * The output of the invocation. Null while the job is queued or in progress. Contains the result once completed.
+     * The output of the invocation. Null while the job is queued or in progress. Contains the
+     * result once completed.
      */
     val output: Map<String, Any>? = null,
-    /**
-     * Error message if the job failed. Null on success.
-     */
-    val error: String? = null
+    /** Error message if the job failed. Null on success. */
+    val error: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the async invocation.
- */
-class AsyncInvokeResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AsyncInvokeResponseStatusEnum && value == other.value
+/** The current status of the async invocation. */
+class AsyncInvokeResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AsyncInvokeResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -164,6 +144,7 @@ class AsyncInvokeResponseStatusEnum private constructor(
         @JvmField val FAILED = AsyncInvokeResponseStatusEnum("FAILED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AsyncInvokeResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AsyncInvokeResponseStatusEnum(value)
     }
 }

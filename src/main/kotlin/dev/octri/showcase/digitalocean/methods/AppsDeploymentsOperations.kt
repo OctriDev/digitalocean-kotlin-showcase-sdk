@@ -23,21 +23,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AppsListDeploymentsOperation {
     /**
-     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-     * results.
+     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page`
+     * to paginate the results.
      *
      * List all deployments of an app.
      *
      * @param appId The app ID
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page
-     * @param deploymentTypes Optional. Filter deployments by deployment_type -
-     *   MANUAL: manual deployment - DEPLOY_ON_PUSH: deployment triggered by a push to
-     *   the app's repository - MAINTENANCE: deployment for maintenance purposes -
-     *   MANUAL_ROLLBACK: manual revert to a previous deployment - AUTO_ROLLBACK:
-     *   automatic revert to a previous deployment - UPDATE_DATABASE_TRUSTED_SOURCES:
-     *   update database trusted sources - AUTOSCALED: deployment that has been
-     *   autoscaled
+     * @param deploymentTypes Optional. Filter deployments by deployment_type - MANUAL: manual
+     *   deployment - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository -
+     *   MAINTENANCE: deployment for maintenance purposes - MANUAL_ROLLBACK: manual revert to a
+     *   previous deployment - AUTO_ROLLBACK: automatic revert to a previous deployment -
+     *   UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources - AUTOSCALED: deployment
+     *   that has been autoscaled
      */
     suspend fun appsListDeployments(
         clientConfig: ClientConfig,
@@ -45,26 +44,41 @@ internal object AppsListDeploymentsOperation {
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentsResponse {
-        return appsListDeploymentsWithRawResponse(clientConfig, appId, page, perPage, deploymentTypes, options).data
+        return appsListDeploymentsWithRawResponse(
+                clientConfig,
+                appId,
+                page,
+                perPage,
+                deploymentTypes,
+                options,
+            )
+            .data
     }
 
-    /** [appsListDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListDeployments], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsListDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsDeploymentsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         return SdkClient.request<AppsDeploymentsResponse>(
@@ -72,40 +86,41 @@ internal object AppsListDeploymentsOperation {
                 "GET",
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/deployments",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "deployment_types" to SdkClient.queryValue(deploymentTypes)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "deployment_types" to SdkClient.queryValue(deploymentTypes),
+                    ),
                 operationId = "appsListDeployments",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-     * results.
+     * Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page`
+     * to paginate the results.
      *
      * List all deployments of an app.
      *
      * @param appId The app ID
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page
-     * @param deploymentTypes Optional. Filter deployments by deployment_type -
-     *   MANUAL: manual deployment - DEPLOY_ON_PUSH: deployment triggered by a push to
-     *   the app's repository - MAINTENANCE: deployment for maintenance purposes -
-     *   MANUAL_ROLLBACK: manual revert to a previous deployment - AUTO_ROLLBACK:
-     *   automatic revert to a previous deployment - UPDATE_DATABASE_TRUSTED_SOURCES:
-     *   update database trusted sources - AUTOSCALED: deployment that has been
-     *   autoscaled
+     * @param deploymentTypes Optional. Filter deployments by deployment_type - MANUAL: manual
+     *   deployment - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository -
+     *   MAINTENANCE: deployment for maintenance purposes - MANUAL_ROLLBACK: manual revert to a
+     *   previous deployment - AUTO_ROLLBACK: automatic revert to a previous deployment -
+     *   UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources - AUTOSCALED: deployment
+     *   that has been autoscaled
      */
     fun appsListDeploymentsPaginated(
         clientConfig: ClientConfig,
@@ -113,9 +128,11 @@ internal object AppsListDeploymentsOperation {
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppsDeployment> =
-        sdkItems(appsListDeploymentsPages(clientConfig, appId, page, perPage, deploymentTypes, options))
+        sdkItems(
+            appsListDeploymentsPages(clientConfig, appId, page, perPage, deploymentTypes, options)
+        )
 
     /** The pages of [appsListDeploymentsPaginated], each with the answer it came in. */
     fun appsListDeploymentsPages(
@@ -124,25 +141,28 @@ internal object AppsListDeploymentsOperation {
         page: Long? = null,
         perPage: Long? = null,
         deploymentTypes: List<AppsListDeploymentsDeploymentType>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AppsDeploymentsResponse, AppsDeployment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = appsListDeployments(clientConfig, appId, count, perPage, deploymentTypes, options)
-        val found = answer.deployments.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AppsDeploymentsResponse, AppsDeployment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                appsListDeployments(clientConfig, appId, count, perPage, deploymentTypes, options)
+            val found = answer.deployments.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object AppsCreateDeploymentOperation {
     /**
-     * Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
-     * deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
-     * response includes the deployment record and its current phase.
+     * Creates a deployment for a specific app by pulling the latest changes from its repository and
+     * scheduling a new deployment. Set `force_build` to build the app from source even when an
+     * existing cached build can be reused. The response includes the deployment record and its
+     * current phase.
      *
-     * Creating an app deployment will pull the latest changes from your repository and schedule a new deployment for
-     * your app.
+     * Creating an app deployment will pull the latest changes from your repository and schedule a
+     * new deployment for your app.
      *
      * @param appId The app ID
      */
@@ -150,17 +170,20 @@ internal object AppsCreateDeploymentOperation {
         clientConfig: ClientConfig,
         appId: String,
         forceBuild: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return appsCreateDeploymentWithRawResponse(clientConfig, appId, forceBuild, options).data
     }
 
-    /** [appsCreateDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsCreateDeployment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsCreateDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         forceBuild: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsDeploymentResponse> {
         return SdkClient.request<AppsDeploymentResponse>(
             SdkClient.RequestSpec(
@@ -170,13 +193,14 @@ internal object AppsCreateDeploymentOperation {
                 body = SdkClient.bodyMap("force_build" to SdkClient.omitIfNull(forceBuild)),
                 operationId = "appsCreateDeployment",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -184,8 +208,8 @@ internal object AppsCreateDeploymentOperation {
 
 internal object AppsGetDeploymentOperation {
     /**
-     * Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and inspect
-     * its phase and progress to check its current state.
+     * Retrieves details for a specific deployment of an app. Use both identifiers to select the
+     * deployment, and inspect its phase and progress to check its current state.
      *
      * Retrieve information about an app deployment.
      *
@@ -196,17 +220,20 @@ internal object AppsGetDeploymentOperation {
         clientConfig: ClientConfig,
         appId: String,
         deploymentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return appsGetDeploymentWithRawResponse(clientConfig, appId, deploymentId, options).data
     }
 
-    /** [appsGetDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetDeployment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsGetDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         deploymentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsDeploymentResponse> {
         return SdkClient.request<AppsDeploymentResponse>(
             SdkClient.RequestSpec(
@@ -216,13 +243,14 @@ internal object AppsGetDeploymentOperation {
                 config = clientConfig,
                 operationId = "appsGetDeployment",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -230,8 +258,9 @@ internal object AppsGetDeploymentOperation {
 
 internal object AppsCancelDeploymentOperation {
     /**
-     * Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
-     * deployment to stop. The response contains the deployment after it has been cancelled.
+     * Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers
+     * to select the deployment to stop. The response contains the deployment after it has been
+     * cancelled.
      *
      * Immediately cancel an in-progress deployment.
      *
@@ -242,17 +271,20 @@ internal object AppsCancelDeploymentOperation {
         clientConfig: ClientConfig,
         appId: String,
         deploymentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return appsCancelDeploymentWithRawResponse(clientConfig, appId, deploymentId, options).data
     }
 
-    /** [appsCancelDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsCancelDeployment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsCancelDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         deploymentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsDeploymentResponse> {
         return SdkClient.request<AppsDeploymentResponse>(
             SdkClient.RequestSpec(
@@ -262,13 +294,14 @@ internal object AppsCancelDeploymentOperation {
                 config = clientConfig,
                 operationId = "appsCancelDeployment",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -276,20 +309,20 @@ internal object AppsCancelDeploymentOperation {
 
 internal object AppsGetLogsOperation {
     /**
-     * Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either
-     * real-time logs of an in-progress or active deployment or archived logs of a past deployment.
+     * Retrieve the logs of a past, in-progress, or active deployment. The response will include
+     * links to either real-time logs of an in-progress or active deployment or archived logs of a
+     * past deployment.
      *
      * @param appId The app ID
      * @param deploymentId The deployment ID
-     * @param componentName An optional component name. If set, logs will be limited
-     *   to this component only.
-     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY:
-     *   Deploy-time logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of
-     *   crashed/restarted instances during runtime - AUTOSCALE_EVENT: Logs of an
-     *   autoscaling event (requires event_id)
+     * @param componentName An optional component name. If set, logs will be limited to this
+     *   component only.
+     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY: Deploy-time
+     *   logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of crashed/restarted instances during
+     *   runtime - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
      * @param follow Whether the logs should follow live updates.
-     * @param podConnectionTimeout An optional time duration to wait if the
-     *   underlying component instance is not immediately available. Default: `3m`.
+     * @param podConnectionTimeout An optional time duration to wait if the underlying component
+     *   instance is not immediately available. Default: `3m`.
      */
     suspend fun appsGetLogs(
         clientConfig: ClientConfig,
@@ -299,21 +332,25 @@ internal object AppsGetLogsOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return appsGetLogsWithRawResponse(
-            clientConfig,
-            appId,
-            deploymentId,
-            componentName,
-            type,
-            follow,
-            podConnectionTimeout,
-            options
-        ).data
+                clientConfig,
+                appId,
+                deploymentId,
+                componentName,
+                type,
+                follow,
+                podConnectionTimeout,
+                options,
+            )
+            .data
     }
 
-    /** [appsGetLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetLogs], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsGetLogsWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
@@ -322,7 +359,7 @@ internal object AppsGetLogsOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetLogsResponse> {
         return SdkClient.request<AppsGetLogsResponse>(
             SdkClient.RequestSpec(
@@ -331,20 +368,22 @@ internal object AppsGetLogsOperation {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}/components" +
                     "/${SdkClient.encodePathSegment(componentName, name = "component_name")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "follow" to SdkClient.queryValue(follow),
-                    "pod_connection_timeout" to
-                            SdkClient.queryValue(podConnectionTimeout)),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "follow" to SdkClient.queryValue(follow),
+                        "pod_connection_timeout" to SdkClient.queryValue(podConnectionTimeout),
+                    ),
                 operationId = "appsGetLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -352,19 +391,19 @@ internal object AppsGetLogsOperation {
 
 internal object AppsGetLogsAggregateOperation {
     /**
-     * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will
-     * be limited to only that component. The response will include links to either real-time logs of an in-progress or
-     * active deployment or archived logs of a past deployment.
+     * Retrieve the logs of a past, in-progress, or active deployment. If a component name is
+     * specified, the logs will be limited to only that component. The response will include links
+     * to either real-time logs of an in-progress or active deployment or archived logs of a past
+     * deployment.
      *
      * @param appId The app ID
      * @param deploymentId The deployment ID
-     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY:
-     *   Deploy-time logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of
-     *   crashed/restarted instances during runtime - AUTOSCALE_EVENT: Logs of an
-     *   autoscaling event (requires event_id)
+     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY: Deploy-time
+     *   logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of crashed/restarted instances during
+     *   runtime - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
      * @param follow Whether the logs should follow live updates.
-     * @param podConnectionTimeout An optional time duration to wait if the
-     *   underlying component instance is not immediately available. Default: `3m`.
+     * @param podConnectionTimeout An optional time duration to wait if the underlying component
+     *   instance is not immediately available. Default: `3m`.
      */
     suspend fun appsGetLogsAggregate(
         clientConfig: ClientConfig,
@@ -373,20 +412,24 @@ internal object AppsGetLogsAggregateOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return appsGetLogsAggregateWithRawResponse(
-            clientConfig,
-            appId,
-            deploymentId,
-            type,
-            follow,
-            podConnectionTimeout,
-            options
-        ).data
+                clientConfig,
+                appId,
+                deploymentId,
+                type,
+                follow,
+                podConnectionTimeout,
+                options,
+            )
+            .data
     }
 
-    /** [appsGetLogsAggregate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetLogsAggregate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsGetLogsAggregateWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
@@ -394,7 +437,7 @@ internal object AppsGetLogsAggregateOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetLogsResponse> {
         return SdkClient.request<AppsGetLogsResponse>(
             SdkClient.RequestSpec(
@@ -402,20 +445,22 @@ internal object AppsGetLogsAggregateOperation {
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/deployments" +
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "follow" to SdkClient.queryValue(follow),
-                    "pod_connection_timeout" to
-                            SdkClient.queryValue(podConnectionTimeout)),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "follow" to SdkClient.queryValue(follow),
+                        "pod_connection_timeout" to SdkClient.queryValue(podConnectionTimeout),
+                    ),
                 operationId = "appsGetLogsAggregate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -423,17 +468,16 @@ internal object AppsGetLogsAggregateOperation {
 
 internal object AppsGetExecOperation {
     /**
-     * Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
-     * deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
-     * specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent
-     * changes or such scripting around them.
+     * Returns a websocket URL that allows sending/receiving console input and output to a component
+     * of the specified deployment if one exists. Optionally, the instance_name parameter can be
+     * provided to retrieve the exec URL for a specific instance. Note that instances are ephemeral;
+     * therefore, we recommended to avoid making persistent changes or such scripting around them.
      *
      * @param appId The app ID
      * @param deploymentId The deployment ID
-     * @param componentName An optional component name. If set, logs will be limited
-     *   to this component only.
-     * @param instanceName The name of the actively running ephemeral compute
-     *   instance
+     * @param componentName An optional component name. If set, logs will be limited to this
+     *   component only.
+     * @param instanceName The name of the actively running ephemeral compute instance
      */
     suspend fun appsGetExec(
         clientConfig: ClientConfig,
@@ -441,19 +485,30 @@ internal object AppsGetExecOperation {
         deploymentId: String,
         componentName: String,
         instanceName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetExecResponse {
-        return appsGetExecWithRawResponse(clientConfig, appId, deploymentId, componentName, instanceName, options).data
+        return appsGetExecWithRawResponse(
+                clientConfig,
+                appId,
+                deploymentId,
+                componentName,
+                instanceName,
+                options,
+            )
+            .data
     }
 
-    /** [appsGetExec], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetExec], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsGetExecWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         deploymentId: String,
         componentName: String,
         instanceName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetExecResponse> {
         return SdkClient.request<AppsGetExecResponse>(
             SdkClient.RequestSpec(
@@ -465,13 +520,14 @@ internal object AppsGetExecOperation {
                 query = mapOf("instance_name" to SdkClient.queryValue(instanceName)),
                 operationId = "appsGetExec",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

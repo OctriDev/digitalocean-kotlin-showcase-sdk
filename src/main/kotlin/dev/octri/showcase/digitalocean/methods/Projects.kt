@@ -34,20 +34,27 @@ object Projects {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsList {
         return projectsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [projectsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun projectsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -59,15 +66,20 @@ object Projects {
                 "GET",
                 "/v2/projects",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "projectsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -82,39 +94,37 @@ object Projects {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Project> =
-        sdkItems(projectsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Project> = sdkItems(projectsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [projectsListPaginated], each with the answer it came in. */
     fun projectsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectsList, Project>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = projectsList(clientConfig, perPage, count, options)
-        val found = answer.projects.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectsList, Project>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = projectsList(clientConfig, perPage, count, options)
+            val found = answer.projects.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To create a project, send a POST request to `/v2/projects`.
      *
-     * @param name The human-readable name for the project. The maximum length is 175
-     *   characters and the name must be unique.
-     * @param purpose The purpose of the project. The maximum length is 255
-     *   characters. It can have one of the following values: - Just trying out
-     *   DigitalOcean - Class project / Educational purposes - Website or blog - Web
-     *   Application - Service or API - Mobile Application - Machine learning / AI /
-     *   Data processing - IoT - Operational / Developer tooling If another value for
-     *   purpose is specified, for example, "your custom purpose", your purpose will be
+     * @param name The human-readable name for the project. The maximum length is 175 characters and
+     *   the name must be unique.
+     * @param purpose The purpose of the project. The maximum length is 255 characters. It can have
+     *   one of the following values: - Just trying out DigitalOcean - Class project / Educational
+     *   purposes - Website or blog - Web Application - Service or API - Mobile Application -
+     *   Machine learning / AI / Data processing - IoT - Operational / Developer tooling If another
+     *   value for purpose is specified, for example, "your custom purpose", your purpose will be
      *   stored as `Other: your custom purpose`.
-     * @param description The description of the project. The maximum length is 255
-     *   characters.
+     * @param description The description of the project. The maximum length is 255 characters.
      * @param environment The environment of the project's resources.
      */
     suspend fun projectsCreate(
@@ -123,19 +133,30 @@ object Projects {
         purpose: String,
         description: String? = null,
         environment: ProjectsCreateEnvironmentEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
-        return projectsCreateWithRawResponse(clientConfig, name, purpose, description, environment, options).data
+        return projectsCreateWithRawResponse(
+                clientConfig,
+                name,
+                purpose,
+                description,
+                environment,
+                options,
+            )
+            .data
     }
 
-    /** [projectsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun projectsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         purpose: String,
         description: String? = null,
         environment: ProjectsCreateEnvironmentEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingProject> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 175))
 
@@ -150,35 +171,41 @@ object Projects {
                 "POST",
                 "/v2/projects",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "purpose" to purpose,
-                    "description" to SdkClient.omitIfNull(description),
-                    "environment" to SdkClient.omitIfNull(environment)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "purpose" to purpose,
+                        "description" to SdkClient.omitIfNull(description),
+                        "environment" to SdkClient.omitIfNull(environment),
+                    ),
                 operationId = "projectsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
-    /**
-     * To get your default project, send a GET request to `/v2/projects/default`.
-     */
-    suspend fun projectsGetDefault(clientConfig: ClientConfig, options: RequestOptions? = null): DefaultProject {
+    /** To get your default project, send a GET request to `/v2/projects/default`. */
+    suspend fun projectsGetDefault(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): DefaultProject {
         return projectsGetDefaultWithRawResponse(clientConfig, options).data
     }
 
-    /** [projectsGetDefault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGetDefault], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsGetDefaultWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DefaultProject> {
         return SdkClient.request<DefaultProject>(
             SdkClient.RequestSpec(
@@ -187,35 +214,34 @@ object Projects {
                 config = clientConfig,
                 operationId = "projectsGetDefault",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must
-     * be sent.
+     * To update you default project, send a PUT request to `/v2/projects/default`. All of the
+     * following attributes must be sent.
      *
-     * @param name The human-readable name for the project. The maximum length is 175
-     *   characters and the name must be unique.
-     * @param description The description of the project. The maximum length is 255
-     *   characters.
-     * @param purpose The purpose of the project. The maximum length is 255
-     *   characters. It can have one of the following values: - Just trying out
-     *   DigitalOcean - Class project / Educational purposes - Website or blog - Web
-     *   Application - Service or API - Mobile Application - Machine learning / AI /
-     *   Data processing - IoT - Operational / Developer tooling If another value for
-     *   purpose is specified, for example, "your custom purpose", your purpose will be
+     * @param name The human-readable name for the project. The maximum length is 175 characters and
+     *   the name must be unique.
+     * @param description The description of the project. The maximum length is 255 characters.
+     * @param purpose The purpose of the project. The maximum length is 255 characters. It can have
+     *   one of the following values: - Just trying out DigitalOcean - Class project / Educational
+     *   purposes - Website or blog - Web Application - Service or API - Mobile Application -
+     *   Machine learning / AI / Data processing - IoT - Operational / Developer tooling If another
+     *   value for purpose is specified, for example, "your custom purpose", your purpose will be
      *   stored as `Other: your custom purpose`.
      * @param environment The environment of the project's resources.
-     * @param isDefault If true, all resources will be added to this project if no
-     *   project is specified.
+     * @param isDefault If true, all resources will be added to this project if no project is
+     *   specified.
      */
     suspend fun projectsUpdateDefault(
         clientConfig: ClientConfig,
@@ -224,20 +250,24 @@ object Projects {
         purpose: String,
         environment: ProjectsUpdateDefaultEnvironmentEnum,
         isDefault: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return projectsUpdateDefaultWithRawResponse(
-            clientConfig,
-            name,
-            description,
-            purpose,
-            environment,
-            isDefault,
-            options
-        ).data
+                clientConfig,
+                name,
+                description,
+                purpose,
+                environment,
+                isDefault,
+                options,
+            )
+            .data
     }
 
-    /** [projectsUpdateDefault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsUpdateDefault], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsUpdateDefaultWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -245,7 +275,7 @@ object Projects {
         purpose: String,
         environment: ProjectsUpdateDefaultEnvironmentEnum,
         isDefault: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingProject> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 175))
 
@@ -258,43 +288,48 @@ object Projects {
                 "PUT",
                 "/v2/projects/default",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to description,
-                    "purpose" to purpose,
-                    "environment" to environment,
-                    "is_default" to isDefault
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to description,
+                        "purpose" to purpose,
+                        "environment" to environment,
+                        "is_default" to isDefault,
+                    ),
                 operationId = "projectsUpdateDefault",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`. At
-     * least one of the following attributes needs to be sent.
+     * To update only specific attributes of your default project, send a PATCH request to
+     * `/v2/projects/default`. At least one of the following attributes needs to be sent.
      */
     suspend fun projectsPatchDefault(
         clientConfig: ClientConfig,
         body: ProjectRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return projectsPatchDefaultWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [projectsPatchDefault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsPatchDefault], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsPatchDefaultWithRawResponse(
         clientConfig: ClientConfig,
         body: ProjectRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingProject> {
         return SdkClient.request<ExistingProject>(
             SdkClient.RequestSpec(
@@ -304,13 +339,14 @@ object Projects {
                 body = body,
                 operationId = "projectsPatchDefault",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -323,16 +359,19 @@ object Projects {
     suspend fun projectsGet(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return projectsGetWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [projectsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun projectsGetWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingProject> {
         Validation.validateUuid("project_id", projectId)
 
@@ -343,36 +382,35 @@ object Projects {
                 config = clientConfig,
                 operationId = "projectsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be
-     * sent.
+     * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following
+     * attributes must be sent.
      *
      * @param projectId A unique identifier for a project.
-     * @param name The human-readable name for the project. The maximum length is 175
-     *   characters and the name must be unique.
-     * @param description The description of the project. The maximum length is 255
-     *   characters.
-     * @param purpose The purpose of the project. The maximum length is 255
-     *   characters. It can have one of the following values: - Just trying out
-     *   DigitalOcean - Class project / Educational purposes - Website or blog - Web
-     *   Application - Service or API - Mobile Application - Machine learning / AI /
-     *   Data processing - IoT - Operational / Developer tooling If another value for
-     *   purpose is specified, for example, "your custom purpose", your purpose will be
+     * @param name The human-readable name for the project. The maximum length is 175 characters and
+     *   the name must be unique.
+     * @param description The description of the project. The maximum length is 255 characters.
+     * @param purpose The purpose of the project. The maximum length is 255 characters. It can have
+     *   one of the following values: - Just trying out DigitalOcean - Class project / Educational
+     *   purposes - Website or blog - Web Application - Service or API - Mobile Application -
+     *   Machine learning / AI / Data processing - IoT - Operational / Developer tooling If another
+     *   value for purpose is specified, for example, "your custom purpose", your purpose will be
      *   stored as `Other: your custom purpose`.
      * @param environment The environment of the project's resources.
-     * @param isDefault If true, all resources will be added to this project if no
-     *   project is specified.
+     * @param isDefault If true, all resources will be added to this project if no project is
+     *   specified.
      */
     suspend fun projectsUpdate(
         clientConfig: ClientConfig,
@@ -382,21 +420,25 @@ object Projects {
         purpose: String,
         environment: ProjectsUpdateEnvironmentEnum,
         isDefault: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return projectsUpdateWithRawResponse(
-            clientConfig,
-            projectId,
-            name,
-            description,
-            purpose,
-            environment,
-            isDefault,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                name,
+                description,
+                purpose,
+                environment,
+                isDefault,
+                options,
+            )
+            .data
     }
 
-    /** [projectsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun projectsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -405,7 +447,7 @@ object Projects {
         purpose: String,
         environment: ProjectsUpdateEnvironmentEnum,
         isDefault: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingProject> {
         Validation.validateUuid("project_id", projectId)
 
@@ -420,29 +462,31 @@ object Projects {
                 "PUT",
                 "/v2/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to description,
-                    "purpose" to purpose,
-                    "environment" to environment,
-                    "is_default" to isDefault
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to description,
+                        "purpose" to purpose,
+                        "environment" to environment,
+                        "is_default" to isDefault,
+                    ),
                 operationId = "projectsUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least one
-     * of the following attributes needs to be sent.
+     * To update only specific attributes of a project, send a PATCH request to
+     * `/v2/projects/$PROJECT_ID`. At least one of the following attributes needs to be sent.
      *
      * @param projectId A unique identifier for a project.
      */
@@ -450,17 +494,20 @@ object Projects {
         clientConfig: ClientConfig,
         projectId: String,
         body: ProjectRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return projectsPatchWithRawResponse(clientConfig, projectId, body, options).data
     }
 
-    /** [projectsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun projectsPatchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         body: ProjectRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingProject> {
         Validation.validateUuid("project_id", projectId)
 
@@ -472,34 +519,43 @@ object Projects {
                 body = body,
                 operationId = "projectsPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have
-     * any resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will receive a
-     * 412 error. A successful request will receive a 204 status code with no body in response. This indicates that the
-     * request was processed successfully.
+     * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a
+     * project must not have any resources assigned to it. Any existing resources must first be
+     * reassigned or destroyed, or you will receive a 412 error. A successful request will receive a
+     * 204 status code with no body in response. This indicates that the request was processed
+     * successfully.
      *
      * @param projectId A unique identifier for a project.
      */
-    suspend fun projectsDelete(clientConfig: ClientConfig, projectId: String, options: RequestOptions? = null): Unit {
+    suspend fun projectsDelete(
+        clientConfig: ClientConfig,
+        projectId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return projectsDeleteWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [projectsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun projectsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("project_id", projectId)
 
@@ -511,16 +567,16 @@ object Projects {
                 operationId = "projectsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

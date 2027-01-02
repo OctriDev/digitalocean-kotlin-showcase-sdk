@@ -15,20 +15,17 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class GetImageActionsResponse(
     val meta: MetaMeta,
     val actions: List<Action>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageActionBase(
-    /**
-     * The action to be taken on the image. Can be either `convert` or `transfer`.
-     */
+    /** The action to be taken on the image. Can be either `convert` or `transfer`. */
     val type: ImageActionBaseTypeEnum
 ) : SdkResource(), ImageActionsPostBody
 
-/**
- * The action to be taken on the image. Can be either `convert` or `transfer`.
- */
+/** The action to be taken on the image. Can be either `convert` or `transfer`. */
 enum class ImageActionBaseTypeEnum(@JsonValue val value: String) {
     CONVERT("convert"),
     TRANSFER("transfer");
@@ -38,8 +35,9 @@ enum class ImageActionBaseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -47,31 +45,30 @@ enum class ImageActionBaseTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ImageActionsPostBody.Unknown::class
+    defaultImpl = ImageActionsPostBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ImageActionBase::class, name = "convert"),
-    JsonSubTypes.Type(value = ImageActionTransfer::class, name = "transfer")
+    JsonSubTypes.Type(value = ImageActionTransfer::class, name = "transfer"),
 )
 sealed interface ImageActionsPostBody {
     /** A [ImageActionsPostBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ImageActionsPostBody {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ImageActionsPostBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageActionTransfer(
-    /**
-     * The action to be taken on the image. Can be either `convert` or `transfer`.
-     */
+    /** The action to be taken on the image. Can be either `convert` or `transfer`. */
     val type: ImageActionBaseTypeEnum,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
-    val region: RegionSlug
+    /** The slug identifier for the region where the resource will initially be available. */
+    val region: RegionSlug,
 ) : SdkResource(), ImageActionsPostBody

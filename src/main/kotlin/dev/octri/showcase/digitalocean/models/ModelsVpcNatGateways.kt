@@ -14,99 +14,82 @@ data class VpcNatGateway(
 ) : SdkResource()
 
 data class VpcNatGatewayCreateVpcsItem(
-    /**
-     * The unique identifier of the VPC to which the NAT gateway is attached.
-     */
+    /** The unique identifier of the VPC to which the NAT gateway is attached. */
     @JsonProperty("vpc_uuid") val vpcUuid: String,
-    /**
-     * The unique identifier of the VPC subnet to which the NAT gateway is attached.
-     */
+    /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
     @JsonProperty("subnet_uuid") val subnetUuid: String? = null,
-    /**
-     * The classification of the NAT gateway as the default egress route for the VPC traffic.
-     */
-    @JsonProperty("default_gateway") val defaultGateway: Boolean? = null
+    /** The classification of the NAT gateway as the default egress route for the VPC traffic. */
+    @JsonProperty("default_gateway") val defaultGateway: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip` takes precedence if both
- * are provided. The assigned address is returned in the `ipv4` field of GET and list responses.
+ * Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip` takes
+ * precedence if both are provided. The assigned address is returned in the `ipv4` field of GET and
+ * list responses.
  */
 data class VpcNatGatewayCreateEgressesPublicGatewaysItem(
     /**
-     * The public egress IP address to assign to the VPC NAT gateway, and the preferred field for setting it. Provide an
-     * unassigned Bring Your Own IP (BYOIP) address on your account in the same region to use your own IP address. This
-     * field is only applied when creating the gateway and cannot be changed afterward. The assigned address is returned
-     * as `ipv4` in GET and list responses.
+     * The public egress IP address to assign to the VPC NAT gateway, and the preferred field for
+     * setting it. Provide an unassigned Bring Your Own IP (BYOIP) address on your account in the
+     * same region to use your own IP address. This field is only applied when creating the gateway
+     * and cannot be changed afterward. The assigned address is returned as `ipv4` in GET and list
+     * responses.
      */
     val ip: String? = null,
     /**
-     * An alternative to `ip` for setting the public egress IP address on create. Accepts the same value as `ip`, which
-     * takes precedence if both are provided. This field is only applied when creating the gateway and cannot be changed
-     * afterward.
+     * An alternative to `ip` for setting the public egress IP address on create. Accepts the same
+     * value as `ip`, which takes precedence if both are provided. This field is only applied when
+     * creating the gateway and cannot be changed afterward.
      */
-    val ipv4: String? = null
+    val ipv4: String? = null,
 ) : SdkResource()
 
 /**
- * An optional object specifying the public egress IP address to assign to the VPC NAT gateway. Provide this only to use
- * a specific address. If omitted, DigitalOcean allocates a public IP address automatically.
+ * An optional object specifying the public egress IP address to assign to the VPC NAT gateway.
+ * Provide this only to use a specific address. If omitted, DigitalOcean allocates a public IP
+ * address automatically.
  */
 data class VpcNatGatewayCreateEgresses(
     /**
-     * An array containing a single public gateway object that sets the gateway's public egress IP address.
+     * An array containing a single public gateway object that sets the gateway's public egress IP
+     * address.
      */
-    @JsonProperty("public_gateways") val publicGateways: List<VpcNatGatewayCreateEgressesPublicGatewaysItem>? = null
+    @JsonProperty("public_gateways")
+    val publicGateways: List<VpcNatGatewayCreateEgressesPublicGatewaysItem>? = null
 ) : SdkResource()
 
 data class VpcNatGatewayCreate(
-    /**
-     * The human-readable name of the VPC NAT gateway.
-     */
+    /** The human-readable name of the VPC NAT gateway. */
     val name: String,
-    /**
-     * The type of the VPC NAT gateway.
-     */
+    /** The type of the VPC NAT gateway. */
     val type: VpcNatGatewayCreateTypeEnum,
-    /**
-     * The region in which the VPC NAT gateway is created.
-     */
+    /** The region in which the VPC NAT gateway is created. */
     val region: VpcNatGatewayCreateRegionEnum,
-    /**
-     * The size of the VPC NAT gateway.
-     */
+    /** The size of the VPC NAT gateway. */
     val size: Long,
-    /**
-     * An array of VPCs associated with the VPC NAT gateway.
-     */
+    /** An array of VPCs associated with the VPC NAT gateway. */
     val vpcs: List<VpcNatGatewayCreateVpcsItem>,
-    /**
-     * The UDP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The UDP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("udp_timeout_seconds") val udpTimeoutSeconds: Long? = null,
-    /**
-     * The ICMP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The ICMP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("icmp_timeout_seconds") val icmpTimeoutSeconds: Long? = null,
-    /**
-     * The TCP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The TCP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("tcp_timeout_seconds") val tcpTimeoutSeconds: Long? = null,
     /**
-     * An optional object specifying the public egress IP address to assign to the VPC NAT gateway. Provide this only to
-     * use a specific address. If omitted, DigitalOcean allocates a public IP address automatically.
+     * An optional object specifying the public egress IP address to assign to the VPC NAT gateway.
+     * Provide this only to use a specific address. If omitted, DigitalOcean allocates a public IP
+     * address automatically.
      */
-    val egresses: VpcNatGatewayCreateEgresses? = null
+    val egresses: VpcNatGatewayCreateEgresses? = null,
 ) : SdkResource()
 
-/**
- * The type of the VPC NAT gateway.
- */
-class VpcNatGatewayCreateTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcNatGatewayCreateTypeEnum && value == other.value
+/** The type of the VPC NAT gateway. */
+class VpcNatGatewayCreateTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcNatGatewayCreateTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,18 +97,18 @@ class VpcNatGatewayCreateTypeEnum private constructor(
         @JvmField val PUBLIC = VpcNatGatewayCreateTypeEnum("PUBLIC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcNatGatewayCreateTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcNatGatewayCreateTypeEnum(value)
     }
 }
 
-/**
- * The region in which the VPC NAT gateway is created.
- */
-class VpcNatGatewayCreateRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcNatGatewayCreateRegionEnum && value == other.value
+/** The region in which the VPC NAT gateway is created. */
+class VpcNatGatewayCreateRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcNatGatewayCreateRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -147,7 +130,8 @@ class VpcNatGatewayCreateRegionEnum private constructor(
         @JvmField val ATL1 = VpcNatGatewayCreateRegionEnum("atl1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcNatGatewayCreateRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcNatGatewayCreateRegionEnum(value)
     }
 }
 
@@ -156,36 +140,28 @@ data class VpcNatGatewayCreateResponse(
 ) : SdkResource()
 
 data class VpcNatGatewayGetVpcsItem(
-    /**
-     * The unique identifier of the VPC to which the NAT gateway is attached.
-     */
+    /** The unique identifier of the VPC to which the NAT gateway is attached. */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
-    /**
-     * The unique identifier of the VPC subnet to which the NAT gateway is attached.
-     */
+    /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
     @JsonProperty("subnet_uuid") val subnetUuid: String? = null,
-    /**
-     * The gateway IP address of the VPC NAT gateway.
-     */
-    @JsonProperty("gateway_ip") val gatewayIp: String? = null
+    /** The gateway IP address of the VPC NAT gateway. */
+    @JsonProperty("gateway_ip") val gatewayIp: String? = null,
 ) : SdkResource()
 
 data class VpcNatGatewayGetEgressesPublicGatewaysItem(
     /**
-     * The public egress IPv4 address of the VPC NAT gateway. This is the address assigned to the gateway, which you can
-     * optionally set when creating the gateway using the `ip` or `ipv4` field.
+     * The public egress IPv4 address of the VPC NAT gateway. This is the address assigned to the
+     * gateway, which you can optionally set when creating the gateway using the `ip` or `ipv4`
+     * field.
      */
     val ipv4: String? = null
 ) : SdkResource()
 
-/**
- * An object containing egress information for the VPC NAT gateway.
- */
+/** An object containing egress information for the VPC NAT gateway. */
 data class VpcNatGatewayGetEgresses(
-    /**
-     * An array of public gateway IP addresses for the VPC NAT gateway.
-     */
-    @JsonProperty("public_gateways") val publicGateways: List<VpcNatGatewayGetEgressesPublicGatewaysItem>? = null
+    /** An array of public gateway IP addresses for the VPC NAT gateway. */
+    @JsonProperty("public_gateways")
+    val publicGateways: List<VpcNatGatewayGetEgressesPublicGatewaysItem>? = null
 ) : SdkResource()
 
 data class VpcNatGatewayGet(
@@ -193,65 +169,45 @@ data class VpcNatGatewayGet(
      * The unique identifier for the VPC NAT gateway. This is automatically generated upon creation.
      */
     val id: String? = null,
-    /**
-     * The human-readable name of the VPC NAT gateway.
-     */
+    /** The human-readable name of the VPC NAT gateway. */
     val name: String? = null,
-    /**
-     * The type of the VPC NAT gateway.
-     */
+    /** The type of the VPC NAT gateway. */
     val type: VpcNatGatewayGetTypeEnum? = null,
-    /**
-     * The current state of the VPC NAT gateway.
-     */
+    /** The current state of the VPC NAT gateway. */
     val state: VpcNatGatewayGetStateEnum? = null,
-    /**
-     * The region in which the VPC NAT gateway is created.
-     */
+    /** The region in which the VPC NAT gateway is created. */
     val region: VpcNatGatewayGetRegionEnum? = null,
-    /**
-     * The size of the VPC NAT gateway.
-     */
+    /** The size of the VPC NAT gateway. */
     val size: Long? = null,
-    /**
-     * An array of VPCs associated with the VPC NAT gateway.
-     */
+    /** An array of VPCs associated with the VPC NAT gateway. */
     val vpcs: List<VpcNatGatewayGetVpcsItem>? = null,
-    /**
-     * An object containing egress information for the VPC NAT gateway.
-     */
+    /** An object containing egress information for the VPC NAT gateway. */
     val egresses: VpcNatGatewayGetEgresses? = null,
-    /**
-     * The UDP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The UDP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("udp_timeout_seconds") val udpTimeoutSeconds: Long? = null,
-    /**
-     * The ICMP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The ICMP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("icmp_timeout_seconds") val icmpTimeoutSeconds: Long? = null,
-    /**
-     * The TCP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The TCP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("tcp_timeout_seconds") val tcpTimeoutSeconds: Long? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the VPC NAT gateway was created.
+     * A time value given in ISO8601 combined date and time format that represents when the VPC NAT
+     * gateway was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the VPC NAT gateway was last
-     * updated.
+     * A time value given in ISO8601 combined date and time format that represents when the VPC NAT
+     * gateway was last updated.
      */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The type of the VPC NAT gateway.
- */
-class VpcNatGatewayGetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcNatGatewayGetTypeEnum && value == other.value
+/** The type of the VPC NAT gateway. */
+class VpcNatGatewayGetTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcNatGatewayGetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -259,18 +215,18 @@ class VpcNatGatewayGetTypeEnum private constructor(
         @JvmField val PUBLIC = VpcNatGatewayGetTypeEnum("PUBLIC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcNatGatewayGetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcNatGatewayGetTypeEnum(value)
     }
 }
 
-/**
- * The current state of the VPC NAT gateway.
- */
-class VpcNatGatewayGetStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcNatGatewayGetStateEnum && value == other.value
+/** The current state of the VPC NAT gateway. */
+class VpcNatGatewayGetStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcNatGatewayGetStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -283,18 +239,18 @@ class VpcNatGatewayGetStateEnum private constructor(
         @JvmField val INVALID = VpcNatGatewayGetStateEnum("INVALID")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcNatGatewayGetStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcNatGatewayGetStateEnum(value)
     }
 }
 
-/**
- * The region in which the VPC NAT gateway is created.
- */
-class VpcNatGatewayGetRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcNatGatewayGetRegionEnum && value == other.value
+/** The region in which the VPC NAT gateway is created. */
+class VpcNatGatewayGetRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcNatGatewayGetRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -316,56 +272,39 @@ class VpcNatGatewayGetRegionEnum private constructor(
         @JvmField val ATL1 = VpcNatGatewayGetRegionEnum("atl1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcNatGatewayGetRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcNatGatewayGetRegionEnum(value)
     }
 }
 
 data class VpcNatGateways(
     val meta: MetaMeta,
     @JsonProperty("vpc_nat_gateways") val vpcNatGateways: List<VpcNatGatewayGet>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class VpcNatGatewayUpdateVpcsItem(
-    /**
-     * The unique identifier of the VPC to which the NAT gateway is attached.
-     */
+    /** The unique identifier of the VPC to which the NAT gateway is attached. */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
-    /**
-     * The unique identifier of the VPC subnet to which the NAT gateway is attached.
-     */
+    /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
     @JsonProperty("subnet_uuid") val subnetUuid: String? = null,
-    /**
-     * The classification of the NAT gateway as the default egress route for the VPC traffic.
-     */
-    @JsonProperty("default_gateway") val defaultGateway: Boolean? = null
+    /** The classification of the NAT gateway as the default egress route for the VPC traffic. */
+    @JsonProperty("default_gateway") val defaultGateway: Boolean? = null,
 ) : SdkResource()
 
 data class VpcNatGatewayUpdate(
-    /**
-     * The human-readable name of the VPC NAT gateway.
-     */
+    /** The human-readable name of the VPC NAT gateway. */
     val name: String,
-    /**
-     * The size of the VPC NAT gateway.
-     */
+    /** The size of the VPC NAT gateway. */
     val size: Long,
-    /**
-     * An array of VPCs associated with the VPC NAT gateway.
-     */
+    /** An array of VPCs associated with the VPC NAT gateway. */
     val vpcs: List<VpcNatGatewayUpdateVpcsItem>? = null,
-    /**
-     * The UDP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The UDP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("udp_timeout_seconds") val udpTimeoutSeconds: Long? = null,
-    /**
-     * The ICMP timeout in seconds for the VPC NAT gateway.
-     */
+    /** The ICMP timeout in seconds for the VPC NAT gateway. */
     @JsonProperty("icmp_timeout_seconds") val icmpTimeoutSeconds: Long? = null,
-    /**
-     * The TCP timeout in seconds for the VPC NAT gateway.
-     */
-    @JsonProperty("tcp_timeout_seconds") val tcpTimeoutSeconds: Long? = null
+    /** The TCP timeout in seconds for the VPC NAT gateway. */
+    @JsonProperty("tcp_timeout_seconds") val tcpTimeoutSeconds: Long? = null,
 ) : SdkResource()
 
 data class VpcNatGatewayUpdateResponse(

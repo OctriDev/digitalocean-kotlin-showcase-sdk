@@ -18,46 +18,35 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.digitalocean.SdkResource
 
 /**
- * A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares a single field,
- * `and`/`or`/`not` combine child expressions, and `text_search` matches a substring across the span name, service name,
- * and status message.
+ * A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares
+ * a single field, `and`/`or`/`not` combine child expressions, and `text_search` matches a substring
+ * across the span name, service name, and status message.
  */
 data class SpansFilterExpression(
-    /**
-     * The node kind.
-     */
+    /** The node kind. */
     val type: SpansFilterExpressionTypeEnum,
-    /**
-     * A reference to a searchable span field.
-     */
+    /** A reference to a searchable span field. */
     @JsonProperty("field") val `field`: SpansFilterField? = null,
-    /**
-     * The comparison operator for a `condition` node.
-     */
+    /** The comparison operator for a `condition` node. */
     val operator: SpansFilterExpressionOperatorEnum? = null,
     /**
-     * A filter comparison value. Provide either a bare JSON scalar or string array, or a typed wrapper of the form `{
-     * "type": "string", "value": "..." }`.
+     * A filter comparison value. Provide either a bare JSON scalar or string array, or a typed
+     * wrapper of the form `{ "type": "string", "value": "..." }`.
      */
     val value: SpansFilterValue? = null,
-    /**
-     * Child expressions for `and`, `or`, and `not` nodes.
-     */
+    /** Child expressions for `and`, `or`, and `not` nodes. */
     val expressions: List<SpansFilterExpression>? = null,
-    /**
-     * The substring to match for a `text_search` node.
-     */
-    val query: String? = null
+    /** The substring to match for a `text_search` node. */
+    val query: String? = null,
 ) : SdkResource()
 
-/**
- * The node kind.
- */
-class SpansFilterExpressionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SpansFilterExpressionTypeEnum && value == other.value
+/** The node kind. */
+class SpansFilterExpressionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SpansFilterExpressionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,18 +58,18 @@ class SpansFilterExpressionTypeEnum private constructor(
         @JvmField val TEXT_SEARCH = SpansFilterExpressionTypeEnum("text_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SpansFilterExpressionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SpansFilterExpressionTypeEnum(value)
     }
 }
 
-/**
- * The comparison operator for a `condition` node.
- */
-class SpansFilterExpressionOperatorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SpansFilterExpressionOperatorEnum && value == other.value
+/** The comparison operator for a `condition` node. */
+class SpansFilterExpressionOperatorEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SpansFilterExpressionOperatorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,36 +84,36 @@ class SpansFilterExpressionOperatorEnum private constructor(
         @JvmField val EXISTS = SpansFilterExpressionOperatorEnum("exists")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SpansFilterExpressionOperatorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SpansFilterExpressionOperatorEnum(value)
     }
 }
 
-/**
- * A reference to a searchable span field.
- */
+/** A reference to a searchable span field. */
 data class SpansFilterField(
     /**
-     * The field name. Well-known span fields include `traceId`, `spanId`, `parentSpanId`, `startTime`, `endTime`,
-     * `durationNs`, `name`, `serviceName`, `kind`, `statusCode`, and `statusMessage`. Any other value is treated as a
-     * span or resource attribute key.
+     * The field name. Well-known span fields include `traceId`, `spanId`, `parentSpanId`,
+     * `startTime`, `endTime`, `durationNs`, `name`, `serviceName`, `kind`, `statusCode`, and
+     * `statusMessage`. Any other value is treated as a span or resource attribute key.
      */
     val name: String,
     /**
-     * Optional attribute scope. Use `resource` to match a resource attribute or `attributes` to match a span attribute.
-     * Omit for well-known fields or to search both attribute maps.
+     * Optional attribute scope. Use `resource` to match a resource attribute or `attributes` to
+     * match a span attribute. Omit for well-known fields or to search both attribute maps.
      */
-    val scope: SpansFilterFieldScopeEnum? = null
+    val scope: SpansFilterFieldScopeEnum? = null,
 ) : SdkResource()
 
 /**
- * Optional attribute scope. Use `resource` to match a resource attribute or `attributes` to match a span attribute.
- * Omit for well-known fields or to search both attribute maps.
+ * Optional attribute scope. Use `resource` to match a resource attribute or `attributes` to match a
+ * span attribute. Omit for well-known fields or to search both attribute maps.
  */
-class SpansFilterFieldScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SpansFilterFieldScopeEnum && value == other.value
+class SpansFilterFieldScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SpansFilterFieldScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,30 +122,27 @@ class SpansFilterFieldScopeEnum private constructor(
         @JvmField val ATTRIBUTES = SpansFilterFieldScopeEnum("attributes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SpansFilterFieldScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SpansFilterFieldScopeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SpansFilterValueObject(
-    /**
-     * The scalar or array value, matching `type`.
-     */
+    /** The scalar or array value, matching `type`. */
     val value: SpansFilterValueObjectValue,
-    /**
-     * The value type.
-     */
-    val type: SpansFilterValueObjectTypeEnum? = null
+    /** The value type. */
+    val type: SpansFilterValueObjectTypeEnum? = null,
 ) : SdkResource(), SpansFilterValue
 
-/**
- * The value type.
- */
-class SpansFilterValueObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SpansFilterValueObjectTypeEnum && value == other.value
+/** The value type. */
+class SpansFilterValueObjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SpansFilterValueObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,13 +153,14 @@ class SpansFilterValueObjectTypeEnum private constructor(
         @JvmField val STRING_ARRAY = SpansFilterValueObjectTypeEnum("string_array")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SpansFilterValueObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SpansFilterValueObjectTypeEnum(value)
     }
 }
 
 /**
- * A filter comparison value. Provide either a bare JSON scalar or string array, or a typed wrapper of the form `{
- * "type": "string", "value": "..." }`.
+ * A filter comparison value. Provide either a bare JSON scalar or string array, or a typed wrapper
+ * of the form `{ "type": "string", "value": "..." }`.
  */
 @JsonDeserialize(using = SpansFilterValue.Deserializer::class)
 sealed interface SpansFilterValue {
@@ -185,7 +172,8 @@ sealed interface SpansFilterValue {
         ): SpansFilterValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out SpansFilterValue>> = listOf(SpansFilterValueObject::class.java)
+            val objectTypes: List<Class<out SpansFilterValue>> =
+                listOf(SpansFilterValueObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -194,39 +182,52 @@ sealed interface SpansFilterValue {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, SpansFilterValue::class.java, "no SpansFilterValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SpansFilterValue::class.java,
+                        "no SpansFilterValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SpansFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : SpansFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : SpansFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : SpansFilterValue
 
     companion object {
         fun of(value: String): SpansFilterValue = StringValue(value)
+
         fun of(value: Double): SpansFilterValue = DoubleValue(value)
+
         fun of(value: Boolean): SpansFilterValue = BooleanValue(value)
+
         fun of(value: List<String>): SpansFilterValue = ListValue(value)
     }
 }
 
-/**
- * The scalar or array value, matching `type`.
- */
+/** The scalar or array value, matching `type`. */
 @JsonDeserialize(using = SpansFilterValueObjectValue.Deserializer::class)
 sealed interface SpansFilterValueObjectValue {
     /** Chooses the branch this payload is shaped like. */
@@ -238,60 +239,66 @@ sealed interface SpansFilterValueObjectValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SpansFilterValueObjectValue::class.java,
-                    "no SpansFilterValueObjectValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SpansFilterValueObjectValue::class.java,
+                        "no SpansFilterValueObjectValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SpansFilterValueObjectValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : SpansFilterValueObjectValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : SpansFilterValueObjectValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : SpansFilterValueObjectValue
 
     companion object {
         fun of(value: String): SpansFilterValueObjectValue = StringValue(value)
+
         fun of(value: Double): SpansFilterValueObjectValue = DoubleValue(value)
+
         fun of(value: Boolean): SpansFilterValueObjectValue = BooleanValue(value)
+
         fun of(value: List<String>): SpansFilterValueObjectValue = ListValue(value)
     }
 }
 
-/**
- * A sort clause for spans search results.
- */
+/** A sort clause for spans search results. */
 data class SpansOrderBy(
-    /**
-     * A reference to a searchable span field.
-     */
+    /** A reference to a searchable span field. */
     @JsonProperty("field") val `field`: SpansFilterField,
-    /**
-     * The sort direction. Defaults to `desc` when omitted.
-     */
-    val direction: SpansOrderByDirectionEnum? = null
+    /** The sort direction. Defaults to `desc` when omitted. */
+    val direction: SpansOrderByDirectionEnum? = null,
 ) : SdkResource()
 
-/**
- * The sort direction. Defaults to `desc` when omitted.
- */
-class SpansOrderByDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SpansOrderByDirectionEnum && value == other.value
+/** The sort direction. Defaults to `desc` when omitted. */
+class SpansOrderByDirectionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SpansOrderByDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,94 +307,69 @@ class SpansOrderByDirectionEnum private constructor(
         @JvmField val DESC = SpansOrderByDirectionEnum("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SpansOrderByDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SpansOrderByDirectionEnum(value)
     }
 }
 
-/**
- * Limits the number of spans returned.
- */
+/** Limits the number of spans returned. */
 data class SpansPaginationRequest(
-    /**
-     * Maximum number of spans to return. Defaults to 100 and must be between 1 and 1000.
-     */
+    /** Maximum number of spans to return. Defaults to 100 and must be between 1 and 1000. */
     val limit: Int? = null
 ) : SdkResource()
 
-/**
- * Pagination metadata for a spans search response.
- */
+/** Pagination metadata for a spans search response. */
 data class SpansPaginationResponse(
     /**
-     * Whether more spans matched than were returned in this page. Cursor-based continuation is not yet supported.
+     * Whether more spans matched than were returned in this page. Cursor-based continuation is not
+     * yet supported.
      */
     val hasMore: Boolean? = null
 ) : SdkResource()
 
-/**
- * Request body for searching spans.
- */
+/** Request body for searching spans. */
 data class SpansSearchRequest(
-    /**
-     * An inclusive query time window. The window must not exceed 7 days.
-     */
+    /** An inclusive query time window. The window must not exceed 7 days. */
     val timeRange: SpansTimeRange,
     /**
-     * A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares a single field,
-     * `and`/`or`/`not` combine child expressions, and `text_search` matches a substring across the span name, service
-     * name, and status message.
+     * A boolean filter tree for spans search. Set `type` to select the node kind: `condition`
+     * compares a single field, `and`/`or`/`not` combine child expressions, and `text_search`
+     * matches a substring across the span name, service name, and status message.
      */
     val filter: SpansFilterExpression? = null,
-    /**
-     * Sort clauses applied to the result set. Defaults to `startTime` descending when omitted.
-     */
+    /** Sort clauses applied to the result set. Defaults to `startTime` descending when omitted. */
     val orderBy: List<SpansOrderBy>? = null,
-    /**
-     * Limits the number of spans returned.
-     */
-    val pagination: SpansPaginationRequest? = null
+    /** Limits the number of spans returned. */
+    val pagination: SpansPaginationRequest? = null,
 ) : SdkResource()
 
-/**
- * Response body for a spans search.
- */
+/** Response body for a spans search. */
 data class SpansSearchResponse(
-    /**
-     * Matching spans. Empty when no spans match.
-     */
+    /** Matching spans. Empty when no spans match. */
     val data: List<SpanRecord>? = null,
-    /**
-     * Pagination metadata for a spans search response.
-     */
-    val pagination: SpansPaginationResponse? = null
+    /** Pagination metadata for a spans search response. */
+    val pagination: SpansPaginationResponse? = null,
 ) : SdkResource()
 
-/**
- * A single time bound. Exactly one of `relative` or `absolute` is set.
- */
+/** A single time bound. Exactly one of `relative` or `absolute` is set. */
 data class SpansTimeBound(
     /**
-     * A relative time. Use `now` for the current time, a bare duration such as `1h` or `7d` to look back from now, or
-     * an offset such as `now-15m` or `now+30m`. Supported units are `s`, `m`, `h`, `d`, and `w`.
+     * A relative time. Use `now` for the current time, a bare duration such as `1h` or `7d` to look
+     * back from now, or an offset such as `now-15m` or `now+30m`. Supported units are `s`, `m`,
+     * `h`, `d`, and `w`.
      */
     val relative: String? = null,
     /**
-     * An absolute timestamp. Accepts an RFC3339/RFC3339Nano string or a Unix timestamp (seconds, milliseconds,
-     * microseconds, or nanoseconds) encoded as a decimal string.
+     * An absolute timestamp. Accepts an RFC3339/RFC3339Nano string or a Unix timestamp (seconds,
+     * milliseconds, microseconds, or nanoseconds) encoded as a decimal string.
      */
-    val absolute: String? = null
+    val absolute: String? = null,
 ) : SdkResource()
 
-/**
- * An inclusive query time window. The window must not exceed 7 days.
- */
+/** An inclusive query time window. The window must not exceed 7 days. */
 data class SpansTimeRange(
-    /**
-     * A single time bound. Exactly one of `relative` or `absolute` is set.
-     */
+    /** A single time bound. Exactly one of `relative` or `absolute` is set. */
     val from: SpansTimeBound,
-    /**
-     * A single time bound. Exactly one of `relative` or `absolute` is set.
-     */
-    val to: SpansTimeBound
+    /** A single time bound. Exactly one of `relative` or `absolute` is set. */
+    val to: SpansTimeBound,
 ) : SdkResource()

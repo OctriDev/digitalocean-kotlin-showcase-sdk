@@ -9,9 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppComponentBase(
-    /**
-     * The name. Must be unique across all components within the same app.
-     */
+    /** The name. Must be unique across all components within the same app. */
     val name: String? = null,
     val git: AppsGitSourceSpec? = null,
     val github: AppsGithubSourceSpec? = null,
@@ -19,35 +17,29 @@ data class AppComponentBase(
     val bitbucket: AppsBitbucketSourceSpec? = null,
     val image: AppsImageSourceSpec? = null,
     /**
-     * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
-     * Otherwise, App Platform will attempt to build it using buildpacks.
+     * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build
+     * this component. Otherwise, App Platform will attempt to build it using buildpacks.
      */
     @JsonProperty("dockerfile_path") val dockerfilePath: String? = null,
-    /**
-     * An optional build command to run while building this component from source.
-     */
+    /** An optional build command to run while building this component from source. */
     @JsonProperty("build_command") val buildCommand: String? = null,
-    /**
-     * An optional run command to override the component's default.
-     */
+    /** An optional run command to override the component's default. */
     @JsonProperty("run_command") val runCommand: String? = null,
     /**
-     * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
-     * build context. Must be relative to the root of the repo.
+     * An optional path to the working directory to use for the build. For Dockerfile builds, this
+     * will be used as the build context. Must be relative to the root of the repo.
      */
     @JsonProperty("source_dir") val sourceDir: String? = null,
-    /**
-     * A list of environment variables made available to the component.
-     */
+    /** A list of environment variables made available to the component. */
     val envs: List<AppVariableDefinition>? = null,
     /**
-     * An environment slug describing the type of this app. For a full list, please refer to the product documentation.
+     * An environment slug describing the type of this app. For a full list, please refer to the
+     * product documentation.
      */
     @JsonProperty("environment_slug") val environmentSlug: String? = null,
-    /**
-     * A list of configured log forwarding destinations.
-     */
-    @JsonProperty("log_destinations") val logDestinations: List<AppLogDestinationDefinition>? = null
+    /** A list of configured log forwarding destinations. */
+    @JsonProperty("log_destinations")
+    val logDestinations: List<AppLogDestinationDefinition>? = null,
 ) : SdkResource()
 
 data class AppComponentHealth(
@@ -56,14 +48,15 @@ data class AppComponentHealth(
     @JsonProperty("memory_usage_percent") val memoryUsagePercent: Double? = null,
     @JsonProperty("replicas_desired") val replicasDesired: Long? = null,
     @JsonProperty("replicas_ready") val replicasReady: Long? = null,
-    val state: AppComponentHealthStateEnum? = null
+    val state: AppComponentHealthStateEnum? = null,
 ) : SdkResource()
 
-class AppComponentHealthStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppComponentHealthStateEnum && value == other.value
+class AppComponentHealthStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppComponentHealthStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,71 +66,96 @@ class AppComponentHealthStateEnum private constructor(
         @JvmField val UNHEALTHY = AppComponentHealthStateEnum("UNHEALTHY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppComponentHealthStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppComponentHealthStateEnum(value)
     }
 }
 
 data class AppComponentInstanceBase(
     /**
-     * The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is
-     * used.
+     * The amount of instances that this component should be scaled to. Default: 1. Must not be set
+     * if autoscaling is used.
      */
     @JsonProperty("instance_count") val instanceCount: Long? = null,
-    /**
-     * The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
-     */
-    @JsonProperty("instance_size_slug") val instanceSizeSlug: AppComponentInstanceBaseInstanceSizeSlugEnum? = null
+    /** The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb` */
+    @JsonProperty("instance_size_slug")
+    val instanceSizeSlug: AppComponentInstanceBaseInstanceSizeSlugEnum? = null,
 ) : SdkResource()
 
-/**
- * The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
- */
-class AppComponentInstanceBaseInstanceSizeSlugEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb` */
+class AppComponentInstanceBaseInstanceSizeSlugEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppComponentInstanceBaseInstanceSizeSlugEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val APPS_S_1VCPU_0_5GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-0.5gb")
-        @JvmField val APPS_S_1VCPU_1GB_FIXED = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-1gb-fixed")
-        @JvmField val APPS_S_1VCPU_1GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-1gb")
-        @JvmField val APPS_S_1VCPU_2GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-2gb")
-        @JvmField val APPS_S_2VCPU_4GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-2vcpu-4gb")
-        @JvmField val APPS_D_1VCPU_0_5GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-0.5gb")
-        @JvmField val APPS_D_1VCPU_1GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-1gb")
-        @JvmField val APPS_D_1VCPU_2GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-2gb")
-        @JvmField val APPS_D_1VCPU_4GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-4gb")
-        @JvmField val APPS_D_2VCPU_4GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-2vcpu-4gb")
-        @JvmField val APPS_D_2VCPU_8GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-2vcpu-8gb")
-        @JvmField val APPS_D_4VCPU_8GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-4vcpu-8gb")
-        @JvmField val APPS_D_4VCPU_16GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-4vcpu-16gb")
-        @JvmField val APPS_D_8VCPU_32GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-8vcpu-32gb")
+        @JvmField
+        val APPS_S_1VCPU_0_5GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-0.5gb")
+        @JvmField
+        val APPS_S_1VCPU_1GB_FIXED =
+            AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-1gb-fixed")
+        @JvmField
+        val APPS_S_1VCPU_1GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-1gb")
+        @JvmField
+        val APPS_S_1VCPU_2GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-1vcpu-2gb")
+        @JvmField
+        val APPS_S_2VCPU_4GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-s-2vcpu-4gb")
+        @JvmField
+        val APPS_D_1VCPU_0_5GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-0.5gb")
+        @JvmField
+        val APPS_D_1VCPU_1GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-1gb")
+        @JvmField
+        val APPS_D_1VCPU_2GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-2gb")
+        @JvmField
+        val APPS_D_1VCPU_4GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-1vcpu-4gb")
+        @JvmField
+        val APPS_D_2VCPU_4GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-2vcpu-4gb")
+        @JvmField
+        val APPS_D_2VCPU_8GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-2vcpu-8gb")
+        @JvmField
+        val APPS_D_4VCPU_8GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-4vcpu-8gb")
+        @JvmField
+        val APPS_D_4VCPU_16GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-4vcpu-16gb")
+        @JvmField
+        val APPS_D_8VCPU_32GB = AppComponentInstanceBaseInstanceSizeSlugEnum("apps-d-8vcpu-32gb")
         @Deprecated("This value is deprecated.")
-        @JvmField val BASIC_XXS = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-xxs")
+        @JvmField
+        val BASIC_XXS = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-xxs")
         @Deprecated("This value is deprecated.")
-        @JvmField val BASIC_XS = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-xs")
+        @JvmField
+        val BASIC_XS = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-xs")
         @Deprecated("This value is deprecated.")
-        @JvmField val BASIC_S = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-s")
+        @JvmField
+        val BASIC_S = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-s")
         @Deprecated("This value is deprecated.")
-        @JvmField val BASIC_M = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-m")
+        @JvmField
+        val BASIC_M = AppComponentInstanceBaseInstanceSizeSlugEnum("basic-m")
         @Deprecated("This value is deprecated.")
-        @JvmField val PROFESSIONAL_XS = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-xs")
+        @JvmField
+        val PROFESSIONAL_XS = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-xs")
         @Deprecated("This value is deprecated.")
-        @JvmField val PROFESSIONAL_S = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-s")
+        @JvmField
+        val PROFESSIONAL_S = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-s")
         @Deprecated("This value is deprecated.")
-        @JvmField val PROFESSIONAL_M = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-m")
+        @JvmField
+        val PROFESSIONAL_M = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-m")
         @Deprecated("This value is deprecated.")
-        @JvmField val PROFESSIONAL_1L = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-1l")
+        @JvmField
+        val PROFESSIONAL_1L = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-1l")
         @Deprecated("This value is deprecated.")
-        @JvmField val PROFESSIONAL_L = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-l")
+        @JvmField
+        val PROFESSIONAL_L = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-l")
         @Deprecated("This value is deprecated.")
-        @JvmField val PROFESSIONAL_XL = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-xl")
+        @JvmField
+        val PROFESSIONAL_XL = AppComponentInstanceBaseInstanceSizeSlugEnum("professional-xl")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppComponentInstanceBaseInstanceSizeSlugEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppComponentInstanceBaseInstanceSizeSlugEnum(value)
     }
 }

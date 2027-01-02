@@ -21,11 +21,12 @@ import kotlinx.coroutines.flow.Flow
 
 class ImagesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
-     * It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
-     * Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The
-     * `type` query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution***
-     * images, include the `type` query…
+     * To list all of the images available on your account, send a GET request to /v2/images. ##
+     * Filtering Results ----- It's possible to request filtered results by including certain query
+     * parameters. **Image Type** Either 1-Click Application or OS Distribution images can be
+     * filtered by using the `type` query parameter. > Important: The `type` query parameter does
+     * not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
+     * include the `type` query…
      */
     suspend fun list(
         type: ImagesListType? = null,
@@ -33,7 +34,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllImages {
         return dev.octri.showcase.digitalocean.methods.Images.imagesList(
             clientConfig,
@@ -42,16 +43,17 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             tagName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
-     * It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
-     * Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The
-     * `type` query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution***
-     * images, include the `type` query…
+     * To list all of the images available on your account, send a GET request to /v2/images. ##
+     * Filtering Results ----- It's possible to request filtered results by including certain query
+     * parameters. **Image Type** Either 1-Click Application or OS Distribution images can be
+     * filtered by using the `type` query parameter. > Important: The `type` query parameter does
+     * not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
+     * include the `type` query…
      */
     fun listPaginated(
         type: ImagesListType? = null,
@@ -59,7 +61,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Image> {
         return dev.octri.showcase.digitalocean.methods.Images.imagesListPaginated(
             clientConfig,
@@ -68,16 +70,17 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             tagName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
-     * It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
-     * Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The
-     * `type` query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution***
-     * images, include the `type` query…
+     * To list all of the images available on your account, send a GET request to /v2/images. ##
+     * Filtering Results ----- It's possible to request filtered results by including certain query
+     * parameters. **Image Type** Either 1-Click Application or OS Distribution images can be
+     * filtered by using the `type` query parameter. > Important: The `type` query parameter does
+     * not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
+     * include the `type` query…
      */
     fun listPages(
         type: ImagesListType? = null,
@@ -85,7 +88,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllImages, Image>> {
         return dev.octri.showcase.digitalocean.methods.Images.imagesListPages(
             clientConfig,
@@ -94,37 +97,47 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             tagName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To create a new custom image, send a POST request to /v2/images. The body must contain a url attribute pointing
-     * to a Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw, qcow2, vhdx,
-     * vdi, or vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being
-     * decompressed.
+     * To create a new custom image, send a POST request to /v2/images. The body must contain a url
+     * attribute pointing to a Linux virtual machine image to be imported into DigitalOcean. The
+     * image must be in the raw, qcow2, vhdx, vdi, or vmdk format. It may be compressed using gzip
+     * or bzip2 and must be smaller than 100 GB after being decompressed.
      */
-    suspend fun createCustom(body: ImageNewCustom, options: RequestOptions? = null): NewCustomImage {
-        return dev.octri.showcase.digitalocean.methods.Images.imagesCreateCustom(clientConfig, body, options)
+    suspend fun createCustom(
+        body: ImageNewCustom,
+        options: RequestOptions? = null,
+    ): NewCustomImage {
+        return dev.octri.showcase.digitalocean.methods.Images.imagesCreateCustom(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
-    /**
-     * To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
-     */
+    /** To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`. */
     suspend fun get(imageId: ImagesGetImageId, options: RequestOptions? = null): ExistingImage {
-        return dev.octri.showcase.digitalocean.methods.Images.imagesGet(clientConfig, imageId, options)
+        return dev.octri.showcase.digitalocean.methods.Images.imagesGet(
+            clientConfig,
+            imageId,
+            options,
+        )
     }
 
     /**
-     * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value you
-     * would like to use. For custom images, the `description` and `distribution` attributes may also be updated.
+     * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute
+     * to the new value you would like to use. For custom images, the `description` and
+     * `distribution` attributes may also be updated.
      */
     suspend fun update(
         imageId: Long,
         name: ImageName? = null,
         distribution: Distribution? = null,
         description: ImageDescription? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdatedImage {
         return dev.octri.showcase.digitalocean.methods.Images.imagesUpdate(
             clientConfig,
@@ -132,39 +145,42 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             name,
             distribution,
             description,
-            options
+            options,
+        )
+    }
+
+    /** To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`. */
+    suspend fun delete(imageId: Long, options: RequestOptions? = null): Unit {
+        return dev.octri.showcase.digitalocean.methods.Images.imagesDelete(
+            clientConfig,
+            imageId,
+            options,
         )
     }
 
     /**
-     * To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
-     */
-    suspend fun delete(imageId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Images.imagesDelete(clientConfig, imageId, options)
-    }
-
-    /**
-     * Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
-     * `recipient_email` or `recipient_uuid` to identify the recipient; the transfer must have exactly one recipient. A
-     * `transfer_id` of 0 indicates that the transfer was accepted, while any other value indicates that it is pending
-     * recipient acceptance.
+     * Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply
+     * either `recipient_email` or `recipient_uuid` to identify the recipient; the transfer must
+     * have exactly one recipient. A `transfer_id` of 0 indicates that the transfer was accepted,
+     * while any other value indicates that it is pending recipient acceptance.
      *
-     * To initiate an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer`.
-     * Only snapshot images may be transferred by this endpoint to another account. An image account transfer always has
-     * exactly one recipient, specified in the request body. The recipient can be one of the following: * A DigitalOcean
-     * account, denoted by `recipient_email` in the request body. The recipient will receive an email with instructions
-     * to accept the transfer. Once…
+     * To initiate an account transfer for an image, send a POST request to
+     * `/v2/images/$IMAGE_ID/account_transfer`. Only snapshot images may be transferred by this
+     * endpoint to another account. An image account transfer always has exactly one recipient,
+     * specified in the request body. The recipient can be one of the following: * A DigitalOcean
+     * account, denoted by `recipient_email` in the request body. The recipient will receive an
+     * email with instructions to accept the transfer. Once…
      */
     suspend fun postAccountTransferCreate(
         imageId: Long,
         body: ImagesPostAccountTransferCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImagesPostAccountTransferCreated {
         return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferCreate(
             clientConfig,
             imageId,
             body,
-            options
+            options,
         )
     }
 
@@ -175,57 +191,71 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
     suspend fun postAccountTransferAccept(
         imageId: Long,
         body: ImagesPostAccountTransferAccept,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferAccept(
             clientConfig,
             imageId,
             body,
-            options
+            options,
         )
     }
 
     /**
      * To cancel an account transfer for an image, send a POST request to
-     * `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account transfer can cancel the
-     * transfer. If the transfer is canceled, the image will remain in the sender's account and will not be transferred
-     * to the recipient.
+     * `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account transfer
+     * can cancel the transfer. If the transfer is canceled, the image will remain in the sender's
+     * account and will not be transferred to the recipient.
      */
-    suspend fun postAccountTransferCancel(imageId: Long, transferId: Long, options: RequestOptions? = null): Unit {
+    suspend fun postAccountTransferCancel(
+        imageId: Long,
+        transferId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferCancel(
             clientConfig,
             imageId,
             transferId,
-            options
+            options,
         )
     }
 
     /**
      * To decline an account transfer for an image, send a POST request to
-     * `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account transfer can decline the
-     * transfer. If the transfer is declined, the image will remain in the sender's account and will not be transferred
-     * to the recipient.
+     * `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account
+     * transfer can decline the transfer. If the transfer is declined, the image will remain in the
+     * sender's account and will not be transferred to the recipient.
      */
-    suspend fun postAccountTransferDecline(imageId: Long, transferId: Long, options: RequestOptions? = null): Unit {
+    suspend fun postAccountTransferDecline(
+        imageId: Long,
+        transferId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferDecline(
             clientConfig,
             imageId,
             transferId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ImagesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ImagesNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results
-         * ----- It's possible to request filtered results by including certain query parameters. **Image Type** Either
-         * 1-Click Application or OS Distribution images can be filtered by using the `type` query parameter. >
-         * Important: The `type` query parameter does not directly relate to the `type` attribute. To retrieve only
-         * ***distribution*** images, include the `type` query…
+         * To list all of the images available on your account, send a GET request to /v2/images. ##
+         * Filtering Results ----- It's possible to request filtered results by including certain
+         * query parameters. **Image Type** Either 1-Click Application or OS Distribution images can
+         * be filtered by using the `type` query parameter. > Important: The `type` query parameter
+         * does not directly relate to the `type` attribute. To retrieve only ***distribution***
+         * images, include the `type` query…
          */
         suspend fun list(
             type: ImagesListType? = null,
@@ -233,7 +263,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             tagName: String? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllImages> {
             return dev.octri.showcase.digitalocean.methods.Images.imagesListWithRawResponse(
                 clientConfig,
@@ -242,46 +272,52 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
                 tagName,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * To create a new custom image, send a POST request to /v2/images. The body must contain a url attribute
-         * pointing to a Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw,
-         * qcow2, vhdx, vdi, or vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB
-         * after being decompressed.
+         * To create a new custom image, send a POST request to /v2/images. The body must contain a
+         * url attribute pointing to a Linux virtual machine image to be imported into DigitalOcean.
+         * The image must be in the raw, qcow2, vhdx, vdi, or vmdk format. It may be compressed
+         * using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
          */
-        suspend fun createCustom(body: ImageNewCustom, options: RequestOptions? = null): SdkResponse<NewCustomImage> {
+        suspend fun createCustom(
+            body: ImageNewCustom,
+            options: RequestOptions? = null,
+        ): SdkResponse<NewCustomImage> {
             return dev.octri.showcase.digitalocean.methods.Images.imagesCreateCustomWithRawResponse(
                 clientConfig,
                 body,
-                options
+                options,
             )
         }
 
         /**
          * To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
          */
-        suspend fun get(imageId: ImagesGetImageId, options: RequestOptions? = null): SdkResponse<ExistingImage> {
+        suspend fun get(
+            imageId: ImagesGetImageId,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingImage> {
             return dev.octri.showcase.digitalocean.methods.Images.imagesGetWithRawResponse(
                 clientConfig,
                 imageId,
-                options
+                options,
             )
         }
 
         /**
-         * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value
-         * you would like to use. For custom images, the `description` and `distribution` attributes may also be
-         * updated.
+         * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name`
+         * attribute to the new value you would like to use. For custom images, the `description`
+         * and `distribution` attributes may also be updated.
          */
         suspend fun update(
             imageId: Long,
             name: ImageName? = null,
             distribution: Distribution? = null,
             description: ImageDescription? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdatedImage> {
             return dev.octri.showcase.digitalocean.methods.Images.imagesUpdateWithRawResponse(
                 clientConfig,
@@ -289,7 +325,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
                 name,
                 distribution,
                 description,
-                options
+                options,
             )
         }
 
@@ -300,33 +336,36 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             return dev.octri.showcase.digitalocean.methods.Images.imagesDeleteWithRawResponse(
                 clientConfig,
                 imageId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
-         * `recipient_email` or `recipient_uuid` to identify the recipient; the transfer must have exactly one
-         * recipient. A `transfer_id` of 0 indicates that the transfer was accepted, while any other value indicates
-         * that it is pending recipient acceptance.
+         * Creates an account transfer for a snapshot image to a DigitalOcean account or team.
+         * Supply either `recipient_email` or `recipient_uuid` to identify the recipient; the
+         * transfer must have exactly one recipient. A `transfer_id` of 0 indicates that the
+         * transfer was accepted, while any other value indicates that it is pending recipient
+         * acceptance.
          *
-         * To initiate an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer`.
-         * Only snapshot images may be transferred by this endpoint to another account. An image account transfer always
-         * has exactly one recipient, specified in the request body. The recipient can be one of the following: * A
-         * DigitalOcean account, denoted by `recipient_email` in the request body. The recipient will receive an email
-         * with instructions to accept the transfer. Once…
+         * To initiate an account transfer for an image, send a POST request to
+         * `/v2/images/$IMAGE_ID/account_transfer`. Only snapshot images may be transferred by this
+         * endpoint to another account. An image account transfer always has exactly one recipient,
+         * specified in the request body. The recipient can be one of the following: * A
+         * DigitalOcean account, denoted by `recipient_email` in the request body. The recipient
+         * will receive an email with instructions to accept the transfer. Once…
          */
         suspend fun postAccountTransferCreate(
             imageId: Long,
             body: ImagesPostAccountTransferCreate,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ImagesPostAccountTransferCreated> {
-            return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferCreateWithRawResponse(
-                clientConfig,
-                imageId,
-                body,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Images
+                .imagesPostAccountTransferCreateWithRawResponse(
+                    clientConfig,
+                    imageId,
+                    body,
+                    options,
+                )
         }
 
         /**
@@ -336,53 +375,55 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         suspend fun postAccountTransferAccept(
             imageId: Long,
             body: ImagesPostAccountTransferAccept,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferAcceptWithRawResponse(
-                clientConfig,
-                imageId,
-                body,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Images
+                .imagesPostAccountTransferAcceptWithRawResponse(
+                    clientConfig,
+                    imageId,
+                    body,
+                    options,
+                )
         }
 
         /**
          * To cancel an account transfer for an image, send a POST request to
-         * `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account transfer can cancel the
-         * transfer. If the transfer is canceled, the image will remain in the sender's account and will not be
-         * transferred to the recipient.
+         * `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account
+         * transfer can cancel the transfer. If the transfer is canceled, the image will remain in
+         * the sender's account and will not be transferred to the recipient.
          */
         suspend fun postAccountTransferCancel(
             imageId: Long,
             transferId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferCancelWithRawResponse(
-                clientConfig,
-                imageId,
-                transferId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Images
+                .imagesPostAccountTransferCancelWithRawResponse(
+                    clientConfig,
+                    imageId,
+                    transferId,
+                    options,
+                )
         }
 
         /**
          * To decline an account transfer for an image, send a POST request to
-         * `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account transfer can decline
-         * the transfer. If the transfer is declined, the image will remain in the sender's account and will not be
-         * transferred to the recipient.
+         * `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account
+         * transfer can decline the transfer. If the transfer is declined, the image will remain in
+         * the sender's account and will not be transferred to the recipient.
          */
         suspend fun postAccountTransferDecline(
             imageId: Long,
             transferId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Images.imagesPostAccountTransferDeclineWithRawResponse(
-                clientConfig,
-                imageId,
-                transferId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Images
+                .imagesPostAccountTransferDeclineWithRawResponse(
+                    clientConfig,
+                    imageId,
+                    transferId,
+                    options,
+                )
         }
-
     }
 }

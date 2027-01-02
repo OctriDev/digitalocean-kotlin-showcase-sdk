@@ -14,21 +14,21 @@ import dev.octri.showcase.digitalocean.models.AppsGetLogsResponse
 
 internal object AppsGetLogsActiveDeploymentOperation {
     /**
-     * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
-     * logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will
-     * return logs associated with the current active deployment (being served). To view build logs associated with
-     * in-progress build, the query must explicitly reference the deployment id.
+     * Retrieve the logs of the active deployment if one exists. The response will include links to
+     * either real-time logs of an in-progress or active deployment or archived logs of a past
+     * deployment. Note log_type=BUILD logs will return logs associated with the current active
+     * deployment (being served). To view build logs associated with in-progress build, the query
+     * must explicitly reference the deployment id.
      *
      * @param appId The app ID
-     * @param componentName An optional component name. If set, logs will be limited
-     *   to this component only.
-     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY:
-     *   Deploy-time logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of
-     *   crashed/restarted instances during runtime - AUTOSCALE_EVENT: Logs of an
-     *   autoscaling event (requires event_id)
+     * @param componentName An optional component name. If set, logs will be limited to this
+     *   component only.
+     * @param type The type of logs to retrieve - BUILD: Build-time logs - DEPLOY: Deploy-time
+     *   logs - RUN: Live run-time logs - RUN_RESTARTED: Logs of crashed/restarted instances during
+     *   runtime - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
      * @param follow Whether the logs should follow live updates.
-     * @param podConnectionTimeout An optional time duration to wait if the
-     *   underlying component instance is not immediately available. Default: `3m`.
+     * @param podConnectionTimeout An optional time duration to wait if the underlying component
+     *   instance is not immediately available. Default: `3m`.
      */
     suspend fun appsGetLogsActiveDeployment(
         clientConfig: ClientConfig,
@@ -37,22 +37,23 @@ internal object AppsGetLogsActiveDeploymentOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetLogsResponse {
         return appsGetLogsActiveDeploymentWithRawResponse(
-            clientConfig,
-            appId,
-            componentName,
-            type,
-            follow,
-            podConnectionTimeout,
-            options
-        ).data
+                clientConfig,
+                appId,
+                componentName,
+                type,
+                follow,
+                podConnectionTimeout,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsGetLogsActiveDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsGetLogsActiveDeployment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsGetLogsActiveDeploymentWithRawResponse(
         clientConfig: ClientConfig,
@@ -61,7 +62,7 @@ internal object AppsGetLogsActiveDeploymentOperation {
         type: AppsGetLogsActiveDeploymentType,
         follow: Boolean? = null,
         podConnectionTimeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetLogsResponse> {
         return SdkClient.request<AppsGetLogsResponse>(
             SdkClient.RequestSpec(
@@ -69,20 +70,22 @@ internal object AppsGetLogsActiveDeploymentOperation {
                 "/v2/apps/${SdkClient.encodePathSegment(appId, name = "app_id")}/components" +
                     "/${SdkClient.encodePathSegment(componentName, name = "component_name")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "follow" to SdkClient.queryValue(follow),
-                    "pod_connection_timeout" to
-                            SdkClient.queryValue(podConnectionTimeout)),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "follow" to SdkClient.queryValue(follow),
+                        "pod_connection_timeout" to SdkClient.queryValue(podConnectionTimeout),
+                    ),
                 operationId = "appsGetLogsActiveDeployment",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -90,41 +93,41 @@ internal object AppsGetLogsActiveDeploymentOperation {
 
 internal object AppsGetExecActiveDeploymentOperation {
     /**
-     * Returns a websocket URL that allows sending/receiving console input and output to a component of the active
-     * deployment if one exists.
+     * Returns a websocket URL that allows sending/receiving console input and output to a component
+     * of the active deployment if one exists.
      *
      * @param appId The app ID
-     * @param componentName An optional component name. If set, logs will be limited
-     *   to this component only.
-     * @param instanceName The name of the actively running ephemeral compute
-     *   instance
+     * @param componentName An optional component name. If set, logs will be limited to this
+     *   component only.
+     * @param instanceName The name of the actively running ephemeral compute instance
      */
     suspend fun appsGetExecActiveDeployment(
         clientConfig: ClientConfig,
         appId: String,
         componentName: String,
         instanceName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsGetExecResponse {
         return appsGetExecActiveDeploymentWithRawResponse(
-            clientConfig,
-            appId,
-            componentName,
-            instanceName,
-            options
-        ).data
+                clientConfig,
+                appId,
+                componentName,
+                instanceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsGetExecActiveDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsGetExecActiveDeployment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsGetExecActiveDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         componentName: String,
         instanceName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsGetExecResponse> {
         return SdkClient.request<AppsGetExecResponse>(
             SdkClient.RequestSpec(
@@ -135,13 +138,14 @@ internal object AppsGetExecActiveDeploymentOperation {
                 query = mapOf("instance_name" to SdkClient.queryValue(instanceName)),
                 operationId = "appsGetExecActiveDeployment",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

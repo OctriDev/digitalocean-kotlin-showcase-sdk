@@ -45,7 +45,8 @@ import kotlinx.coroutines.flow.Flow
 
 internal object KubernetesListClustersOperation {
     /**
-     * To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+     * To list all of the Kubernetes clusters on your account, send a GET request to
+     * `/v2/kubernetes/clusters`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -54,20 +55,27 @@ internal object KubernetesListClustersOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllClusters {
         return kubernetesListClustersWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [kubernetesListClusters], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesListClusters], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesListClustersWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllClusters> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -79,21 +87,27 @@ internal object KubernetesListClustersOperation {
                 "GET",
                 "/v2/kubernetes/clusters",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "kubernetesListClusters",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+     * To list all of the Kubernetes clusters on your account, send a GET request to
+     * `/v2/kubernetes/clusters`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -102,7 +116,7 @@ internal object KubernetesListClustersOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ClusterRead> =
         sdkItems(kubernetesListClustersPages(clientConfig, perPage, page, options))
 
@@ -111,102 +125,93 @@ internal object KubernetesListClustersOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllClusters, ClusterRead>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = kubernetesListClusters(clientConfig, perPage, count, options)
-        val found = answer.kubernetesClusters.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllClusters, ClusterRead>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = kubernetesListClusters(clientConfig, perPage, count, options)
+            val found = answer.kubernetesClusters.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object KubernetesCreateClusterOperation {
     /**
-     * To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The request must contain at
-     * least one node pool with at least one worker. The request may contain a maintenance window policy describing a
-     * time period when disruptive maintenance tasks may be carried out. Omitting the policy implies that a window will
-     * be chosen automatically. See here for details.
+     * To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The
+     * request must contain at least one node pool with at least one worker. The request may contain
+     * a maintenance window policy describing a time period when disruptive maintenance tasks may be
+     * carried out. Omitting the policy implies that a window will be chosen automatically. See here
+     * for details.
      *
      * @param name A human-readable name for a Kubernetes cluster.
-     * @param region The slug identifier for the region where the Kubernetes cluster
-     *   is located.
-     * @param version The slug identifier for the version of Kubernetes used for the
-     *   cluster. If set to a minor version (e.g. "1.14"), the latest version within it
-     *   will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published
-     *   version will be used. See the `/v2/kubernetes/options` endpoint to find all
-     *   currently available versions.
-     * @param nodePools An object specifying the details of the worker nodes
-     *   available to the Kubernetes cluster.
-     * @param clusterSubnet The range of IP addresses for the overlay network of the
-     *   Kubernetes cluster in CIDR notation.
-     * @param serviceSubnet The range of assignable IP addresses for services running
-     *   in the Kubernetes cluster in CIDR notation.
-     * @param vpcUuid A string specifying the UUID of the VPC to which the Kubernetes
-     *   cluster is assigned. Requires `vpc:read` scope.
-     * @param workerSubnetUuid The UUID of the VPC subnet to attach worker nodes to.
-     *   When omitted on create, the default subnet for the VPC is used. This value
-     *   cannot be changed after the cluster is created. `vpc_uuid` must also be set.
-     *   Requires `vpc:read` scope.
-     * @param tags An array of tags to apply to the Kubernetes cluster. All clusters
-     *   are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read`
-     *   and `tag:create` scope, as well as `tag:delete` if existing tags are getting
-     *   removed.
-     * @param maintenancePolicy An object specifying the maintenance window policy
-     *   for the Kubernetes cluster.
-     * @param autoUpgrade A boolean value indicating whether the cluster will be
-     *   automatically upgraded to new patch releases during its maintenance window.
-     * @param isolatedWorkers A boolean value indicating whether worker nodes in the
-     *   cluster are not assigned public IP addresses. When omitted on create, the
-     *   default value is false. When enabled, a NAT gateway must exist in the VPC
-     *   where the cluster is created.
-     * @param gpuOperatorReady A boolean value indicating whether GPU nodes in the
-     *   cluster are launched with images that do not include pre-installed GPU
-     *   drivers, allowing GPU drivers to be managed by a GPU operator instead.
-     *   Mutually exclusive with other GPU-related cluster options, such as
-     *   `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the
-     *   default value is false.
-     * @param surgeUpgrade A boolean value indicating whether surge upgrade is
-     *   enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast
-     *   and reliable by bringing up new nodes before destroying the outdated nodes.
-     * @param ha A boolean value indicating whether the control plane is run in a
-     *   highly available configuration in the cluster. Highly available control planes
-     *   incur less downtime. The property cannot be disabled. When omitted on create,
-     *   the default is version-dependent; for DOKS 1.36.0 and later, the default is
-     *   true; for earlier versions, the default is false.
-     * @param controlPlaneFirewall An object specifying the control plane firewall
-     *   for the Kubernetes cluster. Control plane firewall is in early availability
-     *   (invite only).
-     * @param clusterAutoscalerConfiguration An object specifying custom cluster
-     *   autoscaler configuration.
-     * @param sso An object specifying Single Sign-On (SSO) configuration for the
+     * @param region The slug identifier for the region where the Kubernetes cluster is located.
+     * @param version The slug identifier for the version of Kubernetes used for the cluster. If set
+     *   to a minor version (e.g. "1.14"), the latest version within it will be used (e.g.
+     *   "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the
+     *   `/v2/kubernetes/options` endpoint to find all currently available versions.
+     * @param nodePools An object specifying the details of the worker nodes available to the
      *   Kubernetes cluster.
-     * @param routingAgent An object specifying whether the routing-agent component
-     *   should be enabled for the Kubernetes cluster.
-     * @param p2pOciRegistryPlugin An object specifying whether the Peer-to-peer OCI
-     *   registry component should be enabled for the Kubernetes cluster.
-     * @param nfsCsiPlugin An object specifying whether the NFS CSI plugin should be
-     *   enabled for the Kubernetes cluster.
-     * @param amdGpuDevicePlugin An object specifying whether the AMD GPU Device
-     *   Plugin should be enabled in the Kubernetes cluster. It's enabled by default
-     *   for clusters with an AMD GPU node pool.
-     * @param amdGpuDeviceMetricsExporterPlugin An object specifying whether the AMD
-     *   Device Metrics Exporter should be enabled in the Kubernetes cluster.
-     * @param nvidiaGpuDevicePlugin An object specifying whether the Nvidia GPU
-     *   Device Plugin should be enabled in the Kubernetes cluster. It's enabled by
-     *   default for clusters with an Nvidia GPU node pool.
-     * @param nvidiaGpuDraDriver An object specifying whether the NVIDIA GPU DRA
-     *   Driver should be enabled in the Kubernetes cluster. Mutually exclusive with
-     *   `nvidia_gpu_device_plugin`.
-     * @param amdGpuDraDriver An object specifying whether the AMD GPU DRA Driver
-     *   should be enabled in the Kubernetes cluster. Mutually exclusive with
-     *   `amd_gpu_device_plugin`.
-     * @param rdmaSharedDevPlugin An object specifying whether the RDMA shared device
-     *   plugin should be enabled in the Kubernetes cluster.
-     * @param corednsAutoscaler An object specifying whether the Cluster Proportional
-     *   Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes
+     * @param clusterSubnet The range of IP addresses for the overlay network of the Kubernetes
+     *   cluster in CIDR notation.
+     * @param serviceSubnet The range of assignable IP addresses for services running in the
+     *   Kubernetes cluster in CIDR notation.
+     * @param vpcUuid A string specifying the UUID of the VPC to which the Kubernetes cluster is
+     *   assigned. Requires `vpc:read` scope.
+     * @param workerSubnetUuid The UUID of the VPC subnet to attach worker nodes to. When omitted on
+     *   create, the default subnet for the VPC is used. This value cannot be changed after the
+     *   cluster is created. `vpc_uuid` must also be set. Requires `vpc:read` scope.
+     * @param tags An array of tags to apply to the Kubernetes cluster. All clusters are
+     *   automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` and `tag:create`
+     *   scope, as well as `tag:delete` if existing tags are getting removed.
+     * @param maintenancePolicy An object specifying the maintenance window policy for the
+     *   Kubernetes cluster.
+     * @param autoUpgrade A boolean value indicating whether the cluster will be automatically
+     *   upgraded to new patch releases during its maintenance window.
+     * @param isolatedWorkers A boolean value indicating whether worker nodes in the cluster are not
+     *   assigned public IP addresses. When omitted on create, the default value is false. When
+     *   enabled, a NAT gateway must exist in the VPC where the cluster is created.
+     * @param gpuOperatorReady A boolean value indicating whether GPU nodes in the cluster are
+     *   launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to
+     *   be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster
+     *   options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create,
+     *   the default value is false.
+     * @param surgeUpgrade A boolean value indicating whether surge upgrade is enabled/disabled for
+     *   the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new
+     *   nodes before destroying the outdated nodes.
+     * @param ha A boolean value indicating whether the control plane is run in a highly available
+     *   configuration in the cluster. Highly available control planes incur less downtime. The
+     *   property cannot be disabled. When omitted on create, the default is version-dependent; for
+     *   DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+     * @param controlPlaneFirewall An object specifying the control plane firewall for the
+     *   Kubernetes cluster. Control plane firewall is in early availability (invite only).
+     * @param clusterAutoscalerConfiguration An object specifying custom cluster autoscaler
+     *   configuration.
+     * @param sso An object specifying Single Sign-On (SSO) configuration for the Kubernetes
      *   cluster.
+     * @param routingAgent An object specifying whether the routing-agent component should be
+     *   enabled for the Kubernetes cluster.
+     * @param p2pOciRegistryPlugin An object specifying whether the Peer-to-peer OCI registry
+     *   component should be enabled for the Kubernetes cluster.
+     * @param nfsCsiPlugin An object specifying whether the NFS CSI plugin should be enabled for the
+     *   Kubernetes cluster.
+     * @param amdGpuDevicePlugin An object specifying whether the AMD GPU Device Plugin should be
+     *   enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU
+     *   node pool.
+     * @param amdGpuDeviceMetricsExporterPlugin An object specifying whether the AMD Device Metrics
+     *   Exporter should be enabled in the Kubernetes cluster.
+     * @param nvidiaGpuDevicePlugin An object specifying whether the Nvidia GPU Device Plugin should
+     *   be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia
+     *   GPU node pool.
+     * @param nvidiaGpuDraDriver An object specifying whether the NVIDIA GPU DRA Driver should be
+     *   enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+     * @param amdGpuDraDriver An object specifying whether the AMD GPU DRA Driver should be enabled
+     *   in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+     * @param rdmaSharedDevPlugin An object specifying whether the RDMA shared device plugin should
+     *   be enabled in the Kubernetes cluster.
+     * @param corednsAutoscaler An object specifying whether the Cluster Proportional Autoscaler
+     *   (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
      */
     suspend fun kubernetesCreateCluster(
         clientConfig: ClientConfig,
@@ -238,44 +243,46 @@ internal object KubernetesCreateClusterOperation {
         amdGpuDraDriver: AmdGpuDraDriver? = null,
         rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
         corednsAutoscaler: CorednsAutoscaler? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClusterCreate {
         return kubernetesCreateClusterWithRawResponse(
-            clientConfig,
-            name,
-            region,
-            version,
-            nodePools,
-            clusterSubnet,
-            serviceSubnet,
-            vpcUuid,
-            workerSubnetUuid,
-            tags,
-            maintenancePolicy,
-            autoUpgrade,
-            isolatedWorkers,
-            gpuOperatorReady,
-            surgeUpgrade,
-            ha,
-            controlPlaneFirewall,
-            clusterAutoscalerConfiguration,
-            sso,
-            routingAgent,
-            p2pOciRegistryPlugin,
-            nfsCsiPlugin,
-            amdGpuDevicePlugin,
-            amdGpuDeviceMetricsExporterPlugin,
-            nvidiaGpuDevicePlugin,
-            nvidiaGpuDraDriver,
-            amdGpuDraDriver,
-            rdmaSharedDevPlugin,
-            corednsAutoscaler,
-            options
-        ).data
+                clientConfig,
+                name,
+                region,
+                version,
+                nodePools,
+                clusterSubnet,
+                serviceSubnet,
+                vpcUuid,
+                workerSubnetUuid,
+                tags,
+                maintenancePolicy,
+                autoUpgrade,
+                isolatedWorkers,
+                gpuOperatorReady,
+                surgeUpgrade,
+                ha,
+                controlPlaneFirewall,
+                clusterAutoscalerConfiguration,
+                sso,
+                routingAgent,
+                p2pOciRegistryPlugin,
+                nfsCsiPlugin,
+                amdGpuDevicePlugin,
+                amdGpuDeviceMetricsExporterPlugin,
+                nvidiaGpuDevicePlugin,
+                nvidiaGpuDraDriver,
+                amdGpuDraDriver,
+                rdmaSharedDevPlugin,
+                corednsAutoscaler,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesCreateCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesCreateCluster], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesCreateClusterWithRawResponse(
         clientConfig: ClientConfig,
@@ -307,7 +314,7 @@ internal object KubernetesCreateClusterOperation {
         amdGpuDraDriver: AmdGpuDraDriver? = null,
         rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
         corednsAutoscaler: CorednsAutoscaler? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ClusterCreate> {
         if (vpcUuid != null) {
             Validation.validateUuid("vpc_uuid", vpcUuid)
@@ -322,49 +329,48 @@ internal object KubernetesCreateClusterOperation {
                 "POST",
                 "/v2/kubernetes/clusters",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "region" to region,
-                    "version" to version,
-                    "node_pools" to nodePools,
-                    "cluster_subnet" to SdkClient.omitIfNull(clusterSubnet),
-                    "service_subnet" to SdkClient.omitIfNull(serviceSubnet),
-                    "vpc_uuid" to SdkClient.omitIfNull(vpcUuid),
-                    "worker_subnet_uuid" to
-                            SdkClient.omitIfNull(workerSubnetUuid),
-                            "tags" to SdkClient.omitIfNull(tags),
-                            "maintenance_policy" to
-                            SdkClient.omitIfNull(maintenancePolicy),
-                            "auto_upgrade" to SdkClient.omitIfNull(autoUpgrade),
-                            "isolated_workers" to SdkClient.omitIfNull(isolatedWorkers),
-                            "gpu_operator_ready" to
-                            SdkClient.omitIfNull(gpuOperatorReady),
-                            "surge_upgrade" to SdkClient.omitIfNull(surgeUpgrade),
-                            "ha" to SdkClient.omitIfNull(ha),
-                            "control_plane_firewall" to
-                            SdkClient.omitIfNull(controlPlaneFirewall), "cluster_autoscaler_configuration" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "region" to region,
+                        "version" to version,
+                        "node_pools" to nodePools,
+                        "cluster_subnet" to SdkClient.omitIfNull(clusterSubnet),
+                        "service_subnet" to SdkClient.omitIfNull(serviceSubnet),
+                        "vpc_uuid" to SdkClient.omitIfNull(vpcUuid),
+                        "worker_subnet_uuid" to SdkClient.omitIfNull(workerSubnetUuid),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "maintenance_policy" to SdkClient.omitIfNull(maintenancePolicy),
+                        "auto_upgrade" to SdkClient.omitIfNull(autoUpgrade),
+                        "isolated_workers" to SdkClient.omitIfNull(isolatedWorkers),
+                        "gpu_operator_ready" to SdkClient.omitIfNull(gpuOperatorReady),
+                        "surge_upgrade" to SdkClient.omitIfNull(surgeUpgrade),
+                        "ha" to SdkClient.omitIfNull(ha),
+                        "control_plane_firewall" to SdkClient.omitIfNull(controlPlaneFirewall),
+                        "cluster_autoscaler_configuration" to
                             SdkClient.omitIfNull(clusterAutoscalerConfiguration),
-                            "sso" to SdkClient.omitIfNull(sso),
-                            "routing_agent" to SdkClient.omitIfNull(routingAgent),
-                            "p2p_oci_registry_plugin" to
-                            SdkClient.omitIfNull(p2pOciRegistryPlugin),
-                            "nfs_csi_plugin" to SdkClient.omitIfNull(nfsCsiPlugin),
-                            "amd_gpu_device_plugin" to
-                            SdkClient.omitIfNull(amdGpuDevicePlugin), "amd_gpu_device_metrics_exporter_plugin" to
-                            SdkClient.omitIfNull(amdGpuDeviceMetricsExporterPlugin), "nvidia_gpu_device_plugin" to
-                            SdkClient.omitIfNull(nvidiaGpuDevicePlugin), "nvidia_gpu_dra_driver" to
-                            SdkClient.omitIfNull(nvidiaGpuDraDriver), "amd_gpu_dra_driver" to
-                            SdkClient.omitIfNull(amdGpuDraDriver), "rdma_shared_dev_plugin" to
-                            SdkClient.omitIfNull(rdmaSharedDevPlugin), "coredns_autoscaler" to
-                            SdkClient.omitIfNull(corednsAutoscaler)),
+                        "sso" to SdkClient.omitIfNull(sso),
+                        "routing_agent" to SdkClient.omitIfNull(routingAgent),
+                        "p2p_oci_registry_plugin" to SdkClient.omitIfNull(p2pOciRegistryPlugin),
+                        "nfs_csi_plugin" to SdkClient.omitIfNull(nfsCsiPlugin),
+                        "amd_gpu_device_plugin" to SdkClient.omitIfNull(amdGpuDevicePlugin),
+                        "amd_gpu_device_metrics_exporter_plugin" to
+                            SdkClient.omitIfNull(amdGpuDeviceMetricsExporterPlugin),
+                        "nvidia_gpu_device_plugin" to SdkClient.omitIfNull(nvidiaGpuDevicePlugin),
+                        "nvidia_gpu_dra_driver" to SdkClient.omitIfNull(nvidiaGpuDraDriver),
+                        "amd_gpu_dra_driver" to SdkClient.omitIfNull(amdGpuDraDriver),
+                        "rdma_shared_dev_plugin" to SdkClient.omitIfNull(rdmaSharedDevPlugin),
+                        "coredns_autoscaler" to SdkClient.omitIfNull(corednsAutoscaler),
+                    ),
                 operationId = "kubernetesCreateCluster",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -375,22 +381,24 @@ internal object KubernetesGetClusterOperation {
      * To show information about an existing Kubernetes cluster, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesGetCluster(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCluster {
         return kubernetesGetClusterWithRawResponse(clientConfig, clusterId, options).data
     }
 
-    /** [kubernetesGetCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesGetCluster], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesGetClusterWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingCluster> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -402,13 +410,14 @@ internal object KubernetesGetClusterOperation {
                 config = clientConfig,
                 operationId = "kubernetesGetCluster",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -416,64 +425,57 @@ internal object KubernetesGetClusterOperation {
 
 internal object KubernetesUpdateClusterOperation {
     /**
-     * To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one
-     * or more of the attributes below.
+     * To update a Kubernetes cluster, send a PUT request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or more of the attributes below.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      * @param name A human-readable name for a Kubernetes cluster.
-     * @param tags An array of tags applied to the Kubernetes cluster. All clusters
-     *   are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
-     * @param maintenancePolicy An object specifying the maintenance window policy
-     *   for the Kubernetes cluster.
-     * @param autoUpgrade A boolean value indicating whether the cluster will be
-     *   automatically upgraded to new patch releases during its maintenance window.
-     * @param surgeUpgrade A boolean value indicating whether surge upgrade is
-     *   enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast
-     *   and reliable by bringing up new nodes before destroying the outdated nodes.
-     * @param ha A boolean value indicating whether the control plane is run in a
-     *   highly available configuration in the cluster. Highly available control planes
-     *   incur less downtime. The property cannot be disabled. When omitted on create,
-     *   the default is version-dependent; for DOKS 1.36.0 and later, the default is
-     *   true; for earlier versions, the default is false.
-     * @param gpuOperatorReady A boolean value indicating whether GPU nodes in the
-     *   cluster are launched with images that do not include pre-installed GPU
-     *   drivers, allowing GPU drivers to be managed by a GPU operator instead.
-     *   Mutually exclusive with other GPU-related cluster options, such as
-     *   `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted, the current
-     *   value is left unchanged.
-     * @param controlPlaneFirewall An object specifying the control plane firewall
-     *   for the Kubernetes cluster. Control plane firewall is in early availability
-     *   (invite only).
-     * @param clusterAutoscalerConfiguration An object specifying custom cluster
-     *   autoscaler configuration.
-     * @param sso An object specifying Single Sign-On (SSO) configuration for the
+     * @param tags An array of tags applied to the Kubernetes cluster. All clusters are
+     *   automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+     * @param maintenancePolicy An object specifying the maintenance window policy for the
      *   Kubernetes cluster.
-     * @param routingAgent An object specifying whether the routing-agent component
-     *   should be enabled for the Kubernetes cluster.
-     * @param p2pOciRegistryPlugin An object specifying whether the Peer-to-peer OCI
-     *   registry component should be enabled for the Kubernetes cluster.
-     * @param nfsCsiPlugin An object specifying whether the NFS CSI plugin should be
-     *   enabled for the Kubernetes cluster.
-     * @param amdGpuDevicePlugin An object specifying whether the AMD GPU Device
-     *   Plugin should be enabled in the Kubernetes cluster. It's enabled by default
-     *   for clusters with an AMD GPU node pool.
-     * @param amdGpuDeviceMetricsExporterPlugin An object specifying whether the AMD
-     *   Device Metrics Exporter should be enabled in the Kubernetes cluster.
-     * @param nvidiaGpuDevicePlugin An object specifying whether the Nvidia GPU
-     *   Device Plugin should be enabled in the Kubernetes cluster. It's enabled by
-     *   default for clusters with an Nvidia GPU node pool.
-     * @param nvidiaGpuDraDriver An object specifying whether the NVIDIA GPU DRA
-     *   Driver should be enabled in the Kubernetes cluster. Mutually exclusive with
-     *   `nvidia_gpu_device_plugin`.
-     * @param amdGpuDraDriver An object specifying whether the AMD GPU DRA Driver
-     *   should be enabled in the Kubernetes cluster. Mutually exclusive with
-     *   `amd_gpu_device_plugin`.
-     * @param rdmaSharedDevPlugin An object specifying whether the RDMA shared device
-     *   plugin should be enabled in the Kubernetes cluster.
-     * @param corednsAutoscaler An object specifying whether the Cluster Proportional
-     *   Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes
+     * @param autoUpgrade A boolean value indicating whether the cluster will be automatically
+     *   upgraded to new patch releases during its maintenance window.
+     * @param surgeUpgrade A boolean value indicating whether surge upgrade is enabled/disabled for
+     *   the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new
+     *   nodes before destroying the outdated nodes.
+     * @param ha A boolean value indicating whether the control plane is run in a highly available
+     *   configuration in the cluster. Highly available control planes incur less downtime. The
+     *   property cannot be disabled. When omitted on create, the default is version-dependent; for
+     *   DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+     * @param gpuOperatorReady A boolean value indicating whether GPU nodes in the cluster are
+     *   launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to
+     *   be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster
+     *   options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted, the
+     *   current value is left unchanged.
+     * @param controlPlaneFirewall An object specifying the control plane firewall for the
+     *   Kubernetes cluster. Control plane firewall is in early availability (invite only).
+     * @param clusterAutoscalerConfiguration An object specifying custom cluster autoscaler
+     *   configuration.
+     * @param sso An object specifying Single Sign-On (SSO) configuration for the Kubernetes
      *   cluster.
+     * @param routingAgent An object specifying whether the routing-agent component should be
+     *   enabled for the Kubernetes cluster.
+     * @param p2pOciRegistryPlugin An object specifying whether the Peer-to-peer OCI registry
+     *   component should be enabled for the Kubernetes cluster.
+     * @param nfsCsiPlugin An object specifying whether the NFS CSI plugin should be enabled for the
+     *   Kubernetes cluster.
+     * @param amdGpuDevicePlugin An object specifying whether the AMD GPU Device Plugin should be
+     *   enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU
+     *   node pool.
+     * @param amdGpuDeviceMetricsExporterPlugin An object specifying whether the AMD Device Metrics
+     *   Exporter should be enabled in the Kubernetes cluster.
+     * @param nvidiaGpuDevicePlugin An object specifying whether the Nvidia GPU Device Plugin should
+     *   be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia
+     *   GPU node pool.
+     * @param nvidiaGpuDraDriver An object specifying whether the NVIDIA GPU DRA Driver should be
+     *   enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+     * @param amdGpuDraDriver An object specifying whether the AMD GPU DRA Driver should be enabled
+     *   in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+     * @param rdmaSharedDevPlugin An object specifying whether the RDMA shared device plugin should
+     *   be enabled in the Kubernetes cluster.
+     * @param corednsAutoscaler An object specifying whether the Cluster Proportional Autoscaler
+     *   (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
      */
     suspend fun kubernetesUpdateCluster(
         clientConfig: ClientConfig,
@@ -498,37 +500,39 @@ internal object KubernetesUpdateClusterOperation {
         amdGpuDraDriver: AmdGpuDraDriver? = null,
         rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
         corednsAutoscaler: CorednsAutoscaler? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdatedCluster {
         return kubernetesUpdateClusterWithRawResponse(
-            clientConfig,
-            clusterId,
-            name,
-            tags,
-            maintenancePolicy,
-            autoUpgrade,
-            surgeUpgrade,
-            ha,
-            gpuOperatorReady,
-            controlPlaneFirewall,
-            clusterAutoscalerConfiguration,
-            sso,
-            routingAgent,
-            p2pOciRegistryPlugin,
-            nfsCsiPlugin,
-            amdGpuDevicePlugin,
-            amdGpuDeviceMetricsExporterPlugin,
-            nvidiaGpuDevicePlugin,
-            nvidiaGpuDraDriver,
-            amdGpuDraDriver,
-            rdmaSharedDevPlugin,
-            corednsAutoscaler,
-            options
-        ).data
+                clientConfig,
+                clusterId,
+                name,
+                tags,
+                maintenancePolicy,
+                autoUpgrade,
+                surgeUpgrade,
+                ha,
+                gpuOperatorReady,
+                controlPlaneFirewall,
+                clusterAutoscalerConfiguration,
+                sso,
+                routingAgent,
+                p2pOciRegistryPlugin,
+                nfsCsiPlugin,
+                amdGpuDevicePlugin,
+                amdGpuDeviceMetricsExporterPlugin,
+                nvidiaGpuDevicePlugin,
+                nvidiaGpuDraDriver,
+                amdGpuDraDriver,
+                rdmaSharedDevPlugin,
+                corednsAutoscaler,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesUpdateCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesUpdateCluster], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesUpdateClusterWithRawResponse(
         clientConfig: ClientConfig,
@@ -553,7 +557,7 @@ internal object KubernetesUpdateClusterOperation {
         amdGpuDraDriver: AmdGpuDraDriver? = null,
         rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
         corednsAutoscaler: CorednsAutoscaler? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdatedCluster> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -563,37 +567,41 @@ internal object KubernetesUpdateClusterOperation {
                 "/v2/kubernetes/clusters" +
                     "/${SdkClient.encodePathSegment(clusterId, name = "cluster_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "tags" to SdkClient.omitIfNull(tags), "maintenance_policy" to
-                        SdkClient.omitIfNull(maintenancePolicy),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "maintenance_policy" to SdkClient.omitIfNull(maintenancePolicy),
                         "auto_upgrade" to SdkClient.omitIfNull(autoUpgrade),
                         "surge_upgrade" to SdkClient.omitIfNull(surgeUpgrade),
                         "ha" to SdkClient.omitIfNull(ha),
-                        "gpu_operator_ready" to
-                        SdkClient.omitIfNull(gpuOperatorReady), "control_plane_firewall" to
-                        SdkClient.omitIfNull(controlPlaneFirewall), "cluster_autoscaler_configuration" to
-                        SdkClient.omitIfNull(clusterAutoscalerConfiguration),
+                        "gpu_operator_ready" to SdkClient.omitIfNull(gpuOperatorReady),
+                        "control_plane_firewall" to SdkClient.omitIfNull(controlPlaneFirewall),
+                        "cluster_autoscaler_configuration" to
+                            SdkClient.omitIfNull(clusterAutoscalerConfiguration),
                         "sso" to SdkClient.omitIfNull(sso),
                         "routing_agent" to SdkClient.omitIfNull(routingAgent),
-                        "p2p_oci_registry_plugin" to
-                        SdkClient.omitIfNull(p2pOciRegistryPlugin),
+                        "p2p_oci_registry_plugin" to SdkClient.omitIfNull(p2pOciRegistryPlugin),
                         "nfs_csi_plugin" to SdkClient.omitIfNull(nfsCsiPlugin),
-                        "amd_gpu_device_plugin" to
-                        SdkClient.omitIfNull(amdGpuDevicePlugin), "amd_gpu_device_metrics_exporter_plugin" to
-                        SdkClient.omitIfNull(amdGpuDeviceMetricsExporterPlugin), "nvidia_gpu_device_plugin" to
-                        SdkClient.omitIfNull(nvidiaGpuDevicePlugin), "nvidia_gpu_dra_driver" to
-                        SdkClient.omitIfNull(nvidiaGpuDraDriver), "amd_gpu_dra_driver" to
-                        SdkClient.omitIfNull(amdGpuDraDriver), "rdma_shared_dev_plugin" to
-                        SdkClient.omitIfNull(rdmaSharedDevPlugin), "coredns_autoscaler" to
-                        SdkClient.omitIfNull(corednsAutoscaler)),
+                        "amd_gpu_device_plugin" to SdkClient.omitIfNull(amdGpuDevicePlugin),
+                        "amd_gpu_device_metrics_exporter_plugin" to
+                            SdkClient.omitIfNull(amdGpuDeviceMetricsExporterPlugin),
+                        "nvidia_gpu_device_plugin" to SdkClient.omitIfNull(nvidiaGpuDevicePlugin),
+                        "nvidia_gpu_dra_driver" to SdkClient.omitIfNull(nvidiaGpuDraDriver),
+                        "amd_gpu_dra_driver" to SdkClient.omitIfNull(amdGpuDraDriver),
+                        "rdma_shared_dev_plugin" to SdkClient.omitIfNull(rdmaSharedDevPlugin),
+                        "coredns_autoscaler" to SdkClient.omitIfNull(corednsAutoscaler),
+                    ),
                 operationId = "kubernetesUpdateCluster",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -602,27 +610,27 @@ internal object KubernetesUpdateClusterOperation {
 internal object KubernetesDeleteClusterOperation {
     /**
      * To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
-     * successful request.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in
+     * response to a successful request.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesDeleteCluster(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return kubernetesDeleteClusterWithRawResponse(clientConfig, clusterId, options).data
     }
 
     /**
-     * [kubernetesDeleteCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesDeleteCluster], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesDeleteClusterWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -635,13 +643,14 @@ internal object KubernetesDeleteClusterOperation {
                 operationId = "kubernetesDeleteCluster",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -649,28 +658,29 @@ internal object KubernetesDeleteClusterOperation {
 
 internal object KubernetesListAssociatedResourcesOperation {
     /**
-     * To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the
+     * To list the associated billable resources that can be destroyed along with a cluster, send a
+     * GET request to the
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesListAssociatedResources(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssociatedKubernetesResources {
-        return kubernetesListAssociatedResourcesWithRawResponse(clientConfig, clusterId, options).data
+        return kubernetesListAssociatedResourcesWithRawResponse(clientConfig, clusterId, options)
+            .data
     }
 
     /**
-     * [kubernetesListAssociatedResources], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [kubernetesListAssociatedResources], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun kubernetesListAssociatedResourcesWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssociatedKubernetesResources> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -683,13 +693,14 @@ internal object KubernetesListAssociatedResourcesOperation {
                 config = clientConfig,
                 operationId = "kubernetesListAssociatedResources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -697,20 +708,19 @@ internal object KubernetesListAssociatedResourcesOperation {
 
 internal object KubernetesDestroyAssociatedResourcesSelectiveOperation {
     /**
-     * To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the
-     * request should include `load_balancers`, `volumes`, or `volume_snapshots` keys each set to an array of IDs for
-     * the associated resources to be destroyed. The IDs can be found by querying the cluster's associated resources
-     * endpoint. Any associated resource not…
+     * To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE
+     * request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The
+     * JSON body of the request should include `load_balancers`, `volumes`, or `volume_snapshots`
+     * keys each set to an array of IDs for the associated resources to be destroyed. The IDs can be
+     * found by querying the cluster's associated resources endpoint. Any associated resource not…
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param loadBalancers A list of IDs for associated load balancers to destroy along with the
      *   cluster.
-     * @param loadBalancers A list of IDs for associated load balancers to destroy
-     *   along with the cluster.
-     * @param volumes A list of IDs for associated volumes to destroy along with the
-     *   cluster.
-     * @param volumeSnapshots A list of IDs for associated volume snapshots to
-     *   destroy along with the cluster.
+     * @param volumes A list of IDs for associated volumes to destroy along with the cluster.
+     * @param volumeSnapshots A list of IDs for associated volume snapshots to destroy along with
+     *   the cluster.
      */
     suspend fun kubernetesDestroyAssociatedResourcesSelective(
         clientConfig: ClientConfig,
@@ -718,21 +728,22 @@ internal object KubernetesDestroyAssociatedResourcesSelectiveOperation {
         loadBalancers: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return kubernetesDestroyAssociatedResourcesSelectiveWithRawResponse(
-            clientConfig,
-            clusterId,
-            loadBalancers,
-            volumes,
-            volumeSnapshots,
-            options
-        ).data
+                clientConfig,
+                clusterId,
+                loadBalancers,
+                volumes,
+                volumeSnapshots,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesDestroyAssociatedResourcesSelective], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [kubernetesDestroyAssociatedResourcesSelective], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun kubernetesDestroyAssociatedResourcesSelectiveWithRawResponse(
         clientConfig: ClientConfig,
@@ -740,7 +751,7 @@ internal object KubernetesDestroyAssociatedResourcesSelectiveOperation {
         loadBalancers: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -751,21 +762,23 @@ internal object KubernetesDestroyAssociatedResourcesSelectiveOperation {
                     "/${SdkClient.encodePathSegment(clusterId, name = "cluster_id")}" +
                     "/destroy_with_associated_resources/selective",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "load_balancers" to SdkClient.omitIfNull(loadBalancers),
-                    "volumes" to SdkClient.omitIfNull(volumes),
-                    "volume_snapshots" to SdkClient.omitIfNull(volumeSnapshots)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "load_balancers" to SdkClient.omitIfNull(loadBalancers),
+                        "volumes" to SdkClient.omitIfNull(volumes),
+                        "volume_snapshots" to SdkClient.omitIfNull(volumeSnapshots),
+                    ),
                 operationId = "kubernetesDestroyAssociatedResourcesSelective",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -774,28 +787,32 @@ internal object KubernetesDestroyAssociatedResourcesSelectiveOperation {
 internal object KubernetesDestroyAssociatedResourcesDangerousOperation {
     /**
      * To delete a Kubernetes cluster with all of its associated resources, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204 status code with no
-     * body will be returned in response to a successful request.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204
+     * status code with no body will be returned in response to a successful request.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesDestroyAssociatedResourcesDangerous(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return kubernetesDestroyAssociatedResourcesDangerousWithRawResponse(clientConfig, clusterId, options).data
+        return kubernetesDestroyAssociatedResourcesDangerousWithRawResponse(
+                clientConfig,
+                clusterId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesDestroyAssociatedResourcesDangerous], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [kubernetesDestroyAssociatedResourcesDangerous], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun kubernetesDestroyAssociatedResourcesDangerousWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -809,13 +826,14 @@ internal object KubernetesDestroyAssociatedResourcesDangerousOperation {
                 operationId = "kubernetesDestroyAssociatedResourcesDangerous",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -823,45 +841,56 @@ internal object KubernetesDestroyAssociatedResourcesDangerousOperation {
 
 internal object KubernetesGetKubeconfigOperation {
     /**
-     * This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the cluster
-     * using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files (e.g., client
-     * libraries). The resulting kubeconfig file uses token-based authentication for clusters supporting it, and
-     * certificate-based authentication otherwise. For a list of supported versions and more information, see "How to
-     * Connect to a DigitalOcean Kubernetes…
+     * This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and
+     * administer the cluster using the Kubernetes command line tool, `kubectl`, or other programs
+     * supporting kubeconfig files (e.g., client libraries). The resulting kubeconfig file uses
+     * token-based authentication for clusters supporting it, and certificate-based authentication
+     * otherwise. For a list of supported versions and more information, see "How to Connect to a
+     * DigitalOcean Kubernetes…
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param expirySeconds The duration in seconds that the returned Kubernetes
-     *   credentials will be valid. If not set or 0, the credentials will have a 7 day
-     *   expiry.
-     * @param type The type of credentials to return in the kubeconfig. When omitted,
-     *   the default credential type for the cluster is used: `sso` for clusters with
-     *   SSO enabled, `token` for clusters without SSO enabled.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param expirySeconds The duration in seconds that the returned Kubernetes credentials will be
+     *   valid. If not set or 0, the credentials will have a 7 day expiry.
+     * @param type The type of credentials to return in the kubeconfig. When omitted, the default
+     *   credential type for the cluster is used: `sso` for clusters with SSO enabled, `token` for
+     *   clusters without SSO enabled.
      */
     suspend fun kubernetesGetKubeconfig(
         clientConfig: ClientConfig,
         clusterId: String,
         expirySeconds: Long? = null,
         type: KubernetesGetKubeconfigType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return kubernetesGetKubeconfigWithRawResponse(clientConfig, clusterId, expirySeconds, type, options).data
+        return kubernetesGetKubeconfigWithRawResponse(
+                clientConfig,
+                clusterId,
+                expirySeconds,
+                type,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesGetKubeconfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesGetKubeconfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesGetKubeconfigWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         expirySeconds: Long? = null,
         type: KubernetesGetKubeconfigType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateUuid("cluster_id", clusterId)
 
         if (expirySeconds != null) {
-            Validation.validateRange("expiry_seconds", expirySeconds, Validation.RangeOpts(min = 0.0))
+            Validation.validateRange(
+                "expiry_seconds",
+                expirySeconds,
+                Validation.RangeOpts(min = 0.0),
+            )
         }
 
         return SdkClient.request<Any>(
@@ -870,20 +899,22 @@ internal object KubernetesGetKubeconfigOperation {
                 "/v2/kubernetes/clusters" +
                     "/${SdkClient.encodePathSegment(clusterId, name = "cluster_id")}/kubeconfig",
                 config = clientConfig,
-                query = mapOf(
-                    "expiry_seconds" to SdkClient.queryValue(expirySeconds),
-                    "type" to SdkClient.queryValue(type)
-                ),
+                query =
+                    mapOf(
+                        "expiry_seconds" to SdkClient.queryValue(expirySeconds),
+                        "type" to SdkClient.queryValue(type),
+                    ),
                 operationId = "kubernetesGetKubeconfig",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -891,40 +922,50 @@ internal object KubernetesGetKubeconfigOperation {
 
 internal object KubernetesGetCredentialsOperation {
     /**
-     * This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which
-     * cannot parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters
-     * supporting it, and certificate-based authentication otherwise. For a list of supported versions and more
-     * information, see "How to Connect to a DigitalOcean Kubernetes Cluster". To retrieve credentials for accessing a
-     * Kubernetes cluster, send a GET request to…
+     * This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes
+     * clients which cannot parse kubeconfig files. The resulting JSON object contains token-based
+     * authentication for clusters supporting it, and certificate-based authentication otherwise.
+     * For a list of supported versions and more information, see "How to Connect to a DigitalOcean
+     * Kubernetes Cluster". To retrieve credentials for accessing a Kubernetes cluster, send a GET
+     * request to…
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param expirySeconds The duration in seconds that the returned Kubernetes
-     *   credentials will be valid. If not set or 0, the credentials will have a 7 day
-     *   expiry.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param expirySeconds The duration in seconds that the returned Kubernetes credentials will be
+     *   valid. If not set or 0, the credentials will have a 7 day expiry.
      */
     suspend fun kubernetesGetCredentials(
         clientConfig: ClientConfig,
         clusterId: String,
         expirySeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Credentials {
-        return kubernetesGetCredentialsWithRawResponse(clientConfig, clusterId, expirySeconds, options).data
+        return kubernetesGetCredentialsWithRawResponse(
+                clientConfig,
+                clusterId,
+                expirySeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesGetCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesGetCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesGetCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         expirySeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Credentials> {
         Validation.validateUuid("cluster_id", clusterId)
 
         if (expirySeconds != null) {
-            Validation.validateRange("expiry_seconds", expirySeconds, Validation.RangeOpts(min = 0.0))
+            Validation.validateRange(
+                "expiry_seconds",
+                expirySeconds,
+                Validation.RangeOpts(min = 0.0),
+            )
         }
 
         return SdkClient.request<Credentials>(
@@ -936,13 +977,14 @@ internal object KubernetesGetCredentialsOperation {
                 query = mapOf("expiry_seconds" to SdkClient.queryValue(expirySeconds)),
                 operationId = "kubernetesGetCredentials",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -950,28 +992,27 @@ internal object KubernetesGetCredentialsOperation {
 
 internal object KubernetesGetAvailableUpgradesOperation {
     /**
-     * To determine whether a cluster can be upgraded, and the versions to which it can be upgraded, send a GET request
-     * to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+     * To determine whether a cluster can be upgraded, and the versions to which it can be upgraded,
+     * send a GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesGetAvailableUpgrades(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AvailableUpgrades {
         return kubernetesGetAvailableUpgradesWithRawResponse(clientConfig, clusterId, options).data
     }
 
     /**
-     * [kubernetesGetAvailableUpgrades], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [kubernetesGetAvailableUpgrades], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesGetAvailableUpgradesWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AvailableUpgrades> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -983,13 +1024,14 @@ internal object KubernetesGetAvailableUpgradesOperation {
                 config = clientConfig,
                 operationId = "kubernetesGetAvailableUpgrades",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -997,32 +1039,34 @@ internal object KubernetesGetAvailableUpgradesOperation {
 
 internal object KubernetesUpgradeClusterOperation {
     /**
-     * To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
-     * Available upgrade versions for a cluster can be fetched from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+     * To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a
+     * POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request
+     * must specify a version attribute. Available upgrade versions for a cluster can be fetched
+     * from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param version The slug identifier for the version of Kubernetes that the
-     *   cluster will be upgraded to.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param version The slug identifier for the version of Kubernetes that the cluster will be
+     *   upgraded to.
      */
     suspend fun kubernetesUpgradeCluster(
         clientConfig: ClientConfig,
         clusterId: String,
         version: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return kubernetesUpgradeClusterWithRawResponse(clientConfig, clusterId, version, options).data
+        return kubernetesUpgradeClusterWithRawResponse(clientConfig, clusterId, version, options)
+            .data
     }
 
     /**
-     * [kubernetesUpgradeCluster], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesUpgradeCluster], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesUpgradeClusterWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         version: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -1036,13 +1080,14 @@ internal object KubernetesUpgradeClusterOperation {
                 operationId = "kubernetesUpgradeCluster",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1053,24 +1098,24 @@ internal object KubernetesListNodePoolsOperation {
      * To list all of the node pools in a Kubernetes clusters, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools`.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesListNodePools(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllNodePools {
         return kubernetesListNodePoolsWithRawResponse(clientConfig, clusterId, options).data
     }
 
     /**
-     * [kubernetesListNodePools], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesListNodePools], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesListNodePoolsWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllNodePools> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -1082,13 +1127,14 @@ internal object KubernetesListNodePoolsOperation {
                 config = clientConfig,
                 operationId = "kubernetesListNodePools",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1099,24 +1145,26 @@ internal object KubernetesAddNodePoolOperation {
      * To add an additional node pool to a Kubernetes clusters, send a POST request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools` with the following attributes.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesAddNodePool(
         clientConfig: ClientConfig,
         clusterId: String,
         body: KubernetesNodePoolRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NodePoolCreate {
         return kubernetesAddNodePoolWithRawResponse(clientConfig, clusterId, body, options).data
     }
 
-    /** [kubernetesAddNodePool], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesAddNodePool], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesAddNodePoolWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         body: KubernetesNodePoolRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NodePoolCreate> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -1129,13 +1177,14 @@ internal object KubernetesAddNodePoolOperation {
                 body = body,
                 operationId = "kubernetesAddNodePool",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1146,26 +1195,28 @@ internal object KubernetesGetNodePoolOperation {
      * To show information about a specific node pool in a Kubernetes cluster, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node
-     *   pool.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node pool.
      */
     suspend fun kubernetesGetNodePool(
         clientConfig: ClientConfig,
         clusterId: String,
         nodePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingNodePool {
-        return kubernetesGetNodePoolWithRawResponse(clientConfig, clusterId, nodePoolId, options).data
+        return kubernetesGetNodePoolWithRawResponse(clientConfig, clusterId, nodePoolId, options)
+            .data
     }
 
-    /** [kubernetesGetNodePool], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesGetNodePool], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesGetNodePoolWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         nodePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingNodePool> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -1180,13 +1231,14 @@ internal object KubernetesGetNodePoolOperation {
                 config = clientConfig,
                 operationId = "kubernetesGetNodePool",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1194,32 +1246,31 @@ internal object KubernetesGetNodePoolOperation {
 
 internal object KubernetesUpdateNodePoolOperation {
     /**
-     * To update the name of a node pool, edit the tags applied to it, or adjust its number of nodes, send a PUT request
-     * to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following attributes.
+     * To update the name of a node pool, edit the tags applied to it, or adjust its number of
+     * nodes, send a PUT request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following
+     * attributes.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node
-     *   pool.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node pool.
      * @param name A human-readable name for the node pool.
      * @param count The number of Droplet instances in the node pool.
-     * @param tags An array containing the tags applied to the node pool. All node
-     *   pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
-     *   Requires `tag:read` scope.
-     * @param labels An object of key/value mappings specifying labels to apply to
-     *   all nodes in a pool. Labels will automatically be applied to all existing
-     *   nodes and any subsequent nodes added to the pool. Note that when a label is
-     *   removed, it is not deleted from the nodes in the pool.
-     * @param taints An array of taints to apply to all nodes in a pool. Taints will
-     *   automatically be applied to all existing nodes and any subsequent nodes added
-     *   to the pool. When a taint is removed, it is deleted from all nodes in the
+     * @param tags An array containing the tags applied to the node pool. All node pools are
+     *   automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read`
+     *   scope.
+     * @param labels An object of key/value mappings specifying labels to apply to all nodes in a
+     *   pool. Labels will automatically be applied to all existing nodes and any subsequent nodes
+     *   added to the pool. Note that when a label is removed, it is not deleted from the nodes in
+     *   the pool.
+     * @param taints An array of taints to apply to all nodes in a pool. Taints will automatically
+     *   be applied to all existing nodes and any subsequent nodes added to the pool. When a taint
+     *   is removed, it is deleted from all nodes in the pool.
+     * @param autoScale A boolean value indicating whether auto-scaling is enabled for this node
      *   pool.
-     * @param autoScale A boolean value indicating whether auto-scaling is enabled
-     *   for this node pool.
-     * @param minNodes The minimum number of nodes that this node pool can be
-     *   auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
-     * @param maxNodes The maximum number of nodes that this node pool can be
-     *   auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
+     * @param minNodes The minimum number of nodes that this node pool can be auto-scaled to. The
+     *   value will be `0` if `auto_scale` is set to `false`.
+     * @param maxNodes The maximum number of nodes that this node pool can be auto-scaled to. The
+     *   value will be `0` if `auto_scale` is set to `false`.
      */
     suspend fun kubernetesUpdateNodePool(
         clientConfig: ClientConfig,
@@ -1233,26 +1284,28 @@ internal object KubernetesUpdateNodePoolOperation {
         autoScale: Boolean? = null,
         minNodes: Long? = null,
         maxNodes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NodePoolUpdate {
         return kubernetesUpdateNodePoolWithRawResponse(
-            clientConfig,
-            clusterId,
-            nodePoolId,
-            name,
-            count,
-            tags,
-            labels,
-            taints,
-            autoScale,
-            minNodes,
-            maxNodes,
-            options
-        ).data
+                clientConfig,
+                clusterId,
+                nodePoolId,
+                name,
+                count,
+                tags,
+                labels,
+                taints,
+                autoScale,
+                minNodes,
+                maxNodes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesUpdateNodePool], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesUpdateNodePool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesUpdateNodePoolWithRawResponse(
         clientConfig: ClientConfig,
@@ -1266,7 +1319,7 @@ internal object KubernetesUpdateNodePoolOperation {
         autoScale: Boolean? = null,
         minNodes: Long? = null,
         maxNodes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NodePoolUpdate> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -1279,25 +1332,27 @@ internal object KubernetesUpdateNodePoolOperation {
                     "/${SdkClient.encodePathSegment(clusterId, name = "cluster_id")}/node_pools" +
                     "/${SdkClient.encodePathSegment(nodePoolId, name = "node_pool_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "count" to count,
-                    "tags" to SdkClient.omitIfNull(tags),
-                    "labels" to SdkClient.omitIfNull(labels),
-                    "taints" to SdkClient.omitIfNull(taints),
-                    "auto_scale" to SdkClient.omitIfNull(autoScale),
-                    "min_nodes" to SdkClient.omitIfNull(minNodes),
-                    "max_nodes" to SdkClient.omitIfNull(maxNodes)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "count" to count,
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "labels" to SdkClient.omitIfNull(labels),
+                        "taints" to SdkClient.omitIfNull(taints),
+                        "auto_scale" to SdkClient.omitIfNull(autoScale),
+                        "min_nodes" to SdkClient.omitIfNull(minNodes),
+                        "max_nodes" to SdkClient.omitIfNull(maxNodes),
+                    ),
                 operationId = "kubernetesUpdateNodePool",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1306,31 +1361,32 @@ internal object KubernetesUpdateNodePoolOperation {
 internal object KubernetesDeleteNodePoolOperation {
     /**
      * To delete a node pool, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no body will be
-     * returned in response to a successful request. Nodes in the pool will subsequently be drained and deleted.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no
+     * body will be returned in response to a successful request. Nodes in the pool will
+     * subsequently be drained and deleted.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node
-     *   pool.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node pool.
      */
     suspend fun kubernetesDeleteNodePool(
         clientConfig: ClientConfig,
         clusterId: String,
         nodePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return kubernetesDeleteNodePoolWithRawResponse(clientConfig, clusterId, nodePoolId, options).data
+        return kubernetesDeleteNodePoolWithRawResponse(clientConfig, clusterId, nodePoolId, options)
+            .data
     }
 
     /**
-     * [kubernetesDeleteNodePool], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesDeleteNodePool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesDeleteNodePoolWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         nodePoolId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -1346,13 +1402,14 @@ internal object KubernetesDeleteNodePoolOperation {
                 operationId = "kubernetesDeleteNodePool",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

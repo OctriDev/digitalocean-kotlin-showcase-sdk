@@ -9,336 +9,265 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The connection details for OpenSearch dashboard.
- */
+/** The connection details for OpenSearch dashboard. */
 data class DatabaseClusterUiConnection(
     /**
-     * This is provided as a convenience and should be able to be constructed by the other attributes.
+     * This is provided as a convenience and should be able to be constructed by the other
+     * attributes.
      */
     val uri: String? = null,
-    /**
-     * The FQDN pointing to the opensearch cluster's current primary node.
-     */
+    /** The FQDN pointing to the opensearch cluster's current primary node. */
     val host: String? = null,
-    /**
-     * The port on which the opensearch dashboard is listening.
-     */
+    /** The port on which the opensearch dashboard is listening. */
     val port: Long? = null,
     /**
      * The default user for the opensearch dashboard. Requires `database:view_credentials` scope.
      */
     val user: String? = null,
     /**
-     * The randomly generated password for the default user. Requires `database:view_credentials` scope.
+     * The randomly generated password for the default user. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The connection details for Schema Registry.
- */
+/** The connection details for Schema Registry. */
 data class DatabaseClusterSchemaRegistryConnection(
     /**
-     * This is provided as a convenience and should be able to be constructed by the other attributes.
+     * This is provided as a convenience and should be able to be constructed by the other
+     * attributes.
      */
     val uri: String? = null,
-    /**
-     * The FQDN pointing to the schema registry connection uri.
-     */
+    /** The FQDN pointing to the schema registry connection uri. */
     val host: String? = null,
-    /**
-     * The port on which the schema registry is listening.
-     */
+    /** The port on which the schema registry is listening. */
     val port: Long? = null,
-    /**
-     * The default user for the schema registry. Requires `database:view_credentials` scope.
-     */
+    /** The default user for the schema registry. Requires `database:view_credentials` scope. */
     val user: String? = null,
     /**
-     * The randomly generated password for the schema registry. Requires `database:view_credentials` scope.
+     * The randomly generated password for the schema registry. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
 data class DatabaseClusterConnection(
     /**
-     * A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
-     * able to be constructed by the other attributes.
+     * A connection string in the format accepted by the `psql` command. This is provided as a
+     * convenience and should be able to be constructed by the other attributes.
      */
     val uri: String? = null,
-    /**
-     * The name of the default database.
-     */
+    /** The name of the default database. */
     val database: String? = null,
-    /**
-     * The FQDN pointing to the database cluster's current primary node.
-     */
+    /** The FQDN pointing to the database cluster's current primary node. */
     val host: String? = null,
-    /**
-     * The port on which the database cluster is listening.
-     */
+    /** The port on which the database cluster is listening. */
     val port: Long? = null,
-    /**
-     * The default user for the database. Requires `database:view_credentials` scope.
-     */
+    /** The default user for the database. Requires `database:view_credentials` scope. */
     val user: String? = null,
     /**
-     * The randomly generated password for the default user. Requires `database:view_credentials` scope.
+     * The randomly generated password for the default user. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
 data class DatabaseClusterPrivateConnection(
     /**
-     * A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
-     * able to be constructed by the other attributes.
+     * A connection string in the format accepted by the `psql` command. This is provided as a
+     * convenience and should be able to be constructed by the other attributes.
      */
     val uri: String? = null,
-    /**
-     * The name of the default database.
-     */
+    /** The name of the default database. */
     val database: String? = null,
-    /**
-     * The FQDN pointing to the database cluster's current primary node.
-     */
+    /** The FQDN pointing to the database cluster's current primary node. */
     val host: String? = null,
-    /**
-     * The port on which the database cluster is listening.
-     */
+    /** The port on which the database cluster is listening. */
     val port: Long? = null,
-    /**
-     * The default user for the database. Requires `database:view_credentials` scope.
-     */
+    /** The default user for the database. Requires `database:view_credentials` scope. */
     val user: String? = null,
     /**
-     * The randomly generated password for the default user. Requires `database:view_credentials` scope.
+     * The randomly generated password for the default user. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
 data class DatabaseClusterStandbyConnection(
     /**
-     * A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
-     * able to be constructed by the other attributes.
+     * A connection string in the format accepted by the `psql` command. This is provided as a
+     * convenience and should be able to be constructed by the other attributes.
      */
     val uri: String? = null,
-    /**
-     * The name of the default database.
-     */
+    /** The name of the default database. */
     val database: String? = null,
-    /**
-     * The FQDN pointing to the database cluster's current primary node.
-     */
+    /** The FQDN pointing to the database cluster's current primary node. */
     val host: String? = null,
-    /**
-     * The port on which the database cluster is listening.
-     */
+    /** The port on which the database cluster is listening. */
     val port: Long? = null,
-    /**
-     * The default user for the database. Requires `database:view_credentials` scope.
-     */
+    /** The default user for the database. Requires `database:view_credentials` scope. */
     val user: String? = null,
     /**
-     * The randomly generated password for the default user. Requires `database:view_credentials` scope.
+     * The randomly generated password for the default user. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
 data class DatabaseClusterStandbyPrivateConnection(
     /**
-     * A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
-     * able to be constructed by the other attributes.
+     * A connection string in the format accepted by the `psql` command. This is provided as a
+     * convenience and should be able to be constructed by the other attributes.
      */
     val uri: String? = null,
-    /**
-     * The name of the default database.
-     */
+    /** The name of the default database. */
     val database: String? = null,
-    /**
-     * The FQDN pointing to the database cluster's current primary node.
-     */
+    /** The FQDN pointing to the database cluster's current primary node. */
     val host: String? = null,
-    /**
-     * The port on which the database cluster is listening.
-     */
+    /** The port on which the database cluster is listening. */
     val port: Long? = null,
-    /**
-     * The default user for the database. Requires `database:view_credentials` scope.
-     */
+    /** The default user for the database. Requires `database:view_credentials` scope. */
     val user: String? = null,
     /**
-     * The randomly generated password for the default user. Requires `database:view_credentials` scope.
+     * The randomly generated password for the default user. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
 data class DatabaseClusterMaintenanceWindow(
-    /**
-     * The day of the week on which to apply maintenance updates.
-     */
+    /** The day of the week on which to apply maintenance updates. */
     val day: String,
-    /**
-     * The hour in UTC at which maintenance updates will be applied in 24 hour format.
-     */
+    /** The hour in UTC at which maintenance updates will be applied in 24 hour format. */
     val hour: String,
     /**
-     * A boolean value indicating whether any maintenance is scheduled to be performed in the next window.
+     * A boolean value indicating whether any maintenance is scheduled to be performed in the next
+     * window.
      */
     val pending: Boolean? = null,
-    /**
-     * A list of strings, each containing information about a pending maintenance update.
-     */
-    val description: List<String>? = null
+    /** A list of strings, each containing information about a pending maintenance update. */
+    val description: List<String>? = null,
 ) : SdkResource()
 
 data class DatabaseCluster(
-    /**
-     * A unique, human-readable name referring to a database cluster.
-     */
+    /** A unique, human-readable name referring to a database cluster. */
     val name: String,
     /**
-     * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL,
-     * "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch,
-     * "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced
-     * Edition. Advanced Edition engines are currently in public preview.
+     * A slug representing the database engine used for the cluster. The possible values are: "pg"
+     * for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for
+     * Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL
+     * Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced Edition engines
+     * are currently in public preview.
      */
     val engine: DatabaseClusterEngineEnum,
-    /**
-     * The number of nodes in the database cluster.
-     */
+    /** The number of nodes in the database cluster. */
     @JsonProperty("num_nodes") val numNodes: Long,
-    /**
-     * The slug identifier representing the size of the nodes in the database cluster.
-     */
+    /** The slug identifier representing the size of the nodes in the database cluster. */
     val size: String,
-    /**
-     * The slug identifier for the region where the database cluster is located.
-     */
+    /** The slug identifier for the region where the database cluster is located. */
     val region: String,
-    /**
-     * A unique ID that can be used to identify and reference a database cluster.
-     */
+    /** A unique ID that can be used to identify and reference a database cluster. */
     val id: String? = null,
-    /**
-     * A string representing the version of the database engine in use for the cluster.
-     */
+    /** A string representing the version of the database engine in use for the cluster. */
     val version: String? = null,
-    /**
-     * A string representing the semantic version of the database engine in use for the cluster.
-     */
+    /** A string representing the semantic version of the database engine in use for the cluster. */
     @JsonProperty("semantic_version") val semanticVersion: String? = null,
-    /**
-     * A string representing the current status of the database cluster.
-     */
+    /** A string representing the current status of the database cluster. */
     val status: DatabaseClusterStatusEnum? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the database cluster was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the database
+     * cluster was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster
-     * when creating a new database cluster, it will be assigned to your account's default VPC for the region. Requires
-     * `vpc:read` scope.
+     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If
+     * excluded, the cluster when creating a new database cluster, it will be assigned to your
+     * account's default VPC for the region. Requires `vpc:read` scope.
      */
     @JsonProperty("private_network_uuid") val privateNetworkUuid: String? = null,
     /**
      * An array of tags (as strings) to apply to the database cluster. Requires `tag:create` scope.
      */
     val tags: List<String>? = null,
-    /**
-     * An array of strings containing the names of databases created in the database cluster.
-     */
+    /** An array of strings containing the names of databases created in the database cluster. */
     @JsonProperty("db_names") val dbNames: List<String>? = null,
-    /**
-     * The connection details for OpenSearch dashboard.
-     */
+    /** The connection details for OpenSearch dashboard. */
     @JsonProperty("ui_connection") val uiConnection: DatabaseClusterUiConnection? = null,
-    /**
-     * The connection details for Schema Registry.
-     */
+    /** The connection details for Schema Registry. */
     @JsonProperty("schema_registry_connection")
     val schemaRegistryConnection: DatabaseClusterSchemaRegistryConnection? = null,
     val connection: DatabaseClusterConnection? = null,
-    @JsonProperty("private_connection") val privateConnection: DatabaseClusterPrivateConnection? = null,
-    @JsonProperty("standby_connection") val standbyConnection: DatabaseClusterStandbyConnection? = null,
+    @JsonProperty("private_connection")
+    val privateConnection: DatabaseClusterPrivateConnection? = null,
+    @JsonProperty("standby_connection")
+    val standbyConnection: DatabaseClusterStandbyConnection? = null,
     @JsonProperty("standby_private_connection")
     val standbyPrivateConnection: DatabaseClusterStandbyPrivateConnection? = null,
     val users: List<DatabaseUser>? = null,
-    @JsonProperty("maintenance_window") val maintenanceWindow: DatabaseClusterMaintenanceWindow? = null,
+    @JsonProperty("maintenance_window")
+    val maintenanceWindow: DatabaseClusterMaintenanceWindow? = null,
     /**
-     * The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster,
-     * it will be assigned to your default project. Requires `project:assign_resource` scope.
+     * The ID of the project that the database cluster is assigned to. If excluded when creating a
+     * new database cluster, it will be assigned to your default project. Requires
+     * `project:assign_resource` scope.
      */
     @JsonProperty("project_id") val projectId: String? = null,
     val rules: List<FirewallRule>? = null,
     /**
-     * A timestamp referring to the date when the particular version will no longer be supported. If null, the version
-     * does not have an end of life timeline.
+     * A timestamp referring to the date when the particular version will no longer be supported. If
+     * null, the version does not have an end of life timeline.
      */
     @JsonProperty("version_end_of_life") val versionEndOfLife: String? = null,
     /**
-     * A timestamp referring to the date when the particular version will no longer be available for creating new
-     * clusters. If null, the version does not have an end of availability timeline.
+     * A timestamp referring to the date when the particular version will no longer be available for
+     * creating new clusters. If null, the version does not have an end of availability timeline.
      */
     @JsonProperty("version_end_of_availability") val versionEndOfAvailability: String? = null,
     /**
-     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
-     * what is provided as a base amount from the 'size' and any previously added additional storage.
+     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to
+     * the cluster, beyond what is provided as a base amount from the 'size' and any previously
+     * added additional storage.
      */
     @JsonProperty("storage_size_mib") val storageSizeMib: Long? = null,
     /**
-     * Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node
-     * and a second entry for the cluster's standby node(s).
+     * Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the
+     * cluster's primary node and a second entry for the cluster's standby node(s).
      */
     @JsonProperty("metrics_endpoints") val metricsEndpoints: List<DatabaseServiceEndpoint>? = null,
     /**
-     * Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null,
-     * autoscaling is not configured for the cluster.
+     * Autoscaling configuration for the database cluster. Currently only supports storage
+     * autoscaling. If null, autoscaling is not configured for the cluster.
      */
     val autoscale: DatabaseAutoscaleParams? = null,
-    /**
-     * DigitalOcean-specific settings for the database cluster, including custom service CNAMEs.
-     */
-    @JsonProperty("do_settings") val doSettings: DoSettings? = null
+    /** DigitalOcean-specific settings for the database cluster, including custom service CNAMEs. */
+    @JsonProperty("do_settings") val doSettings: DoSettings? = null,
 ) : SdkResource()
 
 /**
- * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql"
- * for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for
- * Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced
- * Edition engines are currently in public preview.
+ * A slug representing the database engine used for the cluster. The possible values are: "pg" for
+ * PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka,
+ * "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition,
+ * and "advanced_mysql" for MySQL Advanced Edition. Advanced Edition engines are currently in public
+ * preview.
  */
-class DatabaseClusterEngineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DatabaseClusterEngineEnum && value == other.value
+class DatabaseClusterEngineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DatabaseClusterEngineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -354,18 +283,18 @@ class DatabaseClusterEngineEnum private constructor(
         @JvmField val ADVANCED_MYSQL = DatabaseClusterEngineEnum("advanced_mysql")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabaseClusterEngineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabaseClusterEngineEnum(value)
     }
 }
 
-/**
- * A string representing the current status of the database cluster.
- */
-class DatabaseClusterStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DatabaseClusterStatusEnum && value == other.value
+/** A string representing the current status of the database cluster. */
+class DatabaseClusterStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DatabaseClusterStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -377,18 +306,15 @@ class DatabaseClusterStatusEnum private constructor(
         @JvmField val FORKING = DatabaseClusterStatusEnum("forking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabaseClusterStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabaseClusterStatusEnum(value)
     }
 }
 
-/**
- * The connection details for OpenSearch dashboard.
- */
+/** The connection details for OpenSearch dashboard. */
 class DatabaseClusterRequestUiConnection : SdkResource()
 
-/**
- * The connection details for Schema Registry.
- */
+/** The connection details for Schema Registry. */
 class DatabaseClusterRequestSchemaRegistryConnection : SdkResource()
 
 class DatabaseClusterRequestConnection : SdkResource()
@@ -400,102 +326,90 @@ class DatabaseClusterRequestStandbyConnection : SdkResource()
 class DatabaseClusterRequestStandbyPrivateConnection : SdkResource()
 
 data class DatabaseClusterRequestMaintenanceWindow(
-    /**
-     * The day of the week on which to apply maintenance updates.
-     */
+    /** The day of the week on which to apply maintenance updates. */
     val day: String,
-    /**
-     * The hour in UTC at which maintenance updates will be applied in 24 hour format.
-     */
-    val hour: String
+    /** The hour in UTC at which maintenance updates will be applied in 24 hour format. */
+    val hour: String,
 ) : SdkResource()
 
 data class DatabaseClusterRequest(
-    /**
-     * A unique, human-readable name referring to a database cluster.
-     */
+    /** A unique, human-readable name referring to a database cluster. */
     val name: String,
     /**
-     * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL,
-     * "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch,
-     * "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced
-     * Edition. Advanced Edition engines are currently in public preview.
+     * A slug representing the database engine used for the cluster. The possible values are: "pg"
+     * for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for
+     * Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL
+     * Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced Edition engines
+     * are currently in public preview.
      */
     val engine: DatabaseClusterRequestEngineEnum,
-    /**
-     * The number of nodes in the database cluster.
-     */
+    /** The number of nodes in the database cluster. */
     @JsonProperty("num_nodes") val numNodes: Long,
-    /**
-     * The slug identifier representing the size of the nodes in the database cluster.
-     */
+    /** The slug identifier representing the size of the nodes in the database cluster. */
     val size: String,
-    /**
-     * The slug identifier for the region where the database cluster is located.
-     */
+    /** The slug identifier for the region where the database cluster is located. */
     val region: String,
-    /**
-     * A string representing the version of the database engine in use for the cluster.
-     */
+    /** A string representing the version of the database engine in use for the cluster. */
     val version: String? = null,
     /**
-     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster
-     * when creating a new database cluster, it will be assigned to your account's default VPC for the region. Requires
-     * `vpc:read` scope.
+     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If
+     * excluded, the cluster when creating a new database cluster, it will be assigned to your
+     * account's default VPC for the region. Requires `vpc:read` scope.
      */
     @JsonProperty("private_network_uuid") val privateNetworkUuid: String? = null,
     /**
      * An array of tags (as strings) to apply to the database cluster. Requires `tag:create` scope.
      */
     val tags: List<String>? = null,
-    /**
-     * The connection details for OpenSearch dashboard.
-     */
+    /** The connection details for OpenSearch dashboard. */
     @JsonProperty("ui_connection") val uiConnection: DatabaseClusterRequestUiConnection? = null,
-    /**
-     * The connection details for Schema Registry.
-     */
+    /** The connection details for Schema Registry. */
     @JsonProperty("schema_registry_connection")
     val schemaRegistryConnection: DatabaseClusterRequestSchemaRegistryConnection? = null,
     val connection: DatabaseClusterRequestConnection? = null,
-    @JsonProperty("private_connection") val privateConnection: DatabaseClusterRequestPrivateConnection? = null,
-    @JsonProperty("standby_connection") val standbyConnection: DatabaseClusterRequestStandbyConnection? = null,
+    @JsonProperty("private_connection")
+    val privateConnection: DatabaseClusterRequestPrivateConnection? = null,
+    @JsonProperty("standby_connection")
+    val standbyConnection: DatabaseClusterRequestStandbyConnection? = null,
     @JsonProperty("standby_private_connection")
     val standbyPrivateConnection: DatabaseClusterRequestStandbyPrivateConnection? = null,
-    @JsonProperty("maintenance_window") val maintenanceWindow: DatabaseClusterRequestMaintenanceWindow? = null,
+    @JsonProperty("maintenance_window")
+    val maintenanceWindow: DatabaseClusterRequestMaintenanceWindow? = null,
     /**
-     * The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster,
-     * it will be assigned to your default project. Requires `project:assign_resource` scope.
+     * The ID of the project that the database cluster is assigned to. If excluded when creating a
+     * new database cluster, it will be assigned to your default project. Requires
+     * `project:assign_resource` scope.
      */
     @JsonProperty("project_id") val projectId: String? = null,
     val rules: List<FirewallRuleRequest>? = null,
     /**
-     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
-     * what is provided as a base amount from the 'size' and any previously added additional storage.
+     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to
+     * the cluster, beyond what is provided as a base amount from the 'size' and any previously
+     * added additional storage.
      */
     @JsonProperty("storage_size_mib") val storageSizeMib: Long? = null,
     /**
-     * Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null,
-     * autoscaling is not configured for the cluster.
+     * Autoscaling configuration for the database cluster. Currently only supports storage
+     * autoscaling. If null, autoscaling is not configured for the cluster.
      */
     val autoscale: DatabaseAutoscaleParams? = null,
-    /**
-     * DigitalOcean-specific settings for the database cluster, including custom service CNAMEs.
-     */
-    @JsonProperty("do_settings") val doSettings: DoSettings? = null
+    /** DigitalOcean-specific settings for the database cluster, including custom service CNAMEs. */
+    @JsonProperty("do_settings") val doSettings: DoSettings? = null,
 ) : SdkResource()
 
 /**
- * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql"
- * for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for
- * Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced
- * Edition engines are currently in public preview.
+ * A slug representing the database engine used for the cluster. The possible values are: "pg" for
+ * PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka,
+ * "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition,
+ * and "advanced_mysql" for MySQL Advanced Edition. Advanced Edition engines are currently in public
+ * preview.
  */
-class DatabaseClusterRequestEngineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DatabaseClusterRequestEngineEnum && value == other.value
+class DatabaseClusterRequestEngineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DatabaseClusterRequestEngineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -511,6 +425,7 @@ class DatabaseClusterRequestEngineEnum private constructor(
         @JvmField val ADVANCED_MYSQL = DatabaseClusterRequestEngineEnum("advanced_mysql")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabaseClusterRequestEngineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabaseClusterRequestEngineEnum(value)
     }
 }

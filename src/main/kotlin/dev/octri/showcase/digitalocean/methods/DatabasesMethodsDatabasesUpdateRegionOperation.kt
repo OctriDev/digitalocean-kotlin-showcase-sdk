@@ -12,30 +12,40 @@ import dev.octri.showcase.digitalocean.models.ApiError
 
 internal object DatabasesMethodsDatabasesUpdateRegionOperation {
     /**
-     * To migrate a database cluster to a new region, send a `PUT` request to `/v2/databases/$DATABASE_ID/migrate`. The
-     * body of the request must specify a `region` attribute. A successful request will receive a 202 Accepted status
-     * code with no body in response. Querying the database cluster will show that its `status` attribute will now be
-     * set to `migrating`. This will transition back to `online` when the migration has completed.
+     * To migrate a database cluster to a new region, send a `PUT` request to
+     * `/v2/databases/$DATABASE_ID/migrate`. The body of the request must specify a `region`
+     * attribute. A successful request will receive a 202 Accepted status code with no body in
+     * response. Querying the database cluster will show that its `status` attribute will now be set
+     * to `migrating`. This will transition back to `online` when the migration has completed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
-     * @param region A slug identifier for the region to which the database cluster
-     *   will be migrated.
+     * @param region A slug identifier for the region to which the database cluster will be
+     *   migrated.
      */
     suspend fun databasesUpdateRegion(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         region: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateRegionWithRawResponse(clientConfig, databaseClusterUuid, region, options).data
+        return databasesUpdateRegionWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                region,
+                options,
+            )
+            .data
     }
 
-    /** [databasesUpdateRegion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesUpdateRegion], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesUpdateRegionWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         region: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -50,13 +60,14 @@ internal object DatabasesMethodsDatabasesUpdateRegionOperation {
                 operationId = "databasesUpdateRegion",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

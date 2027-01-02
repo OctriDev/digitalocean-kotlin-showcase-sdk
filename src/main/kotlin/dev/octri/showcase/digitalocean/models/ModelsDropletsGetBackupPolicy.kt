@@ -5,6 +5,5 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class DropletBackupPolicyResponse(
-    val policy: DropletBackupPolicyRecord? = null
-) : SdkResource()
+data class DropletBackupPolicyResponse(val policy: DropletBackupPolicyRecord? = null) :
+    SdkResource()

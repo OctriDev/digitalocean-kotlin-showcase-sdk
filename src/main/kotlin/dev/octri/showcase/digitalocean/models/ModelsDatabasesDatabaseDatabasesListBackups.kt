@@ -7,26 +7,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DatabaseBackupsScheduledBackupTime(
-    /**
-     * The hour of the day when the backup is scheduled (in UTC).
-     */
+    /** The hour of the day when the backup is scheduled (in UTC). */
     @JsonProperty("backup_hour") val backupHour: Long? = null,
-    /**
-     * The minute of the hour when the backup is scheduled.
-     */
+    /** The minute of the hour when the backup is scheduled. */
     @JsonProperty("backup_minute") val backupMinute: Long? = null,
-    /**
-     * The frequency, in hours, at which backups are taken.
-     */
-    @JsonProperty("backup_interval_hours") val backupIntervalHours: Long? = null
+    /** The frequency, in hours, at which backups are taken. */
+    @JsonProperty("backup_interval_hours") val backupIntervalHours: Long? = null,
 ) : SdkResource()
 
 data class DatabaseBackups(
     val backups: List<Backup>,
-    @JsonProperty("scheduled_backup_time") val scheduledBackupTime: DatabaseBackupsScheduledBackupTime? = null,
+    @JsonProperty("scheduled_backup_time")
+    val scheduledBackupTime: DatabaseBackupsScheduledBackupTime? = null,
     /**
-     * If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in
-     * progress, this attribute will be hidden.
+     * If a backup is currently in progress, this attribute shows the percentage of completion. If
+     * no backup is in progress, this attribute will be hidden.
      */
-    @JsonProperty("backup_progress") val backupProgress: String? = null
+    @JsonProperty("backup_progress") val backupProgress: String? = null,
 ) : SdkResource()

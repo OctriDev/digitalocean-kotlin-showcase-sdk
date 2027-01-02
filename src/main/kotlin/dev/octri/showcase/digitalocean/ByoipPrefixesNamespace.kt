@@ -14,273 +14,304 @@ import kotlinx.coroutines.flow.Flow
 
 class ByoipPrefixesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
-     * process of bringing your BYOIP Prefix into your account. The response will include the details of the created
-     * prefix, including its UUID and status.
+     * To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request
+     * will initiate the process of bringing your BYOIP Prefix into your account. The response will
+     * include the details of the created prefix, including its UUID and status.
      */
     suspend fun create(
         prefix: String,
         region: String,
         signature: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixCreateResponse {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesCreate(
             clientConfig,
             prefix,
             region,
             signature,
-            options
+            options,
         )
     }
 
     /**
-     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list
-     * of all BYOIP prefixes associated with the account.
+     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response
+     * will return a list of all BYOIP prefixes associated with the account.
      */
-    suspend fun list(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): ByoipPrefixList {
+    suspend fun list(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): ByoipPrefixList {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesList(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list
-     * of all BYOIP prefixes associated with the account.
+     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response
+     * will return a list of all BYOIP prefixes associated with the account.
      */
-    fun listPaginated(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Flow<ByoipPrefix> {
+    fun listPaginated(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<ByoipPrefix> {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListPaginated(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list
-     * of all BYOIP prefixes associated with the account.
+     * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response
+     * will return a list of all BYOIP prefixes associated with the account.
      */
     fun listPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ByoipPrefixList, ByoipPrefix>> {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListPages(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
-     * return the details of the specified BYOIP prefix.
+     * To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A
+     * successful response will return the details of the specified BYOIP prefix.
      */
     suspend fun get(byoipPrefixUuid: String, options: RequestOptions? = null): ByoipPrefixGet {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesGet(
             clientConfig,
             byoipPrefixUuid,
-            options
+            options,
         )
     }
 
     /**
      * To delete a BYOIP prefix and remove it from your account, send a DELETE request to
-     * `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
-     * response. This indicates that the request was accepted and the prefix is being deleted.
+     * `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code
+     * with no body in response. This indicates that the request was accepted and the prefix is
+     * being deleted.
      */
     suspend fun delete(byoipPrefixUuid: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesDelete(
             clientConfig,
             byoipPrefixUuid,
-            options
+            options,
         )
     }
 
     /**
-     * To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can
-     * update the advertisement status of the prefix. The response will include the updated details of the prefix.
+     * To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`.
+     * Currently, you can update the advertisement status of the prefix. The response will include
+     * the updated details of the prefix.
      */
     suspend fun patch(
         byoipPrefixUuid: String,
         advertise: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixUpdateResponse {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesPatch(
             clientConfig,
             byoipPrefixUuid,
             advertise,
-            options
+            options,
         )
     }
 
     /**
      * To list resources associated with BYOIP prefixes, send a GET request to
-     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
-     * with the specified BYOIP prefix.
+     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of
+     * resources associated with the specified BYOIP prefix.
      */
     suspend fun listResources(
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByoipPrefixListResources {
         return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListResources(
             clientConfig,
             byoipPrefixUuid,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
      * To list resources associated with BYOIP prefixes, send a GET request to
-     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
-     * with the specified BYOIP prefix.
+     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of
+     * resources associated with the specified BYOIP prefix.
      */
     fun listResourcesPaginated(
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ByoipPrefixResource> {
-        return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListResourcesPaginated(
-            clientConfig,
-            byoipPrefixUuid,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+            .byoipPrefixesListResourcesPaginated(
+                clientConfig,
+                byoipPrefixUuid,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
      * To list resources associated with BYOIP prefixes, send a GET request to
-     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
-     * with the specified BYOIP prefix.
+     * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of
+     * resources associated with the specified BYOIP prefix.
      */
     fun listResourcesPages(
         byoipPrefixUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ByoipPrefixListResources, ByoipPrefixResource>> {
-        return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListResourcesPages(
-            clientConfig,
-            byoipPrefixUuid,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+            .byoipPrefixesListResourcesPages(
+                clientConfig,
+                byoipPrefixUuid,
+                perPage,
+                page,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ByoipPrefixesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ByoipPrefixesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
-         * process of bringing your BYOIP Prefix into your account. The response will include the details of the created
-         * prefix, including its UUID and status.
+         * To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful
+         * request will initiate the process of bringing your BYOIP Prefix into your account. The
+         * response will include the details of the created prefix, including its UUID and status.
          */
         suspend fun create(
             prefix: String,
             region: String,
             signature: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByoipPrefixCreateResponse> {
-            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesCreateWithRawResponse(
-                clientConfig,
-                prefix,
-                region,
-                signature,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+                .byoipPrefixesCreateWithRawResponse(
+                    clientConfig,
+                    prefix,
+                    region,
+                    signature,
+                    options,
+                )
         }
 
         /**
-         * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a
-         * list of all BYOIP prefixes associated with the account.
+         * To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful
+         * response will return a list of all BYOIP prefixes associated with the account.
          */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByoipPrefixList> {
-            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+                .byoipPrefixesListWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response
-         * will return the details of the specified BYOIP prefix.
+         * To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A
+         * successful response will return the details of the specified BYOIP prefix.
          */
-        suspend fun get(byoipPrefixUuid: String, options: RequestOptions? = null): SdkResponse<ByoipPrefixGet> {
-            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesGetWithRawResponse(
-                clientConfig,
-                byoipPrefixUuid,
-                options
-            )
+        suspend fun get(
+            byoipPrefixUuid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ByoipPrefixGet> {
+            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+                .byoipPrefixesGetWithRawResponse(
+                    clientConfig,
+                    byoipPrefixUuid,
+                    options,
+                )
         }
 
         /**
          * To delete a BYOIP prefix and remove it from your account, send a DELETE request to
-         * `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
-         * response. This indicates that the request was accepted and the prefix is being deleted.
+         * `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status
+         * code with no body in response. This indicates that the request was accepted and the
+         * prefix is being deleted.
          */
-        suspend fun delete(byoipPrefixUuid: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesDeleteWithRawResponse(
-                clientConfig,
-                byoipPrefixUuid,
-                options
-            )
+        suspend fun delete(
+            byoipPrefixUuid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+                .byoipPrefixesDeleteWithRawResponse(
+                    clientConfig,
+                    byoipPrefixUuid,
+                    options,
+                )
         }
 
         /**
-         * To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can
-         * update the advertisement status of the prefix. The response will include the updated details of the prefix.
+         * To update a BYOIP prefix, send a PATCH request to
+         * `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can update the advertisement
+         * status of the prefix. The response will include the updated details of the prefix.
          */
         suspend fun patch(
             byoipPrefixUuid: String,
             advertise: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByoipPrefixUpdateResponse> {
-            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesPatchWithRawResponse(
-                clientConfig,
-                byoipPrefixUuid,
-                advertise,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+                .byoipPrefixesPatchWithRawResponse(
+                    clientConfig,
+                    byoipPrefixUuid,
+                    advertise,
+                    options,
+                )
         }
 
         /**
          * To list resources associated with BYOIP prefixes, send a GET request to
-         * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources
-         * associated with the specified BYOIP prefix.
+         * `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of
+         * resources associated with the specified BYOIP prefix.
          */
         suspend fun listResources(
             byoipPrefixUuid: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByoipPrefixListResources> {
-            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes.byoipPrefixesListResourcesWithRawResponse(
-                clientConfig,
-                byoipPrefixUuid,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ByoipPrefixes
+                .byoipPrefixesListResourcesWithRawResponse(
+                    clientConfig,
+                    byoipPrefixUuid,
+                    perPage,
+                    page,
+                    options,
+                )
         }
-
     }
 }

@@ -48,15 +48,12 @@ import kotlinx.coroutines.flow.Flow
 object Insights {
     /**
      * To list alert instances for your account, send a GET request to
-     * `/v2/insights/alert-instances`. Alert instances are read-only records of
-     * alert rule firings against your resources.
-     * Results can optionally be filtered by `status`, `rule_id`, or
-     * `resource_urn`.
-     * Results are ordered by `triggered_at` descending (newest first). Because
-     * the list is append-only and continuously growing, offset-based pagination
-     * is best-effort: newly triggered instances may shift older rows onto
-     * subsequent pages between fetches. For stable pagination, filter by
-     * `rule_id` or a fixed time window on the client side.
+     * `/v2/insights/alert-instances`. Alert instances are read-only records of alert rule firings
+     * against your resources. Results can optionally be filtered by `status`, `rule_id`, or
+     * `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the
+     * list is append-only and continuously growing, offset-based pagination is best-effort: newly
+     * triggered instances may shift older rows onto subsequent pages between fetches. For stable
+     * pagination, filter by `rule_id` or a fixed time window on the client side.
      */
     suspend fun insightsListAlertInstances(
         clientConfig: ClientConfig,
@@ -65,29 +62,27 @@ object Insights {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAlertInstancesResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation.insightsListAlertInstances(
-            clientConfig,
-            perPage,
-            page,
-            status,
-            ruleId,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation
+            .insightsListAlertInstances(
+                clientConfig,
+                perPage,
+                page,
+                status,
+                ruleId,
+                resourceUrn,
+                options,
+            )
 
     /**
      * To list alert instances for your account, send a GET request to
-     * `/v2/insights/alert-instances`. Alert instances are read-only records of
-     * alert rule firings against your resources.
-     * Results can optionally be filtered by `status`, `rule_id`, or
-     * `resource_urn`.
-     * Results are ordered by `triggered_at` descending (newest first). Because
-     * the list is append-only and continuously growing, offset-based pagination
-     * is best-effort: newly triggered instances may shift older rows onto
-     * subsequent pages between fetches. For stable pagination, filter by
-     * `rule_id` or a fixed time window on the client side.
+     * `/v2/insights/alert-instances`. Alert instances are read-only records of alert rule firings
+     * against your resources. Results can optionally be filtered by `status`, `rule_id`, or
+     * `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the
+     * list is append-only and continuously growing, offset-based pagination is best-effort: newly
+     * triggered instances may shift older rows onto subsequent pages between fetches. For stable
+     * pagination, filter by `rule_id` or a fixed time window on the client side.
      */
     suspend fun insightsListAlertInstancesWithRawResponse(
         clientConfig: ClientConfig,
@@ -96,29 +91,27 @@ object Insights {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAlertInstancesResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation.insightsListAlertInstancesWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            status,
-            ruleId,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation
+            .insightsListAlertInstancesWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                status,
+                ruleId,
+                resourceUrn,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list alert instances for your account, send a GET request to
-     * `/v2/insights/alert-instances`. Alert instances are read-only records of
-     * alert rule firings against your resources.
-     * Results can optionally be filtered by `status`, `rule_id`, or
-     * `resource_urn`.
-     * Results are ordered by `triggered_at` descending (newest first). Because
-     * the list is append-only and continuously growing, offset-based pagination
-     * is best-effort: newly triggered instances may shift older rows onto
-     * subsequent pages between fetches. For stable pagination, filter by
-     * `rule_id` or a fixed time window on the client side.
+     * `/v2/insights/alert-instances`. Alert instances are read-only records of alert rule firings
+     * against your resources. Results can optionally be filtered by `status`, `rule_id`, or
+     * `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the
+     * list is append-only and continuously growing, offset-based pagination is best-effort: newly
+     * triggered instances may shift older rows onto subsequent pages between fetches. For stable
+     * pagination, filter by `rule_id` or a fixed time window on the client side.
      */
     fun insightsListAlertInstancesPaginated(
         clientConfig: ClientConfig,
@@ -127,29 +120,27 @@ object Insights {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AlertInstance> =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation.insightsListAlertInstancesPaginated(
-            clientConfig,
-            perPage,
-            page,
-            status,
-            ruleId,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation
+            .insightsListAlertInstancesPaginated(
+                clientConfig,
+                perPage,
+                page,
+                status,
+                ruleId,
+                resourceUrn,
+                options,
+            )
 
     /**
      * To list alert instances for your account, send a GET request to
-     * `/v2/insights/alert-instances`. Alert instances are read-only records of
-     * alert rule firings against your resources.
-     * Results can optionally be filtered by `status`, `rule_id`, or
-     * `resource_urn`.
-     * Results are ordered by `triggered_at` descending (newest first). Because
-     * the list is append-only and continuously growing, offset-based pagination
-     * is best-effort: newly triggered instances may shift older rows onto
-     * subsequent pages between fetches. For stable pagination, filter by
-     * `rule_id` or a fixed time window on the client side.
+     * `/v2/insights/alert-instances`. Alert instances are read-only records of alert rule firings
+     * against your resources. Results can optionally be filtered by `status`, `rule_id`, or
+     * `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the
+     * list is append-only and continuously growing, offset-based pagination is best-effort: newly
+     * triggered instances may shift older rows onto subsequent pages between fetches. For stable
+     * pagination, filter by `rule_id` or a fixed time window on the client side.
      */
     fun insightsListAlertInstancesPages(
         clientConfig: ClientConfig,
@@ -158,17 +149,18 @@ object Insights {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAlertInstancesResponse, AlertInstance>> =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation.insightsListAlertInstancesPages(
-            clientConfig,
-            perPage,
-            page,
-            status,
-            ruleId,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertInstancesOperation
+            .insightsListAlertInstancesPages(
+                clientConfig,
+                perPage,
+                page,
+                status,
+                ruleId,
+                resourceUrn,
+                options,
+            )
 
     /**
      * To retrieve a single alert instance, send a GET request to
@@ -177,13 +169,14 @@ object Insights {
     suspend fun insightsGetAlertInstance(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertInstanceResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsGetAlertInstanceOperation.insightsGetAlertInstance(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetAlertInstanceOperation
+            .insightsGetAlertInstance(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
      * To retrieve a single alert instance, send a GET request to
@@ -192,136 +185,142 @@ object Insights {
     suspend fun insightsGetAlertInstanceWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertInstanceResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetAlertInstanceOperation.insightsGetAlertInstanceWithRawResponse(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetAlertInstanceOperation
+            .insightsGetAlertInstanceWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
-     * To list alert rules for your account, send a GET request to
-     * `/v2/insights/alert-rules`. Results are paginated with `page` and `per_page`
-     * (default `20`, maximum `200`). Optionally filter by `resource_urn`.
+     * To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`.
+     * Results are paginated with `page` and `per_page` (default `20`, maximum `200`). Optionally
+     * filter by `resource_urn`.
      */
     suspend fun insightsListAlertRules(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InsightsListAlertRulesResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation.insightsListAlertRules(
-            clientConfig,
-            page,
-            perPage,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation
+            .insightsListAlertRules(
+                clientConfig,
+                page,
+                perPage,
+                resourceUrn,
+                options,
+            )
 
     /**
-     * To list alert rules for your account, send a GET request to
-     * `/v2/insights/alert-rules`. Results are paginated with `page` and `per_page`
-     * (default `20`, maximum `200`). Optionally filter by `resource_urn`.
+     * To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`.
+     * Results are paginated with `page` and `per_page` (default `20`, maximum `200`). Optionally
+     * filter by `resource_urn`.
      */
     suspend fun insightsListAlertRulesWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InsightsListAlertRulesResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation.insightsListAlertRulesWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation
+            .insightsListAlertRulesWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                resourceUrn,
+                options,
+            )
 
     /**
      * Iterates through all pages: To list alert rules for your account, send a GET request to
-     * `/v2/insights/alert-rules`. Results are paginated with `page` and `per_page`
-     * (default `20`, maximum `200`). Optionally filter by `resource_urn`.
+     * `/v2/insights/alert-rules`. Results are paginated with `page` and `per_page` (default `20`,
+     * maximum `200`). Optionally filter by `resource_urn`.
      */
     fun insightsListAlertRulesPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AlertRule> =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation.insightsListAlertRulesPaginated(
-            clientConfig,
-            page,
-            perPage,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation
+            .insightsListAlertRulesPaginated(
+                clientConfig,
+                page,
+                perPage,
+                resourceUrn,
+                options,
+            )
 
     /**
-     * To list alert rules for your account, send a GET request to
-     * `/v2/insights/alert-rules`. Results are paginated with `page` and `per_page`
-     * (default `20`, maximum `200`). Optionally filter by `resource_urn`.
+     * To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`.
+     * Results are paginated with `page` and `per_page` (default `20`, maximum `200`). Optionally
+     * filter by `resource_urn`.
      */
     fun insightsListAlertRulesPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<InsightsListAlertRulesResponse, AlertRule>> =
-        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation.insightsListAlertRulesPages(
-            clientConfig,
-            page,
-            perPage,
-            resourceUrn,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListAlertRulesOperation
+            .insightsListAlertRulesPages(
+                clientConfig,
+                page,
+                perPage,
+                resourceUrn,
+                options,
+            )
 
     /**
-     * Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with `name`, `query`,
-     * `thresholds`, and at least one `notification_channels` binding; `status` defaults to `ALERT_RULE_STATUS_ACTIVE`
-     * and `re_alert_duration` defaults to `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name
-     * for `query.metric`, such as `do.droplets.cpu_utilization`.
+     * Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with
+     * `name`, `query`, `thresholds`, and at least one `notification_channels` binding; `status`
+     * defaults to `ALERT_RULE_STATUS_ACTIVE` and `re_alert_duration` defaults to
+     * `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name for
+     * `query.metric`, such as `do.droplets.cpu_utilization`.
      */
     suspend fun insightsCreateAlertRule(
         clientConfig: ClientConfig,
         body: AlertRuleCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertRuleResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsCreateAlertRuleOperation.insightsCreateAlertRule(
-            clientConfig,
-            body,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsCreateAlertRuleOperation
+            .insightsCreateAlertRule(
+                clientConfig,
+                body,
+                options,
+            )
 
     /**
-     * Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with `name`, `query`,
-     * `thresholds`, and at least one `notification_channels` binding; `status` defaults to `ALERT_RULE_STATUS_ACTIVE`
-     * and `re_alert_duration` defaults to `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name
-     * for `query.metric`, such as `do.droplets.cpu_utilization`.
+     * Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with
+     * `name`, `query`, `thresholds`, and at least one `notification_channels` binding; `status`
+     * defaults to `ALERT_RULE_STATUS_ACTIVE` and `re_alert_duration` defaults to
+     * `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name for
+     * `query.metric`, such as `do.droplets.cpu_utilization`.
      */
     suspend fun insightsCreateAlertRuleWithRawResponse(
         clientConfig: ClientConfig,
         body: AlertRuleCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertRuleResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsCreateAlertRuleOperation.insightsCreateAlertRuleWithRawResponse(
-            clientConfig,
-            body,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsCreateAlertRuleOperation
+            .insightsCreateAlertRuleWithRawResponse(
+                clientConfig,
+                body,
+                options,
+            )
 
-    /**
-     * To retrieve an alert rule, send a GET request to
-     * `/v2/insights/alert-rules/{id}`.
-     */
+    /** To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`. */
     suspend fun insightsGetAlertRule(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertRuleResponse =
         dev.octri.showcase.digitalocean.methods.InsightsGetAlertRuleOperation.insightsGetAlertRule(
             clientConfig,
@@ -329,169 +328,169 @@ object Insights {
             options,
         )
 
-    /**
-     * To retrieve an alert rule, send a GET request to
-     * `/v2/insights/alert-rules/{id}`.
-     */
+    /** To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`. */
     suspend fun insightsGetAlertRuleWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertRuleResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetAlertRuleOperation.insightsGetAlertRuleWithRawResponse(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetAlertRuleOperation
+            .insightsGetAlertRuleWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
-     * This PUT endpoint uses merge semantics. To update an alert rule, send a
-     * request to `/v2/insights/alert-rules/{id}` with a full `spec`. Omit
-     * `notification_channels` to keep existing bindings. Omit `status` or
-     * `re_alert_duration` to keep those existing values.
+     * This PUT endpoint uses merge semantics. To update an alert rule, send a request to
+     * `/v2/insights/alert-rules/{id}` with a full `spec`. Omit `notification_channels` to keep
+     * existing bindings. Omit `status` or `re_alert_duration` to keep those existing values.
      */
     suspend fun insightsUpdateAlertRule(
         clientConfig: ClientConfig,
         id: String,
         spec: AlertRuleSpec,
         status: AlertRuleRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertRuleResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsUpdateAlertRuleOperation.insightsUpdateAlertRule(
-            clientConfig,
-            id,
-            spec,
-            status,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsUpdateAlertRuleOperation
+            .insightsUpdateAlertRule(
+                clientConfig,
+                id,
+                spec,
+                status,
+                options,
+            )
 
     /**
-     * This PUT endpoint uses merge semantics. To update an alert rule, send a
-     * request to `/v2/insights/alert-rules/{id}` with a full `spec`. Omit
-     * `notification_channels` to keep existing bindings. Omit `status` or
-     * `re_alert_duration` to keep those existing values.
+     * This PUT endpoint uses merge semantics. To update an alert rule, send a request to
+     * `/v2/insights/alert-rules/{id}` with a full `spec`. Omit `notification_channels` to keep
+     * existing bindings. Omit `status` or `re_alert_duration` to keep those existing values.
      */
     suspend fun insightsUpdateAlertRuleWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         spec: AlertRuleSpec,
         status: AlertRuleRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertRuleResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsUpdateAlertRuleOperation.insightsUpdateAlertRuleWithRawResponse(
-            clientConfig,
-            id,
-            spec,
-            status,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsUpdateAlertRuleOperation
+            .insightsUpdateAlertRuleWithRawResponse(
+                clientConfig,
+                id,
+                spec,
+                status,
+                options,
+            )
 
-    /**
-     * To delete an alert rule, send a DELETE request to
-     * `/v2/insights/alert-rules/{id}`.
-     */
-    suspend fun insightsDeleteAlertRule(clientConfig: ClientConfig, id: String, options: RequestOptions? = null): Unit =
-        dev.octri.showcase.digitalocean.methods.InsightsDeleteAlertRuleOperation.insightsDeleteAlertRule(
-            clientConfig,
-            id,
-            options,
-        )
+    /** To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`. */
+    suspend fun insightsDeleteAlertRule(
+        clientConfig: ClientConfig,
+        id: String,
+        options: RequestOptions? = null,
+    ): Unit =
+        dev.octri.showcase.digitalocean.methods.InsightsDeleteAlertRuleOperation
+            .insightsDeleteAlertRule(
+                clientConfig,
+                id,
+                options,
+            )
 
-    /**
-     * To delete an alert rule, send a DELETE request to
-     * `/v2/insights/alert-rules/{id}`.
-     */
+    /** To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`. */
     suspend fun insightsDeleteAlertRuleWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.InsightsDeleteAlertRuleOperation.insightsDeleteAlertRuleWithRawResponse(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsDeleteAlertRuleOperation
+            .insightsDeleteAlertRuleWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
      * To list all notification channels for your account, send a GET request to
-     * `/v2/insights/notification-channels`. Results are paginated with `page` and
-     * `per_page` (default `20`, maximum `200`).
+     * `/v2/insights/notification-channels`. Results are paginated with `page` and `per_page`
+     * (default `20`, maximum `200`).
      */
     suspend fun insightsListNotificationChannels(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InsightsListNotificationChannelsResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation.insightsListNotificationChannels(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation
+            .insightsListNotificationChannels(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To list all notification channels for your account, send a GET request to
-     * `/v2/insights/notification-channels`. Results are paginated with `page` and
-     * `per_page` (default `20`, maximum `200`).
+     * `/v2/insights/notification-channels`. Results are paginated with `page` and `per_page`
+     * (default `20`, maximum `200`).
      */
     suspend fun insightsListNotificationChannelsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InsightsListNotificationChannelsResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation.insightsListNotificationChannelsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation
+            .insightsListNotificationChannelsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To list all notification channels for your account, send a GET request to
-     * `/v2/insights/notification-channels`. Results are paginated with `page` and
+     * Iterates through all pages: To list all notification channels for your account, send a GET
+     * request to `/v2/insights/notification-channels`. Results are paginated with `page` and
      * `per_page` (default `20`, maximum `200`).
      */
     fun insightsListNotificationChannelsPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NotificationChannel> =
-        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation.insightsListNotificationChannelsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation
+            .insightsListNotificationChannelsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
      * To list all notification channels for your account, send a GET request to
-     * `/v2/insights/notification-channels`. Results are paginated with `page` and
-     * `per_page` (default `20`, maximum `200`).
+     * `/v2/insights/notification-channels`. Results are paginated with `page` and `per_page`
+     * (default `20`, maximum `200`).
      */
     fun insightsListNotificationChannelsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<InsightsListNotificationChannelsResponse, NotificationChannel>> =
-        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation.insightsListNotificationChannelsPages(
-            clientConfig,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsListNotificationChannelsOperation
+            .insightsListNotificationChannelsPages(
+                clientConfig,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * To create a notification channel, send a POST request to
-     * `/v2/insights/notification-channels` with a `name` and exactly one of
-     * `email`, `slack`, or `webhook`.
-     * Email recipients must be verified team member addresses. Webhook URLs must
-     * use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are
-     * write-only. Subsequent reads never return secret values; they include
-     * optional `*_status` objects when a secret is configured.
+     * To create a notification channel, send a POST request to `/v2/insights/notification-channels`
+     * with a `name` and exactly one of `email`, `slack`, or `webhook`. Email recipients must be
+     * verified team member addresses. Webhook URLs must use HTTPS. Secret fields
+     * (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads never return
+     * secret values; they include optional `*_status` objects when a secret is configured.
      */
     suspend fun insightsCreateNotificationChannel(
         clientConfig: ClientConfig,
@@ -499,25 +498,24 @@ object Insights {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NotificationChannelResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsCreateNotificationChannelOperation.insightsCreateNotificationChannel(
-            clientConfig,
-            name,
-            email,
-            slack,
-            webhook,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsCreateNotificationChannelOperation
+            .insightsCreateNotificationChannel(
+                clientConfig,
+                name,
+                email,
+                slack,
+                webhook,
+                options,
+            )
 
     /**
-     * To create a notification channel, send a POST request to
-     * `/v2/insights/notification-channels` with a `name` and exactly one of
-     * `email`, `slack`, or `webhook`.
-     * Email recipients must be verified team member addresses. Webhook URLs must
-     * use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are
-     * write-only. Subsequent reads never return secret values; they include
-     * optional `*_status` objects when a secret is configured.
+     * To create a notification channel, send a POST request to `/v2/insights/notification-channels`
+     * with a `name` and exactly one of `email`, `slack`, or `webhook`. Email recipients must be
+     * verified team member addresses. Webhook URLs must use HTTPS. Secret fields
+     * (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads never return
+     * secret values; they include optional `*_status` objects when a secret is configured.
      */
     suspend fun insightsCreateNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
@@ -525,60 +523,60 @@ object Insights {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NotificationChannelResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsCreateNotificationChannelOperation.insightsCreateNotificationChannelWithRawResponse(
-            clientConfig,
-            name,
-            email,
-            slack,
-            webhook,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsCreateNotificationChannelOperation
+            .insightsCreateNotificationChannelWithRawResponse(
+                clientConfig,
+                name,
+                email,
+                slack,
+                webhook,
+                options,
+            )
 
     /**
      * To retrieve a notification channel, send a GET request to
-     * `/v2/insights/notification-channels/{id}`. Secret credentials are never
-     * returned. When a secret is configured, the response includes an optional
-     * `*_status` object (for example `webhook_url_status`) with
-     * `configured: true`.
+     * `/v2/insights/notification-channels/{id}`. Secret credentials are never returned. When a
+     * secret is configured, the response includes an optional `*_status` object (for example
+     * `webhook_url_status`) with `configured: true`.
      */
     suspend fun insightsGetNotificationChannel(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NotificationChannelResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsGetNotificationChannelOperation.insightsGetNotificationChannel(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetNotificationChannelOperation
+            .insightsGetNotificationChannel(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
      * To retrieve a notification channel, send a GET request to
-     * `/v2/insights/notification-channels/{id}`. Secret credentials are never
-     * returned. When a secret is configured, the response includes an optional
-     * `*_status` object (for example `webhook_url_status`) with
-     * `configured: true`.
+     * `/v2/insights/notification-channels/{id}`. Secret credentials are never returned. When a
+     * secret is configured, the response includes an optional `*_status` object (for example
+     * `webhook_url_status`) with `configured: true`.
      */
     suspend fun insightsGetNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NotificationChannelResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetNotificationChannelOperation.insightsGetNotificationChannelWithRawResponse(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetNotificationChannelOperation
+            .insightsGetNotificationChannelWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
      * To update a notification channel, send a PUT request to
-     * `/v2/insights/notification-channels/{id}` with a `name` and exactly one of
-     * `email`, `slack`, or `webhook`.
-     * Sending a secret field rotates it; omitting the secret field keeps the
-     * existing value. Responses never return secret values; they include optional
-     * `*_status` objects when a secret is configured.
+     * `/v2/insights/notification-channels/{id}` with a `name` and exactly one of `email`, `slack`,
+     * or `webhook`. Sending a secret field rotates it; omitting the secret field keeps the existing
+     * value. Responses never return secret values; they include optional `*_status` objects when a
+     * secret is configured.
      */
     suspend fun insightsUpdateNotificationChannel(
         clientConfig: ClientConfig,
@@ -587,25 +585,25 @@ object Insights {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NotificationChannelResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsUpdateNotificationChannelOperation.insightsUpdateNotificationChannel(
-            clientConfig,
-            id,
-            name,
-            email,
-            slack,
-            webhook,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsUpdateNotificationChannelOperation
+            .insightsUpdateNotificationChannel(
+                clientConfig,
+                id,
+                name,
+                email,
+                slack,
+                webhook,
+                options,
+            )
 
     /**
      * To update a notification channel, send a PUT request to
-     * `/v2/insights/notification-channels/{id}` with a `name` and exactly one of
-     * `email`, `slack`, or `webhook`.
-     * Sending a secret field rotates it; omitting the secret field keeps the
-     * existing value. Responses never return secret values; they include optional
-     * `*_status` objects when a secret is configured.
+     * `/v2/insights/notification-channels/{id}` with a `name` and exactly one of `email`, `slack`,
+     * or `webhook`. Sending a secret field rotates it; omitting the secret field keeps the existing
+     * value. Responses never return secret values; they include optional `*_status` objects when a
+     * secret is configured.
      */
     suspend fun insightsUpdateNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
@@ -614,51 +612,52 @@ object Insights {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NotificationChannelResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsUpdateNotificationChannelOperation.insightsUpdateNotificationChannelWithRawResponse(
-            clientConfig,
-            id,
-            name,
-            email,
-            slack,
-            webhook,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsUpdateNotificationChannelOperation
+            .insightsUpdateNotificationChannelWithRawResponse(
+                clientConfig,
+                id,
+                name,
+                email,
+                slack,
+                webhook,
+                options,
+            )
 
     /**
      * To delete a notification channel, send a DELETE request to
-     * `/v2/insights/notification-channels/{id}`.
-     * Deleting a channel that is still referenced by one or more alert rules
-     * returns `409 Conflict`.
+     * `/v2/insights/notification-channels/{id}`. Deleting a channel that is still referenced by one
+     * or more alert rules returns `409 Conflict`.
      */
     suspend fun insightsDeleteNotificationChannel(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.InsightsDeleteNotificationChannelOperation.insightsDeleteNotificationChannel(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsDeleteNotificationChannelOperation
+            .insightsDeleteNotificationChannel(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
      * To delete a notification channel, send a DELETE request to
-     * `/v2/insights/notification-channels/{id}`.
-     * Deleting a channel that is still referenced by one or more alert rules
-     * returns `409 Conflict`.
+     * `/v2/insights/notification-channels/{id}`. Deleting a channel that is still referenced by one
+     * or more alert rules returns `409 Conflict`.
      */
     suspend fun insightsDeleteNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.InsightsDeleteNotificationChannelOperation.insightsDeleteNotificationChannelWithRawResponse(
-            clientConfig,
-            id,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsDeleteNotificationChannelOperation
+            .insightsDeleteNotificationChannelWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression at a single point in time, send a GET request to
@@ -670,7 +669,7 @@ object Insights {
         query: String,
         time: String? = null,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromQueryResponse =
         dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryOperation.insightsGetPromQuery(
             clientConfig,
@@ -691,20 +690,22 @@ object Insights {
         query: String,
         time: String? = null,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromQueryResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryOperation.insightsGetPromQueryWithRawResponse(
-            clientConfig,
-            region,
-            query,
-            time,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryOperation
+            .insightsGetPromQueryWithRawResponse(
+                clientConfig,
+                region,
+                query,
+                time,
+                timeout,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression at a single point in time, send a POST request to
-     * `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
+     * `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded`
+     * parameters.
      */
     suspend fun insightsPostPromQuery(
         clientConfig: ClientConfig,
@@ -712,20 +713,22 @@ object Insights {
         query: String,
         time: String? = null,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromQueryResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryOperation.insightsPostPromQuery(
-            clientConfig,
-            region,
-            query,
-            time,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryOperation
+            .insightsPostPromQuery(
+                clientConfig,
+                region,
+                query,
+                time,
+                timeout,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression at a single point in time, send a POST request to
-     * `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
+     * `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded`
+     * parameters.
      */
     suspend fun insightsPostPromQueryWithRawResponse(
         clientConfig: ClientConfig,
@@ -733,16 +736,17 @@ object Insights {
         query: String,
         time: String? = null,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromQueryResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryOperation.insightsPostPromQueryWithRawResponse(
-            clientConfig,
-            region,
-            query,
-            time,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryOperation
+            .insightsPostPromQueryWithRawResponse(
+                clientConfig,
+                region,
+                query,
+                time,
+                timeout,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression over a time range, send a GET request to
@@ -756,18 +760,19 @@ object Insights {
         end: String,
         step: String,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromQueryRangeResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryRangeOperation.insightsGetPromQueryRange(
-            clientConfig,
-            region,
-            query,
-            start,
-            end,
-            step,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryRangeOperation
+            .insightsGetPromQueryRange(
+                clientConfig,
+                region,
+                query,
+                start,
+                end,
+                step,
+                timeout,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression over a time range, send a GET request to
@@ -781,22 +786,24 @@ object Insights {
         end: String,
         step: String,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromQueryRangeResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryRangeOperation.insightsGetPromQueryRangeWithRawResponse(
-            clientConfig,
-            region,
-            query,
-            start,
-            end,
-            step,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromQueryRangeOperation
+            .insightsGetPromQueryRangeWithRawResponse(
+                clientConfig,
+                region,
+                query,
+                start,
+                end,
+                step,
+                timeout,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression over a time range, send a POST request to
-     * `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
+     * `/v2/insights/query/{region}/prom/api/v1/query_range` with
+     * `application/x-www-form-urlencoded` parameters.
      */
     suspend fun insightsPostPromQueryRange(
         clientConfig: ClientConfig,
@@ -806,22 +813,24 @@ object Insights {
         end: String,
         step: String,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromQueryRangeResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryRangeOperation.insightsPostPromQueryRange(
-            clientConfig,
-            region,
-            query,
-            start,
-            end,
-            step,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryRangeOperation
+            .insightsPostPromQueryRange(
+                clientConfig,
+                region,
+                query,
+                start,
+                end,
+                step,
+                timeout,
+                options,
+            )
 
     /**
      * To evaluate a PromQL expression over a time range, send a POST request to
-     * `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
+     * `/v2/insights/query/{region}/prom/api/v1/query_range` with
+     * `application/x-www-form-urlencoded` parameters.
      */
     suspend fun insightsPostPromQueryRangeWithRawResponse(
         clientConfig: ClientConfig,
@@ -831,18 +840,19 @@ object Insights {
         end: String,
         step: String,
         timeout: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromQueryRangeResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryRangeOperation.insightsPostPromQueryRangeWithRawResponse(
-            clientConfig,
-            region,
-            query,
-            start,
-            end,
-            step,
-            timeout,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromQueryRangeOperation
+            .insightsPostPromQueryRangeWithRawResponse(
+                clientConfig,
+                region,
+                query,
+                start,
+                end,
+                step,
+                timeout,
+                options,
+            )
 
     /**
      * To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
@@ -853,16 +863,17 @@ object Insights {
         start: String? = null,
         end: String? = null,
         match: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromStringListResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelsOperation.insightsGetPromLabels(
-            clientConfig,
-            region,
-            start,
-            end,
-            match,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelsOperation
+            .insightsGetPromLabels(
+                clientConfig,
+                region,
+                start,
+                end,
+                match,
+                options,
+            )
 
     /**
      * To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
@@ -873,20 +884,21 @@ object Insights {
         start: String? = null,
         end: String? = null,
         match: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromStringListResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelsOperation.insightsGetPromLabelsWithRawResponse(
-            clientConfig,
-            region,
-            start,
-            end,
-            match,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelsOperation
+            .insightsGetPromLabelsWithRawResponse(
+                clientConfig,
+                region,
+                start,
+                end,
+                match,
+                options,
+            )
 
     /**
-     * To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
-     * `application/x-www-form-urlencoded` parameters.
+     * To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels`
+     * with `application/x-www-form-urlencoded` parameters.
      */
     suspend fun insightsPostPromLabels(
         clientConfig: ClientConfig,
@@ -894,20 +906,21 @@ object Insights {
         start: String? = null,
         end: String? = null,
         match: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromStringListResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromLabelsOperation.insightsPostPromLabels(
-            clientConfig,
-            region,
-            start,
-            end,
-            match,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromLabelsOperation
+            .insightsPostPromLabels(
+                clientConfig,
+                region,
+                start,
+                end,
+                match,
+                options,
+            )
 
     /**
-     * To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
-     * `application/x-www-form-urlencoded` parameters.
+     * To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels`
+     * with `application/x-www-form-urlencoded` parameters.
      */
     suspend fun insightsPostPromLabelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -915,16 +928,17 @@ object Insights {
         start: String? = null,
         end: String? = null,
         match: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromStringListResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromLabelsOperation.insightsPostPromLabelsWithRawResponse(
-            clientConfig,
-            region,
-            start,
-            end,
-            match,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromLabelsOperation
+            .insightsPostPromLabelsWithRawResponse(
+                clientConfig,
+                region,
+                start,
+                end,
+                match,
+                options,
+            )
 
     /**
      * To list values for a label name, send a GET request to
@@ -937,17 +951,18 @@ object Insights {
         start: String? = null,
         end: String? = null,
         match: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromStringListResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelValuesOperation.insightsGetPromLabelValues(
-            clientConfig,
-            region,
-            name,
-            start,
-            end,
-            match,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelValuesOperation
+            .insightsGetPromLabelValues(
+                clientConfig,
+                region,
+                name,
+                start,
+                end,
+                match,
+                options,
+            )
 
     /**
      * To list values for a label name, send a GET request to
@@ -960,17 +975,18 @@ object Insights {
         start: String? = null,
         end: String? = null,
         match: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromStringListResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelValuesOperation.insightsGetPromLabelValuesWithRawResponse(
-            clientConfig,
-            region,
-            name,
-            start,
-            end,
-            match,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromLabelValuesOperation
+            .insightsGetPromLabelValuesWithRawResponse(
+                clientConfig,
+                region,
+                name,
+                start,
+                end,
+                match,
+                options,
+            )
 
     /**
      * To find series matching one or more selectors, send a GET request to
@@ -982,16 +998,17 @@ object Insights {
         match: List<String>,
         start: String? = null,
         end: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromSeriesResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromSeriesOperation.insightsGetPromSeries(
-            clientConfig,
-            region,
-            match,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromSeriesOperation
+            .insightsGetPromSeries(
+                clientConfig,
+                region,
+                match,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To find series matching one or more selectors, send a GET request to
@@ -1003,20 +1020,22 @@ object Insights {
         match: List<String>,
         start: String? = null,
         end: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromSeriesResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetPromSeriesOperation.insightsGetPromSeriesWithRawResponse(
-            clientConfig,
-            region,
-            match,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetPromSeriesOperation
+            .insightsGetPromSeriesWithRawResponse(
+                clientConfig,
+                region,
+                match,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To find series matching one or more selectors, send a POST request to
-     * `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
+     * `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded`
+     * parameters.
      */
     suspend fun insightsPostPromSeries(
         clientConfig: ClientConfig,
@@ -1024,20 +1043,22 @@ object Insights {
         match: List<String>,
         start: String? = null,
         end: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PromSeriesResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromSeriesOperation.insightsPostPromSeries(
-            clientConfig,
-            region,
-            match,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromSeriesOperation
+            .insightsPostPromSeries(
+                clientConfig,
+                region,
+                match,
+                start,
+                end,
+                options,
+            )
 
     /**
      * To find series matching one or more selectors, send a POST request to
-     * `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
+     * `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded`
+     * parameters.
      */
     suspend fun insightsPostPromSeriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -1045,22 +1066,24 @@ object Insights {
         match: List<String>,
         start: String? = null,
         end: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PromSeriesResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostPromSeriesOperation.insightsPostPromSeriesWithRawResponse(
-            clientConfig,
-            region,
-            match,
-            start,
-            end,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostPromSeriesOperation
+            .insightsPostPromSeriesWithRawResponse(
+                clientConfig,
+                region,
+                match,
+                start,
+                end,
+                options,
+            )
 
     /**
-     * To search log records in a region, send a POST request to `/v2/insights/query/{region}/logs/search` with a JSON
-     * body describing the time range, optional filter, ordering, and pagination.
-     * The time range must not exceed 7 days. `pagination.limit` defaults to 100 and is clamped to 1000. Cursor
-     * pagination requires ordering by `timestamp` alone; other sort orders return `has_more: false` and cannot be
+     * To search log records in a region, send a POST request to
+     * `/v2/insights/query/{region}/logs/search` with a JSON body describing the time range,
+     * optional filter, ordering, and pagination. The time range must not exceed 7 days.
+     * `pagination.limit` defaults to 100 and is clamped to 1000. Cursor pagination requires
+     * ordering by `timestamp` alone; other sort orders return `has_more: false` and cannot be
      * paged.
      */
     suspend fun insightsPostLogsSearch(
@@ -1070,23 +1093,25 @@ object Insights {
         filter: LogsFilterExpression? = null,
         orderBy: List<LogsOrderBy>? = null,
         pagination: LogsPaginationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): LogsSearchResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostLogsSearchOperation.insightsPostLogsSearch(
-            clientConfig,
-            region,
-            timeRange,
-            filter,
-            orderBy,
-            pagination,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostLogsSearchOperation
+            .insightsPostLogsSearch(
+                clientConfig,
+                region,
+                timeRange,
+                filter,
+                orderBy,
+                pagination,
+                options,
+            )
 
     /**
-     * To search log records in a region, send a POST request to `/v2/insights/query/{region}/logs/search` with a JSON
-     * body describing the time range, optional filter, ordering, and pagination.
-     * The time range must not exceed 7 days. `pagination.limit` defaults to 100 and is clamped to 1000. Cursor
-     * pagination requires ordering by `timestamp` alone; other sort orders return `has_more: false` and cannot be
+     * To search log records in a region, send a POST request to
+     * `/v2/insights/query/{region}/logs/search` with a JSON body describing the time range,
+     * optional filter, ordering, and pagination. The time range must not exceed 7 days.
+     * `pagination.limit` defaults to 100 and is clamped to 1000. Cursor pagination requires
+     * ordering by `timestamp` alone; other sort orders return `has_more: false` and cannot be
      * paged.
      */
     suspend fun insightsPostLogsSearchWithRawResponse(
@@ -1096,35 +1121,37 @@ object Insights {
         filter: LogsFilterExpression? = null,
         orderBy: List<LogsOrderBy>? = null,
         pagination: LogsPaginationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<LogsSearchResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostLogsSearchOperation.insightsPostLogsSearchWithRawResponse(
-            clientConfig,
-            region,
-            timeRange,
-            filter,
-            orderBy,
-            pagination,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostLogsSearchOperation
+            .insightsPostLogsSearchWithRawResponse(
+                clientConfig,
+                region,
+                timeRange,
+                filter,
+                orderBy,
+                pagination,
+                options,
+            )
 
     /**
-     * To search traces in a region, send a POST request to `/v2/insights/query/{region}/traces/search` with a JSON body
-     * describing the time range, optional filter, ordering, and pagination.
-     * Each result is one trace, aggregated from all of its spans in the time range. A trace is included when at least
-     * one of its spans matches `filter`. The time range must not exceed 7 days (`168h`). `pagination.limit` defaults to
-     * 100 (also used when `limit` is `0`) and must be between 0 and 1000. Results are ordered by `started` descending
-     * unless `orderBy` is set.
-     * JSON field names are camelCase (`timeRange`, `orderBy`, `hasMore`, `traceId`). Unknown request properties,
-     * invalid filters, and out-of-range values are rejected with `400`.
-     * Each request searches a single region; there is no multi-region search. Supported regions are `ams2`, `ams3`,
-     * `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`,
-     * and `tor1`. Requests time out after 60 seconds.
-     * Errors produced by the traces service (`400`) have a `text/plain` body containing a short message. Authentication
-     * and authorization errors (`401`, `403`), rate limiting (`429`), and routing errors (for example, `404` for an
-     * unknown region) come from the API gateway and use the standard JSON error object with `id` and `message`. `403`
-     * is also returned for accounts that are in a trial or not in good standing. If the regional traces backend cannot
-     * be reached, the response is `502` with a `text/plain` body.
+     * To search traces in a region, send a POST request to
+     * `/v2/insights/query/{region}/traces/search` with a JSON body describing the time range,
+     * optional filter, ordering, and pagination. Each result is one trace, aggregated from all of
+     * its spans in the time range. A trace is included when at least one of its spans matches
+     * `filter`. The time range must not exceed 7 days (`168h`). `pagination.limit` defaults to 100
+     * (also used when `limit` is `0`) and must be between 0 and 1000. Results are ordered by
+     * `started` descending unless `orderBy` is set. JSON field names are camelCase (`timeRange`,
+     * `orderBy`, `hasMore`, `traceId`). Unknown request properties, invalid filters, and
+     * out-of-range values are rejected with `400`. Each request searches a single region; there is
+     * no multi-region search. Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`,
+     * `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`.
+     * Requests time out after 60 seconds. Errors produced by the traces service (`400`) have a
+     * `text/plain` body containing a short message. Authentication and authorization errors (`401`,
+     * `403`), rate limiting (`429`), and routing errors (for example, `404` for an unknown region)
+     * come from the API gateway and use the standard JSON error object with `id` and `message`.
+     * `403` is also returned for accounts that are in a trial or not in good standing. If the
+     * regional traces backend cannot be reached, the response is `502` with a `text/plain` body.
      */
     suspend fun insightsPostTracesSearch(
         clientConfig: ClientConfig,
@@ -1133,35 +1160,37 @@ object Insights {
         filter: TracesFilterExpression? = null,
         orderBy: List<TracesOrderBy>? = null,
         pagination: TracesPaginationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TracesSearchResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostTracesSearchOperation.insightsPostTracesSearch(
-            clientConfig,
-            region,
-            timeRange,
-            filter,
-            orderBy,
-            pagination,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostTracesSearchOperation
+            .insightsPostTracesSearch(
+                clientConfig,
+                region,
+                timeRange,
+                filter,
+                orderBy,
+                pagination,
+                options,
+            )
 
     /**
-     * To search traces in a region, send a POST request to `/v2/insights/query/{region}/traces/search` with a JSON body
-     * describing the time range, optional filter, ordering, and pagination.
-     * Each result is one trace, aggregated from all of its spans in the time range. A trace is included when at least
-     * one of its spans matches `filter`. The time range must not exceed 7 days (`168h`). `pagination.limit` defaults to
-     * 100 (also used when `limit` is `0`) and must be between 0 and 1000. Results are ordered by `started` descending
-     * unless `orderBy` is set.
-     * JSON field names are camelCase (`timeRange`, `orderBy`, `hasMore`, `traceId`). Unknown request properties,
-     * invalid filters, and out-of-range values are rejected with `400`.
-     * Each request searches a single region; there is no multi-region search. Supported regions are `ams2`, `ams3`,
-     * `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`,
-     * and `tor1`. Requests time out after 60 seconds.
-     * Errors produced by the traces service (`400`) have a `text/plain` body containing a short message. Authentication
-     * and authorization errors (`401`, `403`), rate limiting (`429`), and routing errors (for example, `404` for an
-     * unknown region) come from the API gateway and use the standard JSON error object with `id` and `message`. `403`
-     * is also returned for accounts that are in a trial or not in good standing. If the regional traces backend cannot
-     * be reached, the response is `502` with a `text/plain` body.
+     * To search traces in a region, send a POST request to
+     * `/v2/insights/query/{region}/traces/search` with a JSON body describing the time range,
+     * optional filter, ordering, and pagination. Each result is one trace, aggregated from all of
+     * its spans in the time range. A trace is included when at least one of its spans matches
+     * `filter`. The time range must not exceed 7 days (`168h`). `pagination.limit` defaults to 100
+     * (also used when `limit` is `0`) and must be between 0 and 1000. Results are ordered by
+     * `started` descending unless `orderBy` is set. JSON field names are camelCase (`timeRange`,
+     * `orderBy`, `hasMore`, `traceId`). Unknown request properties, invalid filters, and
+     * out-of-range values are rejected with `400`. Each request searches a single region; there is
+     * no multi-region search. Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`,
+     * `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`.
+     * Requests time out after 60 seconds. Errors produced by the traces service (`400`) have a
+     * `text/plain` body containing a short message. Authentication and authorization errors (`401`,
+     * `403`), rate limiting (`429`), and routing errors (for example, `404` for an unknown region)
+     * come from the API gateway and use the standard JSON error object with `id` and `message`.
+     * `403` is also returned for accounts that are in a trial or not in good standing. If the
+     * regional traces backend cannot be reached, the response is `502` with a `text/plain` body.
      */
     suspend fun insightsPostTracesSearchWithRawResponse(
         clientConfig: ClientConfig,
@@ -1170,35 +1199,37 @@ object Insights {
         filter: TracesFilterExpression? = null,
         orderBy: List<TracesOrderBy>? = null,
         pagination: TracesPaginationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TracesSearchResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostTracesSearchOperation.insightsPostTracesSearchWithRawResponse(
-            clientConfig,
-            region,
-            timeRange,
-            filter,
-            orderBy,
-            pagination,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostTracesSearchOperation
+            .insightsPostTracesSearchWithRawResponse(
+                clientConfig,
+                region,
+                timeRange,
+                filter,
+                orderBy,
+                pagination,
+                options,
+            )
 
     /**
      * To retrieve a single trace and all of its spans, send a GET request to
-     * `/v2/insights/query/{region}/traces/{trace_id}`.
-     * Only spans that started within the lookup window are returned. The window defaults to the last 7 days and can be
-     * narrowed with the `from` and `to` query parameters; it must not exceed 7 days, and `from` must not be after `to`.
-     * Spans are returned ordered by start time. At most 10,000 spans are returned; `truncated` is `true` when the trace
-     * has more.
-     * A trace ID with no spans in the window returns `404`, as do malformed or uppercase trace IDs. A trace is only
-     * resolvable in the region that ingested it; querying another region also returns `404`.
-     * Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`,
-     * `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds.
-     * Errors produced by the traces service (`400`, and `404` when no trace is found) have a `text/plain` body
-     * containing a short message. Authentication and authorization errors (`401`, `403`), rate limiting (`429`), and
-     * routing errors (for example, `404` for an unknown region) come from the API gateway and use the standard JSON
-     * error object with `id` and `message`. `403` is also returned for accounts that are in a trial or not in good
-     * standing. If the regional traces backend cannot be reached, the response is `502` with a `text/plain` body.
-     * JSON field names are camelCase (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`, `serviceName`,
+     * `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup
+     * window are returned. The window defaults to the last 7 days and can be narrowed with the
+     * `from` and `to` query parameters; it must not exceed 7 days, and `from` must not be after
+     * `to`. Spans are returned ordered by start time. At most 10,000 spans are returned;
+     * `truncated` is `true` when the trace has more. A trace ID with no spans in the window returns
+     * `404`, as do malformed or uppercase trace IDs. A trace is only resolvable in the region that
+     * ingested it; querying another region also returns `404`. Supported regions are `ams2`,
+     * `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`,
+     * `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds. Errors
+     * produced by the traces service (`400`, and `404` when no trace is found) have a `text/plain`
+     * body containing a short message. Authentication and authorization errors (`401`, `403`), rate
+     * limiting (`429`), and routing errors (for example, `404` for an unknown region) come from the
+     * API gateway and use the standard JSON error object with `id` and `message`. `403` is also
+     * returned for accounts that are in a trial or not in good standing. If the regional traces
+     * backend cannot be reached, the response is `502` with a `text/plain` body. JSON field names
+     * are camelCase (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`, `serviceName`,
      * `statusCode`, `parentSpanId`).
      */
     suspend fun insightsGetTrace(
@@ -1207,7 +1238,7 @@ object Insights {
         traceId: String,
         from: String? = null,
         to: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TracesTraceResponse =
         dev.octri.showcase.digitalocean.methods.InsightsGetTraceOperation.insightsGetTrace(
             clientConfig,
@@ -1220,21 +1251,22 @@ object Insights {
 
     /**
      * To retrieve a single trace and all of its spans, send a GET request to
-     * `/v2/insights/query/{region}/traces/{trace_id}`.
-     * Only spans that started within the lookup window are returned. The window defaults to the last 7 days and can be
-     * narrowed with the `from` and `to` query parameters; it must not exceed 7 days, and `from` must not be after `to`.
-     * Spans are returned ordered by start time. At most 10,000 spans are returned; `truncated` is `true` when the trace
-     * has more.
-     * A trace ID with no spans in the window returns `404`, as do malformed or uppercase trace IDs. A trace is only
-     * resolvable in the region that ingested it; querying another region also returns `404`.
-     * Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`,
-     * `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds.
-     * Errors produced by the traces service (`400`, and `404` when no trace is found) have a `text/plain` body
-     * containing a short message. Authentication and authorization errors (`401`, `403`), rate limiting (`429`), and
-     * routing errors (for example, `404` for an unknown region) come from the API gateway and use the standard JSON
-     * error object with `id` and `message`. `403` is also returned for accounts that are in a trial or not in good
-     * standing. If the regional traces backend cannot be reached, the response is `502` with a `text/plain` body.
-     * JSON field names are camelCase (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`, `serviceName`,
+     * `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup
+     * window are returned. The window defaults to the last 7 days and can be narrowed with the
+     * `from` and `to` query parameters; it must not exceed 7 days, and `from` must not be after
+     * `to`. Spans are returned ordered by start time. At most 10,000 spans are returned;
+     * `truncated` is `true` when the trace has more. A trace ID with no spans in the window returns
+     * `404`, as do malformed or uppercase trace IDs. A trace is only resolvable in the region that
+     * ingested it; querying another region also returns `404`. Supported regions are `ams2`,
+     * `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`,
+     * `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds. Errors
+     * produced by the traces service (`400`, and `404` when no trace is found) have a `text/plain`
+     * body containing a short message. Authentication and authorization errors (`401`, `403`), rate
+     * limiting (`429`), and routing errors (for example, `404` for an unknown region) come from the
+     * API gateway and use the standard JSON error object with `id` and `message`. `403` is also
+     * returned for accounts that are in a trial or not in good standing. If the regional traces
+     * backend cannot be reached, the response is `502` with a `text/plain` body. JSON field names
+     * are camelCase (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`, `serviceName`,
      * `statusCode`, `parentSpanId`).
      */
     suspend fun insightsGetTraceWithRawResponse(
@@ -1243,22 +1275,24 @@ object Insights {
         traceId: String,
         from: String? = null,
         to: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TracesTraceResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsGetTraceOperation.insightsGetTraceWithRawResponse(
-            clientConfig,
-            region,
-            traceId,
-            from,
-            to,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsGetTraceOperation
+            .insightsGetTraceWithRawResponse(
+                clientConfig,
+                region,
+                traceId,
+                from,
+                to,
+                options,
+            )
 
     /**
-     * To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
-     * describing the time range, optional filter, ordering, and pagination.
-     * The time range must not exceed 7 days. `pagination.limit` defaults to 100 and must be between 1 and 1000. Results
-     * are ordered by `startTime` descending by default. Cursor-based pagination is not yet supported;
+     * To search spans in a region, send a POST request to
+     * `/v2/insights/query/{region}/spans/search` with a JSON body describing the time range,
+     * optional filter, ordering, and pagination. The time range must not exceed 7 days.
+     * `pagination.limit` defaults to 100 and must be between 1 and 1000. Results are ordered by
+     * `startTime` descending by default. Cursor-based pagination is not yet supported;
      * `pagination.hasMore` indicates whether additional spans matched beyond the returned page.
      */
     suspend fun insightsPostSpansSearch(
@@ -1268,23 +1302,25 @@ object Insights {
         filter: SpansFilterExpression? = null,
         orderBy: List<SpansOrderBy>? = null,
         pagination: SpansPaginationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SpansSearchResponse =
-        dev.octri.showcase.digitalocean.methods.InsightsPostSpansSearchOperation.insightsPostSpansSearch(
-            clientConfig,
-            region,
-            timeRange,
-            filter,
-            orderBy,
-            pagination,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostSpansSearchOperation
+            .insightsPostSpansSearch(
+                clientConfig,
+                region,
+                timeRange,
+                filter,
+                orderBy,
+                pagination,
+                options,
+            )
 
     /**
-     * To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
-     * describing the time range, optional filter, ordering, and pagination.
-     * The time range must not exceed 7 days. `pagination.limit` defaults to 100 and must be between 1 and 1000. Results
-     * are ordered by `startTime` descending by default. Cursor-based pagination is not yet supported;
+     * To search spans in a region, send a POST request to
+     * `/v2/insights/query/{region}/spans/search` with a JSON body describing the time range,
+     * optional filter, ordering, and pagination. The time range must not exceed 7 days.
+     * `pagination.limit` defaults to 100 and must be between 1 and 1000. Results are ordered by
+     * `startTime` descending by default. Cursor-based pagination is not yet supported;
      * `pagination.hasMore` indicates whether additional spans matched beyond the returned page.
      */
     suspend fun insightsPostSpansSearchWithRawResponse(
@@ -1294,15 +1330,16 @@ object Insights {
         filter: SpansFilterExpression? = null,
         orderBy: List<SpansOrderBy>? = null,
         pagination: SpansPaginationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SpansSearchResponse> =
-        dev.octri.showcase.digitalocean.methods.InsightsPostSpansSearchOperation.insightsPostSpansSearchWithRawResponse(
-            clientConfig,
-            region,
-            timeRange,
-            filter,
-            orderBy,
-            pagination,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.InsightsPostSpansSearchOperation
+            .insightsPostSpansSearchWithRawResponse(
+                clientConfig,
+                region,
+                timeRange,
+                filter,
+                orderBy,
+                pagination,
+                options,
+            )
 }

@@ -5,6 +5,4 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class DatabaseReplicas(
-    val replicas: List<DatabaseReplicaRead>? = null
-) : SdkResource()
+data class DatabaseReplicas(val replicas: List<DatabaseReplicaRead>? = null) : SdkResource()

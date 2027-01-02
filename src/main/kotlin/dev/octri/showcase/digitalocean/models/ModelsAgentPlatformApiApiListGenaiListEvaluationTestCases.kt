@@ -8,7 +8,9 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListEvaluationTestCasesOutput(
     /**
-     * Alternative way of authentication for internal usage only - should not be exposed to public api
+     * Alternative way of authentication for internal usage only - should not be exposed to public
+     * api
      */
-    @JsonProperty("evaluation_test_cases") val evaluationTestCases: List<ApiEvaluationTestCase>? = null
+    @JsonProperty("evaluation_test_cases")
+    val evaluationTestCases: List<ApiEvaluationTestCase>? = null
 ) : SdkResource()

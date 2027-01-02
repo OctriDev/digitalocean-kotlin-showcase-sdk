@@ -14,25 +14,28 @@ import dev.octri.showcase.digitalocean.models.DatabaseStorageAutoscaleParams
 
 internal object DatabasesMethodsDatabasesGetAutoscaleOperation {
     /**
-     * To retrieve the autoscale configuration for an existing database cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with autoscaling configuration
-     * details.
+     * To retrieve the autoscale configuration for an existing database cluster, send a GET request
+     * to `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with
+     * autoscaling configuration details.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesGetAutoscale(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Autoscale {
         return databasesGetAutoscaleWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesGetAutoscale], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetAutoscale], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesGetAutoscaleWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Autoscale> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -45,13 +48,14 @@ internal object DatabasesMethodsDatabasesGetAutoscaleOperation {
                 config = clientConfig,
                 operationId = "databasesGetAutoscale",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -59,12 +63,13 @@ internal object DatabasesMethodsDatabasesGetAutoscaleOperation {
 
 internal object DatabasesMethodsDatabasesUpdateAutoscaleOperation {
     /**
-     * Replaces the autoscaling configuration for an existing database cluster. Send the `storage` configuration to
-     * control storage autoscaling, including whether it is enabled. The successful response has no body.
+     * Replaces the autoscaling configuration for an existing database cluster. Send the `storage`
+     * configuration to control storage autoscaling, including whether it is enabled. The successful
+     * response has no body.
      *
      * To configure autoscale settings for an existing database cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/autoscale`, specifying the autoscale configuration. A successful request will receive
-     * a 204 No Content status code with no body in response.
+     * `/v2/databases/$DATABASE_ID/autoscale`, specifying the autoscale configuration. A successful
+     * request will receive a 204 No Content status code with no body in response.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param storage Storage autoscaling configuration
@@ -73,19 +78,26 @@ internal object DatabasesMethodsDatabasesUpdateAutoscaleOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         storage: DatabaseStorageAutoscaleParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateAutoscaleWithRawResponse(clientConfig, databaseClusterUuid, storage, options).data
+        return databasesUpdateAutoscaleWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                storage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateAutoscale], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesUpdateAutoscale], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateAutoscaleWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         storage: DatabaseStorageAutoscaleParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -100,14 +112,15 @@ internal object DatabasesMethodsDatabasesUpdateAutoscaleOperation {
                 operationId = "databasesUpdateAutoscale",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

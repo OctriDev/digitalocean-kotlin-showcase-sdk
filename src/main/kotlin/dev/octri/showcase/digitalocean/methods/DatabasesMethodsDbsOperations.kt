@@ -14,26 +14,29 @@ import dev.octri.showcase.digitalocean.models.Databases
 
 internal object DatabasesMethodsDatabasesListOperation {
     /**
-     * To list all of the databases in a clusters, send a GET request to `/v2/databases/$DATABASE_ID/dbs`. The result
-     * will be a JSON object with a `dbs` key. This will be set to an array of database objects, each of which will
-     * contain the standard database attributes. Note: Database management is not supported for Caching or Valkey
-     * clusters.
+     * To list all of the databases in a clusters, send a GET request to
+     * `/v2/databases/$DATABASE_ID/dbs`. The result will be a JSON object with a `dbs` key. This
+     * will be set to an array of database objects, each of which will contain the standard database
+     * attributes. Note: Database management is not supported for Caching or Valkey clusters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesList(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Databases {
         return databasesListWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun databasesListWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Databases> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -46,13 +49,14 @@ internal object DatabasesMethodsDatabasesListOperation {
                 config = clientConfig,
                 operationId = "databasesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -60,10 +64,10 @@ internal object DatabasesMethodsDatabasesListOperation {
 
 internal object DatabasesMethodsDatabasesAddOperation {
     /**
-     * To add a new database to an existing cluster, send a POST request to `/v2/databases/$DATABASE_ID/dbs`. Note:
-     * Database management is not supported for Caching or Valkey clusters. The response will be a JSON object with a
-     * key called `db`. The value of this will be an object that contains the standard attributes associated with a
-     * database.
+     * To add a new database to an existing cluster, send a POST request to
+     * `/v2/databases/$DATABASE_ID/dbs`. Note: Database management is not supported for Caching or
+     * Valkey clusters. The response will be a JSON object with a key called `db`. The value of this
+     * will be an object that contains the standard attributes associated with a database.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param name The name of the database.
@@ -72,17 +76,20 @@ internal object DatabasesMethodsDatabasesAddOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseResponse {
         return databasesAddWithRawResponse(clientConfig, databaseClusterUuid, name, options).data
     }
 
-    /** [databasesAdd], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesAdd], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun databasesAddWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -96,13 +103,14 @@ internal object DatabasesMethodsDatabasesAddOperation {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "databasesAdd",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -111,9 +119,9 @@ internal object DatabasesMethodsDatabasesAddOperation {
 internal object DatabasesMethodsDatabasesGetOperation {
     /**
      * To show information about an existing database cluster, send a GET request to
-     * `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. Note: Database management is not supported for Caching or Valkey
-     * clusters. The response will be a JSON object with a `db` key. This will be set to an object containing the
-     * standard database attributes.
+     * `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. Note: Database management is not supported for
+     * Caching or Valkey clusters. The response will be a JSON object with a `db` key. This will be
+     * set to an object containing the standard database attributes.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param databaseName The name of the database.
@@ -122,17 +130,21 @@ internal object DatabasesMethodsDatabasesGetOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseResponse {
-        return databasesGetWithRawResponse(clientConfig, databaseClusterUuid, databaseName, options).data
+        return databasesGetWithRawResponse(clientConfig, databaseClusterUuid, databaseName, options)
+            .data
     }
 
-    /** [databasesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun databasesGetWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -145,13 +157,14 @@ internal object DatabasesMethodsDatabasesGetOperation {
                 config = clientConfig,
                 operationId = "databasesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -159,9 +172,10 @@ internal object DatabasesMethodsDatabasesGetOperation {
 
 internal object DatabasesMethodsDatabasesDeleteOperation {
     /**
-     * To delete a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. A status of
-     * 204 will be given. This indicates that the request was processed successfully, but that no response body is
-     * needed. Note: Database management is not supported for Caching or Valkey clusters.
+     * To delete a specific database, send a DELETE request to
+     * `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. A status of 204 will be given. This indicates that
+     * the request was processed successfully, but that no response body is needed. Note: Database
+     * management is not supported for Caching or Valkey clusters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param databaseName The name of the database.
@@ -170,17 +184,26 @@ internal object DatabasesMethodsDatabasesDeleteOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteWithRawResponse(clientConfig, databaseClusterUuid, databaseName, options).data
+        return databasesDeleteWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                databaseName,
+                options,
+            )
+            .data
     }
 
-    /** [databasesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun databasesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -194,13 +217,14 @@ internal object DatabasesMethodsDatabasesDeleteOperation {
                 operationId = "databasesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

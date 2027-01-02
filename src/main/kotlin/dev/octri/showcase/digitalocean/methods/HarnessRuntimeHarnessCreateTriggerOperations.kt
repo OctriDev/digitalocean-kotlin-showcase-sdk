@@ -33,29 +33,28 @@ import kotlinx.coroutines.flow.Flow
 
 internal object HarnessRuntimeHarnessCreateTriggerOperation {
     /**
-     * Validation is synchronous, so a mistake is a 400/409 at creation, not a silent miss at the first fire. Exactly
-     * one of `webhook` / `cron` must be present and match `kind`. kind=cron forbids a `webhook` block and requires a
-     * parseable `cron.cron_expr` and a valid IANA `cron.timezone`. session_mode=fresh requires `session_template` (a
-     * well-formed agents.yaml Agent manifest) and forbids `bound_session_id`; session_mode=reuse requires
+     * Validation is synchronous, so a mistake is a 400/409 at creation, not a silent miss at the
+     * first fire. Exactly one of `webhook` / `cron` must be present and match `kind`. kind=cron
+     * forbids a `webhook` block and requires a parseable `cron.cron_expr` and a valid IANA
+     * `cron.timezone`. session_mode=fresh requires `session_template` (a well-formed agents.yaml
+     * Agent manifest) and forbids `bound_session_id`; session_mode=reuse requires
      * `bound_session_id` (an existing team-owned…
      *
-     * @param kind How the trigger fires - on an event (webhook) or on a schedule
-     *   (cron). Immutable after create.
-     * @param name Team-unique (among non-deleted triggers) trigger name. Same rules
-     *   as session names; not UUID-form.
-     * @param sessionMode fresh = a new session is created from the trigger's spec on
-     *   every firing and destroyed after. reuse = the trigger binds an existing PAUSED
-     *   session, resumed on each firing and paused after; multiple triggers may bind
-     *   one session.
-     * @param promptTemplate The prompt sent on each fire. For cron it must not
-     *   contain payload-interpolation placeholders.
-     * @param output Output-delivery configuration on create/update. Exactly one of
-     *   email / slack is required for the matching mode and forbidden otherwise;
-     *   destinations are stored encrypted and never returned.
-     * @param sessionTemplate fresh only. Full agents.yaml Agent manifest (YAML or
-     *   JSON). Any embedded env values are split out and encrypted server-side.
-     * @param boundSessionId reuse only. UUID of an existing session owned by the
-     *   team.
+     * @param kind How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable
+     *   after create.
+     * @param name Team-unique (among non-deleted triggers) trigger name. Same rules as session
+     *   names; not UUID-form.
+     * @param sessionMode fresh = a new session is created from the trigger's spec on every firing
+     *   and destroyed after. reuse = the trigger binds an existing PAUSED session, resumed on each
+     *   firing and paused after; multiple triggers may bind one session.
+     * @param promptTemplate The prompt sent on each fire. For cron it must not contain
+     *   payload-interpolation placeholders.
+     * @param output Output-delivery configuration on create/update. Exactly one of email / slack is
+     *   required for the matching mode and forbidden otherwise; destinations are stored encrypted
+     *   and never returned.
+     * @param sessionTemplate fresh only. Full agents.yaml Agent manifest (YAML or JSON). Any
+     *   embedded env values are split out and encrypted server-side.
+     * @param boundSessionId reuse only. UUID of an existing session owned by the team.
      * @param webhook webhook block on create. Omitting provider defaults to custom.
      * @param cron cron block on create.
      */
@@ -70,24 +69,28 @@ internal object HarnessRuntimeHarnessCreateTriggerOperation {
         boundSessionId: String? = null,
         webhook: CreateWebhookConfig? = null,
         cron: CreateCronConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTriggerResponse {
         return harnessCreateTriggerWithRawResponse(
-            clientConfig,
-            kind,
-            name,
-            sessionMode,
-            promptTemplate,
-            output,
-            sessionTemplate,
-            boundSessionId,
-            webhook,
-            cron,
-            options
-        ).data
+                clientConfig,
+                kind,
+                name,
+                sessionMode,
+                promptTemplate,
+                output,
+                sessionTemplate,
+                boundSessionId,
+                webhook,
+                cron,
+                options,
+            )
+            .data
     }
 
-    /** [harnessCreateTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessCreateTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessCreateTriggerWithRawResponse(
         clientConfig: ClientConfig,
         kind: TriggerKind,
@@ -99,7 +102,7 @@ internal object HarnessRuntimeHarnessCreateTriggerOperation {
         boundSessionId: String? = null,
         webhook: CreateWebhookConfig? = null,
         cron: CreateCronConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTriggerResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 64))
         Validation.validatePattern("name", name, "^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$")
@@ -113,31 +116,33 @@ internal object HarnessRuntimeHarnessCreateTriggerOperation {
                 "POST",
                 "/v2/agents/triggers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "kind" to kind,
-                    "name" to name,
-                    "session_mode" to sessionMode,
-                    "prompt_template" to promptTemplate,
-                    "output" to output,
-                    "session_template" to SdkClient.omitIfNull(sessionTemplate),
-                    "bound_session_id" to SdkClient.omitIfNull(boundSessionId),
-                    "webhook" to SdkClient.omitIfNull(webhook),
-                    "cron" to SdkClient.omitIfNull(cron)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "kind" to kind,
+                        "name" to name,
+                        "session_mode" to sessionMode,
+                        "prompt_template" to promptTemplate,
+                        "output" to output,
+                        "session_template" to SdkClient.omitIfNull(sessionTemplate),
+                        "bound_session_id" to SdkClient.omitIfNull(boundSessionId),
+                        "webhook" to SdkClient.omitIfNull(webhook),
+                        "cron" to SdkClient.omitIfNull(cron),
+                    ),
                 operationId = "harnessCreateTrigger",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "502" to ApiError::class.java,
-                    "503" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "502" to ApiError::class.java,
+                        "503" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -145,26 +150,27 @@ internal object HarnessRuntimeHarnessCreateTriggerOperation {
 
 internal object HarnessRuntimeHarnessGetTriggerBySessionOperation {
     /**
-     * Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
-     * trigger is soft-deleted.
+     * Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the
+     * row even after the trigger is soft-deleted.
      *
      * @param sessionId The session UUID.
      */
     suspend fun harnessGetTriggerBySession(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTriggerResponse {
         return harnessGetTriggerBySessionWithRawResponse(clientConfig, sessionId, options).data
     }
 
     /**
-     * [harnessGetTriggerBySession], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessGetTriggerBySession], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessGetTriggerBySessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTriggerResponse> {
         return SdkClient.request<GetTriggerResponse>(
             SdkClient.RequestSpec(
@@ -174,13 +180,14 @@ internal object HarnessRuntimeHarnessGetTriggerBySessionOperation {
                 config = clientConfig,
                 operationId = "harnessGetTriggerBySession",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -188,33 +195,38 @@ internal object HarnessRuntimeHarnessGetTriggerBySessionOperation {
 
 internal object HarnessRuntimeHarnessListReusableSessionsOperation {
     /**
-     * Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
-     * hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
-     * always SESSION_STATUS_PAUSED here.
+     * Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The
+     * item shape is the hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* /
+     * SESSION_STATUS_* spelling; `status` is always SESSION_STATUS_PAUSED here.
      *
-     * @param pageSize Page size. Defaults to 50 when omitted or non-positive;
-     *   server-clamped.
-     * @param pageToken Opaque keyset cursor returned by the previous page. Empty
-     *   starts from the beginning.
+     * @param pageSize Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+     * @param pageToken Opaque keyset cursor returned by the previous page. Empty starts from the
+     *   beginning.
      */
     suspend fun harnessListReusableSessions(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListReusableSessionsResponse {
-        return harnessListReusableSessionsWithRawResponse(clientConfig, pageSize, pageToken, options).data
+        return harnessListReusableSessionsWithRawResponse(
+                clientConfig,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessListReusableSessions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessListReusableSessions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessListReusableSessionsWithRawResponse(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListReusableSessionsResponse> {
         if (pageSize != null) {
             Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0))
@@ -225,37 +237,38 @@ internal object HarnessRuntimeHarnessListReusableSessionsOperation {
                 "GET",
                 "/v2/agents/triggers/reusable-sessions",
                 config = clientConfig,
-                query = mapOf(
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "harnessListReusableSessions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
-     * hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
-     * always SESSION_STATUS_PAUSED here.
+     * Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The
+     * item shape is the hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* /
+     * SESSION_STATUS_* spelling; `status` is always SESSION_STATUS_PAUSED here.
      *
-     * @param pageSize Page size. Defaults to 50 when omitted or non-positive;
-     *   server-clamped.
-     * @param pageToken Opaque keyset cursor returned by the previous page. Empty
-     *   starts from the beginning.
+     * @param pageSize Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+     * @param pageToken Opaque keyset cursor returned by the previous page. Empty starts from the
+     *   beginning.
      */
     fun harnessListReusableSessionsPaginated(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ReusableSession> =
         sdkItems(harnessListReusableSessionsPages(clientConfig, pageSize, pageToken, options))
 
@@ -264,36 +277,40 @@ internal object HarnessRuntimeHarnessListReusableSessionsOperation {
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListReusableSessionsResponse, ReusableSession>> = sdkPages(pageToken) { position ->
-        val answer = harnessListReusableSessions(clientConfig, pageSize, position, options)
-        val found = answer.sessions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListReusableSessionsResponse, ReusableSession>> =
+        sdkPages(pageToken) { position ->
+            val answer = harnessListReusableSessions(clientConfig, pageSize, position, options)
+            val found = answer.sessions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object HarnessRuntimeHarnessGetTriggerOperation {
     /**
-     * GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination,
-     * session_template env values) are never included.
+     * GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output
+     * destination, session_template env values) are never included.
      *
      * @param triggerId The trigger UUID.
      */
     suspend fun harnessGetTrigger(
         clientConfig: ClientConfig,
         triggerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTriggerResponse {
         return harnessGetTriggerWithRawResponse(clientConfig, triggerId, options).data
     }
 
-    /** [harnessGetTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessGetTrigger], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun harnessGetTriggerWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTriggerResponse> {
         return SdkClient.request<GetTriggerResponse>(
             SdkClient.RequestSpec(
@@ -303,13 +320,14 @@ internal object HarnessRuntimeHarnessGetTriggerOperation {
                 config = clientConfig,
                 operationId = "harnessGetTrigger",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -317,29 +335,29 @@ internal object HarnessRuntimeHarnessGetTriggerOperation {
 
 internal object HarnessRuntimeHarnessUpdateTriggerOperation {
     /**
-     * Updates a trigger's mutable settings, including its name, status, prompt template, output configuration, session
-     * configuration, and schedule. Supply only the fields you want to change; `kind` and `webhook.provider` cannot be
-     * changed, and updating `session_template` replaces the stored template. Re-enabling a trigger does not produce a
-     * catch-up run, and schedule changes recompute `next_run_at`.
+     * Updates a trigger's mutable settings, including its name, status, prompt template, output
+     * configuration, session configuration, and schedule. Supply only the fields you want to
+     * change; `kind` and `webhook.provider` cannot be changed, and updating `session_template`
+     * replaces the stored template. Re-enabling a trigger does not produce a catch-up run, and
+     * schedule changes recompute `next_run_at`.
      *
-     * Partial update: only the supplied fields change. `kind` and `webhook.provider` are immutable (409 on change).
-     * Mutable: `name` (409 on duplicate), `status` (active<->paused), `prompt_template`, `output`, `session_template`
-     * (fresh), `bound_session_id` (reuse), `cron.cron_expr` / `cron.timezone` (recomputes next_run_at). Re-enabling
-     * never produces a catch-up run. PATCHing session_template is a full replacement, so every spec.secrets slot value
-     * the new manifest declares must be…
+     * Partial update: only the supplied fields change. `kind` and `webhook.provider` are immutable
+     * (409 on change). Mutable: `name` (409 on duplicate), `status` (active<->paused),
+     * `prompt_template`, `output`, `session_template` (fresh), `bound_session_id` (reuse),
+     * `cron.cron_expr` / `cron.timezone` (recomputes next_run_at). Re-enabling never produces a
+     * catch-up run. PATCHing session_template is a full replacement, so every spec.secrets slot
+     * value the new manifest declares must be…
      *
      * @param triggerId The trigger UUID.
      * @param name New team-unique trigger name. Same charset/length rules as create.
-     * @param status Trigger lifecycle state. Soft-deleted triggers are never
-     *   returned (404).
-     * @param output Output-delivery configuration on create/update. Exactly one of
-     *   email / slack is required for the matching mode and forbidden otherwise;
-     *   destinations are stored encrypted and never returned.
-     * @param sessionTemplate fresh triggers only. A session_template PATCH is a full
-     *   replacement of the stored template; you must resupply every spec.secrets slot
-     *   value the new manifest declares, or the request is a 400.
-     * @param boundSessionId reuse triggers only. UUID of an existing session owned
-     *   by the team.
+     * @param status Trigger lifecycle state. Soft-deleted triggers are never returned (404).
+     * @param output Output-delivery configuration on create/update. Exactly one of email / slack is
+     *   required for the matching mode and forbidden otherwise; destinations are stored encrypted
+     *   and never returned.
+     * @param sessionTemplate fresh triggers only. A session_template PATCH is a full replacement of
+     *   the stored template; you must resupply every spec.secrets slot value the new manifest
+     *   declares, or the request is a 400.
+     * @param boundSessionId reuse triggers only. UUID of an existing session owned by the team.
      * @param cron cron block on create.
      */
     suspend fun harnessUpdateTrigger(
@@ -352,23 +370,27 @@ internal object HarnessRuntimeHarnessUpdateTriggerOperation {
         sessionTemplate: String? = null,
         boundSessionId: String? = null,
         cron: CreateCronConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTriggerResponse {
         return harnessUpdateTriggerWithRawResponse(
-            clientConfig,
-            triggerId,
-            name,
-            status,
-            promptTemplate,
-            output,
-            sessionTemplate,
-            boundSessionId,
-            cron,
-            options
-        ).data
+                clientConfig,
+                triggerId,
+                name,
+                status,
+                promptTemplate,
+                output,
+                sessionTemplate,
+                boundSessionId,
+                cron,
+                options,
+            )
+            .data
     }
 
-    /** [harnessUpdateTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessUpdateTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessUpdateTriggerWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
@@ -379,11 +401,15 @@ internal object HarnessRuntimeHarnessUpdateTriggerOperation {
         sessionTemplate: String? = null,
         boundSessionId: String? = null,
         cron: CreateCronConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTriggerResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 64))
-            Validation.validatePattern("name", name, "^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$")
+            Validation.validatePattern(
+                "name",
+                name,
+                "^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$",
+            )
         }
 
         if (boundSessionId != null) {
@@ -396,30 +422,32 @@ internal object HarnessRuntimeHarnessUpdateTriggerOperation {
                 "/v2/agents/triggers" +
                     "/${SdkClient.encodePathSegment(triggerId, name = "trigger_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "status" to SdkClient.omitIfNull(status),
-                    "prompt_template" to SdkClient.omitIfNull(promptTemplate),
-                    "output" to SdkClient.omitIfNull(output),
-                    "session_template" to SdkClient.omitIfNull(sessionTemplate),
-                    "bound_session_id" to SdkClient.omitIfNull(boundSessionId),
-                    "cron" to SdkClient.omitIfNull(cron)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "status" to SdkClient.omitIfNull(status),
+                        "prompt_template" to SdkClient.omitIfNull(promptTemplate),
+                        "output" to SdkClient.omitIfNull(output),
+                        "session_template" to SdkClient.omitIfNull(sessionTemplate),
+                        "bound_session_id" to SdkClient.omitIfNull(boundSessionId),
+                        "cron" to SdkClient.omitIfNull(cron),
+                    ),
                 operationId = "harnessUpdateTrigger",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "502" to ApiError::class.java,
-                    "503" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "502" to ApiError::class.java,
+                        "503" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -427,25 +455,29 @@ internal object HarnessRuntimeHarnessUpdateTriggerOperation {
 
 internal object HarnessRuntimeHarnessDeleteTriggerOperation {
     /**
-     * Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron schedule. A fresh
-     * trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution
-     * history and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
+     * Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron
+     * schedule. A fresh trigger owns no session; a reuse trigger only UNBINDS - it never destroys
+     * the customer's session. Execution history and by-session lookups continue to resolve to the
+     * deleted row. Returns 204 No Content on success.
      *
      * @param triggerId The trigger UUID.
      */
     suspend fun harnessDeleteTrigger(
         clientConfig: ClientConfig,
         triggerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return harnessDeleteTriggerWithRawResponse(clientConfig, triggerId, options).data
     }
 
-    /** [harnessDeleteTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessDeleteTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessDeleteTriggerWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -456,13 +488,14 @@ internal object HarnessRuntimeHarnessDeleteTriggerOperation {
                 operationId = "harnessDeleteTrigger",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -470,13 +503,13 @@ internal object HarnessRuntimeHarnessDeleteTriggerOperation {
 
 internal object HarnessRuntimeHarnessListTriggerExecutionsOperation {
     /**
-     * Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
+     * Keyset-paginated. The large `payload` field is omitted from list items; fetch a single
+     * execution to read it.
      *
      * @param triggerId The trigger UUID.
-     * @param pageSize Page size. Defaults to 50 when omitted or non-positive;
-     *   server-clamped.
-     * @param pageToken Opaque keyset cursor returned by the previous page. Empty
-     *   starts from the beginning.
+     * @param pageSize Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+     * @param pageToken Opaque keyset cursor returned by the previous page. Empty starts from the
+     *   beginning.
      * @param status Optional filter by execution status.
      */
     suspend fun harnessListTriggerExecutions(
@@ -485,21 +518,22 @@ internal object HarnessRuntimeHarnessListTriggerExecutionsOperation {
         pageSize: Int? = null,
         pageToken: String? = null,
         status: TriggerExecutionStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTriggerExecutionsResponse {
         return harnessListTriggerExecutionsWithRawResponse(
-            clientConfig,
-            triggerId,
-            pageSize,
-            pageToken,
-            status,
-            options
-        ).data
+                clientConfig,
+                triggerId,
+                pageSize,
+                pageToken,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessListTriggerExecutions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessListTriggerExecutions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessListTriggerExecutionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -507,7 +541,7 @@ internal object HarnessRuntimeHarnessListTriggerExecutionsOperation {
         pageSize: Int? = null,
         pageToken: String? = null,
         status: TriggerExecutionStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTriggerExecutionsResponse> {
         if (pageSize != null) {
             Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0))
@@ -519,32 +553,34 @@ internal object HarnessRuntimeHarnessListTriggerExecutionsOperation {
                 "/v2/agents/triggers" +
                     "/${SdkClient.encodePathSegment(triggerId, name = "trigger_id")}/executions",
                 config = clientConfig,
-                query = mapOf(
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "harnessListTriggerExecutions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
+     * Keyset-paginated. The large `payload` field is omitted from list items; fetch a single
+     * execution to read it.
      *
      * @param triggerId The trigger UUID.
-     * @param pageSize Page size. Defaults to 50 when omitted or non-positive;
-     *   server-clamped.
-     * @param pageToken Opaque keyset cursor returned by the previous page. Empty
-     *   starts from the beginning.
+     * @param pageSize Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+     * @param pageToken Opaque keyset cursor returned by the previous page. Empty starts from the
+     *   beginning.
      * @param status Optional filter by execution status.
      */
     fun harnessListTriggerExecutionsPaginated(
@@ -553,9 +589,18 @@ internal object HarnessRuntimeHarnessListTriggerExecutionsOperation {
         pageSize: Int? = null,
         pageToken: String? = null,
         status: TriggerExecutionStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TriggerExecution> =
-        sdkItems(harnessListTriggerExecutionsPages(clientConfig, triggerId, pageSize, pageToken, status, options))
+        sdkItems(
+            harnessListTriggerExecutionsPages(
+                clientConfig,
+                triggerId,
+                pageSize,
+                pageToken,
+                status,
+                options,
+            )
+        )
 
     /** The pages of [harnessListTriggerExecutionsPaginated], each with the answer it came in. */
     fun harnessListTriggerExecutionsPages(
@@ -564,20 +609,29 @@ internal object HarnessRuntimeHarnessListTriggerExecutionsOperation {
         pageSize: Int? = null,
         pageToken: String? = null,
         status: TriggerExecutionStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListTriggerExecutionsResponse, TriggerExecution>> = sdkPages(pageToken) { position ->
-        val answer = harnessListTriggerExecutions(clientConfig, triggerId, pageSize, position, status, options)
-        val found = answer.executions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListTriggerExecutionsResponse, TriggerExecution>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                harnessListTriggerExecutions(
+                    clientConfig,
+                    triggerId,
+                    pageSize,
+                    position,
+                    status,
+                    options,
+                )
+            val found = answer.executions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object HarnessRuntimeHarnessGetTriggerExecutionOperation {
     /**
-     * Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted
-     * from list items.
+     * Returns the full execution row, including the `payload`, `output_text`, and
+     * `output_truncated` fields omitted from list items.
      *
      * @param triggerId The trigger UUID.
      * @param executionId The execution UUID.
@@ -586,19 +640,26 @@ internal object HarnessRuntimeHarnessGetTriggerExecutionOperation {
         clientConfig: ClientConfig,
         triggerId: String,
         executionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTriggerExecutionResponse {
-        return harnessGetTriggerExecutionWithRawResponse(clientConfig, triggerId, executionId, options).data
+        return harnessGetTriggerExecutionWithRawResponse(
+                clientConfig,
+                triggerId,
+                executionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessGetTriggerExecution], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessGetTriggerExecution], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessGetTriggerExecutionWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
         executionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTriggerExecutionResponse> {
         return SdkClient.request<GetTriggerExecutionResponse>(
             SdkClient.RequestSpec(
@@ -609,13 +670,14 @@ internal object HarnessRuntimeHarnessGetTriggerExecutionOperation {
                 config = clientConfig,
                 operationId = "harnessGetTriggerExecution",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -623,37 +685,44 @@ internal object HarnessRuntimeHarnessGetTriggerExecutionOperation {
 
 internal object HarnessRuntimeHarnessCancelTriggerExecutionOperation {
     /**
-     * Fails the execution and frees the trigger's in-flight slot. A fresh-mode session is destroyed outright. A
-     * reuse-mode session is only paused, not stopped - harness has no run-interrupt call, so the agent's turn may still
-     * be in flight server-side; this frees the queue, not necessarily the agent's work. A non-running execution is a
-     * no-op that still returns 200.
+     * Fails the execution and frees the trigger's in-flight slot. A fresh-mode session is destroyed
+     * outright. A reuse-mode session is only paused, not stopped - harness has no run-interrupt
+     * call, so the agent's turn may still be in flight server-side; this frees the queue, not
+     * necessarily the agent's work. A non-running execution is a no-op that still returns 200.
      *
      * @param triggerId The trigger UUID.
      * @param executionId The execution UUID.
-     * @param force Cancel even if the execution has not started a run yet (the
-     *   worker's own dispatch may still be in flight). Without this, that case returns
-     *   409; reclaim clears it automatically within 15m regardless.
+     * @param force Cancel even if the execution has not started a run yet (the worker's own
+     *   dispatch may still be in flight). Without this, that case returns 409; reclaim clears it
+     *   automatically within 15m regardless.
      */
     suspend fun harnessCancelTriggerExecution(
         clientConfig: ClientConfig,
         triggerId: String,
         executionId: String,
         force: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTriggerExecutionResponse {
-        return harnessCancelTriggerExecutionWithRawResponse(clientConfig, triggerId, executionId, force, options).data
+        return harnessCancelTriggerExecutionWithRawResponse(
+                clientConfig,
+                triggerId,
+                executionId,
+                force,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessCancelTriggerExecution], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessCancelTriggerExecution], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessCancelTriggerExecutionWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
         executionId: String,
         force: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTriggerExecutionResponse> {
         return SdkClient.request<GetTriggerExecutionResponse>(
             SdkClient.RequestSpec(
@@ -665,14 +734,15 @@ internal object HarnessRuntimeHarnessCancelTriggerExecutionOperation {
                 query = mapOf("force" to SdkClient.queryValue(force)),
                 operationId = "harnessCancelTriggerExecution",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -680,41 +750,51 @@ internal object HarnessRuntimeHarnessCancelTriggerExecutionOperation {
 
 internal object HarnessRuntimeHarnessPostTriggerRotateSecretOperation {
     /**
-     * Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old value to the previous
-     * slot, where it keeps verifying deliveries until previous_secret_expires_at. Default grace is 5 minutes when
-     * grace_period_seconds is omitted, so deliveries already in flight (signed with the old value) still succeed while
-     * the customer updates their external system. After that instant the old value is refused with 401. Pass
+     * Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old
+     * value to the previous slot, where it keeps verifying deliveries until
+     * previous_secret_expires_at. Default grace is 5 minutes when grace_period_seconds is omitted,
+     * so deliveries already in flight (signed with the old value) still succeed while the customer
+     * updates their external system. After that instant the old value is refused with 401. Pass
      * grace_period_seconds=0 to retire the old…
      *
      * @param triggerId The trigger UUID.
-     * @param gracePeriodSeconds How long the outgoing secret keeps verifying
-     *   deliveries. Omit for the default (5 minutes). 0 retires the old secret
-     *   immediately (compromised-secret path). Positive values set a custom window up
-     *   to the server max (default 1 hour); above the max is 400. Send at most once
-     *   with an explicit non-negative integer - bare keys, empty values, non-integers,
-     *   negatives, and duplicates are 400.
+     * @param gracePeriodSeconds How long the outgoing secret keeps verifying deliveries. Omit for
+     *   the default (5 minutes). 0 retires the old secret immediately (compromised-secret path).
+     *   Positive values set a custom window up to the server max (default 1 hour); above the max
+     *   is 400. Send at most once with an explicit non-negative integer - bare keys, empty values,
+     *   non-integers, negatives, and duplicates are 400.
      */
     suspend fun harnessPostTriggerRotateSecret(
         clientConfig: ClientConfig,
         triggerId: String,
         gracePeriodSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RotateSecretResponse {
-        return harnessPostTriggerRotateSecretWithRawResponse(clientConfig, triggerId, gracePeriodSeconds, options).data
+        return harnessPostTriggerRotateSecretWithRawResponse(
+                clientConfig,
+                triggerId,
+                gracePeriodSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessPostTriggerRotateSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessPostTriggerRotateSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessPostTriggerRotateSecretWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
         gracePeriodSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RotateSecretResponse> {
         if (gracePeriodSeconds != null) {
-            Validation.validateRange("grace_period_seconds", gracePeriodSeconds, Validation.RangeOpts(min = 0.0))
+            Validation.validateRange(
+                "grace_period_seconds",
+                gracePeriodSeconds,
+                Validation.RangeOpts(min = 0.0),
+            )
         }
 
         return SdkClient.request<RotateSecretResponse>(
@@ -723,19 +803,19 @@ internal object HarnessRuntimeHarnessPostTriggerRotateSecretOperation {
                 "/v2/agents/triggers" +
                     "/${SdkClient.encodePathSegment(triggerId, name = "trigger_id")}/rotate-secret",
                 config = clientConfig,
-                query = mapOf("grace_period_seconds" to
-                        SdkClient.queryValue(gracePeriodSeconds)),
+                query = mapOf("grace_period_seconds" to SdkClient.queryValue(gracePeriodSeconds)),
                 operationId = "harnessPostTriggerRotateSecret",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -743,15 +823,17 @@ internal object HarnessRuntimeHarnessPostTriggerRotateSecretOperation {
 
 internal object HarnessRuntimeHarnessPostTriggerWebhookOperation {
     /**
-     * Receives a signed webhook delivery from an external system for a trigger. The caller is the external system, and
-     * each delivery is authenticated with the trigger's provider-specific signature or token. Successful deliveries are
-     * accepted for asynchronous processing; paused triggers and deduplicated retries also receive an accepted response.
+     * Receives a signed webhook delivery from an external system for a trigger. The caller is the
+     * external system, and each delivery is authenticated with the trigger's provider-specific
+     * signature or token. Successful deliveries are accepted for asynchronous processing; paused
+     * triggers and deduplicated retries also receive an accepted response.
      *
-     * The one public, un-team-authenticated endpoint. There is NO DO bearer token: the caller is the customer's
-     * external system. Authentication is the per-trigger HMAC secret, verified on every delivery; edge rate-limiting is
-     * mandatory. The request body is the provider's RAW body, forwarded verbatim (the HMAC is computed over the exact
-     * bytes received); Content-Type is provider-defined and passed through. The signature header depends on the
-     * trigger's provider: - github:…
+     * The one public, un-team-authenticated endpoint. There is NO DO bearer token: the caller is
+     * the customer's external system. Authentication is the per-trigger HMAC secret, verified on
+     * every delivery; edge rate-limiting is mandatory. The request body is the provider's RAW body,
+     * forwarded verbatim (the HMAC is computed over the exact bytes received); Content-Type is
+     * provider-defined and passed through. The signature header depends on the trigger's
+     * provider: - github:…
      *
      * @param triggerId The trigger UUID.
      */
@@ -759,19 +841,20 @@ internal object HarnessRuntimeHarnessPostTriggerWebhookOperation {
         clientConfig: ClientConfig,
         triggerId: String,
         body: ByteArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookAcceptedResponse {
         return harnessPostTriggerWebhookWithRawResponse(clientConfig, triggerId, body, options).data
     }
 
     /**
-     * [harnessPostTriggerWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessPostTriggerWebhook], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessPostTriggerWebhookWithRawResponse(
         clientConfig: ClientConfig,
         triggerId: String,
         body: ByteArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookAcceptedResponse> {
         return SdkClient.request<WebhookAcceptedResponse>(
             SdkClient.RequestSpec(
@@ -783,14 +866,15 @@ internal object HarnessRuntimeHarnessPostTriggerWebhookOperation {
                 contentType = "application/octet-stream",
                 operationId = "harnessPostTriggerWebhook",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -798,24 +882,24 @@ internal object HarnessRuntimeHarnessPostTriggerWebhookOperation {
 
 internal object HarnessRuntimeHarnessListWebhookProvidersOperation {
     /**
-     * A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never
-     * call this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature
-     * scheme.
+     * A static, code-defined registry (not a database table), webhook-only. Cron triggers have no
+     * provider and never call this. Used to populate the provider dropdown with display name, docs
+     * link, paste hint, and the signature scheme.
      */
     suspend fun harnessListWebhookProviders(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListWebhookProvidersResponse {
         return harnessListWebhookProvidersWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [harnessListWebhookProviders], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessListWebhookProviders], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessListWebhookProvidersWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListWebhookProvidersResponse> {
         return SdkClient.request<ListWebhookProvidersResponse>(
             SdkClient.RequestSpec(
@@ -824,12 +908,13 @@ internal object HarnessRuntimeHarnessListWebhookProvidersOperation {
                 config = clientConfig,
                 operationId = "harnessListWebhookProviders",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

@@ -27,14 +27,15 @@ data class AlertPolicy(
     val type: AlertPolicyTypeEnum,
     val uuid: String,
     val value: Double,
-    val window: AlertPolicyWindowEnum
+    val window: AlertPolicyWindowEnum,
 ) : SdkResource()
 
-class AlertPolicyCompareEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertPolicyCompareEnum && value == other.value
+class AlertPolicyCompareEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertPolicyCompareEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,138 +44,129 @@ class AlertPolicyCompareEnum private constructor(
         @JvmField val LESSTHAN = AlertPolicyCompareEnum("LessThan")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertPolicyCompareEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertPolicyCompareEnum(value)
     }
 }
 
-class AlertPolicyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AlertPolicyTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AlertPolicyTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val V1_INSIGHTS_DROPLET_LOAD_1 = AlertPolicyTypeEnum("v1/insights/droplet/load_1")
         @JvmField val V1_INSIGHTS_DROPLET_LOAD_5 = AlertPolicyTypeEnum("v1/insights/droplet/load_5")
-        @JvmField val V1_INSIGHTS_DROPLET_LOAD_15 = AlertPolicyTypeEnum("v1/insights/droplet/load_15")
         @JvmField
-        val V1_INSIGHTS_DROPLET_MEMORY_UTILIZATION_PERCENT = AlertPolicyTypeEnum(
-            "v1/insights/droplet/memory_utilization_percent"
-        )
+        val V1_INSIGHTS_DROPLET_LOAD_15 = AlertPolicyTypeEnum("v1/insights/droplet/load_15")
         @JvmField
-        val V1_INSIGHTS_DROPLET_DISK_UTILIZATION_PERCENT = AlertPolicyTypeEnum(
-            "v1/insights/droplet/disk_utilization_percent"
-        )
+        val V1_INSIGHTS_DROPLET_MEMORY_UTILIZATION_PERCENT =
+            AlertPolicyTypeEnum("v1/insights/droplet/memory_utilization_percent")
+        @JvmField
+        val V1_INSIGHTS_DROPLET_DISK_UTILIZATION_PERCENT =
+            AlertPolicyTypeEnum("v1/insights/droplet/disk_utilization_percent")
         @JvmField val V1_INSIGHTS_DROPLET_CPU = AlertPolicyTypeEnum("v1/insights/droplet/cpu")
-        @JvmField val V1_INSIGHTS_DROPLET_DISK_READ = AlertPolicyTypeEnum("v1/insights/droplet/disk_read")
-        @JvmField val V1_INSIGHTS_DROPLET_DISK_WRITE = AlertPolicyTypeEnum("v1/insights/droplet/disk_write")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PUBLIC_OUTBOUND_BANDWIDTH = AlertPolicyTypeEnum(
-            "v1/insights/droplet/public_outbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_DISK_READ = AlertPolicyTypeEnum("v1/insights/droplet/disk_read")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PUBLIC_INBOUND_BANDWIDTH = AlertPolicyTypeEnum(
-            "v1/insights/droplet/public_inbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_DISK_WRITE = AlertPolicyTypeEnum("v1/insights/droplet/disk_write")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PRIVATE_OUTBOUND_BANDWIDTH = AlertPolicyTypeEnum(
-            "v1/insights/droplet/private_outbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_PUBLIC_OUTBOUND_BANDWIDTH =
+            AlertPolicyTypeEnum("v1/insights/droplet/public_outbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PRIVATE_INBOUND_BANDWIDTH = AlertPolicyTypeEnum(
-            "v1/insights/droplet/private_inbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_PUBLIC_INBOUND_BANDWIDTH =
+            AlertPolicyTypeEnum("v1/insights/droplet/public_inbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_AVG_CPU_UTILIZATION_PERCENT = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/avg_cpu_utilization_percent"
-        )
+        val V1_INSIGHTS_DROPLET_PRIVATE_OUTBOUND_BANDWIDTH =
+            AlertPolicyTypeEnum("v1/insights/droplet/private_outbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_CONNECTION_UTILIZATION_PERCENT = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/connection_utilization_percent"
-        )
-        @JvmField val V1_INSIGHTS_LBAAS_DROPLET_HEALTH = AlertPolicyTypeEnum("v1/insights/lbaas/droplet_health")
+        val V1_INSIGHTS_DROPLET_PRIVATE_INBOUND_BANDWIDTH =
+            AlertPolicyTypeEnum("v1/insights/droplet/private_inbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_TLS_CONNECTIONS_PER_SECOND_UTILIZATION_PERCENT = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/tls_connections_per_second_utilization_percent"
-        )
+        val V1_INSIGHTS_LBAAS_AVG_CPU_UTILIZATION_PERCENT =
+            AlertPolicyTypeEnum("v1/insights/lbaas/avg_cpu_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_5XX = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx"
-        )
+        val V1_INSIGHTS_LBAAS_CONNECTION_UTILIZATION_PERCENT =
+            AlertPolicyTypeEnum("v1/insights/lbaas/connection_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_4XX = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx"
-        )
+        val V1_INSIGHTS_LBAAS_DROPLET_HEALTH =
+            AlertPolicyTypeEnum("v1/insights/lbaas/droplet_health")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_5XX = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_count_5xx"
-        )
+        val V1_INSIGHTS_LBAAS_TLS_CONNECTIONS_PER_SECOND_UTILIZATION_PERCENT =
+            AlertPolicyTypeEnum("v1/insights/lbaas/tls_connections_per_second_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_4XX = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_count_4xx"
-        )
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_5XX =
+            AlertPolicyTypeEnum("v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time"
-        )
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_4XX =
+            AlertPolicyTypeEnum("v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_50P = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time_50p"
-        )
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_5XX =
+            AlertPolicyTypeEnum("v1/insights/lbaas/increase_in_http_error_rate_count_5xx")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_95P = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time_95p"
-        )
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_4XX =
+            AlertPolicyTypeEnum("v1/insights/lbaas/increase_in_http_error_rate_count_4xx")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_99P = AlertPolicyTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time_99p"
-        )
-        @JvmField val V1_DBAAS_ALERTS_LOAD_15_ALERTS = AlertPolicyTypeEnum("v1/dbaas/alerts/load_15_alerts")
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME =
+            AlertPolicyTypeEnum("v1/insights/lbaas/high_http_request_response_time")
         @JvmField
-        val V1_DBAAS_ALERTS_MEMORY_UTILIZATION_ALERTS = AlertPolicyTypeEnum("v1/dbaas/alerts/memory_utilization_alerts")
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_50P =
+            AlertPolicyTypeEnum("v1/insights/lbaas/high_http_request_response_time_50p")
         @JvmField
-        val V1_DBAAS_ALERTS_DISK_UTILIZATION_ALERTS = AlertPolicyTypeEnum("v1/dbaas/alerts/disk_utilization_alerts")
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_95P =
+            AlertPolicyTypeEnum("v1/insights/lbaas/high_http_request_response_time_95p")
+        @JvmField
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_99P =
+            AlertPolicyTypeEnum("v1/insights/lbaas/high_http_request_response_time_99p")
+        @JvmField
+        val V1_DBAAS_ALERTS_LOAD_15_ALERTS = AlertPolicyTypeEnum("v1/dbaas/alerts/load_15_alerts")
+        @JvmField
+        val V1_DBAAS_ALERTS_MEMORY_UTILIZATION_ALERTS =
+            AlertPolicyTypeEnum("v1/dbaas/alerts/memory_utilization_alerts")
+        @JvmField
+        val V1_DBAAS_ALERTS_DISK_UTILIZATION_ALERTS =
+            AlertPolicyTypeEnum("v1/dbaas/alerts/disk_utilization_alerts")
         @JvmField val V1_DBAAS_ALERTS_CPU_ALERTS = AlertPolicyTypeEnum("v1/dbaas/alerts/cpu_alerts")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_INSTANCES = AlertPolicyTypeEnum(
-            "v1/droplet/autoscale_alerts/current_instances"
-        )
+        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_INSTANCES =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/current_instances")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_INSTANCES = AlertPolicyTypeEnum(
-            "v1/droplet/autoscale_alerts/target_instances"
-        )
+        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_INSTANCES =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/target_instances")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_CPU_UTILIZATION = AlertPolicyTypeEnum(
-            "v1/droplet/autoscale_alerts/current_cpu_utilization"
-        )
+        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_CPU_UTILIZATION =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/current_cpu_utilization")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_CPU_UTILIZATION = AlertPolicyTypeEnum(
-            "v1/droplet/autoscale_alerts/target_cpu_utilization"
-        )
+        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_CPU_UTILIZATION =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/target_cpu_utilization")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_MEMORY_UTILIZATION = AlertPolicyTypeEnum(
-            "v1/droplet/autoscale_alerts/current_memory_utilization"
-        )
+        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_MEMORY_UTILIZATION =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/current_memory_utilization")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_MEMORY_UTILIZATION = AlertPolicyTypeEnum(
-            "v1/droplet/autoscale_alerts/target_memory_utilization"
-        )
-        @JvmField val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_UP = AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/scale_up")
+        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_MEMORY_UTILIZATION =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/target_memory_utilization")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_DOWN = AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/scale_down")
+        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_UP =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/scale_up")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_DOWN =
+            AlertPolicyTypeEnum("v1/droplet/autoscale_alerts/scale_down")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertPolicyTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertPolicyTypeEnum(value)
     }
 }
 
-class AlertPolicyWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertPolicyWindowEnum && value == other.value
+class AlertPolicyWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertPolicyWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -185,7 +177,8 @@ class AlertPolicyWindowEnum private constructor(
         @JvmField val V1H = AlertPolicyWindowEnum("1h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertPolicyWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertPolicyWindowEnum(value)
     }
 }
 
@@ -198,14 +191,15 @@ data class AlertPolicyRequest(
     val tags: List<String>,
     val type: AlertPolicyRequestTypeEnum,
     val value: Double,
-    val window: AlertPolicyRequestWindowEnum
+    val window: AlertPolicyRequestWindowEnum,
 ) : SdkResource()
 
-class AlertPolicyRequestCompareEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertPolicyRequestCompareEnum && value == other.value
+class AlertPolicyRequestCompareEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertPolicyRequestCompareEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -214,145 +208,143 @@ class AlertPolicyRequestCompareEnum private constructor(
         @JvmField val LESSTHAN = AlertPolicyRequestCompareEnum("LessThan")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertPolicyRequestCompareEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertPolicyRequestCompareEnum(value)
     }
 }
 
-class AlertPolicyRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertPolicyRequestTypeEnum && value == other.value
+class AlertPolicyRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertPolicyRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val V1_INSIGHTS_DROPLET_LOAD_1 = AlertPolicyRequestTypeEnum("v1/insights/droplet/load_1")
-        @JvmField val V1_INSIGHTS_DROPLET_LOAD_5 = AlertPolicyRequestTypeEnum("v1/insights/droplet/load_5")
-        @JvmField val V1_INSIGHTS_DROPLET_LOAD_15 = AlertPolicyRequestTypeEnum("v1/insights/droplet/load_15")
         @JvmField
-        val V1_INSIGHTS_DROPLET_MEMORY_UTILIZATION_PERCENT = AlertPolicyRequestTypeEnum(
-            "v1/insights/droplet/memory_utilization_percent"
-        )
+        val V1_INSIGHTS_DROPLET_LOAD_1 = AlertPolicyRequestTypeEnum("v1/insights/droplet/load_1")
         @JvmField
-        val V1_INSIGHTS_DROPLET_DISK_UTILIZATION_PERCENT = AlertPolicyRequestTypeEnum(
-            "v1/insights/droplet/disk_utilization_percent"
-        )
-        @JvmField val V1_INSIGHTS_DROPLET_CPU = AlertPolicyRequestTypeEnum("v1/insights/droplet/cpu")
-        @JvmField val V1_INSIGHTS_DROPLET_DISK_READ = AlertPolicyRequestTypeEnum("v1/insights/droplet/disk_read")
-        @JvmField val V1_INSIGHTS_DROPLET_DISK_WRITE = AlertPolicyRequestTypeEnum("v1/insights/droplet/disk_write")
+        val V1_INSIGHTS_DROPLET_LOAD_5 = AlertPolicyRequestTypeEnum("v1/insights/droplet/load_5")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PUBLIC_OUTBOUND_BANDWIDTH = AlertPolicyRequestTypeEnum(
-            "v1/insights/droplet/public_outbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_LOAD_15 = AlertPolicyRequestTypeEnum("v1/insights/droplet/load_15")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PUBLIC_INBOUND_BANDWIDTH = AlertPolicyRequestTypeEnum(
-            "v1/insights/droplet/public_inbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_MEMORY_UTILIZATION_PERCENT =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/memory_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PRIVATE_OUTBOUND_BANDWIDTH = AlertPolicyRequestTypeEnum(
-            "v1/insights/droplet/private_outbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_DISK_UTILIZATION_PERCENT =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/disk_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_DROPLET_PRIVATE_INBOUND_BANDWIDTH = AlertPolicyRequestTypeEnum(
-            "v1/insights/droplet/private_inbound_bandwidth"
-        )
+        val V1_INSIGHTS_DROPLET_CPU = AlertPolicyRequestTypeEnum("v1/insights/droplet/cpu")
         @JvmField
-        val V1_INSIGHTS_LBAAS_AVG_CPU_UTILIZATION_PERCENT = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/avg_cpu_utilization_percent"
-        )
+        val V1_INSIGHTS_DROPLET_DISK_READ =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/disk_read")
         @JvmField
-        val V1_INSIGHTS_LBAAS_CONNECTION_UTILIZATION_PERCENT = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/connection_utilization_percent"
-        )
-        @JvmField val V1_INSIGHTS_LBAAS_DROPLET_HEALTH = AlertPolicyRequestTypeEnum("v1/insights/lbaas/droplet_health")
+        val V1_INSIGHTS_DROPLET_DISK_WRITE =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/disk_write")
         @JvmField
-        val V1_INSIGHTS_LBAAS_TLS_CONNECTIONS_PER_SECOND_UTILIZATION_PERCENT = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/tls_connections_per_second_utilization_percent"
-        )
+        val V1_INSIGHTS_DROPLET_PUBLIC_OUTBOUND_BANDWIDTH =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/public_outbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_5XX = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx"
-        )
+        val V1_INSIGHTS_DROPLET_PUBLIC_INBOUND_BANDWIDTH =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/public_inbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_4XX = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx"
-        )
+        val V1_INSIGHTS_DROPLET_PRIVATE_OUTBOUND_BANDWIDTH =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/private_outbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_5XX = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_count_5xx"
-        )
+        val V1_INSIGHTS_DROPLET_PRIVATE_INBOUND_BANDWIDTH =
+            AlertPolicyRequestTypeEnum("v1/insights/droplet/private_inbound_bandwidth")
         @JvmField
-        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_4XX = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/increase_in_http_error_rate_count_4xx"
-        )
+        val V1_INSIGHTS_LBAAS_AVG_CPU_UTILIZATION_PERCENT =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/avg_cpu_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time"
-        )
+        val V1_INSIGHTS_LBAAS_CONNECTION_UTILIZATION_PERCENT =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/connection_utilization_percent")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_50P = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time_50p"
-        )
+        val V1_INSIGHTS_LBAAS_DROPLET_HEALTH =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/droplet_health")
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_95P = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time_95p"
-        )
+        val V1_INSIGHTS_LBAAS_TLS_CONNECTIONS_PER_SECOND_UTILIZATION_PERCENT =
+            AlertPolicyRequestTypeEnum(
+                "v1/insights/lbaas/tls_connections_per_second_utilization_percent"
+            )
         @JvmField
-        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_99P = AlertPolicyRequestTypeEnum(
-            "v1/insights/lbaas/high_http_request_response_time_99p"
-        )
-        @JvmField val V1_DBAAS_ALERTS_LOAD_15_ALERTS = AlertPolicyRequestTypeEnum("v1/dbaas/alerts/load_15_alerts")
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_5XX =
+            AlertPolicyRequestTypeEnum(
+                "v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx"
+            )
         @JvmField
-        val V1_DBAAS_ALERTS_MEMORY_UTILIZATION_ALERTS = AlertPolicyRequestTypeEnum(
-            "v1/dbaas/alerts/memory_utilization_alerts"
-        )
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_PERCENTAGE_4XX =
+            AlertPolicyRequestTypeEnum(
+                "v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx"
+            )
         @JvmField
-        val V1_DBAAS_ALERTS_DISK_UTILIZATION_ALERTS = AlertPolicyRequestTypeEnum(
-            "v1/dbaas/alerts/disk_utilization_alerts"
-        )
-        @JvmField val V1_DBAAS_ALERTS_CPU_ALERTS = AlertPolicyRequestTypeEnum("v1/dbaas/alerts/cpu_alerts")
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_5XX =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/increase_in_http_error_rate_count_5xx")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_INSTANCES = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/current_instances"
-        )
+        val V1_INSIGHTS_LBAAS_INCREASE_IN_HTTP_ERROR_RATE_COUNT_4XX =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/increase_in_http_error_rate_count_4xx")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_INSTANCES = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/target_instances"
-        )
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/high_http_request_response_time")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_CPU_UTILIZATION = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/current_cpu_utilization"
-        )
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_50P =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/high_http_request_response_time_50p")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_CPU_UTILIZATION = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/target_cpu_utilization"
-        )
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_95P =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/high_http_request_response_time_95p")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_MEMORY_UTILIZATION = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/current_memory_utilization"
-        )
+        val V1_INSIGHTS_LBAAS_HIGH_HTTP_REQUEST_RESPONSE_TIME_99P =
+            AlertPolicyRequestTypeEnum("v1/insights/lbaas/high_http_request_response_time_99p")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_MEMORY_UTILIZATION = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/target_memory_utilization"
-        )
+        val V1_DBAAS_ALERTS_LOAD_15_ALERTS =
+            AlertPolicyRequestTypeEnum("v1/dbaas/alerts/load_15_alerts")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_UP = AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/scale_up")
+        val V1_DBAAS_ALERTS_MEMORY_UTILIZATION_ALERTS =
+            AlertPolicyRequestTypeEnum("v1/dbaas/alerts/memory_utilization_alerts")
         @JvmField
-        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_DOWN = AlertPolicyRequestTypeEnum(
-            "v1/droplet/autoscale_alerts/scale_down"
-        )
+        val V1_DBAAS_ALERTS_DISK_UTILIZATION_ALERTS =
+            AlertPolicyRequestTypeEnum("v1/dbaas/alerts/disk_utilization_alerts")
+        @JvmField
+        val V1_DBAAS_ALERTS_CPU_ALERTS = AlertPolicyRequestTypeEnum("v1/dbaas/alerts/cpu_alerts")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_INSTANCES =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/current_instances")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_INSTANCES =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/target_instances")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_CPU_UTILIZATION =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/current_cpu_utilization")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_CPU_UTILIZATION =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/target_cpu_utilization")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_CURRENT_MEMORY_UTILIZATION =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/current_memory_utilization")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_TARGET_MEMORY_UTILIZATION =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/target_memory_utilization")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_UP =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/scale_up")
+        @JvmField
+        val V1_DROPLET_AUTOSCALE_ALERTS_SCALE_DOWN =
+            AlertPolicyRequestTypeEnum("v1/droplet/autoscale_alerts/scale_down")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertPolicyRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertPolicyRequestTypeEnum(value)
     }
 }
 
-class AlertPolicyRequestWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertPolicyRequestWindowEnum && value == other.value
+class AlertPolicyRequestWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertPolicyRequestWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -363,51 +355,42 @@ class AlertPolicyRequestWindowEnum private constructor(
         @JvmField val V1H = AlertPolicyRequestWindowEnum("1h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertPolicyRequestWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertPolicyRequestWindowEnum(value)
     }
 }
 
-data class AlertPolicyResponse(
-    val policy: AlertPolicy? = null
-) : SdkResource()
+data class AlertPolicyResponse(val policy: AlertPolicy? = null) : SdkResource()
 
 data class Alerts(
-    /**
-     * An email to notify on an alert trigger.
-     */
+    /** An email to notify on an alert trigger. */
     val email: List<String>,
-    /**
-     * Slack integration details.
-     */
-    val slack: List<SlackDetails>
+    /** Slack integration details. */
+    val slack: List<SlackDetails>,
 ) : SdkResource()
 
 data class Destination(
     val config: OpensearchConfig,
-    /**
-     * A unique identifier for a destination.
-     */
+    /** A unique identifier for a destination. */
     val id: String? = null,
-    /**
-     * destination name
-     */
+    /** destination name */
     val name: String? = null,
     /**
-     * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext` for an
-     * externally managed one.
+     * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or
+     * `opensearch_ext` for an externally managed one.
      */
-    val type: DestinationTypeEnum? = null
+    val type: DestinationTypeEnum? = null,
 ) : SdkResource()
 
 /**
- * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext` for an
- * externally managed one.
+ * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or
+ * `opensearch_ext` for an externally managed one.
  */
-class DestinationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DestinationTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DestinationTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -416,39 +399,35 @@ class DestinationTypeEnum private constructor(
         @JvmField val OPENSEARCH_EXT = DestinationTypeEnum("opensearch_ext")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DestinationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DestinationTypeEnum(value)
     }
 }
 
 data class DestinationOmitCredentials(
-    /**
-     * A unique identifier for a destination.
-     */
+    /** A unique identifier for a destination. */
     val id: String? = null,
-    /**
-     * destination name
-     */
+    /** destination name */
     val name: String? = null,
     /**
-     * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext` for an
-     * externally managed one.
+     * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or
+     * `opensearch_ext` for an externally managed one.
      */
     val type: DestinationOmitCredentialsTypeEnum? = null,
-    /**
-     * OpenSearch destination configuration with `credentials` omitted.
-     */
-    val config: OpensearchConfigOmitCredentials? = null
+    /** OpenSearch destination configuration with `credentials` omitted. */
+    val config: OpensearchConfigOmitCredentials? = null,
 ) : SdkResource()
 
 /**
- * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext` for an
- * externally managed one.
+ * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or
+ * `opensearch_ext` for an externally managed one.
  */
-class DestinationOmitCredentialsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DestinationOmitCredentialsTypeEnum && value == other.value
+class DestinationOmitCredentialsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DestinationOmitCredentialsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -457,32 +436,32 @@ class DestinationOmitCredentialsTypeEnum private constructor(
         @JvmField val OPENSEARCH_EXT = DestinationOmitCredentialsTypeEnum("opensearch_ext")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DestinationOmitCredentialsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DestinationOmitCredentialsTypeEnum(value)
     }
 }
 
 data class DestinationRequest(
     /**
-     * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext` for an
-     * externally managed one.
+     * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or
+     * `opensearch_ext` for an externally managed one.
      */
     val type: DestinationRequestTypeEnum,
     val config: OpensearchConfigRequest,
-    /**
-     * destination name
-     */
-    val name: String? = null
+    /** destination name */
+    val name: String? = null,
 ) : SdkResource()
 
 /**
- * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext` for an
- * externally managed one.
+ * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or
+ * `opensearch_ext` for an externally managed one.
  */
-class DestinationRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DestinationRequestTypeEnum && value == other.value
+class DestinationRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DestinationRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -491,35 +470,30 @@ class DestinationRequestTypeEnum private constructor(
         @JvmField val OPENSEARCH_EXT = DestinationRequestTypeEnum("opensearch_ext")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DestinationRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DestinationRequestTypeEnum(value)
     }
 }
 
-data class DestinationResponse(
-    val destination: DestinationOmitCredentials? = null
-) : SdkResource()
+data class DestinationResponse(val destination: DestinationOmitCredentials? = null) : SdkResource()
 
-data class ListAlertPolicy(
-    val policies: List<AlertPolicy>
-) : SdkResource()
+data class ListAlertPolicy(val policies: List<AlertPolicy>) : SdkResource()
 
 data class ListSinks(
-    /**
-     * List of sinks identified by their URNs.
-     */
+    /** List of sinks identified by their URNs. */
     val sinks: List<SinksResponse>? = null
 ) : SdkResource()
 
 data class Metrics(
     val data: MetricsData,
-    val status: MetricsStatusEnum
+    val status: MetricsStatusEnum,
 ) : SdkResource()
 
-class MetricsStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class MetricsStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MetricsStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -528,23 +502,23 @@ class MetricsStatusEnum private constructor(
         @JvmField val ERROR = MetricsStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MetricsStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MetricsStatusEnum(value)
     }
 }
 
 data class MetricsData(
-    /**
-     * Result of query.
-     */
+    /** Result of query. */
     val result: List<MetricsResult>,
-    val resultType: MetricsDataResultTypeEnum
+    val resultType: MetricsDataResultTypeEnum,
 ) : SdkResource()
 
-class MetricsDataResultTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MetricsDataResultTypeEnum && value == other.value
+class MetricsDataResultTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MetricsDataResultTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -552,21 +526,21 @@ class MetricsDataResultTypeEnum private constructor(
         @JvmField val MATRIX = MetricsDataResultTypeEnum("matrix")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MetricsDataResultTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MetricsDataResultTypeEnum(value)
     }
 }
 
 data class MetricsResult(
     /**
-     * An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric
-     * being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a
-     * `host_id` label, and App Platform metrics contain a `app_component` label.
+     * An object containing the metric's labels. These labels are key/value pairs that vary
+     * depending on the metric being queried. For example, load balancer metrics contain a `lb_id`
+     * label, while Droplet metrics contain a `host_id` label, and App Platform metrics contain a
+     * `app_component` label.
      */
     val metric: Map<String, String>,
-    /**
-     * An array of values for the metric.
-     */
-    val values: List<List<MetricsResultValuesItemItem>>
+    /** An array of values for the metric. */
+    val values: List<List<MetricsResultValuesItemItem>>,
 ) : SdkResource()
 
 @JsonDeserialize(using = MetricsResultValuesItemItem.Deserializer::class)
@@ -580,24 +554,31 @@ sealed interface MetricsResultValuesItemItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    MetricsResultValuesItemItem::class.java,
-                    "no MetricsResultValuesItemItem branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MetricsResultValuesItemItem::class.java,
+                        "no MetricsResultValuesItemItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : MetricsResultValuesItemItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : MetricsResultValuesItemItem
 
     companion object {
         fun of(value: Long): MetricsResultValuesItemItem = LongValue(value)
+
         fun of(value: String): MetricsResultValuesItemItem = StringValue(value)
     }
 }
@@ -605,115 +586,70 @@ sealed interface MetricsResultValuesItemItem {
 data class MonitoringListAlertPolicyResponse(
     val policies: List<AlertPolicy>,
     val meta: MetaMeta,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class MonitoringListDestinations(
-    val destinations: List<DestinationOmitCredentials>? = null
-) : SdkResource()
+data class MonitoringListDestinations(val destinations: List<DestinationOmitCredentials>? = null) :
+    SdkResource()
 
-/**
- * Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
- */
+/** Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed. */
 data class OpensearchConfigCredentials(
     val username: String? = null,
-    val password: String? = null
+    val password: String? = null,
 ) : SdkResource()
 
 data class OpensearchConfig(
-    /**
-     * host of the OpenSearch cluster
-     */
+    /** host of the OpenSearch cluster */
     val endpoint: String,
-    /**
-     * A unique identifier for a configuration.
-     */
+    /** A unique identifier for a configuration. */
     val id: String? = null,
-    /**
-     * Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
-     */
+    /** Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed. */
     val credentials: OpensearchConfigCredentials? = null,
-    /**
-     * A unique identifier for a managed OpenSearch cluster.
-     */
+    /** A unique identifier for a managed OpenSearch cluster. */
     @JsonProperty("cluster_uuid") val clusterUuid: String? = null,
-    /**
-     * Name of a managed OpenSearch cluster.
-     */
+    /** Name of a managed OpenSearch cluster. */
     @JsonProperty("cluster_name") val clusterName: String? = null,
-    /**
-     * OpenSearch index to send logs to.
-     */
+    /** OpenSearch index to send logs to. */
     @JsonProperty("index_name") val indexName: String? = null,
-    /**
-     * Number of days to retain logs in OpenSearch (default: 14)
-     */
-    @JsonProperty("retention_days") val retentionDays: Long? = null
+    /** Number of days to retain logs in OpenSearch (default: 14) */
+    @JsonProperty("retention_days") val retentionDays: Long? = null,
 ) : SdkResource()
 
-/**
- * OpenSearch destination configuration with `credentials` omitted.
- */
+/** OpenSearch destination configuration with `credentials` omitted. */
 data class OpensearchConfigOmitCredentials(
-    /**
-     * A unique identifier for a configuration.
-     */
+    /** A unique identifier for a configuration. */
     val id: String? = null,
-    /**
-     * host of the OpenSearch cluster
-     */
+    /** host of the OpenSearch cluster */
     val endpoint: String? = null,
-    /**
-     * A unique identifier for a managed OpenSearch cluster.
-     */
+    /** A unique identifier for a managed OpenSearch cluster. */
     @JsonProperty("cluster_uuid") val clusterUuid: String? = null,
-    /**
-     * Name of a managed OpenSearch cluster.
-     */
+    /** Name of a managed OpenSearch cluster. */
     @JsonProperty("cluster_name") val clusterName: String? = null,
-    /**
-     * OpenSearch index to send logs to.
-     */
+    /** OpenSearch index to send logs to. */
     @JsonProperty("index_name") val indexName: String? = null,
-    /**
-     * Number of days to retain logs in OpenSearch.
-     */
-    @JsonProperty("retention_days") val retentionDays: Long? = null
+    /** Number of days to retain logs in OpenSearch. */
+    @JsonProperty("retention_days") val retentionDays: Long? = null,
 ) : SdkResource()
 
-/**
- * Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
- */
+/** Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed. */
 data class OpensearchConfigRequestCredentials(
     val username: String? = null,
-    val password: String? = null
+    val password: String? = null,
 ) : SdkResource()
 
 data class OpensearchConfigRequest(
-    /**
-     * host of the OpenSearch cluster
-     */
+    /** host of the OpenSearch cluster */
     val endpoint: String,
-    /**
-     * Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
-     */
+    /** Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed. */
     val credentials: OpensearchConfigRequestCredentials? = null,
-    /**
-     * A unique identifier for a managed OpenSearch cluster.
-     */
+    /** A unique identifier for a managed OpenSearch cluster. */
     @JsonProperty("cluster_uuid") val clusterUuid: String? = null,
-    /**
-     * Name of a managed OpenSearch cluster.
-     */
+    /** Name of a managed OpenSearch cluster. */
     @JsonProperty("cluster_name") val clusterName: String? = null,
-    /**
-     * OpenSearch index to send logs to.
-     */
+    /** OpenSearch index to send logs to. */
     @JsonProperty("index_name") val indexName: String? = null,
-    /**
-     * Number of days to retain logs in an OpenSearch cluster.
-     */
-    @JsonProperty("retention_days") val retentionDays: Long? = null
+    /** Number of days to retain logs in an OpenSearch cluster. */
+    @JsonProperty("retention_days") val retentionDays: Long? = null,
 ) : SdkResource()
 
 data class SinkResource(
@@ -721,31 +657,21 @@ data class SinkResource(
      * The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
      */
     val urn: String,
-    /**
-     * resource name
-     */
-    val name: String? = null
+    /** resource name */
+    val name: String? = null,
 ) : SdkResource()
 
-data class Sinks(
-    val sink: SinksResponse? = null
-) : SdkResource()
+data class Sinks(val sink: SinksResponse? = null) : SdkResource()
 
 data class SinksResponse(
     val destination: Destination? = null,
-    /**
-     * List of resources identified by their URNs.
-     */
-    val resources: List<SinkResource>? = null
+    /** List of resources identified by their URNs. */
+    val resources: List<SinkResource>? = null,
 ) : SdkResource()
 
 data class SlackDetails(
-    /**
-     * Slack channel to notify of an alert trigger.
-     */
+    /** Slack channel to notify of an alert trigger. */
     val channel: String,
-    /**
-     * Slack Webhook URL.
-     */
-    val url: String
+    /** Slack Webhook URL. */
+    val url: String,
 ) : SdkResource()

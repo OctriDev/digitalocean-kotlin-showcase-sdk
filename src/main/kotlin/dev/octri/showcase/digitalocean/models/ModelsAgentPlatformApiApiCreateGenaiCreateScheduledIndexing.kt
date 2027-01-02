@@ -8,22 +8,17 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiCreateScheduledIndexingInputPublic(
     /**
-     * Days for execution (day is represented same as in a cron expression, e.g. Monday begins with 1 )
+     * Days for execution (day is represented same as in a cron expression, e.g. Monday begins with
+     * 1 )
      */
     val days: List<Int>? = null,
-    /**
-     * Knowledge base uuid for which the schedule is created
-     */
+    /** Knowledge base uuid for which the schedule is created */
     @JsonProperty("knowledge_base_uuid") val knowledgeBaseUuid: String? = null,
-    /**
-     * Time of execution (HH:MM) UTC
-     */
-    val time: String? = null
+    /** Time of execution (HH:MM) UTC */
+    val time: String? = null,
 ) : SdkResource()
 
 data class ApiCreateScheduledIndexingOutput(
-    /**
-     * Metadata for scheduled indexing entries
-     */
+    /** Metadata for scheduled indexing entries */
     @JsonProperty("indexing_info") val indexingInfo: ApiScheduledIndexingInfo? = null
 ) : SdkResource()

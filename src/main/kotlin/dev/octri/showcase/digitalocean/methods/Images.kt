@@ -31,14 +31,15 @@ import kotlinx.coroutines.flow.Flow
 object Images {
 
     /**
-     * To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
-     * It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
-     * Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The
-     * `type` query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution***
-     * images, include the `type` query…
+     * To list all of the images available on your account, send a GET request to /v2/images. ##
+     * Filtering Results ----- It's possible to request filtered results by including certain query
+     * parameters. **Image Type** Either 1-Click Application or OS Distribution images can be
+     * filtered by using the `type` query parameter. > Important: The `type` query parameter does
+     * not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
+     * include the `type` query…
      *
-     * @param type Filters results based on image type which can be either
-     *   `application` or `distribution`.
+     * @param type Filters results based on image type which can be either `application` or
+     *   `distribution`.
      * @param private Used to filter only user images.
      * @param tagName Used to filter images by a specific tag.
      * @param perPage Number of items returned per page
@@ -51,12 +52,24 @@ object Images {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllImages {
-        return imagesListWithRawResponse(clientConfig, type, private, tagName, perPage, page, options).data
+        return imagesListWithRawResponse(
+                clientConfig,
+                type,
+                private,
+                tagName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [imagesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imagesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun imagesListWithRawResponse(
         clientConfig: ClientConfig,
         type: ImagesListType? = null,
@@ -64,10 +77,14 @@ object Images {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllImages> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -79,34 +96,37 @@ object Images {
                 "GET",
                 "/v2/images",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "private" to SdkClient.queryValue(private),
-                    "tag_name" to SdkClient.queryValue(tagName),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "private" to SdkClient.queryValue(private),
+                        "tag_name" to SdkClient.queryValue(tagName),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "imagesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
-     * It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
-     * Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The
-     * `type` query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution***
-     * images, include the `type` query…
+     * To list all of the images available on your account, send a GET request to /v2/images. ##
+     * Filtering Results ----- It's possible to request filtered results by including certain query
+     * parameters. **Image Type** Either 1-Click Application or OS Distribution images can be
+     * filtered by using the `type` query parameter. > Important: The `type` query parameter does
+     * not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
+     * include the `type` query…
      *
-     * @param type Filters results based on image type which can be either
-     *   `application` or `distribution`.
+     * @param type Filters results based on image type which can be either `application` or
+     *   `distribution`.
      * @param private Used to filter only user images.
      * @param tagName Used to filter images by a specific tag.
      * @param perPage Number of items returned per page
@@ -119,7 +139,7 @@ object Images {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Image> =
         sdkItems(imagesListPages(clientConfig, type, private, tagName, perPage, page, options))
 
@@ -131,35 +151,39 @@ object Images {
         tagName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllImages, Image>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = imagesList(clientConfig, type, private, tagName, perPage, count, options)
-        val found = answer.images.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllImages, Image>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = imagesList(clientConfig, type, private, tagName, perPage, count, options)
+            val found = answer.images.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new custom image, send a POST request to /v2/images. The body must contain a url attribute pointing
-     * to a Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw, qcow2, vhdx,
-     * vdi, or vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being
-     * decompressed.
+     * To create a new custom image, send a POST request to /v2/images. The body must contain a url
+     * attribute pointing to a Linux virtual machine image to be imported into DigitalOcean. The
+     * image must be in the raw, qcow2, vhdx, vdi, or vmdk format. It may be compressed using gzip
+     * or bzip2 and must be smaller than 100 GB after being decompressed.
      */
     suspend fun imagesCreateCustom(
         clientConfig: ClientConfig,
         body: ImageNewCustom,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewCustomImage {
         return imagesCreateCustomWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [imagesCreateCustom], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imagesCreateCustom], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun imagesCreateCustomWithRawResponse(
         clientConfig: ClientConfig,
         body: ImageNewCustom,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NewCustomImage> {
         return SdkClient.request<NewCustomImage>(
             SdkClient.RequestSpec(
@@ -169,12 +193,13 @@ object Images {
                 body = body,
                 operationId = "imagesCreateCustom",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -182,23 +207,26 @@ object Images {
     /**
      * To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
      *
-     * @param imageId A unique number (id) or string (slug) used to identify and
-     *   reference a specific image. **Public** images can be identified by image `id`
-     *   or `slug`. **Private** images *must* be identified by image `id`.
+     * @param imageId A unique number (id) or string (slug) used to identify and reference a
+     *   specific image. **Public** images can be identified by image `id` or `slug`. **Private**
+     *   images *must* be identified by image `id`.
      */
     suspend fun imagesGet(
         clientConfig: ClientConfig,
         imageId: ImagesGetImageId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingImage {
         return imagesGetWithRawResponse(clientConfig, imageId, options).data
     }
 
-    /** [imagesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imagesGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun imagesGetWithRawResponse(
         clientConfig: ClientConfig,
         imageId: ImagesGetImageId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingImage> {
         return SdkClient.request<ExistingImage>(
             SdkClient.RequestSpec(
@@ -207,31 +235,30 @@ object Images {
                 config = clientConfig,
                 operationId = "imagesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value you
-     * would like to use. For custom images, the `description` and `distribution` attributes may also be updated.
+     * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute
+     * to the new value you would like to use. For custom images, the `description` and
+     * `distribution` attributes may also be updated.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
-     * @param name The display name that has been given to an image. This is what is
-     *   shown in the control panel and is generally a descriptive title for the image
-     *   in question.
-     * @param distribution The name of a custom image's distribution. Currently, the
-     *   valid values are `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora
-     *   Atomic`, `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`,
-     *   `Ubuntu`, and `Unknown`. Any other value will be accepted but ignored, and
-     *   `Unknown` will be used in its place.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
+     * @param name The display name that has been given to an image. This is what is shown in the
+     *   control panel and is generally a descriptive title for the image in question.
+     * @param distribution The name of a custom image's distribution. Currently, the valid values
+     *   are `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`, `FreeBSD`,
+     *   `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`. Any other value
+     *   will be accepted but ignored, and `Unknown` will be used in its place.
      * @param description An optional free-form text field to describe an image.
      */
     suspend fun imagesUpdate(
@@ -240,39 +267,52 @@ object Images {
         name: ImageName? = null,
         distribution: Distribution? = null,
         description: ImageDescription? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdatedImage {
-        return imagesUpdateWithRawResponse(clientConfig, imageId, name, distribution, description, options).data
+        return imagesUpdateWithRawResponse(
+                clientConfig,
+                imageId,
+                name,
+                distribution,
+                description,
+                options,
+            )
+            .data
     }
 
-    /** [imagesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imagesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun imagesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         name: ImageName? = null,
         distribution: Distribution? = null,
         description: ImageDescription? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdatedImage> {
         return SdkClient.request<UpdatedImage>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/images/${SdkClient.encodePathSegment(imageId, name = "image_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "distribution" to SdkClient.omitIfNull(distribution),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "distribution" to SdkClient.omitIfNull(distribution),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "imagesUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -280,18 +320,24 @@ object Images {
     /**
      * To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
      */
-    suspend fun imagesDelete(clientConfig: ClientConfig, imageId: Long, options: RequestOptions? = null): Unit {
+    suspend fun imagesDelete(
+        clientConfig: ClientConfig,
+        imageId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return imagesDeleteWithRawResponse(clientConfig, imageId, options).data
     }
 
-    /** [imagesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imagesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun imagesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -301,50 +347,52 @@ object Images {
                 operationId = "imagesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
-     * `recipient_email` or `recipient_uuid` to identify the recipient; the transfer must have exactly one recipient. A
-     * `transfer_id` of 0 indicates that the transfer was accepted, while any other value indicates that it is pending
-     * recipient acceptance.
+     * Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply
+     * either `recipient_email` or `recipient_uuid` to identify the recipient; the transfer must
+     * have exactly one recipient. A `transfer_id` of 0 indicates that the transfer was accepted,
+     * while any other value indicates that it is pending recipient acceptance.
      *
-     * To initiate an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer`.
-     * Only snapshot images may be transferred by this endpoint to another account. An image account transfer always has
-     * exactly one recipient, specified in the request body. The recipient can be one of the following: * A DigitalOcean
-     * account, denoted by `recipient_email` in the request body. The recipient will receive an email with instructions
-     * to accept the transfer. Once…
+     * To initiate an account transfer for an image, send a POST request to
+     * `/v2/images/$IMAGE_ID/account_transfer`. Only snapshot images may be transferred by this
+     * endpoint to another account. An image account transfer always has exactly one recipient,
+     * specified in the request body. The recipient can be one of the following: * A DigitalOcean
+     * account, denoted by `recipient_email` in the request body. The recipient will receive an
+     * email with instructions to accept the transfer. Once…
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
      */
     suspend fun imagesPostAccountTransferCreate(
         clientConfig: ClientConfig,
         imageId: Long,
         body: ImagesPostAccountTransferCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImagesPostAccountTransferCreated {
-        return imagesPostAccountTransferCreateWithRawResponse(clientConfig, imageId, body, options).data
+        return imagesPostAccountTransferCreateWithRawResponse(clientConfig, imageId, body, options)
+            .data
     }
 
     /**
-     * [imagesPostAccountTransferCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [imagesPostAccountTransferCreate], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun imagesPostAccountTransferCreateWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         body: ImagesPostAccountTransferCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ImagesPostAccountTransferCreated> {
         return SdkClient.request<ImagesPostAccountTransferCreated>(
             SdkClient.RequestSpec(
@@ -355,14 +403,15 @@ object Images {
                 body = body,
                 operationId = "imagesPostAccountTransferCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -371,27 +420,27 @@ object Images {
      * To accept an account transfer for an image, send a POST request to
      * `/v2/images/$IMAGE_ID/account_transfer/accept`.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
      */
     suspend fun imagesPostAccountTransferAccept(
         clientConfig: ClientConfig,
         imageId: Long,
         body: ImagesPostAccountTransferAccept,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return imagesPostAccountTransferAcceptWithRawResponse(clientConfig, imageId, body, options).data
+        return imagesPostAccountTransferAcceptWithRawResponse(clientConfig, imageId, body, options)
+            .data
     }
 
     /**
-     * [imagesPostAccountTransferAccept], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [imagesPostAccountTransferAccept], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun imagesPostAccountTransferAcceptWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         body: ImagesPostAccountTransferAccept,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -403,47 +452,53 @@ object Images {
                 operationId = "imagesPostAccountTransferAccept",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To cancel an account transfer for an image, send a POST request to
-     * `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account transfer can cancel the
-     * transfer. If the transfer is canceled, the image will remain in the sender's account and will not be transferred
-     * to the recipient.
+     * `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account transfer
+     * can cancel the transfer. If the transfer is canceled, the image will remain in the sender's
+     * account and will not be transferred to the recipient.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
-     * @param transferId A unique number that used to identify and reference an image
-     *   account transfer.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
+     * @param transferId A unique number that used to identify and reference an image account
+     *   transfer.
      */
     suspend fun imagesPostAccountTransferCancel(
         clientConfig: ClientConfig,
         imageId: Long,
         transferId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return imagesPostAccountTransferCancelWithRawResponse(clientConfig, imageId, transferId, options).data
+        return imagesPostAccountTransferCancelWithRawResponse(
+                clientConfig,
+                imageId,
+                transferId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [imagesPostAccountTransferCancel], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [imagesPostAccountTransferCancel], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun imagesPostAccountTransferCancelWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         transferId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -455,47 +510,53 @@ object Images {
                 operationId = "imagesPostAccountTransferCancel",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To decline an account transfer for an image, send a POST request to
-     * `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account transfer can decline the
-     * transfer. If the transfer is declined, the image will remain in the sender's account and will not be transferred
-     * to the recipient.
+     * `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account
+     * transfer can decline the transfer. If the transfer is declined, the image will remain in the
+     * sender's account and will not be transferred to the recipient.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
-     * @param transferId A unique number that used to identify and reference an image
-     *   account transfer.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
+     * @param transferId A unique number that used to identify and reference an image account
+     *   transfer.
      */
     suspend fun imagesPostAccountTransferDecline(
         clientConfig: ClientConfig,
         imageId: Long,
         transferId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return imagesPostAccountTransferDeclineWithRawResponse(clientConfig, imageId, transferId, options).data
+        return imagesPostAccountTransferDeclineWithRawResponse(
+                clientConfig,
+                imageId,
+                transferId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [imagesPostAccountTransferDecline], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [imagesPostAccountTransferDecline], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun imagesPostAccountTransferDeclineWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         transferId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -507,16 +568,16 @@ object Images {
                 operationId = "imagesPostAccountTransferDecline",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

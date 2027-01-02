@@ -10,80 +10,66 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class ApiIndexedDataSource(
-    /**
-     * Timestamp when data source completed indexing
-     */
+    /** Timestamp when data source completed indexing */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * Uuid of the indexed data source
-     */
+    /** Uuid of the indexed data source */
     @JsonProperty("data_source_uuid") val dataSourceUuid: String? = null,
-    /**
-     * A detailed error description
-     */
+    /** A detailed error description */
     @JsonProperty("error_details") val errorDetails: String? = null,
-    /**
-     * A string code provinding a hint which part of the system experienced an error
-     */
+    /** A string code provinding a hint which part of the system experienced an error */
     @JsonProperty("error_msg") val errorMsg: String? = null,
-    /**
-     * Total count of files that have failed
-     */
+    /** Total count of files that have failed */
     @JsonProperty("failed_item_count") val failedItemCount: String? = null,
-    /**
-     * Total count of files that have been indexed
-     */
+    /** Total count of files that have been indexed */
     @JsonProperty("indexed_file_count") val indexedFileCount: String? = null,
-    /**
-     * Total count of files that have been indexed
-     */
+    /** Total count of files that have been indexed */
     @JsonProperty("indexed_item_count") val indexedItemCount: String? = null,
-    /**
-     * Total count of files that have been removed
-     */
+    /** Total count of files that have been removed */
     @JsonProperty("removed_item_count") val removedItemCount: String? = null,
-    /**
-     * Total count of files that have been skipped
-     */
+    /** Total count of files that have been skipped */
     @JsonProperty("skipped_item_count") val skippedItemCount: String? = null,
-    /**
-     * Timestamp when data source started indexing
-     */
+    /** Timestamp when data source started indexing */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     val status: ApiIndexedDataSourceStatus? = null,
-    /**
-     * Total size of files in data source in bytes
-     */
+    /** Total size of files in data source in bytes */
     @JsonProperty("total_bytes") val totalBytes: String? = null,
-    /**
-     * Total size of files in data source in bytes that have been indexed
-     */
+    /** Total size of files in data source in bytes that have been indexed */
     @JsonProperty("total_bytes_indexed") val totalBytesIndexed: String? = null,
-    /**
-     * Total file count in the data source
-     */
-    @JsonProperty("total_file_count") val totalFileCount: String? = null
+    /** Total file count in the data source */
+    @JsonProperty("total_file_count") val totalFileCount: String? = null,
 ) : SdkResource()
 
-class ApiIndexedDataSourceStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiIndexedDataSourceStatus && value == other.value
+class ApiIndexedDataSourceStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiIndexedDataSourceStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DATA_SOURCE_STATUS_UNKNOWN = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_UNKNOWN")
-        @JvmField val DATA_SOURCE_STATUS_IN_PROGRESS = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_IN_PROGRESS")
-        @JvmField val DATA_SOURCE_STATUS_UPDATED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_UPDATED")
         @JvmField
-        val DATA_SOURCE_STATUS_PARTIALLY_UPDATED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_PARTIALLY_UPDATED")
-        @JvmField val DATA_SOURCE_STATUS_NOT_UPDATED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_NOT_UPDATED")
-        @JvmField val DATA_SOURCE_STATUS_FAILED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_FAILED")
-        @JvmField val DATA_SOURCE_STATUS_CANCELLED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_CANCELLED")
+        val DATA_SOURCE_STATUS_UNKNOWN = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_UNKNOWN")
+        @JvmField
+        val DATA_SOURCE_STATUS_IN_PROGRESS =
+            ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_IN_PROGRESS")
+        @JvmField
+        val DATA_SOURCE_STATUS_UPDATED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_UPDATED")
+        @JvmField
+        val DATA_SOURCE_STATUS_PARTIALLY_UPDATED =
+            ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_PARTIALLY_UPDATED")
+        @JvmField
+        val DATA_SOURCE_STATUS_NOT_UPDATED =
+            ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_NOT_UPDATED")
+        @JvmField
+        val DATA_SOURCE_STATUS_FAILED = ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_FAILED")
+        @JvmField
+        val DATA_SOURCE_STATUS_CANCELLED =
+            ApiIndexedDataSourceStatus("DATA_SOURCE_STATUS_CANCELLED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiIndexedDataSourceStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiIndexedDataSourceStatus(value)
     }
 }

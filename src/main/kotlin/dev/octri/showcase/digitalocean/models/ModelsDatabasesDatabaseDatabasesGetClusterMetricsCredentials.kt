@@ -5,10 +5,7 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class DatabaseMetricsAuth(
-    val credentials: DatabaseMetricsCredentials? = null
-) : SdkResource()
+data class DatabaseMetricsAuth(val credentials: DatabaseMetricsCredentials? = null) : SdkResource()
 
-data class DatabaseMetricsCredentials(
-    val credentials: DatabasesBasicAuthCredentials? = null
-) : SdkResource()
+data class DatabaseMetricsCredentials(val credentials: DatabasesBasicAuthCredentials? = null) :
+    SdkResource()

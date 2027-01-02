@@ -13,25 +13,29 @@ import dev.octri.showcase.digitalocean.models.CaResponse
 
 internal object DatabasesMethodsDatabasesGetCaOperation {
     /**
-     * To retrieve the public certificate used to secure the connection to the database cluster send a GET request to
-     * `/v2/databases/$DATABASE_ID/ca`. The response will be a JSON object with a `ca` key. This will be set to an
-     * object containing the base64 encoding of the public key certificate.
+     * To retrieve the public certificate used to secure the connection to the database cluster send
+     * a GET request to `/v2/databases/$DATABASE_ID/ca`. The response will be a JSON object with a
+     * `ca` key. This will be set to an object containing the base64 encoding of the public key
+     * certificate.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesGetCa(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CaResponse {
         return databasesGetCaWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesGetCa], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetCa], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun databasesGetCaWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CaResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -44,13 +48,14 @@ internal object DatabasesMethodsDatabasesGetCaOperation {
                 config = clientConfig,
                 operationId = "databasesGetCa",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

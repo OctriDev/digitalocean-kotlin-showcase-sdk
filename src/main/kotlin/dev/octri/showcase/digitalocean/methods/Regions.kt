@@ -19,9 +19,9 @@ import kotlinx.coroutines.flow.Flow
 object Regions {
 
     /**
-     * To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-     * object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-     * contain the standard region attributes.
+     * To list all of the regions that are available, send a GET request to `/v2/regions`. The
+     * response will be a JSON object with a key called `regions`. The value of this will be an
+     * array of `region` objects, each of which will contain the standard region attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -30,20 +30,27 @@ object Regions {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllRegions {
         return regionsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [regionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [regionsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun regionsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllRegions> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -55,23 +62,28 @@ object Regions {
                 "GET",
                 "/v2/regions",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "regionsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-     * object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-     * contain the standard region attributes.
+     * To list all of the regions that are available, send a GET request to `/v2/regions`. The
+     * response will be a JSON object with a key called `regions`. The value of this will be an
+     * array of `region` objects, each of which will contain the standard region attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -80,23 +92,22 @@ object Regions {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Region> =
-        sdkItems(regionsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Region> = sdkItems(regionsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [regionsListPaginated], each with the answer it came in. */
     fun regionsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllRegions, Region>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = regionsList(clientConfig, perPage, count, options)
-        val found = answer.regions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllRegions, Region>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = regionsList(clientConfig, perPage, count, options)
+            val found = answer.regions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

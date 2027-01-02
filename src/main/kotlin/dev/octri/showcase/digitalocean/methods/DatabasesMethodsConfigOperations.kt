@@ -15,24 +15,27 @@ import dev.octri.showcase.digitalocean.models.DatabaseConfigResponse
 internal object DatabasesMethodsDatabasesGetConfigOperation {
     /**
      * Shows configuration parameters for an existing database cluster by sending a GET request to
-     * `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an object
-     * containing any database configuration parameters.
+     * `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which
+     * is set to an object containing any database configuration parameters.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesGetConfig(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseConfigResponse {
         return databasesGetConfigWithRawResponse(clientConfig, databaseClusterUuid, options).data
     }
 
-    /** [databasesGetConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun databasesGetConfigWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseConfigResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -45,13 +48,14 @@ internal object DatabasesMethodsDatabasesGetConfigOperation {
                 config = clientConfig,
                 operationId = "databasesGetConfig",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -59,9 +63,9 @@ internal object DatabasesMethodsDatabasesGetConfigOperation {
 
 internal object DatabasesMethodsDatabasesPatchConfigOperation {
     /**
-     * Updates configuration settings for an existing database cluster. Supply `config` with the settings you want to
-     * change; the available settings depend on the cluster's database engine. Use the cluster's UUID to target the
-     * configuration.
+     * Updates configuration settings for an existing database cluster. Supply `config` with the
+     * settings you want to change; the available settings depend on the cluster's database engine.
+     * Use the cluster's UUID to target the configuration.
      *
      * To update the configuration for an existing database cluster, send a PATCH request to
      * `/v2/databases/$DATABASE_ID/config`.
@@ -72,17 +76,26 @@ internal object DatabasesMethodsDatabasesPatchConfigOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         config: DatabaseConfigConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesPatchConfigWithRawResponse(clientConfig, databaseClusterUuid, config, options).data
+        return databasesPatchConfigWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                config,
+                options,
+            )
+            .data
     }
 
-    /** [databasesPatchConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesPatchConfig], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesPatchConfigWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         config: DatabaseConfigConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -97,13 +110,14 @@ internal object DatabasesMethodsDatabasesPatchConfigOperation {
                 operationId = "databasesPatchConfig",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

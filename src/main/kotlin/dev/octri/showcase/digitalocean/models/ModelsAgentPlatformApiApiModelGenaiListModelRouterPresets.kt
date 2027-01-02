@@ -6,25 +6,15 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Model router preset used to prefill new router configurations.
- */
+/** Model router preset used to prefill new router configurations. */
 data class ApiModelRouterPreset(
     val config: ApiModelRouterConfig? = null,
-    /**
-     * Display name for UI surfaces
-     */
+    /** Display name for UI surfaces */
     @JsonProperty("display_name") val displayName: String? = null,
-    /**
-     * Long description for details views
-     */
+    /** Long description for details views */
     @JsonProperty("long_description") val longDescription: String? = null,
-    /**
-     * Short description for list views
-     */
+    /** Short description for list views */
     @JsonProperty("short_description") val shortDescription: String? = null,
-    /**
-     * Stable slug for routing usage
-     */
-    val slug: String? = null
+    /** Stable slug for routing usage */
+    val slug: String? = null,
 ) : SdkResource()

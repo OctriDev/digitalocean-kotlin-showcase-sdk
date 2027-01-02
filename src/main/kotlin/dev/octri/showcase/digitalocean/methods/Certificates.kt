@@ -22,7 +22,8 @@ import kotlinx.coroutines.flow.Flow
 object Certificates {
 
     /**
-     * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+     * To list all of the certificates available on your account, send a GET request to
+     * `/v2/certificates`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -33,21 +34,28 @@ object Certificates {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllCertificates {
         return certificatesListWithRawResponse(clientConfig, perPage, page, name, options).data
     }
 
-    /** [certificatesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [certificatesList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun certificatesListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllCertificates> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -59,25 +67,28 @@ object Certificates {
                 "GET",
                 "/v2/certificates",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "name" to SdkClient.queryValue(name)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "name" to SdkClient.queryValue(name),
+                    ),
                 operationId = "certificatesList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+     * To list all of the certificates available on your account, send a GET request to
+     * `/v2/certificates`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -88,7 +99,7 @@ object Certificates {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Certificate> =
         sdkItems(certificatesListPages(clientConfig, perPage, page, name, options))
 
@@ -98,40 +109,46 @@ object Certificates {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllCertificates, Certificate>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = certificatesList(clientConfig, perPage, count, name, options)
-        val found = answer.certificates.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllCertificates, Certificate>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = certificatesList(clientConfig, perPage, count, name, options)
+            val found = answer.certificates.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt. Set
-     * `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and provide
-     * `dns_names`; both request types require `name`. A Let's Encrypt certificate starts in the `pending` state and
-     * transitions to `verified` when it is ready to use.
+     * Creates a certificate from a user-generated certificate and private key or requests one from
+     * Let's Encrypt. Set `type` to `custom` and provide `private_key` and `leaf_certificate`, or
+     * set it to `lets_encrypt` and provide `dns_names`; both request types require `name`. A Let's
+     * Encrypt certificate starts in the `pending` state and transitions to `verified` when it is
+     * ready to use.
      *
-     * To upload new SSL certificate which you have previously generated, send a POST request to `/v2/certificates`.
-     * When uploading a user-generated certificate, the `private_key`, `leaf_certificate`, and optionally the
-     * `certificate_chain` attributes should be provided. The type must be set to `custom`. When using Let's Encrypt to
-     * create a certificate, the `dns_names` attribute must be provided, and the type must be set to `lets_encrypt`.
+     * To upload new SSL certificate which you have previously generated, send a POST request to
+     * `/v2/certificates`. When uploading a user-generated certificate, the `private_key`,
+     * `leaf_certificate`, and optionally the `certificate_chain` attributes should be provided. The
+     * type must be set to `custom`. When using Let's Encrypt to create a certificate, the
+     * `dns_names` attribute must be provided, and the type must be set to `lets_encrypt`.
      */
     suspend fun certificatesCreate(
         clientConfig: ClientConfig,
         body: CertificatesCreateBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewCertificate {
         return certificatesCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [certificatesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [certificatesCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun certificatesCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: CertificatesCreateBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NewCertificate> {
         return SdkClient.request<NewCertificate>(
             SdkClient.RequestSpec(
@@ -141,34 +158,39 @@ object Certificates {
                 body = body,
                 operationId = "certificatesCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
+     * To show information about an existing certificate, send a GET request to
+     * `/v2/certificates/$CERTIFICATE_ID`.
      *
      * @param certificateId A unique identifier for a certificate.
      */
     suspend fun certificatesGet(
         clientConfig: ClientConfig,
         certificateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingCertificate {
         return certificatesGetWithRawResponse(clientConfig, certificateId, options).data
     }
 
-    /** [certificatesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [certificatesGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun certificatesGetWithRawResponse(
         clientConfig: ClientConfig,
         certificateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingCertificate> {
         Validation.validateUuid("certificate_id", certificateId)
 
@@ -180,35 +202,40 @@ object Certificates {
                 config = clientConfig,
                 operationId = "certificatesGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
+     * To delete a specific certificate, send a DELETE request to
+     * `/v2/certificates/$CERTIFICATE_ID`.
      *
      * @param certificateId A unique identifier for a certificate.
      */
     suspend fun certificatesDelete(
         clientConfig: ClientConfig,
         certificateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return certificatesDeleteWithRawResponse(clientConfig, certificateId, options).data
     }
 
-    /** [certificatesDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [certificatesDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun certificatesDeleteWithRawResponse(
         clientConfig: ClientConfig,
         certificateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("certificate_id", certificateId)
 
@@ -221,15 +248,15 @@ object Certificates {
                 operationId = "certificatesDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

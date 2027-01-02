@@ -8,9 +8,7 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppsVpc(
     val id: String? = null,
-    @JsonProperty("egress_ips") val egressIps: List<AppsVpcEgressIp>? = null
+    @JsonProperty("egress_ips") val egressIps: List<AppsVpcEgressIp>? = null,
 ) : SdkResource()
 
-data class AppsVpcEgressIp(
-    val ip: String? = null
-) : SdkResource()
+data class AppsVpcEgressIp(val ip: String? = null) : SdkResource()

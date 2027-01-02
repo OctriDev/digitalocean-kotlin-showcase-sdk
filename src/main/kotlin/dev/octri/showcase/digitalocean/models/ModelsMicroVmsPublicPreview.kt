@@ -12,70 +12,61 @@ import java.time.OffsetDateTime
 data class AllCheckpoints(
     val meta: MetaMeta,
     val checkpoints: List<Checkpoint2>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AllMicrovms(
     val meta: MetaMeta,
     val microvms: List<Microvm>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 /**
- * A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
+ * A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from
+ * that state.
  */
 data class Checkpoint2(
-    /**
-     * The unique ID of the checkpoint.
-     */
+    /** The unique ID of the checkpoint. */
     val id: String? = null,
     /**
-     * The name of the checkpoint. If you do not set one, a name such as `checkpoint-20260929-143559` is generated.
+     * The name of the checkpoint. If you do not set one, a name such as
+     * `checkpoint-20260929-143559` is generated.
      */
     val name: String? = null,
-    /**
-     * The ID of the MicroVM the checkpoint was taken from.
-     */
+    /** The ID of the MicroVM the checkpoint was taken from. */
     @JsonProperty("microvm_id") val microvmId: String? = null,
-    /**
-     * The name of the MicroVM the checkpoint was taken from.
-     */
+    /** The name of the MicroVM the checkpoint was taken from. */
     @JsonProperty("microvm_name") val microvmName: String? = null,
-    /**
-     * The slug of the checkpoint's region.
-     */
+    /** The slug of the checkpoint's region. */
     val region: String? = null,
     /**
-     * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
-     * `16`/`32768`. The size sets the disk, which is returned in responses.
+     * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`,
+     * `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in responses.
      */
     val size: MicrovmSize? = null,
     /**
-     * The checkpoint's status. You can create MicroVMs from the checkpoint when it is `CHECKPOINT_AVAILABLE`.
+     * The checkpoint's status. You can create MicroVMs from the checkpoint when it is
+     * `CHECKPOINT_AVAILABLE`.
      */
     val status: Checkpoint2StatusEnum? = null,
-    /**
-     * The stored size of the checkpoint's memory, in bytes.
-     */
+    /** The stored size of the checkpoint's memory, in bytes. */
     @JsonProperty("memory_bytes") val memoryBytes: Long? = null,
-    /**
-     * The stored size of the checkpoint's disk, in bytes.
-     */
+    /** The stored size of the checkpoint's disk, in bytes. */
     @JsonProperty("disk_bytes") val diskBytes: Long? = null,
-    /**
-     * When the checkpoint was created, in ISO 8601 format.
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null
+    /** When the checkpoint was created, in ISO 8601 format. */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 /**
- * The checkpoint's status. You can create MicroVMs from the checkpoint when it is `CHECKPOINT_AVAILABLE`.
+ * The checkpoint's status. You can create MicroVMs from the checkpoint when it is
+ * `CHECKPOINT_AVAILABLE`.
  */
-class Checkpoint2StatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is Checkpoint2StatusEnum && value == other.value
+class Checkpoint2StatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is Checkpoint2StatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -87,99 +78,81 @@ class Checkpoint2StatusEnum private constructor(
         @JvmField val CHECKPOINT_DELETED = Checkpoint2StatusEnum("CHECKPOINT_DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = Checkpoint2StatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = Checkpoint2StatusEnum(value)
     }
 }
 
 data class CheckpointResponse(
     /**
-     * A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
+     * A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start
+     * from that state.
      */
     val checkpoint: Checkpoint2? = null
 ) : SdkResource()
 
 /**
- * A command to run in the MicroVM's workload container. The command runs directly, not through a shell. To use pipes,
- * redirects, or environment variables, run it with `sh -c`. The request body can be up to 1 MiB.
+ * A command to run in the MicroVM's workload container. The command runs directly, not through a
+ * shell. To use pipes, redirects, or environment variables, run it with `sh -c`. The request body
+ * can be up to 1 MiB.
  */
 data class ExecRequest(
-    /**
-     * The command and its arguments.
-     */
+    /** The command and its arguments. */
     val argv: List<String>,
-    /**
-     * The working directory to run the command in.
-     */
-    val cwd: String? = null
+    /** The working directory to run the command in. */
+    val cwd: String? = null,
 ) : SdkResource()
 
 /**
- * The result of a command. The command has 60 seconds to finish. Combined `stdout` and `stderr` are limited to 4 MiB.
+ * The result of a command. The command has 60 seconds to finish. Combined `stdout` and `stderr` are
+ * limited to 4 MiB.
  */
 data class ExecResponse(
-    /**
-     * The command's standard output. Bytes that are not valid UTF-8 are replaced.
-     */
+    /** The command's standard output. Bytes that are not valid UTF-8 are replaced. */
     val stdout: String? = null,
-    /**
-     * The command's standard error. Bytes that are not valid UTF-8 are replaced.
-     */
+    /** The command's standard error. Bytes that are not valid UTF-8 are replaced. */
     val stderr: String? = null,
-    /**
-     * The command's exit code.
-     */
+    /** The command's exit code. */
     @JsonProperty("exit_code") val exitCode: Long? = null,
-    /**
-     * Present and `true` when the output exceeded 4 MiB and was cut off.
-     */
-    val truncated: Boolean? = null
+    /** Present and `true` when the output exceeded 4 MiB and was cut off. */
+    val truncated: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A MicroVM. All fields are set at creation. There is no update endpoint.
- */
+/** A MicroVM. All fields are set at creation. There is no update endpoint. */
 data class Microvm(
-    /**
-     * The unique ID of the MicroVM.
-     */
+    /** The unique ID of the MicroVM. */
     val id: String? = null,
     /**
-     * The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters, digits, and hyphens.
+     * The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters,
+     * digits, and hyphens.
      */
     val name: String? = null,
-    /**
-     * The slug of the region the MicroVM is in.
-     */
+    /** The slug of the region the MicroVM is in. */
     val region: String? = null,
     /**
-     * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
-     * `16`/`32768`. The size sets the disk, which is returned in responses.
+     * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`,
+     * `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in responses.
      */
     val size: MicrovmSize? = null,
-    /**
-     * What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
-     */
+    /** What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`. */
     val source: MicrovmSource? = null,
-    /**
-     * The MicroVM's current state.
-     */
+    /** The MicroVM's current state. */
     val state: MicrovmStateEnum? = null,
-    /**
-     * Why the MicroVM failed. Present only when `state` is `failed`.
-     */
+    /** Why the MicroVM failed. Present only when `state` is `failed`. */
     @JsonProperty("failure_reason") val failureReason: String? = null,
     /**
-     * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
-     * `vpc_uuid`.
+     * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the
+     * VPC network set by `vpc_uuid`.
      */
     val networking: MicrovmNetworkingEnum? = null,
     /**
-     * The ID of a VPC network in the same region that belongs to your team. Present only when `networking` is `vpc`.
+     * The ID of a VPC network in the same region that belongs to your team. Present only when
+     * `networking` is `vpc`.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to
-     * `false` is rejected.
+     * Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`.
+     * Sending `enabled` set to `false` is rejected.
      */
     @JsonProperty("auto_pause") val autoPause: MicrovmAutoPause? = null,
     /**
@@ -187,36 +160,32 @@ data class Microvm(
      */
     @JsonProperty("auto_resume") val autoResume: Boolean? = null,
     /**
-     * The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the MicroVM was created.
+     * The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the
+     * MicroVM was created.
      */
     @JsonProperty("http_protocol") val httpProtocol: MicrovmHttpProtocolEnum? = null,
     /**
-     * The guest ports declared on the MicroVM, including the HTTP port. During the public preview, only the HTTP port
-     * is reachable through the MicroVM's endpoint.
+     * The guest ports declared on the MicroVM, including the HTTP port. During the public preview,
+     * only the HTTP port is reachable through the MicroVM's endpoint.
      */
     val ports: List<Long>? = null,
-    /**
-     * The tags applied to the MicroVM.
-     */
+    /** The tags applied to the MicroVM. */
     val tags: List<String>? = null,
     /**
-     * The MicroVM's HTTPS endpoints. The entry with `default` set to `true` is the endpoint for the HTTP port.
+     * The MicroVM's HTTPS endpoints. The entry with `default` set to `true` is the endpoint for the
+     * HTTP port.
      */
     val urls: List<MicrovmUrl>? = null,
-    /**
-     * When the MicroVM was created, in ISO 8601 format.
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null
+    /** When the MicroVM was created, in ISO 8601 format. */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The MicroVM's current state.
- */
-class MicrovmStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The MicroVM's current state. */
+class MicrovmStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MicrovmStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -232,19 +201,21 @@ class MicrovmStateEnum private constructor(
         @JvmField val UNKNOWN = MicrovmStateEnum("unknown")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MicrovmStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MicrovmStateEnum(value)
     }
 }
 
 /**
- * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
- * `vpc_uuid`.
+ * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC
+ * network set by `vpc_uuid`.
  */
-class MicrovmNetworkingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MicrovmNetworkingEnum && value == other.value
+class MicrovmNetworkingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MicrovmNetworkingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,18 +224,21 @@ class MicrovmNetworkingEnum private constructor(
         @JvmField val VPC = MicrovmNetworkingEnum("vpc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MicrovmNetworkingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MicrovmNetworkingEnum(value)
     }
 }
 
 /**
- * The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the MicroVM was created.
+ * The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the MicroVM
+ * was created.
  */
-class MicrovmHttpProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MicrovmHttpProtocolEnum && value == other.value
+class MicrovmHttpProtocolEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MicrovmHttpProtocolEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -273,108 +247,102 @@ class MicrovmHttpProtocolEnum private constructor(
         @JvmField val HTTP2 = MicrovmHttpProtocolEnum("http2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MicrovmHttpProtocolEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MicrovmHttpProtocolEnum(value)
     }
 }
 
 /**
- * Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to
- * `false` is rejected.
+ * Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending
+ * `enabled` set to `false` is rejected.
  */
 data class MicrovmAutoPause(
-    /**
-     * Whether auto-pause is on. Always `true`.
-     */
+    /** Whether auto-pause is on. Always `true`. */
     val enabled: Boolean? = null,
     /**
-     * How long the MicroVM is idle before it pauses, as a duration such as `30s`, `5m`, or `1h`. Defaults to `5m`. The
-     * maximum is `4h`. Responses show the duration in the form `5m0s`.
+     * How long the MicroVM is idle before it pauses, as a duration such as `30s`, `5m`, or `1h`.
+     * Defaults to `5m`. The maximum is `4h`. Responses show the duration in the form `5m0s`.
      */
-    @JsonProperty("idle_timeout") val idleTimeout: String? = null
+    @JsonProperty("idle_timeout") val idleTimeout: String? = null,
 ) : SdkResource()
 
 data class MicrovmCreated(
-    /**
-     * A MicroVM. All fields are set at creation. There is no update endpoint.
-     */
+    /** A MicroVM. All fields are set at creation. There is no update endpoint. */
     val microvm: Microvm? = null
 ) : SdkResource()
 
 /**
- * The request body for creating a MicroVM. With `source.oci_ref`, `region` and `size` are required. With
- * `source.checkpoint_id`, the MicroVM inherits the checkpoint's region, size, container image, and environment
- * variables, and a different `region` or `size`, or any `environment`, is rejected.
+ * The request body for creating a MicroVM. With `source.oci_ref`, `region` and `size` are required.
+ * With `source.checkpoint_id`, the MicroVM inherits the checkpoint's region, size, container image,
+ * and environment variables, and a different `region` or `size`, or any `environment`, is rejected.
  */
 data class MicrovmCreateRequest(
     /**
-     * The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters, digits, and hyphens.
+     * The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters,
+     * digits, and hyphens.
      */
     val name: String,
-    /**
-     * What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
-     */
+    /** What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`. */
     val source: MicrovmSource,
-    /**
-     * The slug of the region to create the MicroVM in. Required with `source.oci_ref`.
-     */
+    /** The slug of the region to create the MicroVM in. Required with `source.oci_ref`. */
     val region: String? = null,
     /**
-     * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
-     * `16`/`32768`. The size sets the disk, which is returned in responses.
+     * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`,
+     * `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in responses.
      */
     val size: MicrovmSizeRequest? = null,
     /**
-     * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
-     * `vpc_uuid`.
+     * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the
+     * VPC network set by `vpc_uuid`.
      */
     val networking: MicrovmCreateRequestNetworkingEnum? = null,
     /**
-     * The ID of a VPC network in the same region that belongs to your team. Required when `networking` is `vpc`.
+     * The ID of a VPC network in the same region that belongs to your team. Required when
+     * `networking` is `vpc`.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to
-     * `false` is rejected.
+     * Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`.
+     * Sending `enabled` set to `false` is rejected.
      */
     @JsonProperty("auto_pause") val autoPause: MicrovmAutoPause? = null,
     /**
-     * Whether an HTTP request, command, or console session resumes the MicroVM when it is paused. Set to `false` to
-     * require a manual resume.
+     * Whether an HTTP request, command, or console session resumes the MicroVM when it is paused.
+     * Set to `false` to require a manual resume.
      */
     @JsonProperty("auto_resume") val autoResume: Boolean? = null,
     /**
-     * The guest port the workload serves HTTP on. Defaults to `8080`. Not returned in responses. When creating from a
-     * checkpoint without `ports`, must be one of the checkpoint's ports.
+     * The guest port the workload serves HTTP on. Defaults to `8080`. Not returned in responses.
+     * When creating from a checkpoint without `ports`, must be one of the checkpoint's ports.
      */
     @JsonProperty("http_port") val httpPort: Long? = null,
-    /**
-     * The protocol the HTTP port serves.
-     */
+    /** The protocol the HTTP port serves. */
     @JsonProperty("http_protocol") val httpProtocol: MicrovmCreateRequestHttpProtocolEnum? = null,
     /**
-     * The guest ports to declare, up to five. Must include `http_port`. Defaults to only the HTTP port. During the
-     * public preview, only the HTTP port is reachable through the MicroVM's endpoint.
+     * The guest ports to declare, up to five. Must include `http_port`. Defaults to only the HTTP
+     * port. During the public preview, only the HTTP port is reachable through the MicroVM's
+     * endpoint.
      */
     val ports: List<Long>? = null,
     /**
-     * Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses.
+     * Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned
+     * in responses.
      */
     val environment: Map<String, String>? = null,
-    /**
-     * Tags to apply to the MicroVM.
-     */
-    val tags: List<String>? = null
+    /** Tags to apply to the MicroVM. */
+    val tags: List<String>? = null,
 ) : SdkResource()
 
 /**
- * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
- * `vpc_uuid`.
+ * `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC
+ * network set by `vpc_uuid`.
  */
-class MicrovmCreateRequestNetworkingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MicrovmCreateRequestNetworkingEnum && value == other.value
+class MicrovmCreateRequestNetworkingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MicrovmCreateRequestNetworkingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -383,18 +351,18 @@ class MicrovmCreateRequestNetworkingEnum private constructor(
         @JvmField val VPC = MicrovmCreateRequestNetworkingEnum("vpc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MicrovmCreateRequestNetworkingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MicrovmCreateRequestNetworkingEnum(value)
     }
 }
 
-/**
- * The protocol the HTTP port serves.
- */
-class MicrovmCreateRequestHttpProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MicrovmCreateRequestHttpProtocolEnum && value == other.value
+/** The protocol the HTTP port serves. */
+class MicrovmCreateRequestHttpProtocolEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MicrovmCreateRequestHttpProtocolEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -403,234 +371,154 @@ class MicrovmCreateRequestHttpProtocolEnum private constructor(
         @JvmField val HTTP2 = MicrovmCreateRequestHttpProtocolEnum("http2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MicrovmCreateRequestHttpProtocolEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MicrovmCreateRequestHttpProtocolEnum(value)
     }
 }
 
-/**
- * A MicroVMs API error response.
- */
+/** A MicroVMs API error response. */
 data class MicrovmError(
-    /**
-     * A service-defined error code.
-     */
+    /** A service-defined error code. */
     val code: String,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String
+    /** A human-readable description of the error. */
+    val message: String,
 ) : SdkResource(), dev.octri.showcase.digitalocean.ErrorBody
 
-/**
- * The compute price of the size.
- */
+/** The compute price of the size. */
 data class MicrovmOptionsSizesItemPricing(
-    /**
-     * The price per hour of running time, in USD.
-     */
+    /** The price per hour of running time, in USD. */
     @JsonProperty("price_per_hour") val pricePerHour: Double? = null,
-    /**
-     * The price for running continuously for a month (730 hours), in USD.
-     */
-    @JsonProperty("price_per_month") val pricePerMonth: Double? = null
+    /** The price for running continuously for a month (730 hours), in USD. */
+    @JsonProperty("price_per_month") val pricePerMonth: Double? = null,
 ) : SdkResource()
 
 data class MicrovmOptionsSizesItem(
-    /**
-     * The number of vCPUs.
-     */
+    /** The number of vCPUs. */
     val cpu: Long? = null,
-    /**
-     * The amount of memory, in MiB.
-     */
+    /** The amount of memory, in MiB. */
     val memory: Long? = null,
-    /**
-     * The size of the disk, in GB.
-     */
+    /** The size of the disk, in GB. */
     val disk: Long? = null,
-    /**
-     * Whether the size is available on your team's plan.
-     */
+    /** Whether the size is available on your team's plan. */
     val available: Boolean? = null,
-    /**
-     * The slugs of the regions the size is available in.
-     */
+    /** The slugs of the regions the size is available in. */
     val regions: List<String>? = null,
-    /**
-     * The compute price of the size.
-     */
-    val pricing: MicrovmOptionsSizesItemPricing? = null
+    /** The compute price of the size. */
+    val pricing: MicrovmOptionsSizesItemPricing? = null,
 ) : SdkResource()
 
-/**
- * Per-resource rates, in USD.
- */
+/** Per-resource rates, in USD. */
 data class MicrovmOptionsResourcePricing(
-    /**
-     * The price per vCPU per hour of running time.
-     */
+    /** The price per vCPU per hour of running time. */
     @JsonProperty("price_per_vcpu_hour") val pricePerVcpuHour: Double? = null,
-    /**
-     * The price per GiB of memory per hour of running time.
-     */
+    /** The price per GiB of memory per hour of running time. */
     @JsonProperty("price_per_gib_memory_hour") val pricePerGibMemoryHour: Double? = null,
-    /**
-     * The price per GiB-month of disk and checkpoint storage.
-     */
+    /** The price per GiB-month of disk and checkpoint storage. */
     @JsonProperty("price_per_gib_storage_month") val pricePerGibStorageMonth: Double? = null,
-    /**
-     * The price per GiB of outbound data transfer.
-     */
-    @JsonProperty("price_per_gib_bandwidth") val pricePerGibBandwidth: Double? = null
+    /** The price per GiB of outbound data transfer. */
+    @JsonProperty("price_per_gib_bandwidth") val pricePerGibBandwidth: Double? = null,
 ) : SdkResource()
 
-/**
- * Your team's MicroVM limits.
- */
+/** Your team's MicroVM limits. */
 data class MicrovmOptionsAccountLimits(
-    /**
-     * The maximum number of MicroVMs, counting both running and paused MicroVMs.
-     */
+    /** The maximum number of MicroVMs, counting both running and paused MicroVMs. */
     @JsonProperty("max_total_count") val maxTotalCount: Long? = null,
-    /**
-     * The maximum memory per MicroVM, in bytes.
-     */
+    /** The maximum memory per MicroVM, in bytes. */
     @JsonProperty("max_memory_bytes") val maxMemoryBytes: Long? = null,
-    /**
-     * The maximum disk per MicroVM, in bytes.
-     */
+    /** The maximum disk per MicroVM, in bytes. */
     @JsonProperty("max_disk_bytes") val maxDiskBytes: Long? = null,
-    /**
-     * The maximum auto-pause idle timeout, in seconds.
-     */
-    @JsonProperty("max_idle_timeout_seconds") val maxIdleTimeoutSeconds: Long? = null
+    /** The maximum auto-pause idle timeout, in seconds. */
+    @JsonProperty("max_idle_timeout_seconds") val maxIdleTimeoutSeconds: Long? = null,
 ) : SdkResource()
 
 data class MicrovmOptionsFeaturesItem(
-    /**
-     * The name of the feature.
-     */
+    /** The name of the feature. */
     val name: String? = null,
-    /**
-     * Whether the feature is enabled.
-     */
-    val enabled: Boolean? = null
+    /** Whether the feature is enabled. */
+    val enabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The default region, sizes, prices, account limits, and features available to your team.
- */
+/** The default region, sizes, prices, account limits, and features available to your team. */
 data class MicrovmOptions(
-    /**
-     * The slug of the region MicroVMs are created in by default.
-     */
+    /** The slug of the region MicroVMs are created in by default. */
     @JsonProperty("default_region") val defaultRegion: String? = null,
-    /**
-     * The sizes available to your team.
-     */
+    /** The sizes available to your team. */
     val sizes: List<MicrovmOptionsSizesItem>? = null,
-    /**
-     * Per-resource rates, in USD.
-     */
+    /** Per-resource rates, in USD. */
     @JsonProperty("resource_pricing") val resourcePricing: MicrovmOptionsResourcePricing? = null,
-    /**
-     * Your team's MicroVM limits.
-     */
+    /** Your team's MicroVM limits. */
     @JsonProperty("account_limits") val accountLimits: MicrovmOptionsAccountLimits? = null,
-    /**
-     * Features and whether they are enabled for your team.
-     */
-    val features: List<MicrovmOptionsFeaturesItem>? = null
+    /** Features and whether they are enabled for your team. */
+    val features: List<MicrovmOptionsFeaturesItem>? = null,
 ) : SdkResource()
 
 data class MicrovmResponse(
-    /**
-     * A MicroVM. All fields are set at creation. There is no update endpoint.
-     */
+    /** A MicroVM. All fields are set at creation. There is no update endpoint. */
     val microvm: Microvm? = null
 ) : SdkResource()
 
 /**
- * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or `16`/`32768`.
- * The size sets the disk, which is returned in responses.
+ * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`,
+ * `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in responses.
  */
 data class MicrovmSize(
-    /**
-     * The number of vCPUs.
-     */
+    /** The number of vCPUs. */
     val cpu: Long,
-    /**
-     * The amount of memory, in MiB.
-     */
+    /** The amount of memory, in MiB. */
     val memory: Long,
-    /**
-     * The size of the disk, in GB. Set by the size.
-     */
-    val disk: Long? = null
+    /** The size of the disk, in GB. Set by the size. */
+    val disk: Long? = null,
 ) : SdkResource()
 
 /**
- * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or `16`/`32768`.
- * The size sets the disk, which is returned in responses.
+ * The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`,
+ * `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in responses.
  */
 data class MicrovmSizeRequest(
-    /**
-     * The number of vCPUs.
-     */
+    /** The number of vCPUs. */
     val cpu: Long,
-    /**
-     * The amount of memory, in MiB.
-     */
-    val memory: Long
+    /** The amount of memory, in MiB. */
+    val memory: Long,
 ) : SdkResource()
 
-/**
- * What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
- */
+/** What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`. */
 data class MicrovmSource(
     /**
-     * A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public,
-     * such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry.
+     * A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The
+     * image can be public, such as an image on Docker Hub, or private in your team's DigitalOcean
+     * Container Registry.
      */
     @JsonProperty("oci_ref") val ociRef: String? = null,
     /**
-     * The ID of a checkpoint to create the MicroVM from. The new MicroVM inherits the checkpoint's region, size,
-     * container image, and environment variables.
+     * The ID of a checkpoint to create the MicroVM from. The new MicroVM inherits the checkpoint's
+     * region, size, container image, and environment variables.
      */
-    @JsonProperty("checkpoint_id") val checkpointId: String? = null
+    @JsonProperty("checkpoint_id") val checkpointId: String? = null,
 ) : SdkResource()
 
-/**
- * An HTTPS endpoint for one of the MicroVM's ports.
- */
+/** An HTTPS endpoint for one of the MicroVM's ports. */
 data class MicrovmUrl(
     /**
-     * The endpoint's hostname. Empty until provisioning finishes. Requests to the endpoint must include a DigitalOcean
-     * API token with the `microvm:access` scope in the `Authorization` header.
+     * The endpoint's hostname. Empty until provisioning finishes. Requests to the endpoint must
+     * include a DigitalOcean API token with the `microvm:access` scope in the `Authorization`
+     * header.
      */
     val hostname: String? = null,
-    /**
-     * The guest port the endpoint serves.
-     */
+    /** The guest port the endpoint serves. */
     val port: Long? = null,
-    /**
-     * Whether this is the endpoint for the MicroVM's HTTP port.
-     */
+    /** Whether this is the endpoint for the MicroVM's HTTP port. */
     val default: Boolean? = null,
-    /**
-     * `PENDING` until provisioning finishes, then `ACTIVE`.
-     */
-    val status: MicrovmUrlStatusEnum? = null
+    /** `PENDING` until provisioning finishes, then `ACTIVE`. */
+    val status: MicrovmUrlStatusEnum? = null,
 ) : SdkResource()
 
-/**
- * `PENDING` until provisioning finishes, then `ACTIVE`.
- */
-class MicrovmUrlStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MicrovmUrlStatusEnum && value == other.value
+/** `PENDING` until provisioning finishes, then `ACTIVE`. */
+class MicrovmUrlStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MicrovmUrlStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -639,6 +527,7 @@ class MicrovmUrlStatusEnum private constructor(
         @JvmField val ACTIVE = MicrovmUrlStatusEnum("ACTIVE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MicrovmUrlStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MicrovmUrlStatusEnum(value)
     }
 }

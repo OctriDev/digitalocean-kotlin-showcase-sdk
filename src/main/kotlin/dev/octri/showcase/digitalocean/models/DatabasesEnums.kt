@@ -7,16 +7,18 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql"
- * for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for
- * Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced
- * Edition engines are currently in public preview.
+ * A slug representing the database engine used for the cluster. The possible values are: "pg" for
+ * PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka,
+ * "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition,
+ * and "advanced_mysql" for MySQL Advanced Edition. Advanced Edition engines are currently in public
+ * preview.
  */
-class DatabasesCreateClusterEngineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DatabasesCreateClusterEngineEnum && value == other.value
+class DatabasesCreateClusterEngineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DatabasesCreateClusterEngineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -32,20 +34,23 @@ class DatabasesCreateClusterEngineEnum private constructor(
         @JvmField val ADVANCED_MYSQL = DatabasesCreateClusterEngineEnum("advanced_mysql")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabasesCreateClusterEngineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabasesCreateClusterEngineEnum(value)
     }
 }
 
 /**
- * Type of logsink integration. - Use `datadog` for Datadog integration **only with MongoDB clusters**. - For
- * non-MongoDB clusters, use `rsyslog` for general syslog forwarding. - Other supported types include `elasticsearch`
- * and `opensearch`. More details about the configuration can be found in the `config` property.
+ * Type of logsink integration. - Use `datadog` for Datadog integration **only with MongoDB
+ * clusters**. - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding. - Other
+ * supported types include `elasticsearch` and `opensearch`. More details about the configuration
+ * can be found in the `config` property.
  */
-class DatabasesCreateLogsinkSinkTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DatabasesCreateLogsinkSinkTypeEnum && value == other.value
+class DatabasesCreateLogsinkSinkTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DatabasesCreateLogsinkSinkTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,19 +61,19 @@ class DatabasesCreateLogsinkSinkTypeEnum private constructor(
         @JvmField val DATADOG = DatabasesCreateLogsinkSinkTypeEnum("datadog")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabasesCreateLogsinkSinkTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabasesCreateLogsinkSinkTypeEnum(value)
     }
 }
 
-/**
- * The type of the schema.
- */
-class DatabasesCreateKafkaSchemaSchemaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the schema. */
+class DatabasesCreateKafkaSchemaSchemaTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DatabasesCreateKafkaSchemaSchemaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,19 +83,19 @@ class DatabasesCreateKafkaSchemaSchemaTypeEnum private constructor(
         @JvmField val PROTOBUF = DatabasesCreateKafkaSchemaSchemaTypeEnum("PROTOBUF")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabasesCreateKafkaSchemaSchemaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabasesCreateKafkaSchemaSchemaTypeEnum(value)
     }
 }
 
-/**
- * The compatibility level of the schema registry.
- */
-class DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The compatibility level of the schema registry. */
+class DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,41 +103,55 @@ class DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum private constructor
         @JvmField val NONE = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("NONE")
         @JvmField val BACKWARD = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("BACKWARD")
         @JvmField
-        val BACKWARD_TRANSITIVE = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("BACKWARD_TRANSITIVE")
+        val BACKWARD_TRANSITIVE =
+            DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("BACKWARD_TRANSITIVE")
         @JvmField val FORWARD = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("FORWARD")
-        @JvmField val FORWARD_TRANSITIVE = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("FORWARD_TRANSITIVE")
+        @JvmField
+        val FORWARD_TRANSITIVE =
+            DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("FORWARD_TRANSITIVE")
         @JvmField val FULL = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("FULL")
-        @JvmField val FULL_TRANSITIVE = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("FULL_TRANSITIVE")
+        @JvmField
+        val FULL_TRANSITIVE =
+            DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum("FULL_TRANSITIVE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DatabasesUpdateKafkaSchemaConfigCompatibilityLevelEnum(value)
     }
 }
 
-/**
- * The compatibility level of the schema registry.
- */
-class DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The compatibility level of the schema registry. */
+class DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum && value == other.value
+        other is DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NONE = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("NONE")
-        @JvmField val BACKWARD = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("BACKWARD")
         @JvmField
-        val BACKWARD_TRANSITIVE = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("BACKWARD_TRANSITIVE")
-        @JvmField val FORWARD = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FORWARD")
+        val BACKWARD = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("BACKWARD")
         @JvmField
-        val FORWARD_TRANSITIVE = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FORWARD_TRANSITIVE")
+        val BACKWARD_TRANSITIVE =
+            DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("BACKWARD_TRANSITIVE")
+        @JvmField
+        val FORWARD = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FORWARD")
+        @JvmField
+        val FORWARD_TRANSITIVE =
+            DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FORWARD_TRANSITIVE")
         @JvmField val FULL = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FULL")
-        @JvmField val FULL_TRANSITIVE = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FULL_TRANSITIVE")
+        @JvmField
+        val FULL_TRANSITIVE =
+            DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum("FULL_TRANSITIVE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DatabasesUpdateKafkaSchemaSubjectConfigCompatibilityLevelEnum(value)
     }
 }

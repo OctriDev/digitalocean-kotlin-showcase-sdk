@@ -20,14 +20,14 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionGatewayUsersListOperation {
     /**
-     * Returns the user IDs known for your team: session `actor_id` values, the `user_id` of connections that are not
-     * revoked, and actors with limit overrides. Only sessions and connections you can see count. Offset-paged with page
-     * and `per_page`.
+     * Returns the user IDs known for your team: session `actor_id` values, the `user_id` of
+     * connections that are not revoked, and actors with limit overrides. Only sessions and
+     * connections you can see count. Offset-paged with page and `per_page`.
      *
      * @param userId User ID prefix to return. An empty value returns all users.
-     * @param sort `user_id`|`created_at`|`session_count`|`connection_count`.
-     *   `created_at` is the earliest creation time among the user's sessions,
-     *   connections, and limit overrides. Defaults to `created_at`.
+     * @param sort `user_id`|`created_at`|`session_count`|`connection_count`. `created_at` is the
+     *   earliest creation time among the user's sessions, connections, and limit overrides.
+     *   Defaults to `created_at`.
      * @param sortDirection asc|desc. Defaults to desc.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
@@ -39,12 +39,24 @@ internal object ActionGatewayUsersListOperation {
         sortDirection: UsersListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListUsersResponse {
-        return usersListWithRawResponse(clientConfig, userId, sort, sortDirection, page, perPage, options).data
+        return usersListWithRawResponse(
+                clientConfig,
+                userId,
+                sort,
+                sortDirection,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [usersList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersListWithRawResponse(
         clientConfig: ClientConfig,
         userId: String? = null,
@@ -52,14 +64,18 @@ internal object ActionGatewayUsersListOperation {
         sortDirection: UsersListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListUsersResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListUsersResponse>(
@@ -67,35 +83,37 @@ internal object ActionGatewayUsersListOperation {
                 "GET",
                 "/v2/action-gateway/users",
                 config = clientConfig,
-                query = mapOf(
-                    "user_id" to SdkClient.queryValue(userId),
-                    "sort" to SdkClient.queryValue(sort),
-                    "sort_direction" to SdkClient.queryValue(sortDirection),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "user_id" to SdkClient.queryValue(userId),
+                        "sort" to SdkClient.queryValue(sort),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "usersList",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the user IDs known for your team: session `actor_id` values, the `user_id` of connections that are not
-     * revoked, and actors with limit overrides. Only sessions and connections you can see count. Offset-paged with page
-     * and `per_page`.
+     * Returns the user IDs known for your team: session `actor_id` values, the `user_id` of
+     * connections that are not revoked, and actors with limit overrides. Only sessions and
+     * connections you can see count. Offset-paged with page and `per_page`.
      *
      * @param userId User ID prefix to return. An empty value returns all users.
-     * @param sort `user_id`|`created_at`|`session_count`|`connection_count`.
-     *   `created_at` is the earliest creation time among the user's sessions,
-     *   connections, and limit overrides. Defaults to `created_at`.
+     * @param sort `user_id`|`created_at`|`session_count`|`connection_count`. `created_at` is the
+     *   earliest creation time among the user's sessions, connections, and limit overrides.
+     *   Defaults to `created_at`.
      * @param sortDirection asc|desc. Defaults to desc.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
@@ -107,7 +125,7 @@ internal object ActionGatewayUsersListOperation {
         sortDirection: UsersListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<String> =
         sdkItems(usersListPages(clientConfig, userId, sort, sortDirection, page, perPage, options))
 
@@ -119,33 +137,42 @@ internal object ActionGatewayUsersListOperation {
         sortDirection: UsersListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListUsersResponse, String>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = usersList(clientConfig, userId, sort, sortDirection, count, perPage, options)
-        val found = answer.userIds.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListUsersResponse, String>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                usersList(clientConfig, userId, sort, sortDirection, count, perPage, options)
+            val found = answer.userIds.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayUsersGetOperation {
     /**
-     * Returns the sessions and non-revoked connections of one user ID. Returns 404 when the user has none you can see
-     * and no limit overrides.
+     * Returns the sessions and non-revoked connections of one user ID. Returns 404 when the user
+     * has none you can see and no limit overrides.
      *
      * @param userId User ID.
      */
-    suspend fun usersGet(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): GetUserResponse {
+    suspend fun usersGet(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): GetUserResponse {
         return usersGetWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [usersGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersGetWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetUserResponse> {
         return SdkClient.request<GetUserResponse>(
             SdkClient.RequestSpec(
@@ -155,13 +182,14 @@ internal object ActionGatewayUsersGetOperation {
                 config = clientConfig,
                 operationId = "usersGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

@@ -6,8 +6,6 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class CaCertificate(
-    /**
-     * Base64-encoded CA certificate.
-     */
+    /** Base64-encoded CA certificate. */
     val cert: String
 ) : SdkResource()

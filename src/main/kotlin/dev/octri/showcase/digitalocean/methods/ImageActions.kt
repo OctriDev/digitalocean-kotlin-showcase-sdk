@@ -19,22 +19,24 @@ object ImageActions {
      * To retrieve all actions that have been executed on an image, send a GET request to
      * `/v2/images/$IMAGE_ID/actions`.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
      */
     suspend fun imageActionsList(
         clientConfig: ClientConfig,
         imageId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetImageActionsResponse {
         return imageActionsListWithRawResponse(clientConfig, imageId, options).data
     }
 
-    /** [imageActionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imageActionsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun imageActionsListWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetImageActionsResponse> {
         return SdkClient.request<GetImageActionsResponse>(
             SdkClient.RequestSpec(
@@ -43,46 +45,50 @@ object ImageActions {
                 config = clientConfig,
                 operationId = "imageActionsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Triggers an action on an image to convert it to a snapshot or transfer it to another region. Set `type` to
-     * `convert` or `transfer`, and provide `region` when transferring. The 201 response includes an action object you
-     * can use to track the action's status.
+     * Triggers an action on an image to convert it to a snapshot or transfer it to another region.
+     * Set `type` to `convert` or `transfer`, and provide `region` when transferring. The 201
+     * response includes an action object you can use to track the action's status.
      *
-     * The following actions are available on an Image. ## Convert an Image to a Snapshot To convert an image, for
-     * example, a backup to a snapshot, send a POST request to `/v2/images/$IMAGE_ID/actions`. Set the `type` attribute
-     * to `convert`. ## Transfer an Image To transfer an image to another region, send a POST request to
-     * `/v2/images/$IMAGE_ID/actions`. Set the `type` attribute to `transfer` and set `region` attribute to the slug
-     * identifier of the region you wish to transfer to.
+     * The following actions are available on an Image. ## Convert an Image to a Snapshot To convert
+     * an image, for example, a backup to a snapshot, send a POST request to
+     * `/v2/images/$IMAGE_ID/actions`. Set the `type` attribute to `convert`. ## Transfer an Image
+     * To transfer an image to another region, send a POST request to
+     * `/v2/images/$IMAGE_ID/actions`. Set the `type` attribute to `transfer` and set `region`
+     * attribute to the slug identifier of the region you wish to transfer to.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
      */
     suspend fun imageActionsPost(
         clientConfig: ClientConfig,
         imageId: Long,
         body: ImageActionsPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Action {
         return imageActionsPostWithRawResponse(clientConfig, imageId, body, options).data
     }
 
-    /** [imageActionsPost], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imageActionsPost], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun imageActionsPostWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         body: ImageActionsPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Action> {
         return SdkClient.request<Action>(
             SdkClient.RequestSpec(
@@ -92,40 +98,43 @@ object ImageActions {
                 body = body,
                 operationId = "imageActionsPost",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the status of an image action, send a GET request to `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
+     * To retrieve the status of an image action, send a GET request to
+     * `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
      *
-     * @param imageId A unique number that can be used to identify and reference a
-     *   specific image.
-     * @param actionId A unique numeric ID that can be used to identify and reference
-     *   an action.
+     * @param imageId A unique number that can be used to identify and reference a specific image.
+     * @param actionId A unique numeric ID that can be used to identify and reference an action.
      */
     suspend fun imageActionsGet(
         clientConfig: ClientConfig,
         imageId: Long,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Action {
         return imageActionsGetWithRawResponse(clientConfig, imageId, actionId, options).data
     }
 
-    /** [imageActionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [imageActionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun imageActionsGetWithRawResponse(
         clientConfig: ClientConfig,
         imageId: Long,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Action> {
         Validation.validateRange("action_id", actionId, Validation.RangeOpts(min = 1.0))
 
@@ -137,15 +146,15 @@ object ImageActions {
                 config = clientConfig,
                 operationId = "imageActionsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

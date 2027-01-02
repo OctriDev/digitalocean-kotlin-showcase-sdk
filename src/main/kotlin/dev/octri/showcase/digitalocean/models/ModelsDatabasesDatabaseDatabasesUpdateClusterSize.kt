@@ -7,18 +7,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DatabaseClusterResize(
-    /**
-     * A slug identifier representing desired the size of the nodes in the database cluster.
-     */
+    /** A slug identifier representing desired the size of the nodes in the database cluster. */
     val size: String,
     /**
-     * The number of nodes in the database cluster. Valid values are are 1-3. In addition to the primary node, up to two
-     * standby nodes may be added for highly available configurations.
+     * The number of nodes in the database cluster. Valid values are are 1-3. In addition to the
+     * primary node, up to two standby nodes may be added for highly available configurations.
      */
     @JsonProperty("num_nodes") val numNodes: Int,
     /**
-     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
-     * what is provided as a base amount from the 'size' and any previously added additional storage.
+     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to
+     * the cluster, beyond what is provided as a base amount from the 'size' and any previously
+     * added additional storage.
      */
-    @JsonProperty("storage_size_mib") val storageSizeMib: Long? = null
+    @JsonProperty("storage_size_mib") val storageSizeMib: Long? = null,
 ) : SdkResource()

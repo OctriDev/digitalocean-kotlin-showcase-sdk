@@ -10,6 +10,5 @@ data class ExistingCluster(
     @JsonProperty("kubernetes_cluster") val kubernetesCluster: ClusterRead? = null
 ) : SdkResource()
 
-data class ExistingNodePool(
-    @JsonProperty("node_pool") val nodePool: KubernetesNodePool? = null
-) : SdkResource()
+data class ExistingNodePool(@JsonProperty("node_pool") val nodePool: KubernetesNodePool? = null) :
+    SdkResource()

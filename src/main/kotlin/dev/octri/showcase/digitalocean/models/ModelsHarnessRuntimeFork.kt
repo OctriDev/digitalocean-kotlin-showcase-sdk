@@ -8,20 +8,21 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ForkSessionRequest(
     /**
-     * Checkpoint to fork from; must be READY. Omitted/empty means capture an implicit checkpoint of the session "now"
-     * first and fork from that.
+     * Checkpoint to fork from; must be READY. Omitted/empty means capture an implicit checkpoint of
+     * the session "now" first and fork from that.
      */
     @JsonProperty("from_checkpoint_id") val fromCheckpointId: String? = null,
     /**
-     * Number of child sessions to create, 1-4. Defaults to 1 when omitted; a value outside 1-4 is rejected with 400.
+     * Number of child sessions to create, 1-4. Defaults to 1 when omitted; a value outside 1-4 is
+     * rejected with 400.
      */
-    val count: Int? = null
+    val count: Int? = null,
 ) : SdkResource()
 
 data class ForkSessionResponse(
     /**
-     * The created child sessions, each a full Session with parent_session_id and fork_id set (PROVISIONING -> READY)
-     * and drivable exactly like any other session.
+     * The created child sessions, each a full Session with parent_session_id and fork_id set
+     * (PROVISIONING -> READY) and drivable exactly like any other session.
      */
     val sessions: List<DefinitionsSession>? = null
 ) : SdkResource()

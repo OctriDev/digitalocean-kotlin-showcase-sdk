@@ -24,25 +24,25 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionGatewayConnectionsCreateOperation {
     /**
-     * Connects one of your users, identified by `user_id`, to a provider so tools can act on their account. An OAuth
-     * connection starts pending, and authorization carries the URL to send the user to; read the connection until it is
-     * active or expired. A connection through a team API-key credential is active immediately. There is one connection
-     * per provider and `user_id` for each DigitalOcean user who creates connections. Repeating the request returns the
+     * Connects one of your users, identified by `user_id`, to a provider so tools can act on their
+     * account. An OAuth connection starts pending, and authorization carries the URL to send the
+     * user to; read the connection until it is active or expired. A connection through a team
+     * API-key credential is active immediately. There is one connection per provider and `user_id`
+     * for each DigitalOcean user who creates connections. Repeating the request returns the
      * existing connection when its…
      *
      * @param provider Required provider slug, from the provider list.
-     * @param userId Required. Your identifier for the user the connection acts for:
-     *   1 to 64 characters from `[A-Za-z0-9._-]`. A session whose `actor_id` equals it
-     *   uses this connection.
-     * @param scopes Optional OAuth scopes to request. Defaults to every scope the
-     *   provider offers; scopes outside that set are rejected. Ignored for API-key
-     *   credentials.
-     * @param connectionParameters Values for the provider's `connection_parameters`,
-     *   validated against their specifications.
-     * @param credential Optional credential to connect through. Omitted uses
-     *   DigitalOcean's shared OAuth application.
-     * @param network Optional private network for the connection's calls. Requires
-     *   VPC networking to be enabled for your account (403 otherwise).
+     * @param userId Required. Your identifier for the user the connection acts for: 1 to 64
+     *   characters from `[A-Za-z0-9._-]`. A session whose `actor_id` equals it uses this
+     *   connection.
+     * @param scopes Optional OAuth scopes to request. Defaults to every scope the provider offers;
+     *   scopes outside that set are rejected. Ignored for API-key credentials.
+     * @param connectionParameters Values for the provider's `connection_parameters`, validated
+     *   against their specifications.
+     * @param credential Optional credential to connect through. Omitted uses DigitalOcean's shared
+     *   OAuth application.
+     * @param network Optional private network for the connection's calls. Requires VPC networking
+     *   to be enabled for your account (403 otherwise).
      */
     suspend fun connectionsCreate(
         clientConfig: ClientConfig,
@@ -52,21 +52,25 @@ internal object ActionGatewayConnectionsCreateOperation {
         connectionParameters: Map<String, Any>? = null,
         credential: ActionGateway.ConnectionCreateCredential? = null,
         network: ActionGateway.ConnectionCreateNetwork? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectionResponse {
         return connectionsCreateWithRawResponse(
-            clientConfig,
-            provider,
-            userId,
-            scopes,
-            connectionParameters,
-            credential,
-            network,
-            options
-        ).data
+                clientConfig,
+                provider,
+                userId,
+                scopes,
+                connectionParameters,
+                credential,
+                network,
+                options,
+            )
+            .data
     }
 
-    /** [connectionsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [connectionsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun connectionsCreateWithRawResponse(
         clientConfig: ClientConfig,
         provider: String,
@@ -75,7 +79,7 @@ internal object ActionGatewayConnectionsCreateOperation {
         connectionParameters: Map<String, Any>? = null,
         credential: ActionGateway.ConnectionCreateCredential? = null,
         network: ActionGateway.ConnectionCreateNetwork? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectionResponse> {
         Validation.validatePattern("user_id", userId, "^[A-Za-z0-9._-]{1,64}$")
 
@@ -84,24 +88,26 @@ internal object ActionGatewayConnectionsCreateOperation {
                 "POST",
                 "/v2/action-gateway/connections",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "provider" to provider,
-                    "user_id" to userId,
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "connection_parameters" to
-                            SdkClient.omitIfNull(connectionParameters),
-                            "credential" to SdkClient.omitIfNull(credential),
-                            "network" to SdkClient.omitIfNull(network)),
+                body =
+                    SdkClient.bodyMap(
+                        "provider" to provider,
+                        "user_id" to userId,
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "connection_parameters" to SdkClient.omitIfNull(connectionParameters),
+                        "credential" to SdkClient.omitIfNull(credential),
+                        "network" to SdkClient.omitIfNull(network),
+                    ),
                 operationId = "connectionsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -109,16 +115,16 @@ internal object ActionGatewayConnectionsCreateOperation {
 
 internal object ActionGatewayConnectionsListOperation {
     /**
-     * Returns the connections you can see, excluding revoked ones. Offset-paged with page and `per_page`; filter by
-     * provider, `user_id`, and status.
+     * Returns the connections you can see, excluding revoked ones. Offset-paged with page and
+     * `per_page`; filter by provider, `user_id`, and status.
      *
      * @param provider Optional provider slug, matched exactly.
-     * @param userId Optional substring of `user_id`. It must use the `user_id`
-     *   alphabet, `[A-Za-z0-9._-]`.
-     * @param status pending|active|revoked|expired. List results always omit revoked
-     *   connections, including when this filter is revoked.
-     * @param sort `created_at`, provider, `user_id`, or status. Defaults to
-     *   provider, then `user_id`.
+     * @param userId Optional substring of `user_id`. It must use the `user_id` alphabet,
+     *   `[A-Za-z0-9._-]`.
+     * @param status pending|active|revoked|expired. List results always omit revoked connections,
+     *   including when this filter is revoked.
+     * @param sort `created_at`, provider, `user_id`, or status. Defaults to provider, then
+     *   `user_id`.
      * @param sortDirection asc (the default) or desc.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
@@ -132,22 +138,26 @@ internal object ActionGatewayConnectionsListOperation {
         sortDirection: ConnectionsListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListConnectionsResponse {
         return connectionsListWithRawResponse(
-            clientConfig,
-            provider,
-            userId,
-            status,
-            sort,
-            sortDirection,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                provider,
+                userId,
+                status,
+                sort,
+                sortDirection,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [connectionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [connectionsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun connectionsListWithRawResponse(
         clientConfig: ClientConfig,
         provider: String? = null,
@@ -157,14 +167,18 @@ internal object ActionGatewayConnectionsListOperation {
         sortDirection: ConnectionsListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListConnectionsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListConnectionsResponse>(
@@ -172,39 +186,41 @@ internal object ActionGatewayConnectionsListOperation {
                 "GET",
                 "/v2/action-gateway/connections",
                 config = clientConfig,
-                query = mapOf(
-                    "provider" to SdkClient.queryValue(provider),
-                    "user_id" to SdkClient.queryValue(userId),
-                    "status" to SdkClient.queryValue(status),
-                    "sort" to SdkClient.queryValue(sort),
-                    "sort_direction" to SdkClient.queryValue(sortDirection),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "provider" to SdkClient.queryValue(provider),
+                        "user_id" to SdkClient.queryValue(userId),
+                        "status" to SdkClient.queryValue(status),
+                        "sort" to SdkClient.queryValue(sort),
+                        "sort_direction" to SdkClient.queryValue(sortDirection),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "connectionsList",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the connections you can see, excluding revoked ones. Offset-paged with page and `per_page`; filter by
-     * provider, `user_id`, and status.
+     * Returns the connections you can see, excluding revoked ones. Offset-paged with page and
+     * `per_page`; filter by provider, `user_id`, and status.
      *
      * @param provider Optional provider slug, matched exactly.
-     * @param userId Optional substring of `user_id`. It must use the `user_id`
-     *   alphabet, `[A-Za-z0-9._-]`.
-     * @param status pending|active|revoked|expired. List results always omit revoked
-     *   connections, including when this filter is revoked.
-     * @param sort `created_at`, provider, `user_id`, or status. Defaults to
-     *   provider, then `user_id`.
+     * @param userId Optional substring of `user_id`. It must use the `user_id` alphabet,
+     *   `[A-Za-z0-9._-]`.
+     * @param status pending|active|revoked|expired. List results always omit revoked connections,
+     *   including when this filter is revoked.
+     * @param sort `created_at`, provider, `user_id`, or status. Defaults to provider, then
+     *   `user_id`.
      * @param sortDirection asc (the default) or desc.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
@@ -218,10 +234,20 @@ internal object ActionGatewayConnectionsListOperation {
         sortDirection: ConnectionsListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Connection> =
         sdkItems(
-            connectionsListPages(clientConfig, provider, userId, status, sort, sortDirection, page, perPage, options)
+            connectionsListPages(
+                clientConfig,
+                provider,
+                userId,
+                status,
+                sort,
+                sortDirection,
+                page,
+                perPage,
+                options,
+            )
         )
 
     /** The pages of [connectionsListPaginated], each with the answer it came in. */
@@ -234,48 +260,54 @@ internal object ActionGatewayConnectionsListOperation {
         sortDirection: ConnectionsListSortDirection? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListConnectionsResponse, Connection>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = connectionsList(
-            clientConfig,
-            provider,
-            userId,
-            status,
-            sort,
-            sortDirection,
-            count,
-            perPage,
-            options
-        )
-        val found = answer.connections.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListConnectionsResponse, Connection>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                connectionsList(
+                    clientConfig,
+                    provider,
+                    userId,
+                    status,
+                    sort,
+                    sortDirection,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.connections.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayConnectionsGetOperation {
     /**
-     * Returns the connection and, while it is pending, the authorization the user still has to complete. Reading a
-     * pending connection picks up a completed authorization, and marks the connection expired once its link has lapsed.
-     * Returns 404 for an unknown connection or one you cannot see.
+     * Returns the connection and, while it is pending, the authorization the user still has to
+     * complete. Reading a pending connection picks up a completed authorization, and marks the
+     * connection expired once its link has lapsed. Returns 404 for an unknown connection or one you
+     * cannot see.
      *
      * @param id Connection ID.
      */
     suspend fun connectionsGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConnectionResponse {
         return connectionsGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [connectionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [connectionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun connectionsGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConnectionResponse> {
         return SdkClient.request<GetConnectionResponse>(
             SdkClient.RequestSpec(
@@ -284,13 +316,14 @@ internal object ActionGatewayConnectionsGetOperation {
                 config = clientConfig,
                 operationId = "connectionsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -298,25 +331,28 @@ internal object ActionGatewayConnectionsGetOperation {
 
 internal object ActionGatewayConnectionsDeleteOperation {
     /**
-     * Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are deleted first.
-     * Creating a connection for the same provider and `user_id` later reuses the same ID. Only the user who created the
-     * connection can delete it; for anyone else it is 404.
+     * Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are
+     * deleted first. Creating a connection for the same provider and `user_id` later reuses the
+     * same ID. Only the user who created the connection can delete it; for anyone else it is 404.
      *
      * @param id Connection ID.
      */
     suspend fun connectionsDelete(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteConnectionResponse {
         return connectionsDeleteWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [connectionsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [connectionsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun connectionsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteConnectionResponse> {
         return SdkClient.request<DeleteConnectionResponse>(
             SdkClient.RequestSpec(
@@ -325,13 +361,14 @@ internal object ActionGatewayConnectionsDeleteOperation {
                 config = clientConfig,
                 operationId = "connectionsDelete",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

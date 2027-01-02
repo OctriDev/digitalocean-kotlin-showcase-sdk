@@ -20,14 +20,15 @@ import dev.octri.showcase.digitalocean.models.Urn
 
 internal object MonitoringCreateDestinationOperation {
     /**
-     * Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply
-     * `type` and `config`, including the cluster `endpoint`; include credentials unless you provide a managed cluster's
-     * `cluster_uuid`. A 200 response returns the created destination.
+     * Creates a logging destination for sending logs to a managed or externally managed OpenSearch
+     * cluster. Supply `type` and `config`, including the cluster `endpoint`; include credentials
+     * unless you provide a managed cluster's `cluster_uuid`. A 200 response returns the created
+     * destination.
      *
      * To create a new destination, send a POST request to `/v2/monitoring/sinks/destinations`.
      *
-     * @param type The destination type. `opensearch_dbaas` for a DigitalOcean
-     *   managed OpenSearch cluster or `opensearch_ext` for an externally managed one.
+     * @param type The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+     *   cluster or `opensearch_ext` for an externally managed one.
      * @param name destination name
      */
     suspend fun monitoringCreateDestination(
@@ -35,37 +36,44 @@ internal object MonitoringCreateDestinationOperation {
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DestinationResponse {
-        return monitoringCreateDestinationWithRawResponse(clientConfig, type, config, name, options).data
+        return monitoringCreateDestinationWithRawResponse(clientConfig, type, config, name, options)
+            .data
     }
 
     /**
-     * [monitoringCreateDestination], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringCreateDestination], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringCreateDestinationWithRawResponse(
         clientConfig: ClientConfig,
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DestinationResponse> {
         return SdkClient.request<DestinationResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/monitoring/sinks/destinations",
                 config = clientConfig,
-                body = SdkClient.bodyMap("type" to type, "config" to config, "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "config" to config,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "monitoringCreateDestination",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -77,17 +85,18 @@ internal object MonitoringListDestinationsOperation {
      */
     suspend fun monitoringListDestinations(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MonitoringListDestinations {
         return monitoringListDestinationsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [monitoringListDestinations], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [monitoringListDestinations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringListDestinationsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MonitoringListDestinations> {
         return SdkClient.request<MonitoringListDestinations>(
             SdkClient.RequestSpec(
@@ -96,13 +105,14 @@ internal object MonitoringListDestinationsOperation {
                 config = clientConfig,
                 operationId = "monitoringListDestinations",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -118,18 +128,19 @@ internal object MonitoringGetDestinationOperation {
     suspend fun monitoringGetDestination(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DestinationResponse {
         return monitoringGetDestinationWithRawResponse(clientConfig, destinationUuid, options).data
     }
 
     /**
-     * [monitoringGetDestination], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [monitoringGetDestination], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringGetDestinationWithRawResponse(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DestinationResponse> {
         return SdkClient.request<DestinationResponse>(
             SdkClient.RequestSpec(
@@ -139,13 +150,14 @@ internal object MonitoringGetDestinationOperation {
                 config = clientConfig,
                 operationId = "monitoringGetDestination",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -153,16 +165,17 @@ internal object MonitoringGetDestinationOperation {
 
 internal object MonitoringUpdateDestinationOperation {
     /**
-     * Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
-     * required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
-     * managed cluster's `cluster_uuid`. A 204 response confirms the update and has no response body.
+     * Updates the configuration of an existing logging destination. Identify it with
+     * `destination_uuid` and supply the required `type` and `config` fields, including the cluster
+     * `endpoint`; credentials are optional if you provide a managed cluster's `cluster_uuid`. A 204
+     * response confirms the update and has no response body.
      *
      * To update the details of a destination, send a PATCH request to
      * `/v2/monitoring/sinks/destinations/${destination_uuid}`.
      *
      * @param destinationUuid A unique identifier for a destination.
-     * @param type The destination type. `opensearch_dbaas` for a DigitalOcean
-     *   managed OpenSearch cluster or `opensearch_ext` for an externally managed one.
+     * @param type The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+     *   cluster or `opensearch_ext` for an externally managed one.
      * @param name destination name
      */
     suspend fun monitoringUpdateDestination(
@@ -171,21 +184,22 @@ internal object MonitoringUpdateDestinationOperation {
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return monitoringUpdateDestinationWithRawResponse(
-            clientConfig,
-            destinationUuid,
-            type,
-            config,
-            name,
-            options
-        ).data
+                clientConfig,
+                destinationUuid,
+                type,
+                config,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringUpdateDestination], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringUpdateDestination], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringUpdateDestinationWithRawResponse(
         clientConfig: ClientConfig,
@@ -193,7 +207,7 @@ internal object MonitoringUpdateDestinationOperation {
         type: DestinationRequestTypeEnum,
         config: OpensearchConfigRequest,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -201,17 +215,23 @@ internal object MonitoringUpdateDestinationOperation {
                 "/v2/monitoring/sinks/destinations" +
                     "/${SdkClient.encodePathSegment(destinationUuid, name = "destination_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("type" to type, "config" to config, "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "config" to config,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "monitoringUpdateDestination",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -227,19 +247,20 @@ internal object MonitoringDeleteDestinationOperation {
     suspend fun monitoringDeleteDestination(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return monitoringDeleteDestinationWithRawResponse(clientConfig, destinationUuid, options).data
+        return monitoringDeleteDestinationWithRawResponse(clientConfig, destinationUuid, options)
+            .data
     }
 
     /**
-     * [monitoringDeleteDestination], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringDeleteDestination], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringDeleteDestinationWithRawResponse(
         clientConfig: ClientConfig,
         destinationUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -250,13 +271,14 @@ internal object MonitoringDeleteDestinationOperation {
                 operationId = "monitoringDeleteDestination",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -264,48 +286,58 @@ internal object MonitoringDeleteDestinationOperation {
 
 internal object MonitoringCreateSinkOperation {
     /**
-     * To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the resources identified
-     * in `resources` to the specified pre-existing destination.
+     * To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the
+     * resources identified in `resources` to the specified pre-existing destination.
      *
-     * @param destinationUuid A unique identifier for an already-existing
-     *   destination.
+     * @param destinationUuid A unique identifier for an already-existing destination.
      * @param resources List of resources identified by their URNs.
      */
     suspend fun monitoringCreateSink(
         clientConfig: ClientConfig,
         destinationUuid: String? = null,
         resources: List<SinkResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return monitoringCreateSinkWithRawResponse(clientConfig, destinationUuid, resources, options).data
+        return monitoringCreateSinkWithRawResponse(
+                clientConfig,
+                destinationUuid,
+                resources,
+                options,
+            )
+            .data
     }
 
-    /** [monitoringCreateSink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [monitoringCreateSink], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun monitoringCreateSinkWithRawResponse(
         clientConfig: ClientConfig,
         destinationUuid: String? = null,
         resources: List<SinkResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/monitoring/sinks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "destination_uuid" to SdkClient.omitIfNull(destinationUuid),
-                    "resources" to SdkClient.omitIfNull(resources)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "destination_uuid" to SdkClient.omitIfNull(destinationUuid),
+                        "resources" to SdkClient.omitIfNull(resources),
+                    ),
                 operationId = "monitoringCreateSink",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -320,22 +352,25 @@ internal object MonitoringListSinksOperation {
     suspend fun monitoringListSinks(
         clientConfig: ClientConfig,
         resourceId: Urn? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSinks {
         return monitoringListSinksWithRawResponse(clientConfig, resourceId, options).data
     }
 
-    /** [monitoringListSinks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [monitoringListSinks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun monitoringListSinksWithRawResponse(
         clientConfig: ClientConfig,
         resourceId: Urn? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSinks> {
         if (resourceId != null) {
             Validation.validatePattern(
                 "resource_id",
                 resourceId,
-                "^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):.*"
+                "^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):.*",
             )
         }
 
@@ -347,13 +382,14 @@ internal object MonitoringListSinksOperation {
                 query = mapOf("resource_id" to SdkClient.queryValue(resourceId)),
                 operationId = "monitoringListSinks",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -369,16 +405,19 @@ internal object MonitoringGetSinkOperation {
     suspend fun monitoringGetSink(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sinks {
         return monitoringGetSinkWithRawResponse(clientConfig, sinkUuid, options).data
     }
 
-    /** [monitoringGetSink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [monitoringGetSink], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun monitoringGetSinkWithRawResponse(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sinks> {
         return SdkClient.request<Sinks>(
             SdkClient.RequestSpec(
@@ -388,13 +427,14 @@ internal object MonitoringGetSinkOperation {
                 config = clientConfig,
                 operationId = "monitoringGetSink",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -409,16 +449,19 @@ internal object MonitoringDeleteSinkOperation {
     suspend fun monitoringDeleteSink(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return monitoringDeleteSinkWithRawResponse(clientConfig, sinkUuid, options).data
     }
 
-    /** [monitoringDeleteSink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [monitoringDeleteSink], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun monitoringDeleteSinkWithRawResponse(
         clientConfig: ClientConfig,
         sinkUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -429,13 +472,14 @@ internal object MonitoringDeleteSinkOperation {
                 operationId = "monitoringDeleteSink",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

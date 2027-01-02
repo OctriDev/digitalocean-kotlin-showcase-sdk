@@ -13,90 +13,60 @@ import dev.octri.showcase.digitalocean.sdkNulls
 import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
-/**
- * Aggregate request counts.
- */
+/** Aggregate request counts. */
 data class BatchRequestCounts(
     val total: Long? = null,
     val completed: Long? = null,
-    val failed: Long? = null
+    val failed: Long? = null,
 ) : SdkResource()
 
 data class BatchErrorsItem(
     val code: String? = null,
     val message: String? = null,
-    /**
-     * 1-based JSONL line number, if applicable.
-     */
-    val line: Long? = null
+    /** 1-based JSONL line number, if applicable. */
+    val line: Long? = null,
 ) : SdkResource()
 
-/**
- * A Batch Inference job.
- */
+/** A Batch Inference job. */
 data class Batch(
-    /**
-     * Unique identifier for the batch job.
-     */
+    /** Unique identifier for the batch job. */
     @JsonProperty("batch_id") val batchId: String,
-    /**
-     * Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`.
-     */
+    /** Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`. */
     val status: BatchStatusEnum,
     val provider: BatchProviderEnum,
     @JsonProperty("completion_window") val completionWindow: BatchCompletionWindowEnum,
-    /**
-     * The uploaded JSONL input file.
-     */
+    /** The uploaded JSONL input file. */
     @JsonProperty("input_file_id") val inputFileId: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Inference endpoint each request is dispatched to.
-     */
+    /** Inference endpoint each request is dispatched to. */
     val endpoint: String? = null,
-    /**
-     * Output JSONL file. Populated once the job completes.
-     */
+    /** Output JSONL file. Populated once the job completes. */
     @JsonProperty("output_file_id") val outputFileId: String? = null,
-    /**
-     * Error sidecar file. Null when no errors were produced.
-     */
+    /** Error sidecar file. Null when no errors were produced. */
     @JsonProperty("error_file_id") val errorFileId: String? = null,
-    /**
-     * Aggregate request counts.
-     */
+    /** Aggregate request counts. */
     @JsonProperty("request_counts") val requestCounts: BatchRequestCounts? = null,
-    /**
-     * The idempotency key supplied at creation.
-     */
+    /** The idempotency key supplied at creation. */
     @JsonProperty("request_id") val requestId: String? = null,
-    /**
-     * Metadata attached at creation.
-     */
+    /** Metadata attached at creation. */
     val metadata: Map<String, String>? = null,
-    /**
-     * Top-level errors that prevented the batch from completing.
-     */
+    /** Top-level errors that prevented the batch from completing. */
     val errors: List<BatchErrorsItem>? = null,
     @JsonProperty("in_progress_at") val inProgressAt: OffsetDateTime? = null,
     @JsonProperty("finalizing_at") val finalizingAt: OffsetDateTime? = null,
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * Derived from `created_at` plus `completion_window`.
-     */
+    /** Derived from `created_at` plus `completion_window`. */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
     @JsonProperty("cancelled_at") val cancelledAt: OffsetDateTime? = null,
-    @JsonProperty("failed_at") val failedAt: OffsetDateTime? = null
+    @JsonProperty("failed_at") val failedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`.
- */
-class BatchStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`. */
+class BatchStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BatchStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,15 +81,16 @@ class BatchStatusEnum private constructor(
         @JvmField val CANCELLED = BatchStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchStatusEnum(value)
     }
 }
 
-class BatchProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BatchProviderEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BatchProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,15 +99,17 @@ class BatchProviderEnum private constructor(
         @JvmField val ANTHROPIC = BatchProviderEnum("anthropic")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchProviderEnum(value)
     }
 }
 
-class BatchCompletionWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BatchCompletionWindowEnum && value == other.value
+class BatchCompletionWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BatchCompletionWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -144,61 +117,63 @@ class BatchCompletionWindowEnum private constructor(
         @JvmField val V24H = BatchCompletionWindowEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchCompletionWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchCompletionWindowEnum(value)
     }
 }
 
 /**
- * Request body for creating a batch inference job. When `provider` is `openai`, `endpoint` is required and must be one
- * of `/v1/responses` or `/v1/chat/completions`. When `provider` is `anthropic`, `endpoint` must be omitted — the
- * Anthropic Message Batches API does not need a per-job endpoint.
+ * Request body for creating a batch inference job. When `provider` is `openai`, `endpoint` is
+ * required and must be one of `/v1/responses` or `/v1/chat/completions`. When `provider` is
+ * `anthropic`, `endpoint` must be omitted — the Anthropic Message Batches API does not need a
+ * per-job endpoint.
  */
 data class BatchCreateRequest(
-    /**
-     * The `file_id` returned by `POST /v1/batches/files`.
-     */
+    /** The `file_id` returned by `POST /v1/batches/files`. */
     @JsonProperty("file_id") val fileId: String,
     /**
-     * The inference provider whose JSONL schema the input file conforms to. `openai` follows the OpenAI Batch API input
-     * schema (`custom_id`, `method`, `url`, `body`); `anthropic` follows the Anthropic Message Batches JSONL
-     * conventions.
+     * The inference provider whose JSONL schema the input file conforms to. `openai` follows the
+     * OpenAI Batch API input schema (`custom_id`, `method`, `url`, `body`); `anthropic` follows the
+     * Anthropic Message Batches JSONL conventions.
      */
     val provider: BatchCreateRequestProviderEnum,
     /**
-     * Time window in which the job must complete. Jobs that do not finish in time transition to `expired`.
+     * Time window in which the job must complete. Jobs that do not finish in time transition to
+     * `expired`.
      */
     @JsonProperty("completion_window") val completionWindow: BatchCreateRequestCompletionWindowEnum,
     /**
-     * Client-supplied idempotency key. Retries with the same value return the existing job instead of creating a
-     * duplicate.
+     * Client-supplied idempotency key. Retries with the same value return the existing job instead
+     * of creating a duplicate.
      */
     @JsonProperty("request_id") val requestId: String,
     /**
-     * Inference endpoint each request is dispatched to. **Required when `provider` is `openai` and must match the `url`
-     * on every JSONL line. Must be omitted when `provider` is `anthropic`.**
+     * Inference endpoint each request is dispatched to. **Required when `provider` is `openai` and
+     * must match the `url` on every JSONL line. Must be omitted when `provider` is `anthropic`.**
      */
     val endpoint: BatchCreateRequestEndpointEnum? = null,
-    /**
-     * Optional string-valued metadata to attach to the job.
-     */
+    /** Optional string-valued metadata to attach to the job. */
     val metadata: Map<String, String>? = null,
-    /** The fields to send as null, such as `BatchCreateRequest::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BatchCreateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BatchCreateRequest::metadata`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BatchCreateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The inference provider whose JSONL schema the input file conforms to. `openai` follows the OpenAI Batch API input
- * schema (`custom_id`, `method`, `url`, `body`); `anthropic` follows the Anthropic Message Batches JSONL conventions.
+ * The inference provider whose JSONL schema the input file conforms to. `openai` follows the OpenAI
+ * Batch API input schema (`custom_id`, `method`, `url`, `body`); `anthropic` follows the Anthropic
+ * Message Batches JSONL conventions.
  */
-class BatchCreateRequestProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BatchCreateRequestProviderEnum && value == other.value
+class BatchCreateRequestProviderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BatchCreateRequestProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -207,18 +182,21 @@ class BatchCreateRequestProviderEnum private constructor(
         @JvmField val ANTHROPIC = BatchCreateRequestProviderEnum("anthropic")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchCreateRequestProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchCreateRequestProviderEnum(value)
     }
 }
 
 /**
- * Time window in which the job must complete. Jobs that do not finish in time transition to `expired`.
+ * Time window in which the job must complete. Jobs that do not finish in time transition to
+ * `expired`.
  */
-class BatchCreateRequestCompletionWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BatchCreateRequestCompletionWindowEnum && value == other.value
+class BatchCreateRequestCompletionWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BatchCreateRequestCompletionWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -226,19 +204,21 @@ class BatchCreateRequestCompletionWindowEnum private constructor(
         @JvmField val V24H = BatchCreateRequestCompletionWindowEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchCreateRequestCompletionWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchCreateRequestCompletionWindowEnum(value)
     }
 }
 
 /**
- * Inference endpoint each request is dispatched to. **Required when `provider` is `openai` and must match the `url` on
- * every JSONL line. Must be omitted when `provider` is `anthropic`.**
+ * Inference endpoint each request is dispatched to. **Required when `provider` is `openai` and must
+ * match the `url` on every JSONL line. Must be omitted when `provider` is `anthropic`.**
  */
-class BatchCreateRequestEndpointEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BatchCreateRequestEndpointEnum && value == other.value
+class BatchCreateRequestEndpointEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BatchCreateRequestEndpointEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -247,74 +227,54 @@ class BatchCreateRequestEndpointEnum private constructor(
         @JvmField val V1_CHAT_COMPLETIONS = BatchCreateRequestEndpointEnum("/v1/chat/completions")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchCreateRequestEndpointEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchCreateRequestEndpointEnum(value)
     }
 }
 
-/**
- * Request body for creating a batch input file intent.
- */
+/** Request body for creating a batch input file intent. */
 data class BatchFileCreateRequest(
     /**
-     * The file you plan to upload. Must end with `.jsonl` (case-insensitive) and contain one request per line in the
-     * schema expected by the target `provider`.
+     * The file you plan to upload. Must end with `.jsonl` (case-insensitive) and contain one
+     * request per line in the schema expected by the target `provider`.
      */
     @JsonProperty("file_name") val fileName: String
 ) : SdkResource()
 
-/**
- * Presigned upload URL and `file_id` for a new batch input file.
- */
+/** Presigned upload URL and `file_id` for a new batch input file. */
 data class BatchFileCreateResponse(
-    /**
-     * Pass this value as `file_id` when creating a batch job.
-     */
+    /** Pass this value as `file_id` when creating a batch job. */
     @JsonProperty("file_id") val fileId: String,
     /**
-     * Short-lived presigned `PUT` URL (typically valid for ~15 minutes). If it expires before upload, create a new file
-     * intent.
+     * Short-lived presigned `PUT` URL (typically valid for ~15 minutes). If it expires before
+     * upload, create a new file intent.
      */
     @JsonProperty("upload_url") val uploadUrl: String,
-    /**
-     * When `upload_url` expires.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    /** When `upload_url` expires. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Cursor-paginated list of batch inference jobs.
- */
+/** Cursor-paginated list of batch inference jobs. */
 data class BatchListResponse(
-    /**
-     * The object type, always `list`.
-     */
+    /** The object type, always `list`. */
     @JsonProperty("object") val `object`: BatchListResponseObjectEnum,
-    /**
-     * Batch jobs on this page, ordered newest first.
-     */
+    /** Batch jobs on this page, ordered newest first. */
     val data: List<Batch>,
-    /**
-     * Whether additional batches exist beyond this page.
-     */
+    /** Whether additional batches exist beyond this page. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * ID of the first batch on this page. Null when the page is empty.
-     */
+    /** ID of the first batch on this page. Null when the page is empty. */
     @JsonProperty("first_id") val firstId: String? = null,
-    /**
-     * ID of the last batch on this page. Pass as `after` to fetch the next page.
-     */
-    @JsonProperty("last_id") val lastId: String? = null
+    /** ID of the last batch on this page. Pass as `after` to fetch the next page. */
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, always `list`.
- */
-class BatchListResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BatchListResponseObjectEnum && value == other.value
+/** The object type, always `list`. */
+class BatchListResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BatchListResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -322,29 +282,23 @@ class BatchListResponseObjectEnum private constructor(
         @JvmField val LIST = BatchListResponseObjectEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchListResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchListResponseObjectEnum(value)
     }
 }
 
 /**
- * Presigned download URLs for a batch job. URLs are short-lived — download the artifacts soon after fetching them.
+ * Presigned download URLs for a batch job. URLs are short-lived — download the artifacts soon after
+ * fetching them.
  */
 data class BatchResultsResponse(
     @JsonProperty("batch_id") val batchId: String,
-    /**
-     * When `false`, keep polling batch status and retry later.
-     */
+    /** When `false`, keep polling batch status and retry later. */
     @JsonProperty("result_available") val resultAvailable: Boolean,
-    /**
-     * Presigned URL for the main results JSONL.
-     */
+    /** Presigned URL for the main results JSONL. */
     @JsonProperty("output_file_url") val outputFileUrl: String? = null,
-    /**
-     * Presigned URL for the error sidecar JSONL, if any.
-     */
+    /** Presigned URL for the error sidecar JSONL, if any. */
     @JsonProperty("error_file_url") val errorFileUrl: String? = null,
-    /**
-     * When the presigned URLs expire.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    /** When the presigned URLs expire. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()

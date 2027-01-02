@@ -13,73 +13,66 @@ import dev.octri.showcase.digitalocean.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class KubernetesNodePool(
-    /**
-     * The slug identifier for the type of Droplet used as workers in the node pool.
-     */
+    /** The slug identifier for the type of Droplet used as workers in the node pool. */
     val size: String,
-    /**
-     * A human-readable name for the node pool.
-     */
+    /** A human-readable name for the node pool. */
     val name: String,
-    /**
-     * The number of Droplet instances in the node pool.
-     */
+    /** The number of Droplet instances in the node pool. */
     val count: Long,
-    /**
-     * A unique ID that can be used to identify and reference a specific node pool.
-     */
+    /** A unique ID that can be used to identify and reference a specific node pool. */
     val id: String? = null,
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
-     * `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array containing the tags applied to the node pool. All node pools are automatically
+     * tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
-     * applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it
-     * is not deleted from the nodes in the pool.
+     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels
+     * will automatically be applied to all existing nodes and any subsequent nodes added to the
+     * pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     val labels: Map<String, Any>? = null,
     /**
-     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes
-     * and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
+     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to
+     * all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is
+     * deleted from all nodes in the pool.
      */
     val taints: List<KubernetesNodePoolTaint>? = null,
-    /**
-     * A boolean value indicating whether auto-scaling is enabled for this node pool.
-     */
+    /** A boolean value indicating whether auto-scaling is enabled for this node pool. */
     @JsonProperty("auto_scale") val autoScale: Boolean? = null,
     /**
-     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("min_nodes") val minNodes: Long? = null,
     /**
-     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("max_nodes") val maxNodes: Long? = null,
-    /**
-     * An object specifying the details of a specific worker node in a node pool.
-     */
+    /** An object specifying the details of a specific worker node in a node pool. */
     val nodes: List<Node>? = null,
     /**
-     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning.
-     * Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support
+     * partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool
+     * are left unpartitioned.
      */
-    @JsonProperty("gpu_partition_mode") val gpuPartitionMode: KubernetesNodePoolGpuPartitionGpuPartitionModeEnum? = null
+    @JsonProperty("gpu_partition_mode")
+    val gpuPartitionMode: KubernetesNodePoolGpuPartitionGpuPartitionModeEnum? = null,
 ) : SdkResource()
 
 /**
- * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable
- * after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+ * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support
+ * partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are
+ * left unpartitioned.
  */
-class KubernetesNodePoolGpuPartitionGpuPartitionModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class KubernetesNodePoolGpuPartitionGpuPartitionModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is KubernetesNodePoolGpuPartitionGpuPartitionModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,207 +85,191 @@ class KubernetesNodePoolGpuPartitionGpuPartitionModeEnum private constructor(
             KubernetesNodePoolGpuPartitionGpuPartitionModeEnum("AMD_PARTITION_MODE_DPX_NPS2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KubernetesNodePoolGpuPartitionGpuPartitionModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KubernetesNodePoolGpuPartitionGpuPartitionModeEnum(value)
     }
 }
 
 data class KubernetesNodePoolBase(
-    /**
-     * A unique ID that can be used to identify and reference a specific node pool.
-     */
+    /** A unique ID that can be used to identify and reference a specific node pool. */
     val id: String? = null,
-    /**
-     * A human-readable name for the node pool.
-     */
+    /** A human-readable name for the node pool. */
     val name: String? = null,
-    /**
-     * The number of Droplet instances in the node pool.
-     */
+    /** The number of Droplet instances in the node pool. */
     val count: Long? = null,
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
-     * `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array containing the tags applied to the node pool. All node pools are automatically
+     * tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
-     * applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it
-     * is not deleted from the nodes in the pool.
+     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels
+     * will automatically be applied to all existing nodes and any subsequent nodes added to the
+     * pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     val labels: Map<String, Any>? = null,
     /**
-     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes
-     * and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
+     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to
+     * all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is
+     * deleted from all nodes in the pool.
      */
     val taints: List<KubernetesNodePoolTaint>? = null,
-    /**
-     * A boolean value indicating whether auto-scaling is enabled for this node pool.
-     */
+    /** A boolean value indicating whether auto-scaling is enabled for this node pool. */
     @JsonProperty("auto_scale") val autoScale: Boolean? = null,
     /**
-     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("min_nodes") val minNodes: Long? = null,
     /**
-     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("max_nodes") val maxNodes: Long? = null,
-    /**
-     * An object specifying the details of a specific worker node in a node pool.
-     */
-    val nodes: List<Node>? = null
+    /** An object specifying the details of a specific worker node in a node pool. */
+    val nodes: List<Node>? = null,
 ) : SdkResource()
 
 data class KubernetesNodePoolBaseRequest(
-    /**
-     * A human-readable name for the node pool.
-     */
+    /** A human-readable name for the node pool. */
     val name: String? = null,
-    /**
-     * The number of Droplet instances in the node pool.
-     */
+    /** The number of Droplet instances in the node pool. */
     val count: Long? = null,
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
-     * `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array containing the tags applied to the node pool. All node pools are automatically
+     * tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
-     * applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it
-     * is not deleted from the nodes in the pool.
+     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels
+     * will automatically be applied to all existing nodes and any subsequent nodes added to the
+     * pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     val labels: Map<String, Any>? = null,
     /**
-     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes
-     * and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
+     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to
+     * all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is
+     * deleted from all nodes in the pool.
      */
     val taints: List<KubernetesNodePoolTaint>? = null,
-    /**
-     * A boolean value indicating whether auto-scaling is enabled for this node pool.
-     */
+    /** A boolean value indicating whether auto-scaling is enabled for this node pool. */
     @JsonProperty("auto_scale") val autoScale: Boolean? = null,
     /**
-     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("min_nodes") val minNodes: Long? = null,
     /**
-     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("max_nodes") val maxNodes: Long? = null,
-    /** The fields to send as null, such as `KubernetesNodePoolBaseRequest::labels`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<KubernetesNodePoolBaseRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `KubernetesNodePoolBaseRequest::labels`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<KubernetesNodePoolBaseRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class KubernetesNodePoolGpuPartition(
     /**
-     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning.
-     * Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support
+     * partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool
+     * are left unpartitioned.
      */
-    @JsonProperty("gpu_partition_mode") val gpuPartitionMode: KubernetesNodePoolGpuPartitionGpuPartitionModeEnum? = null
+    @JsonProperty("gpu_partition_mode")
+    val gpuPartitionMode: KubernetesNodePoolGpuPartitionGpuPartitionModeEnum? = null
 ) : SdkResource()
 
 data class KubernetesNodePoolRequest(
-    /**
-     * The slug identifier for the type of Droplet used as workers in the node pool.
-     */
+    /** The slug identifier for the type of Droplet used as workers in the node pool. */
     val size: String,
-    /**
-     * A human-readable name for the node pool.
-     */
+    /** A human-readable name for the node pool. */
     val name: String,
-    /**
-     * The number of Droplet instances in the node pool.
-     */
+    /** The number of Droplet instances in the node pool. */
     val count: Long,
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
-     * `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array containing the tags applied to the node pool. All node pools are automatically
+     * tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
-     * applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it
-     * is not deleted from the nodes in the pool.
+     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels
+     * will automatically be applied to all existing nodes and any subsequent nodes added to the
+     * pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     val labels: Map<String, Any>? = null,
     /**
-     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes
-     * and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
+     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to
+     * all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is
+     * deleted from all nodes in the pool.
      */
     val taints: List<KubernetesNodePoolTaint>? = null,
-    /**
-     * A boolean value indicating whether auto-scaling is enabled for this node pool.
-     */
+    /** A boolean value indicating whether auto-scaling is enabled for this node pool. */
     @JsonProperty("auto_scale") val autoScale: Boolean? = null,
     /**
-     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("min_nodes") val minNodes: Long? = null,
     /**
-     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("max_nodes") val maxNodes: Long? = null,
     /**
-     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning.
-     * Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support
+     * partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool
+     * are left unpartitioned.
      */
     @JsonProperty("gpu_partition_mode")
     val gpuPartitionMode: KubernetesNodePoolGpuPartitionGpuPartitionModeEnum? = null,
-    /** The fields to send as null, such as `KubernetesNodePoolRequest::undefined`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<KubernetesNodePoolRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `KubernetesNodePoolRequest::undefined`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<KubernetesNodePoolRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class KubernetesNodePoolSize(
-    /**
-     * The slug identifier for the type of Droplet used as workers in the node pool.
-     */
+    /** The slug identifier for the type of Droplet used as workers in the node pool. */
     val size: String? = null
 ) : SdkResource()
 
 data class KubernetesNodePoolTaint(
     /**
-     * An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value pair. For example, if
-     * the value of the `key` field is "special" and the value of the `value` field is "gpu", the key value pair would
-     * be `special=gpu`.
+     * An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value
+     * pair. For example, if the value of the `key` field is "special" and the value of the `value`
+     * field is "gpu", the key value pair would be `special=gpu`.
      */
     val key: String? = null,
     /**
-     * An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value pair. For example, if
-     * the value of the `key` field is "special" and the value of the `value` field is "gpu", the key value pair would
-     * be `special=gpu`.
+     * An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value
+     * pair. For example, if the value of the `key` field is "special" and the value of the `value`
+     * field is "gpu", the key value pair would be `special=gpu`.
      */
     val value: String? = null,
     /**
-     * How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`, `PreferNoSchedule`,
-     * and `NoExecute`.
+     * How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`,
+     * `PreferNoSchedule`, and `NoExecute`.
      */
-    val effect: KubernetesNodePoolTaintEffectEnum? = null
+    val effect: KubernetesNodePoolTaintEffectEnum? = null,
 ) : SdkResource()
 
 /**
- * How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`, `PreferNoSchedule`, and
- * `NoExecute`.
+ * How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`,
+ * `PreferNoSchedule`, and `NoExecute`.
  */
-class KubernetesNodePoolTaintEffectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is KubernetesNodePoolTaintEffectEnum && value == other.value
+class KubernetesNodePoolTaintEffectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is KubernetesNodePoolTaintEffectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -302,150 +279,125 @@ class KubernetesNodePoolTaintEffectEnum private constructor(
         @JvmField val NOEXECUTE = KubernetesNodePoolTaintEffectEnum("NoExecute")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = KubernetesNodePoolTaintEffectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = KubernetesNodePoolTaintEffectEnum(value)
     }
 }
 
 data class KubernetesNodePoolUpdate(
-    /**
-     * A human-readable name for the node pool.
-     */
+    /** A human-readable name for the node pool. */
     val name: String,
-    /**
-     * The number of Droplet instances in the node pool.
-     */
+    /** The number of Droplet instances in the node pool. */
     val count: Long,
-    /**
-     * A unique ID that can be used to identify and reference a specific node pool.
-     */
+    /** A unique ID that can be used to identify and reference a specific node pool. */
     val id: String? = null,
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
-     * `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array containing the tags applied to the node pool. All node pools are automatically
+     * tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
-     * applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it
-     * is not deleted from the nodes in the pool.
+     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels
+     * will automatically be applied to all existing nodes and any subsequent nodes added to the
+     * pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     val labels: Map<String, Any>? = null,
     /**
-     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes
-     * and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
+     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to
+     * all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is
+     * deleted from all nodes in the pool.
      */
     val taints: List<KubernetesNodePoolTaint>? = null,
-    /**
-     * A boolean value indicating whether auto-scaling is enabled for this node pool.
-     */
+    /** A boolean value indicating whether auto-scaling is enabled for this node pool. */
     @JsonProperty("auto_scale") val autoScale: Boolean? = null,
     /**
-     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("min_nodes") val minNodes: Long? = null,
     /**
-     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("max_nodes") val maxNodes: Long? = null,
-    /**
-     * An object specifying the details of a specific worker node in a node pool.
-     */
-    val nodes: List<Node>? = null
+    /** An object specifying the details of a specific worker node in a node pool. */
+    val nodes: List<Node>? = null,
 ) : SdkResource()
 
 data class KubernetesNodePoolUpdateRequest(
-    /**
-     * A human-readable name for the node pool.
-     */
+    /** A human-readable name for the node pool. */
     val name: String,
-    /**
-     * The number of Droplet instances in the node pool.
-     */
+    /** The number of Droplet instances in the node pool. */
     val count: Long,
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
-     * `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array containing the tags applied to the node pool. All node pools are automatically
+     * tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
     /**
-     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
-     * applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it
-     * is not deleted from the nodes in the pool.
+     * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels
+     * will automatically be applied to all existing nodes and any subsequent nodes added to the
+     * pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     val labels: Map<String, Any>? = null,
     /**
-     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes
-     * and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
+     * An array of taints to apply to all nodes in a pool. Taints will automatically be applied to
+     * all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is
+     * deleted from all nodes in the pool.
      */
     val taints: List<KubernetesNodePoolTaint>? = null,
-    /**
-     * A boolean value indicating whether auto-scaling is enabled for this node pool.
-     */
+    /** A boolean value indicating whether auto-scaling is enabled for this node pool. */
     @JsonProperty("auto_scale") val autoScale: Boolean? = null,
     /**
-     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("min_nodes") val minNodes: Long? = null,
     /**
-     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
-     * set to `false`.
+     * The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0`
+     * if `auto_scale` is set to `false`.
      */
     @JsonProperty("max_nodes") val maxNodes: Long? = null,
-    /** The fields to send as null, such as `KubernetesNodePoolUpdateRequest::labels`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<KubernetesNodePoolUpdateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `KubernetesNodePoolUpdateRequest::labels`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<KubernetesNodePoolUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class KubernetesOptionsOptions(
     val regions: List<KubernetesRegion>? = null,
     val versions: List<KubernetesVersion>? = null,
-    val sizes: List<KubernetesSize>? = null
+    val sizes: List<KubernetesSize>? = null,
 ) : SdkResource()
 
-data class KubernetesOptions(
-    val options: KubernetesOptionsOptions? = null
-) : SdkResource()
+data class KubernetesOptions(val options: KubernetesOptionsOptions? = null) : SdkResource()
 
 data class KubernetesRegion(
-    /**
-     * A DigitalOcean region where Kubernetes is available.
-     */
+    /** A DigitalOcean region where Kubernetes is available. */
     val name: String? = null,
-    /**
-     * The identifier for a region for use when creating a new cluster.
-     */
-    val slug: String? = null
+    /** The identifier for a region for use when creating a new cluster. */
+    val slug: String? = null,
 ) : SdkResource()
 
 data class KubernetesSize(
-    /**
-     * A Droplet size available for use in a Kubernetes node pool.
-     */
+    /** A Droplet size available for use in a Kubernetes node pool. */
     val name: String? = null,
-    /**
-     * The identifier for a size for use when creating a new cluster.
-     */
-    val slug: String? = null
+    /** The identifier for a size for use when creating a new cluster. */
+    val slug: String? = null,
 ) : SdkResource()
 
 data class KubernetesVersion(
     /**
-     * The slug identifier for an available version of Kubernetes for use when creating or updating a cluster. The
-     * string contains both the upstream version of Kubernetes as well as the DigitalOcean revision.
+     * The slug identifier for an available version of Kubernetes for use when creating or updating
+     * a cluster. The string contains both the upstream version of Kubernetes as well as the
+     * DigitalOcean revision.
      */
     val slug: String? = null,
-    /**
-     * The upstream version string for the version of Kubernetes provided by a given slug.
-     */
+    /** The upstream version string for the version of Kubernetes provided by a given slug. */
     @JsonProperty("kubernetes_version") val kubernetesVersion: String? = null,
-    /**
-     * The features available with the version of Kubernetes provided by a given slug.
-     */
-    @JsonProperty("supported_features") val supportedFeatures: List<String>? = null
+    /** The features available with the version of Kubernetes provided by a given slug. */
+    @JsonProperty("supported_features") val supportedFeatures: List<String>? = null,
 ) : SdkResource()

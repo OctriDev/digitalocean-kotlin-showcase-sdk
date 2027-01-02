@@ -13,24 +13,28 @@ import dev.octri.showcase.digitalocean.models.ApiError
 internal object DatabasesMethodsDatabasesInstallUpdateOperation {
     /**
      * To start the installation of updates for a database cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/install_update`. A successful request will receive a 204 No Content status code with
-     * no body in response.
+     * `/v2/databases/$DATABASE_ID/install_update`. A successful request will receive a 204 No
+     * Content status code with no body in response.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesInstallUpdate(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesInstallUpdateWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesInstallUpdateWithRawResponse(clientConfig, databaseClusterUuid, options)
+            .data
     }
 
-    /** [databasesInstallUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesInstallUpdate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesInstallUpdateWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -44,13 +48,14 @@ internal object DatabasesMethodsDatabasesInstallUpdateOperation {
                 operationId = "databasesInstallUpdate",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

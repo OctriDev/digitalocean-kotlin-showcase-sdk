@@ -22,15 +22,16 @@ import kotlinx.coroutines.flow.Flow
 object BlockStorageActions {
 
     /**
-     * Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
-     * `detach` and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to
-     * paginate the results.
+     * Triggers an attach or detach action on a block storage volume identified by name. Set `type`
+     * to `attach` or `detach` and provide the volume, Droplet, and region details for the action.
+     * Use `page` and `per_page` to paginate the results.
      *
-     * To initiate an action on a block storage volume by Name, send a POST request to `~/v2/volumes/actions`. The body
-     * should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to a
-     * Droplet | Attribute | Details | | ----------- |
-     * ------------------------------------------------------------------- | | type | This must be `attach` | |
-     * volume_name | The name of the block storage volume | | droplet_id | Set to the Droplet's ID | | region |…
+     * To initiate an action on a block storage volume by Name, send a POST request to
+     * `~/v2/volumes/actions`. The body should contain the appropriate attributes for the respective
+     * action. ## Attach a Block Storage Volume to a Droplet | Attribute | Details | | ----------- |
+     * ------------------------------------------------------------------- | | type | This must be
+     * `attach` | | volume_name | The name of the block storage volume | | droplet_id | Set to the
+     * Droplet's ID | | region |…
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -40,21 +41,28 @@ object BlockStorageActions {
         body: VolumeActionsPostBody,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActionResponse {
         return volumeActionsPostWithRawResponse(clientConfig, body, perPage, page, options).data
     }
 
-    /** [volumeActionsPost], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeActionsPost], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun volumeActionsPostWithRawResponse(
         clientConfig: ClientConfig,
         body: VolumeActionsPostBody,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeActionResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -66,17 +74,22 @@ object BlockStorageActions {
                 "POST",
                 "/v2/volumes/actions",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 body = body,
                 operationId = "volumeActionsPost",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -94,23 +107,30 @@ object BlockStorageActions {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActions {
         return volumeActionsListWithRawResponse(clientConfig, volumeId, perPage, page, options).data
     }
 
-    /** [volumeActionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeActionsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun volumeActionsListWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeActions> {
         Validation.validateUuid("volume_id", volumeId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -122,16 +142,21 @@ object BlockStorageActions {
                 "GET",
                 "/v2/volumes/${SdkClient.encodePathSegment(volumeId, name = "volume_id")}/actions",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "volumeActionsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -149,7 +174,7 @@ object BlockStorageActions {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VolumeAction> =
         sdkItems(volumeActionsListPages(clientConfig, volumeId, perPage, page, options))
 
@@ -159,26 +184,28 @@ object BlockStorageActions {
         volumeId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VolumeActions, VolumeAction>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = volumeActionsList(clientConfig, volumeId, perPage, count, options)
-        val found = answer.actions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VolumeActions, VolumeAction>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = volumeActionsList(clientConfig, volumeId, perPage, count, options)
+            val found = answer.actions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the action
-     * to perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
-     * `per_page` to paginate the results.
+     * Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set
+     * `type` to the action to perform and provide the corresponding Droplet or size details, along
+     * with the volume's region. Use `page` and `per_page` to paginate the results.
      *
-     * To initiate an action on a block storage volume by Id, send a POST request to `~/v2/volumes/$VOLUME_ID/actions`.
-     * The body should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to
-     * a Droplet | Attribute | Details | | ---------- |
-     * ------------------------------------------------------------------- | | type | This must be `attach` | |
-     * droplet_id | Set to the Droplet's ID | | region | Set to the slug representing the region where…
+     * To initiate an action on a block storage volume by Id, send a POST request to
+     * `~/v2/volumes/$VOLUME_ID/actions`. The body should contain the appropriate attributes for the
+     * respective action. ## Attach a Block Storage Volume to a Droplet | Attribute | Details | |
+     * ---------- | ------------------------------------------------------------------- | | type |
+     * This must be `attach` | | droplet_id | Set to the Droplet's ID | | region | Set to the slug
+     * representing the region where…
      *
      * @param volumeId The ID of the block storage volume.
      * @param perPage Number of items returned per page
@@ -190,24 +217,39 @@ object BlockStorageActions {
         body: VolumeActionsPostByIdBody,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActionResponse {
-        return volumeActionsPostByIdWithRawResponse(clientConfig, volumeId, body, perPage, page, options).data
+        return volumeActionsPostByIdWithRawResponse(
+                clientConfig,
+                volumeId,
+                body,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [volumeActionsPostById], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeActionsPostById], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun volumeActionsPostByIdWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
         body: VolumeActionsPostByIdBody,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeActionResponse> {
         Validation.validateUuid("volume_id", volumeId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -219,27 +261,32 @@ object BlockStorageActions {
                 "POST",
                 "/v2/volumes/${SdkClient.encodePathSegment(volumeId, name = "volume_id")}/actions",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 body = body,
                 operationId = "volumeActionsPostById",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
+     * To retrieve the status of a volume action, send a GET request to
+     * `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
      *
      * @param volumeId The ID of the block storage volume.
-     * @param actionId A unique numeric ID that can be used to identify and reference
-     *   an action.
+     * @param actionId A unique numeric ID that can be used to identify and reference an action.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
      */
@@ -249,26 +296,41 @@ object BlockStorageActions {
         actionId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VolumeActionResponse {
-        return volumeActionsGetWithRawResponse(clientConfig, volumeId, actionId, perPage, page, options).data
+        return volumeActionsGetWithRawResponse(
+                clientConfig,
+                volumeId,
+                actionId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [volumeActionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [volumeActionsGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun volumeActionsGetWithRawResponse(
         clientConfig: ClientConfig,
         volumeId: String,
         actionId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VolumeActionResponse> {
         Validation.validateUuid("volume_id", volumeId)
 
         Validation.validateRange("action_id", actionId, Validation.RangeOpts(min = 1.0))
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -281,18 +343,22 @@ object BlockStorageActions {
                 "/v2/volumes/${SdkClient.encodePathSegment(volumeId, name = "volume_id")}/actions" +
                     "/${SdkClient.encodePathSegment(actionId, name = "action_id")}",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "volumeActionsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

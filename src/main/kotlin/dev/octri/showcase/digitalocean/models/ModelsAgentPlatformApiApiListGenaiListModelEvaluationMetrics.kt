@@ -6,8 +6,6 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListModelEvaluationMetricsOutput(
-    /**
-     * List of model evaluation metrics
-     */
+    /** List of model evaluation metrics */
     val metrics: List<ApiEvaluationMetric>? = null
 ) : SdkResource()

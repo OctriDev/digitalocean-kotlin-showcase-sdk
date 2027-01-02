@@ -8,136 +8,85 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class ByoipPrefixValidationsItem(
-    /**
-     * Name of the validation
-     */
+    /** Name of the validation */
     val name: String? = null,
-    /**
-     * Status of the validation
-     */
+    /** Status of the validation */
     val status: String? = null,
-    /**
-     * Additional notes or details about the validation
-     */
-    val note: String? = null
+    /** Additional notes or details about the validation */
+    val note: String? = null,
 ) : SdkResource()
 
 data class ByoipPrefix(
-    /**
-     * Unique identifier for the BYOIP prefix
-     */
+    /** Unique identifier for the BYOIP prefix */
     val uuid: String? = null,
-    /**
-     * Name of the BYOIP prefix
-     */
+    /** Name of the BYOIP prefix */
     val name: String? = null,
-    /**
-     * The IP prefix in CIDR notation
-     */
+    /** The IP prefix in CIDR notation */
     val prefix: String? = null,
-    /**
-     * Status of the BYOIP prefix
-     */
+    /** Status of the BYOIP prefix */
     val status: String? = null,
-    /**
-     * Region where the BYOIP prefix is located
-     */
+    /** Region where the BYOIP prefix is located */
     val region: String? = null,
-    /**
-     * List of validation statuses for the BYOIP prefix
-     */
+    /** List of validation statuses for the BYOIP prefix */
     val validations: List<ByoipPrefixValidationsItem>? = null,
-    /**
-     * Reason for failure, if applicable
-     */
+    /** Reason for failure, if applicable */
     @JsonProperty("failure_reason") val failureReason: String? = null,
-    /**
-     * Whether the BYOIP prefix is locked
-     */
+    /** Whether the BYOIP prefix is locked */
     val locked: Boolean? = null,
-    /**
-     * Whether the BYOIP prefix is being advertised
-     */
+    /** Whether the BYOIP prefix is being advertised */
     val advertised: Boolean? = null,
-    /**
-     * The ID of the project associated with the BYOIP prefix
-     */
-    @JsonProperty("project_id") val projectId: String? = null
+    /** The ID of the project associated with the BYOIP prefix */
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource()
 
 data class ByoipPrefixCreate(
-    /**
-     * The IP prefix in CIDR notation to bring
-     */
+    /** The IP prefix in CIDR notation to bring */
     val prefix: String,
-    /**
-     * The region where the prefix will be created
-     */
+    /** The region where the prefix will be created */
     val region: String,
-    /**
-     * The signature hash for the prefix creation request
-     */
-    val signature: String
+    /** The signature hash for the prefix creation request */
+    val signature: String,
 ) : SdkResource()
 
 data class ByoipPrefixCreateResponse(
-    /**
-     * The unique identifier for the BYOIP prefix
-     */
+    /** The unique identifier for the BYOIP prefix */
     val uuid: String? = null,
-    /**
-     * The region where the prefix is created
-     */
+    /** The region where the prefix is created */
     val region: String? = null,
-    /**
-     * The status of the BYOIP prefix
-     */
-    val status: String? = null
+    /** The status of the BYOIP prefix */
+    val status: String? = null,
 ) : SdkResource()
 
-data class ByoipPrefixGet(
-    @JsonProperty("byoip_prefix") val byoipPrefix: ByoipPrefix? = null
-) : SdkResource()
+data class ByoipPrefixGet(@JsonProperty("byoip_prefix") val byoipPrefix: ByoipPrefix? = null) :
+    SdkResource()
 
 data class ByoipPrefixList(
     val meta: MetaMeta,
     @JsonProperty("byoip_prefixes") val byoipPrefixes: List<ByoipPrefix>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class ByoipPrefixListResources(
     val meta: MetaMeta,
     val ips: List<ByoipPrefixResource>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class ByoipPrefixResource(
-    /**
-     * Unique identifier for the allocation
-     */
+    /** Unique identifier for the allocation */
     val id: Long? = null,
-    /**
-     * The BYOIP prefix UUID
-     */
+    /** The BYOIP prefix UUID */
     val byoip: String? = null,
-    /**
-     * Region where the allocation is made
-     */
+    /** Region where the allocation is made */
     val region: String? = null,
-    /**
-     * The resource associated with the allocation
-     */
+    /** The resource associated with the allocation */
     val resource: String? = null,
-    /**
-     * Time when the allocation was assigned
-     */
-    @JsonProperty("assigned_at") val assignedAt: OffsetDateTime? = null
+    /** Time when the allocation was assigned */
+    @JsonProperty("assigned_at") val assignedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class ByoipPrefixUpdate(
-    /**
-     * Whether the BYOIP prefix should be advertised
-     */
+    /** Whether the BYOIP prefix should be advertised */
     val advertise: Boolean? = null
 ) : SdkResource()
 

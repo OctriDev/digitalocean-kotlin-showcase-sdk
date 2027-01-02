@@ -35,20 +35,27 @@ object Security {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Scans {
         return securityListScansWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [securityListScans], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [securityListScans], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun securityListScansWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Scans> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -60,16 +67,21 @@ object Security {
                 "GET",
                 "/v2/security/scans",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "securityListScans",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -84,36 +96,40 @@ object Security {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Scan> =
-        sdkItems(securityListScansPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Scan> = sdkItems(securityListScansPages(clientConfig, perPage, page, options))
 
     /** The pages of [securityListScansPaginated], each with the answer it came in. */
     fun securityListScansPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Scans, Scan>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = securityListScans(clientConfig, perPage, count, options)
-        val found = answer.scans.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Scans, Scan>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = securityListScans(clientConfig, perPage, count, options)
+            val found = answer.scans.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
-    /**
-     * To create a CSPM scan, send a POST request to `/v2/security/scans`.
-     */
-    suspend fun securityCreateScan(clientConfig: ClientConfig, options: RequestOptions? = null): ScanResponse {
+    /** To create a CSPM scan, send a POST request to `/v2/security/scans`. */
+    suspend fun securityCreateScan(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ScanResponse {
         return securityCreateScanWithRawResponse(clientConfig, options).data
     }
 
-    /** [securityCreateScan], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [securityCreateScan], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun securityCreateScanWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ScanResponse> {
         return SdkClient.request<ScanResponse>(
             SdkClient.RequestSpec(
@@ -122,14 +138,15 @@ object Security {
                 config = clientConfig,
                 operationId = "securityCreateScan",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -150,12 +167,24 @@ object Security {
         perPage: Long? = null,
         page: Long? = null,
         type: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ScanResponse {
-        return securityGetScanWithRawResponse(clientConfig, scanId, severity, perPage, page, type, options).data
+        return securityGetScanWithRawResponse(
+                clientConfig,
+                scanId,
+                severity,
+                perPage,
+                page,
+                type,
+                options,
+            )
+            .data
     }
 
-    /** [securityGetScan], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [securityGetScan], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun securityGetScanWithRawResponse(
         clientConfig: ClientConfig,
         scanId: String,
@@ -163,12 +192,16 @@ object Security {
         perPage: Long? = null,
         page: Long? = null,
         type: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ScanResponse> {
         Validation.validateUuid("scan_id", scanId)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -180,21 +213,23 @@ object Security {
                 "GET",
                 "/v2/security/scans/${SdkClient.encodePathSegment(scanId, name = "scan_id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "severity" to SdkClient.queryValue(severity),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "type" to SdkClient.queryValue(type)
-                ),
+                query =
+                    mapOf(
+                        "severity" to SdkClient.queryValue(severity),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "type" to SdkClient.queryValue(type),
+                    ),
                 operationId = "securityGetScan",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -213,22 +248,37 @@ object Security {
         page: Long? = null,
         severity: SecurityGetScanSeverity? = null,
         type: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ScanResponse {
-        return securityGetLatestScanWithRawResponse(clientConfig, perPage, page, severity, type, options).data
+        return securityGetLatestScanWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                severity,
+                type,
+                options,
+            )
+            .data
     }
 
-    /** [securityGetLatestScan], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [securityGetLatestScan], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun securityGetLatestScanWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         severity: SecurityGetScanSeverity? = null,
         type: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ScanResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -240,44 +290,49 @@ object Security {
                 "GET",
                 "/v2/security/scans/latest",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "severity" to SdkClient.queryValue(severity),
-                    "type" to SdkClient.queryValue(type)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "severity" to SdkClient.queryValue(severity),
+                        "type" to SdkClient.queryValue(type),
+                    ),
                 operationId = "securityGetLatestScan",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules` to create a new
-     * scan rule.
+     * To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules`
+     * to create a new scan rule.
      *
      * @param resource The URN of a resource to exclude from future scans.
      */
     suspend fun securityCreateScanRule(
         clientConfig: ClientConfig,
         resource: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return securityCreateScanRuleWithRawResponse(clientConfig, resource, options).data
     }
 
-    /** [securityCreateScanRule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [securityCreateScanRule], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun securityCreateScanRuleWithRawResponse(
         clientConfig: ClientConfig,
         resource: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -288,14 +343,15 @@ object Security {
                 operationId = "securityCreateScanRule",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -315,21 +371,22 @@ object Security {
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AffectedResources {
         return securityListScanFindingAffectedResourcesWithRawResponse(
-            clientConfig,
-            scanId,
-            findingUuid,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                scanId,
+                findingUuid,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityListScanFindingAffectedResources], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [securityListScanFindingAffectedResources], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun securityListScanFindingAffectedResourcesWithRawResponse(
         clientConfig: ClientConfig,
@@ -337,14 +394,18 @@ object Security {
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AffectedResources> {
         Validation.validateUuid("scan_id", scanId)
 
         Validation.validateUuid("finding_uuid", findingUuid)
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -358,16 +419,21 @@ object Security {
                     "/findings/${SdkClient.encodePathSegment(findingUuid, name = "finding_uuid")}" +
                     "/affected_resources",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "securityListScanFindingAffectedResources",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -387,35 +453,47 @@ object Security {
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AffectedResource> =
         sdkItems(
-            securityListScanFindingAffectedResourcesPages(clientConfig, scanId, findingUuid, perPage, page, options)
+            securityListScanFindingAffectedResourcesPages(
+                clientConfig,
+                scanId,
+                findingUuid,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [securityListScanFindingAffectedResourcesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [securityListScanFindingAffectedResourcesPaginated], each with the answer it
+     * came in.
+     */
     fun securityListScanFindingAffectedResourcesPages(
         clientConfig: ClientConfig,
         scanId: String,
         findingUuid: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AffectedResources, AffectedResource>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = securityListScanFindingAffectedResources(
-            clientConfig,
-            scanId,
-            findingUuid,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.affectedResources.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AffectedResources, AffectedResource>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                securityListScanFindingAffectedResources(
+                    clientConfig,
+                    scanId,
+                    findingUuid,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.affectedResources.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To list CSPM scan settings, send a GET request to `/v2/security/settings`.
@@ -427,20 +505,27 @@ object Security {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Settings {
         return securityListSettingsWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [securityListSettings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [securityListSettings], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun securityListSettingsWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Settings> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -452,16 +537,21 @@ object Security {
                 "GET",
                 "/v2/security/settings",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "securityListSettings",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -474,18 +564,19 @@ object Security {
     suspend fun securityUpdateSettingsPlan(
         clientConfig: ClientConfig,
         tierCoverage: Map<String, Map<String, Any>>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TierCoverage {
         return securityUpdateSettingsPlanWithRawResponse(clientConfig, tierCoverage, options).data
     }
 
     /**
-     * [securityUpdateSettingsPlan], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [securityUpdateSettingsPlan], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun securityUpdateSettingsPlanWithRawResponse(
         clientConfig: ClientConfig,
         tierCoverage: Map<String, Map<String, Any>>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TierCoverage> {
         return SdkClient.request<TierCoverage>(
             SdkClient.RequestSpec(
@@ -495,14 +586,15 @@ object Security {
                 body = SdkClient.bodyMap("tier_coverage" to SdkClient.omitIfNull(tierCoverage)),
                 operationId = "securityUpdateSettingsPlan",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -517,63 +609,69 @@ object Security {
         clientConfig: ClientConfig,
         ruleUuid: String? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SuppressedResourceRoot {
-        return securityCreateSuppressionWithRawResponse(clientConfig, ruleUuid, resources, options).data
+        return securityCreateSuppressionWithRawResponse(clientConfig, ruleUuid, resources, options)
+            .data
     }
 
     /**
-     * [securityCreateSuppression], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [securityCreateSuppression], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun securityCreateSuppressionWithRawResponse(
         clientConfig: ClientConfig,
         ruleUuid: String? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SuppressedResourceRoot> {
         return SdkClient.request<SuppressedResourceRoot>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/security/settings/suppressions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "rule_uuid" to SdkClient.omitIfNull(ruleUuid),
-                    "resources" to SdkClient.omitIfNull(resources)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "rule_uuid" to SdkClient.omitIfNull(ruleUuid),
+                        "resources" to SdkClient.omitIfNull(resources),
+                    ),
                 operationId = "securityCreateSuppression",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
+     * To remove a suppression, send a DELETE request to
+     * `/v2/security/settings/suppressions/{suppression_uuid}`.
      *
      * @param suppressionUuid The suppression UUID to remove.
      */
     suspend fun securityDeleteSuppression(
         clientConfig: ClientConfig,
         suppressionUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return securityDeleteSuppressionWithRawResponse(clientConfig, suppressionUuid, options).data
     }
 
     /**
-     * [securityDeleteSuppression], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [securityDeleteSuppression], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun securityDeleteSuppressionWithRawResponse(
         clientConfig: ClientConfig,
         suppressionUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("suppression_uuid", suppressionUuid)
 
@@ -586,15 +684,15 @@ object Security {
                 operationId = "securityDeleteSuppression",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -5,12 +5,10 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Code examples for using the model
- */
+/** Code examples for using the model */
 data class ApiCodeSnippets(
     val curl: String? = null,
     val javascript: String? = null,
     val python: String? = null,
-    val sdk: String? = null
+    val sdk: String? = null,
 ) : SdkResource()

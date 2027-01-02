@@ -8,13 +8,11 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class DatabaseBackup(
-    /**
-     * The name of an existing database cluster from which the backup will be restored.
-     */
+    /** The name of an existing database cluster from which the backup will be restored. */
     @JsonProperty("database_name") val databaseName: String,
     /**
-     * The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent
-     * backup will be used if excluded.
+     * The timestamp of an existing database cluster backup in ISO8601 combined date and time
+     * format. The most recent backup will be used if excluded.
      */
-    @JsonProperty("backup_created_at") val backupCreatedAt: OffsetDateTime? = null
+    @JsonProperty("backup_created_at") val backupCreatedAt: OffsetDateTime? = null,
 ) : SdkResource()

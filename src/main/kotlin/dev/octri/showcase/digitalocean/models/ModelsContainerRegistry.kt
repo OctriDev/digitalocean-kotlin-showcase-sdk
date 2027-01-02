@@ -11,33 +11,38 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllRepositories(
     val meta: MetaMeta,
     val repositories: List<Repository>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class RegistryCreate(
     /**
-     * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
-     * `-`, up to a limit of 63 characters.
+     * A globally unique name for the container registry. Must be lowercase and be composed only of
+     * numbers, letters and `-`, up to a limit of 63 characters.
      */
     val name: String,
     /**
-     * The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
+     * The slug of the subscription tier to sign up for. Valid values can be retrieved using the
+     * options endpoint.
      */
-    @JsonProperty("subscription_tier_slug") val subscriptionTierSlug: RegistryCreateSubscriptionTierSlugEnum,
+    @JsonProperty("subscription_tier_slug")
+    val subscriptionTierSlug: RegistryCreateSubscriptionTierSlugEnum,
     /**
-     * Slug of the region where registry data is stored. When not provided, a region will be selected.
+     * Slug of the region where registry data is stored. When not provided, a region will be
+     * selected.
      */
-    val region: RegistryCreateRegionEnum? = null
+    val region: RegistryCreateRegionEnum? = null,
 ) : SdkResource()
 
 /**
- * The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
+ * The slug of the subscription tier to sign up for. Valid values can be retrieved using the options
+ * endpoint.
  */
-class RegistryCreateSubscriptionTierSlugEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RegistryCreateSubscriptionTierSlugEnum && value == other.value
+class RegistryCreateSubscriptionTierSlugEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RegistryCreateSubscriptionTierSlugEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,18 +52,20 @@ class RegistryCreateSubscriptionTierSlugEnum private constructor(
         @JvmField val PROFESSIONAL = RegistryCreateSubscriptionTierSlugEnum("professional")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RegistryCreateSubscriptionTierSlugEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RegistryCreateSubscriptionTierSlugEnum(value)
     }
 }
 
 /**
  * Slug of the region where registry data is stored. When not provided, a region will be selected.
  */
-class RegistryCreateRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RegistryCreateRegionEnum && value == other.value
+class RegistryCreateRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RegistryCreateRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,29 +77,25 @@ class RegistryCreateRegionEnum private constructor(
         @JvmField val FRA1 = RegistryCreateRegionEnum("fra1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RegistryCreateRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RegistryCreateRegionEnum(value)
     }
 }
 
-data class RegistryInfo(
-    val registry: Registry? = null
-) : SdkResource()
+data class RegistryInfo(val registry: Registry? = null) : SdkResource()
 
 data class RegistryRunGc(
-    /**
-     * Type of the garbage collection to run against this registry
-     */
+    /** Type of the garbage collection to run against this registry */
     val type: RegistryRunGcTypeEnum? = null
 ) : SdkResource()
 
-/**
- * Type of the garbage collection to run against this registry
- */
-class RegistryRunGcTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RegistryRunGcTypeEnum && value == other.value
+/** Type of the garbage collection to run against this registry */
+class RegistryRunGcTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RegistryRunGcTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,27 +103,21 @@ class RegistryRunGcTypeEnum private constructor(
         @JvmField val UNTAGGED_MANIFESTS_ONLY = RegistryRunGcTypeEnum("untagged manifests only")
         @JvmField val UNREFERENCED_BLOBS_ONLY = RegistryRunGcTypeEnum("unreferenced blobs only")
         @JvmField
-        val UNTAGGED_MANIFESTS_AND_UNREFERENCED_BLOBS = RegistryRunGcTypeEnum(
-            "untagged manifests and unreferenced blobs"
-        )
+        val UNTAGGED_MANIFESTS_AND_UNREFERENCED_BLOBS =
+            RegistryRunGcTypeEnum("untagged manifests and unreferenced blobs")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RegistryRunGcTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RegistryRunGcTypeEnum(value)
     }
 }
 
 data class Repository(
-    /**
-     * The name of the container registry.
-     */
+    /** The name of the container registry. */
     @JsonProperty("registry_name") val registryName: String? = null,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String? = null,
     @JsonProperty("latest_tag") val latestTag: RepositoryTag? = null,
-    /**
-     * The number of tags in the repository.
-     */
-    @JsonProperty("tag_count") val tagCount: Long? = null
+    /** The number of tags in the repository. */
+    @JsonProperty("tag_count") val tagCount: Long? = null,
 ) : SdkResource()

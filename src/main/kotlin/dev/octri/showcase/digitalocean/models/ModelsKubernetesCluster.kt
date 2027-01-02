@@ -14,27 +14,23 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 /**
- * An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+ * An object containing a `state` attribute whose value is set to a string indicating the current
+ * status of the cluster.
  */
 data class ClusterStatus(
-    /**
-     * A string indicating the current status of the cluster.
-     */
+    /** A string indicating the current status of the cluster. */
     val state: ClusterStatusStateEnum? = null,
-    /**
-     * An optional message providing additional information about the current cluster state.
-     */
-    val message: String? = null
+    /** An optional message providing additional information about the current cluster state. */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * A string indicating the current status of the cluster.
- */
-class ClusterStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ClusterStatusStateEnum && value == other.value
+/** A string indicating the current status of the cluster. */
+class ClusterStatusStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ClusterStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,143 +44,135 @@ class ClusterStatusStateEnum private constructor(
         @JvmField val DELETING = ClusterStatusStateEnum("deleting")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ClusterStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ClusterStatusStateEnum(value)
     }
 }
 
 class Cluster(
-    /**
-     * A human-readable name for a Kubernetes cluster.
-     */
+    /** A human-readable name for a Kubernetes cluster. */
     val name: String,
-    /**
-     * The slug identifier for the region where the Kubernetes cluster is located.
-     */
+    /** The slug identifier for the region where the Kubernetes cluster is located. */
     val region: String,
     /**
-     * The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"),
-     * the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version
-     * will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+     * The slug identifier for the version of Kubernetes used for the cluster. If set to a minor
+     * version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set
+     * to "latest", the latest published version will be used. See the `/v2/kubernetes/options`
+     * endpoint to find all currently available versions.
      */
     val version: String,
-    /**
-     * An object specifying the details of the worker nodes available to the Kubernetes cluster.
-     */
+    /** An object specifying the details of the worker nodes available to the Kubernetes cluster. */
     @JsonProperty("node_pools") val nodePools: List<KubernetesNodePool>,
-    /**
-     * A unique ID that can be used to identify and reference a Kubernetes cluster.
-     */
+    /** A unique ID that can be used to identify and reference a Kubernetes cluster. */
     val id: String? = null,
     /**
      * The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
      */
     @JsonProperty("cluster_subnet") val clusterSubnet: String? = null,
     /**
-     * The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+     * The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR
+     * notation.
      */
     @JsonProperty("service_subnet") val serviceSubnet: String? = null,
     /**
-     * A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned. Requires `vpc:read` scope.
+     * A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned. Requires
+     * `vpc:read` scope.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * The UUID of the VPC subnet to attach worker nodes to. When omitted on create, the default subnet for the VPC is
-     * used. This value cannot be changed after the cluster is created. `vpc_uuid` must also be set. Requires `vpc:read`
-     * scope.
+     * The UUID of the VPC subnet to attach worker nodes to. When omitted on create, the default
+     * subnet for the VPC is used. This value cannot be changed after the cluster is created.
+     * `vpc_uuid` must also be set. Requires `vpc:read` scope.
      */
     @JsonProperty("worker_subnet_uuid") val workerSubnetUuid: String? = null,
     /**
-     * The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on
-     * the cluster (v1.21+)
+     * The public IPv4 address of the Kubernetes master node. This will not be set if high
+     * availability is configured on the cluster (v1.21+)
      */
     val ipv4: String? = null,
-    /**
-     * The base URL of the API server on the Kubernetes master node.
-     */
+    /** The base URL of the API server on the Kubernetes master node. */
     val endpoint: String? = null,
     /**
-     * An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and
-     * `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are
-     * getting removed.
+     * An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged
+     * `k8s` and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` and `tag:create` scope, as well as
+     * `tag:delete` if existing tags are getting removed.
      */
     val tags: List<String>? = null,
-    /**
-     * An object specifying the maintenance window policy for the Kubernetes cluster.
-     */
+    /** An object specifying the maintenance window policy for the Kubernetes cluster. */
     @JsonProperty("maintenance_policy") val maintenancePolicy: MaintenancePolicy? = null,
     /**
-     * A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its
-     * maintenance window.
+     * A boolean value indicating whether the cluster will be automatically upgraded to new patch
+     * releases during its maintenance window.
      */
     @JsonProperty("auto_upgrade") val autoUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted
-     * on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is
-     * created.
+     * A boolean value indicating whether worker nodes in the cluster are not assigned public IP
+     * addresses. When omitted on create, the default value is false. When enabled, a NAT gateway
+     * must exist in the VPC where the cluster is created.
      */
     @JsonProperty("isolated_workers") val isolatedWorkers: Boolean? = null,
     /**
-     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include
-     * pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with
-     * other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on
-     * create, the default value is false.
+     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do
+     * not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator
+     * instead. Mutually exclusive with other GPU-related cluster options, such as
+     * `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value
+     * is false.
      */
     @JsonProperty("gpu_operator_ready") val gpuOperatorReady: Boolean? = null,
     /**
-     * An object containing a `state` attribute whose value is set to a string indicating the current status of the
-     * cluster.
+     * An object containing a `state` attribute whose value is set to a string indicating the
+     * current status of the cluster.
      */
     val status: ClusterStatus? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * Kubernetes cluster was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last
-     * updated.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * Kubernetes cluster was last updated.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
     /**
-     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster
-     * upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge
+     * upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying
+     * the outdated nodes.
      */
     @JsonProperty("surge_upgrade") val surgeUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether the control plane is run in a highly available configuration in the cluster.
-     * Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the
-     * default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default
-     * is false.
+     * A boolean value indicating whether the control plane is run in a highly available
+     * configuration in the cluster. Highly available control planes incur less downtime. The
+     * property cannot be disabled. When omitted on create, the default is version-dependent; for
+     * DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
      */
     val ha: Boolean? = null,
     /**
-     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include
-     * pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with
-     * other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on
-     * create, the default value is false.
+     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do
+     * not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator
+     * instead. Mutually exclusive with other GPU-related cluster options, such as
+     * `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value
+     * is false.
      */
     @JsonProperty("registry_enabled") val registryEnabled: Boolean? = null,
     /**
-     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early
-     * availability (invite only).
+     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane
+     * firewall is in early availability (invite only).
      */
     @JsonProperty("control_plane_firewall") val controlPlaneFirewall: ControlPlaneFirewall? = null,
-    /**
-     * An object specifying custom cluster autoscaler configuration.
-     */
+    /** An object specifying custom cluster autoscaler configuration. */
     @JsonProperty("cluster_autoscaler_configuration")
     val clusterAutoscalerConfiguration: ClusterAutoscalerConfiguration? = null,
-    /**
-     * An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
-     */
+    /** An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster. */
     val sso: Sso? = null,
     /**
-     * An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+     * An object specifying whether the routing-agent component should be enabled for the Kubernetes
+     * cluster.
      */
     @JsonProperty("routing_agent") val routingAgent: RoutingAgent? = null,
     /**
-     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes
-     * cluster.
+     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for
+     * the Kubernetes cluster.
      */
     @JsonProperty("p2p_oci_registry_plugin") val p2pOciRegistryPlugin: P2pOciRegistryPlugin? = null,
     /**
@@ -192,69 +180,72 @@ class Cluster(
      */
     @JsonProperty("nfs_csi_plugin") val nfsCsiPlugin: NfsCsiPlugin? = null,
     /**
-     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled
-     * by default for clusters with an AMD GPU node pool.
+     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an AMD GPU node pool.
      */
     @JsonProperty("amd_gpu_device_plugin") val amdGpuDevicePlugin: AmdGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("amd_gpu_device_metrics_exporter_plugin")
     val amdGpuDeviceMetricsExporterPlugin: AmdGpuDeviceMetricsExporterPlugin? = null,
     /**
-     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's
-     * enabled by default for clusters with an Nvidia GPU node pool.
+     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
      */
-    @JsonProperty("nvidia_gpu_device_plugin") val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
+    @JsonProperty("nvidia_gpu_device_plugin")
+    val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `nvidia_gpu_device_plugin`.
+     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
      */
     @JsonProperty("nvidia_gpu_dra_driver") val nvidiaGpuDraDriver: NvidiaGpuDraDriver? = null,
     /**
-     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `amd_gpu_device_plugin`.
+     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `amd_gpu_device_plugin`.
      */
     @JsonProperty("amd_gpu_dra_driver") val amdGpuDraDriver: AmdGpuDraDriver? = null,
     /**
-     * An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+     * An object specifying whether the RDMA shared device plugin should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("rdma_shared_dev_plugin") val rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
     /**
-     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for
-     * the Kubernetes cluster.
+     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS
+     * should be enabled for the Kubernetes cluster.
      */
-    @JsonProperty("coredns_autoscaler") val corednsAutoscaler: CorednsAutoscaler? = null
+    @JsonProperty("coredns_autoscaler") val corednsAutoscaler: CorednsAutoscaler? = null,
 ) : SdkResource()
 
-/**
- * An object specifying custom cluster autoscaler configuration.
- */
+/** An object specifying custom cluster autoscaler configuration. */
 data class ClusterAutoscalerConfiguration(
     /**
-     * Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+     * Used to customize when cluster autoscaler scales down non-empty nodes by setting the node
+     * utilization threshold.
      */
-    @JsonProperty("scale_down_utilization_threshold") val scaleDownUtilizationThreshold: Double? = null,
-    /**
-     * Used to customize how long a node is unneeded before being scaled down.
-     */
+    @JsonProperty("scale_down_utilization_threshold")
+    val scaleDownUtilizationThreshold: Double? = null,
+    /** Used to customize how long a node is unneeded before being scaled down. */
     @JsonProperty("scale_down_unneeded_time") val scaleDownUnneededTime: String? = null,
     /**
-     * Customizes expanders used by cluster-autoscaler. The autoscaler will apply each expander from the provided list
-     * to narrow down the selection of node types created to scale up, until either a single node type is left, or the
-     * list of expanders is exhausted. If this flag is unset, autoscaler will use its default expander `random`. Passing
-     * an empty list (_not_ `null`) will unset any previous expander customizations. Available expanders: - `random`:
+     * Customizes expanders used by cluster-autoscaler. The autoscaler will apply each expander from
+     * the provided list to narrow down the selection of node types created to scale up, until
+     * either a single node type is left, or the list of expanders is exhausted. If this flag is
+     * unset, autoscaler will use its default expander `random`. Passing an empty list (_not_
+     * `null`) will unset any previous expander customizations. Available expanders: - `random`:
      * Randomly selects a node group…
      */
-    val expanders: List<ClusterAutoscalerConfigurationExpandersItemEnum>? = null
+    val expanders: List<ClusterAutoscalerConfigurationExpandersItemEnum>? = null,
 ) : SdkResource()
 
-class ClusterAutoscalerConfigurationExpandersItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ClusterAutoscalerConfigurationExpandersItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ClusterAutoscalerConfigurationExpandersItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -264,7 +255,8 @@ class ClusterAutoscalerConfigurationExpandersItemEnum private constructor(
         @JvmField val LEAST_WASTE = ClusterAutoscalerConfigurationExpandersItemEnum("least_waste")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ClusterAutoscalerConfigurationExpandersItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ClusterAutoscalerConfigurationExpandersItemEnum(value)
     }
 }
 
@@ -273,27 +265,23 @@ data class ClusterCreate(
 ) : SdkResource()
 
 /**
- * An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+ * An object containing a `state` attribute whose value is set to a string indicating the current
+ * status of the cluster.
  */
 data class ClusterReadStatus(
-    /**
-     * A string indicating the current status of the cluster.
-     */
+    /** A string indicating the current status of the cluster. */
     val state: ClusterReadStatusStateEnum? = null,
-    /**
-     * An optional message providing additional information about the current cluster state.
-     */
-    val message: String? = null
+    /** An optional message providing additional information about the current cluster state. */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * A string indicating the current status of the cluster.
- */
-class ClusterReadStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ClusterReadStatusStateEnum && value == other.value
+/** A string indicating the current status of the cluster. */
+class ClusterReadStatusStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ClusterReadStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -307,111 +295,105 @@ class ClusterReadStatusStateEnum private constructor(
         @JvmField val DELETING = ClusterReadStatusStateEnum("deleting")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ClusterReadStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ClusterReadStatusStateEnum(value)
     }
 }
 
 class ClusterRead(
-    /**
-     * A human-readable name for a Kubernetes cluster.
-     */
+    /** A human-readable name for a Kubernetes cluster. */
     val name: String,
-    /**
-     * The slug identifier for the region where the Kubernetes cluster is located.
-     */
+    /** The slug identifier for the region where the Kubernetes cluster is located. */
     val region: String,
     /**
-     * The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"),
-     * the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version
-     * will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+     * The slug identifier for the version of Kubernetes used for the cluster. If set to a minor
+     * version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set
+     * to "latest", the latest published version will be used. See the `/v2/kubernetes/options`
+     * endpoint to find all currently available versions.
      */
     val version: String,
-    /**
-     * An object specifying the details of the worker nodes available to the Kubernetes cluster.
-     */
+    /** An object specifying the details of the worker nodes available to the Kubernetes cluster. */
     @JsonProperty("node_pools") val nodePools: List<KubernetesNodePool>,
-    /**
-     * A unique ID that can be used to identify and reference a Kubernetes cluster.
-     */
+    /** A unique ID that can be used to identify and reference a Kubernetes cluster. */
     val id: String? = null,
     /**
      * The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
      */
     @JsonProperty("cluster_subnet") val clusterSubnet: String? = null,
     /**
-     * The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+     * The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR
+     * notation.
      */
     @JsonProperty("service_subnet") val serviceSubnet: String? = null,
     /**
-     * A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned. Requires `vpc:read` scope.
+     * A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned. Requires
+     * `vpc:read` scope.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * The UUID of the VPC subnet worker nodes are attached to. When unset, the default subnet for the VPC is used.
-     * Requires `vpc:read` scope.
+     * The UUID of the VPC subnet worker nodes are attached to. When unset, the default subnet for
+     * the VPC is used. Requires `vpc:read` scope.
      */
     @JsonProperty("worker_subnet_uuid") val workerSubnetUuid: String? = null,
     /**
-     * The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on
-     * the cluster (v1.21+)
+     * The public IPv4 address of the Kubernetes master node. This will not be set if high
+     * availability is configured on the cluster (v1.21+)
      */
     val ipv4: String? = null,
-    /**
-     * The base URL of the API server on the Kubernetes master node.
-     */
+    /** The base URL of the API server on the Kubernetes master node. */
     val endpoint: String? = null,
     /**
-     * An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and
-     * `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
+     * An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged
+     * `k8s` and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` scope.
      */
     val tags: List<String>? = null,
-    /**
-     * An object specifying the maintenance window policy for the Kubernetes cluster.
-     */
+    /** An object specifying the maintenance window policy for the Kubernetes cluster. */
     @JsonProperty("maintenance_policy") val maintenancePolicy: MaintenancePolicy? = null,
     /**
-     * A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its
-     * maintenance window.
+     * A boolean value indicating whether the cluster will be automatically upgraded to new patch
+     * releases during its maintenance window.
      */
     @JsonProperty("auto_upgrade") val autoUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted
-     * on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is
-     * created.
+     * A boolean value indicating whether worker nodes in the cluster are not assigned public IP
+     * addresses. When omitted on create, the default value is false. When enabled, a NAT gateway
+     * must exist in the VPC where the cluster is created.
      */
     @JsonProperty("isolated_workers") val isolatedWorkers: Boolean? = null,
     /**
-     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include
-     * pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with
-     * other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on
-     * create, the default value is false.
+     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do
+     * not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator
+     * instead. Mutually exclusive with other GPU-related cluster options, such as
+     * `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value
+     * is false.
      */
     @JsonProperty("gpu_operator_ready") val gpuOperatorReady: Boolean? = null,
     /**
-     * An object containing a `state` attribute whose value is set to a string indicating the current status of the
-     * cluster.
+     * An object containing a `state` attribute whose value is set to a string indicating the
+     * current status of the cluster.
      */
     val status: ClusterReadStatus? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * Kubernetes cluster was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last
-     * updated.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * Kubernetes cluster was last updated.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
     /**
-     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster
-     * upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge
+     * upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying
+     * the outdated nodes.
      */
     @JsonProperty("surge_upgrade") val surgeUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether the control plane is run in a highly available configuration in the cluster.
-     * Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the
-     * default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default
-     * is false.
+     * A boolean value indicating whether the control plane is run in a highly available
+     * configuration in the cluster. Highly available control planes incur less downtime. The
+     * property cannot be disabled. When omitted on create, the default is version-dependent; for
+     * DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
      */
     val ha: Boolean? = null,
     /**
@@ -419,191 +401,180 @@ class ClusterRead(
      */
     @JsonProperty("registry_enabled") val registryEnabled: Boolean? = null,
     /**
-     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include
-     * pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with
-     * other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on
-     * create, the default value is false.
+     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do
+     * not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator
+     * instead. Mutually exclusive with other GPU-related cluster options, such as
+     * `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value
+     * is false.
      */
     val registries: List<String>? = null,
     /**
-     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early
-     * availability (invite only).
+     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane
+     * firewall is in early availability (invite only).
      */
     @JsonProperty("control_plane_firewall") val controlPlaneFirewall: ControlPlaneFirewall? = null,
-    /**
-     * An object specifying custom cluster autoscaler configuration.
-     */
+    /** An object specifying custom cluster autoscaler configuration. */
     @JsonProperty("cluster_autoscaler_configuration")
     val clusterAutoscalerConfiguration: ClusterAutoscalerConfiguration? = null,
-    /**
-     * An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
-     */
+    /** An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster. */
     val sso: Sso? = null,
     /**
-     * An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+     * An object specifying whether the routing-agent component should be enabled for the Kubernetes
+     * cluster.
      */
     @JsonProperty("routing_agent") val routingAgent: RoutingAgent? = null,
     /**
-     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled
-     * by default for clusters with an AMD GPU node pool.
+     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an AMD GPU node pool.
      */
     @JsonProperty("amd_gpu_device_plugin") val amdGpuDevicePlugin: AmdGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("amd_gpu_device_metrics_exporter_plugin")
     val amdGpuDeviceMetricsExporterPlugin: AmdGpuDeviceMetricsExporterPlugin? = null,
     /**
-     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's
-     * enabled by default for clusters with an Nvidia GPU node pool.
+     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
      */
-    @JsonProperty("nvidia_gpu_device_plugin") val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
+    @JsonProperty("nvidia_gpu_device_plugin")
+    val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `nvidia_gpu_device_plugin`.
+     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
      */
     @JsonProperty("nvidia_gpu_dra_driver") val nvidiaGpuDraDriver: NvidiaGpuDraDriver? = null,
     /**
-     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `amd_gpu_device_plugin`.
+     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `amd_gpu_device_plugin`.
      */
     @JsonProperty("amd_gpu_dra_driver") val amdGpuDraDriver: AmdGpuDraDriver? = null,
     /**
-     * An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+     * An object specifying whether the RDMA shared device plugin should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("rdma_shared_dev_plugin") val rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
     /**
-     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for
-     * the Kubernetes cluster.
+     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS
+     * should be enabled for the Kubernetes cluster.
      */
     @JsonProperty("coredns_autoscaler") val corednsAutoscaler: CorednsAutoscaler? = null,
     /**
-     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes
-     * cluster.
+     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for
+     * the Kubernetes cluster.
      */
     @JsonProperty("p2p_oci_registry_plugin") val p2pOciRegistryPlugin: P2pOciRegistryPlugin? = null,
     /**
      * An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
      */
-    @JsonProperty("nfs_csi_plugin") val nfsCsiPlugin: NfsCsiPlugin? = null
+    @JsonProperty("nfs_csi_plugin") val nfsCsiPlugin: NfsCsiPlugin? = null,
 ) : SdkResource()
 
 data class ClusterRegistries(
-    /**
-     * An array containing the UUIDs of Kubernetes clusters.
-     */
+    /** An array containing the UUIDs of Kubernetes clusters. */
     @JsonProperty("cluster_uuids") val clusterUuids: List<String>? = null,
-    /**
-     * An array containing the registry names.
-     */
-    val registries: List<String>? = null
+    /** An array containing the registry names. */
+    val registries: List<String>? = null,
 ) : SdkResource()
 
 data class ClusterRegistry(
-    /**
-     * An array containing the UUIDs of Kubernetes clusters.
-     */
+    /** An array containing the UUIDs of Kubernetes clusters. */
     @JsonProperty("cluster_uuids") val clusterUuids: List<String>? = null
 ) : SdkResource()
 
 data class ClusterRequest(
-    /**
-     * A human-readable name for a Kubernetes cluster.
-     */
+    /** A human-readable name for a Kubernetes cluster. */
     val name: String,
-    /**
-     * The slug identifier for the region where the Kubernetes cluster is located.
-     */
+    /** The slug identifier for the region where the Kubernetes cluster is located. */
     val region: String,
     /**
-     * The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"),
-     * the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version
-     * will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+     * The slug identifier for the version of Kubernetes used for the cluster. If set to a minor
+     * version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set
+     * to "latest", the latest published version will be used. See the `/v2/kubernetes/options`
+     * endpoint to find all currently available versions.
      */
     val version: String,
-    /**
-     * An object specifying the details of the worker nodes available to the Kubernetes cluster.
-     */
+    /** An object specifying the details of the worker nodes available to the Kubernetes cluster. */
     @JsonProperty("node_pools") val nodePools: List<KubernetesNodePoolRequest>,
     /**
      * The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
      */
     @JsonProperty("cluster_subnet") val clusterSubnet: String? = null,
     /**
-     * The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+     * The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR
+     * notation.
      */
     @JsonProperty("service_subnet") val serviceSubnet: String? = null,
     /**
-     * A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned. Requires `vpc:read` scope.
+     * A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned. Requires
+     * `vpc:read` scope.
      */
     @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
     /**
-     * The UUID of the VPC subnet to attach worker nodes to. When omitted on create, the default subnet for the VPC is
-     * used. This value cannot be changed after the cluster is created. `vpc_uuid` must also be set. Requires `vpc:read`
-     * scope.
+     * The UUID of the VPC subnet to attach worker nodes to. When omitted on create, the default
+     * subnet for the VPC is used. This value cannot be changed after the cluster is created.
+     * `vpc_uuid` must also be set. Requires `vpc:read` scope.
      */
     @JsonProperty("worker_subnet_uuid") val workerSubnetUuid: String? = null,
     /**
-     * An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and
-     * `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are
-     * getting removed.
+     * An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged
+     * `k8s` and `k8s:$K8S_CLUSTER_ID`. Requires `tag:read` and `tag:create` scope, as well as
+     * `tag:delete` if existing tags are getting removed.
      */
     val tags: List<String>? = null,
-    /**
-     * An object specifying the maintenance window policy for the Kubernetes cluster.
-     */
+    /** An object specifying the maintenance window policy for the Kubernetes cluster. */
     @JsonProperty("maintenance_policy") val maintenancePolicy: MaintenancePolicyRequest? = null,
     /**
-     * A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its
-     * maintenance window.
+     * A boolean value indicating whether the cluster will be automatically upgraded to new patch
+     * releases during its maintenance window.
      */
     @JsonProperty("auto_upgrade") val autoUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted
-     * on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is
-     * created.
+     * A boolean value indicating whether worker nodes in the cluster are not assigned public IP
+     * addresses. When omitted on create, the default value is false. When enabled, a NAT gateway
+     * must exist in the VPC where the cluster is created.
      */
     @JsonProperty("isolated_workers") val isolatedWorkers: Boolean? = null,
     /**
-     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include
-     * pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with
-     * other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on
-     * create, the default value is false.
+     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do
+     * not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator
+     * instead. Mutually exclusive with other GPU-related cluster options, such as
+     * `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value
+     * is false.
      */
     @JsonProperty("gpu_operator_ready") val gpuOperatorReady: Boolean? = null,
     /**
-     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster
-     * upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge
+     * upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying
+     * the outdated nodes.
      */
     @JsonProperty("surge_upgrade") val surgeUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether the control plane is run in a highly available configuration in the cluster.
-     * Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the
-     * default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default
-     * is false.
+     * A boolean value indicating whether the control plane is run in a highly available
+     * configuration in the cluster. Highly available control planes incur less downtime. The
+     * property cannot be disabled. When omitted on create, the default is version-dependent; for
+     * DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
      */
     val ha: Boolean? = null,
     /**
-     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early
-     * availability (invite only).
+     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane
+     * firewall is in early availability (invite only).
      */
     @JsonProperty("control_plane_firewall") val controlPlaneFirewall: ControlPlaneFirewall? = null,
-    /**
-     * An object specifying custom cluster autoscaler configuration.
-     */
+    /** An object specifying custom cluster autoscaler configuration. */
     @JsonProperty("cluster_autoscaler_configuration")
     val clusterAutoscalerConfiguration: ClusterAutoscalerConfiguration? = null,
-    /**
-     * An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
-     */
+    /** An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster. */
     val sso: Sso? = null,
     /**
-     * An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+     * An object specifying whether the routing-agent component should be enabled for the Kubernetes
+     * cluster.
      */
     @JsonProperty("routing_agent") val routingAgent: RoutingAgent? = null,
     /**
-     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes
-     * cluster.
+     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for
+     * the Kubernetes cluster.
      */
     @JsonProperty("p2p_oci_registry_plugin") val p2pOciRegistryPlugin: P2pOciRegistryPlugin? = null,
     /**
@@ -611,106 +582,105 @@ data class ClusterRequest(
      */
     @JsonProperty("nfs_csi_plugin") val nfsCsiPlugin: NfsCsiPlugin? = null,
     /**
-     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled
-     * by default for clusters with an AMD GPU node pool.
+     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an AMD GPU node pool.
      */
     @JsonProperty("amd_gpu_device_plugin") val amdGpuDevicePlugin: AmdGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("amd_gpu_device_metrics_exporter_plugin")
     val amdGpuDeviceMetricsExporterPlugin: AmdGpuDeviceMetricsExporterPlugin? = null,
     /**
-     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's
-     * enabled by default for clusters with an Nvidia GPU node pool.
+     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
      */
-    @JsonProperty("nvidia_gpu_device_plugin") val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
+    @JsonProperty("nvidia_gpu_device_plugin")
+    val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `nvidia_gpu_device_plugin`.
+     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
      */
     @JsonProperty("nvidia_gpu_dra_driver") val nvidiaGpuDraDriver: NvidiaGpuDraDriver? = null,
     /**
-     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `amd_gpu_device_plugin`.
+     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `amd_gpu_device_plugin`.
      */
     @JsonProperty("amd_gpu_dra_driver") val amdGpuDraDriver: AmdGpuDraDriver? = null,
     /**
-     * An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+     * An object specifying whether the RDMA shared device plugin should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("rdma_shared_dev_plugin") val rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
     /**
-     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for
-     * the Kubernetes cluster.
+     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS
+     * should be enabled for the Kubernetes cluster.
      */
     @JsonProperty("coredns_autoscaler") val corednsAutoscaler: CorednsAutoscaler? = null,
-    /** The fields to send as null, such as `ClusterRequest::maintenancePolicy`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ClusterRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ClusterRequest::maintenancePolicy`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ClusterRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class ClusterUpdateRequest(
-    /**
-     * A human-readable name for a Kubernetes cluster.
-     */
+    /** A human-readable name for a Kubernetes cluster. */
     val name: String,
     /**
-     * An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and
-     * `k8s:$K8S_CLUSTER_ID`.
+     * An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged
+     * `k8s` and `k8s:$K8S_CLUSTER_ID`.
      */
     val tags: List<String>? = null,
-    /**
-     * An object specifying the maintenance window policy for the Kubernetes cluster.
-     */
+    /** An object specifying the maintenance window policy for the Kubernetes cluster. */
     @JsonProperty("maintenance_policy") val maintenancePolicy: MaintenancePolicyRequest? = null,
     /**
-     * A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its
-     * maintenance window.
+     * A boolean value indicating whether the cluster will be automatically upgraded to new patch
+     * releases during its maintenance window.
      */
     @JsonProperty("auto_upgrade") val autoUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster
-     * upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+     * A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge
+     * upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying
+     * the outdated nodes.
      */
     @JsonProperty("surge_upgrade") val surgeUpgrade: Boolean? = null,
     /**
-     * A boolean value indicating whether the control plane is run in a highly available configuration in the cluster.
-     * Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the
-     * default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default
-     * is false.
+     * A boolean value indicating whether the control plane is run in a highly available
+     * configuration in the cluster. Highly available control planes incur less downtime. The
+     * property cannot be disabled. When omitted on create, the default is version-dependent; for
+     * DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
      */
     val ha: Boolean? = null,
     /**
-     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include
-     * pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with
-     * other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted, the
-     * current value is left unchanged.
+     * A boolean value indicating whether GPU nodes in the cluster are launched with images that do
+     * not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator
+     * instead. Mutually exclusive with other GPU-related cluster options, such as
+     * `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted, the current value is left
+     * unchanged.
      */
     @JsonProperty("gpu_operator_ready") val gpuOperatorReady: Boolean? = null,
     /**
-     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early
-     * availability (invite only).
+     * An object specifying the control plane firewall for the Kubernetes cluster. Control plane
+     * firewall is in early availability (invite only).
      */
     @JsonProperty("control_plane_firewall") val controlPlaneFirewall: ControlPlaneFirewall? = null,
-    /**
-     * An object specifying custom cluster autoscaler configuration.
-     */
+    /** An object specifying custom cluster autoscaler configuration. */
     @JsonProperty("cluster_autoscaler_configuration")
     val clusterAutoscalerConfiguration: ClusterAutoscalerConfiguration? = null,
-    /**
-     * An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
-     */
+    /** An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster. */
     val sso: Sso? = null,
     /**
-     * An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+     * An object specifying whether the routing-agent component should be enabled for the Kubernetes
+     * cluster.
      */
     @JsonProperty("routing_agent") val routingAgent: RoutingAgent? = null,
     /**
-     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes
-     * cluster.
+     * An object specifying whether the Peer-to-peer OCI registry component should be enabled for
+     * the Kubernetes cluster.
      */
     @JsonProperty("p2p_oci_registry_plugin") val p2pOciRegistryPlugin: P2pOciRegistryPlugin? = null,
     /**
@@ -718,43 +688,47 @@ data class ClusterUpdateRequest(
      */
     @JsonProperty("nfs_csi_plugin") val nfsCsiPlugin: NfsCsiPlugin? = null,
     /**
-     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled
-     * by default for clusters with an AMD GPU node pool.
+     * An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an AMD GPU node pool.
      */
     @JsonProperty("amd_gpu_device_plugin") val amdGpuDevicePlugin: AmdGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+     * An object specifying whether the AMD Device Metrics Exporter should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("amd_gpu_device_metrics_exporter_plugin")
     val amdGpuDeviceMetricsExporterPlugin: AmdGpuDeviceMetricsExporterPlugin? = null,
     /**
-     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's
-     * enabled by default for clusters with an Nvidia GPU node pool.
+     * An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes
+     * cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
      */
-    @JsonProperty("nvidia_gpu_device_plugin") val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
+    @JsonProperty("nvidia_gpu_device_plugin")
+    val nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin? = null,
     /**
-     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `nvidia_gpu_device_plugin`.
+     * An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
      */
     @JsonProperty("nvidia_gpu_dra_driver") val nvidiaGpuDraDriver: NvidiaGpuDraDriver? = null,
     /**
-     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
-     * exclusive with `amd_gpu_device_plugin`.
+     * An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes
+     * cluster. Mutually exclusive with `amd_gpu_device_plugin`.
      */
     @JsonProperty("amd_gpu_dra_driver") val amdGpuDraDriver: AmdGpuDraDriver? = null,
     /**
-     * An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+     * An object specifying whether the RDMA shared device plugin should be enabled in the
+     * Kubernetes cluster.
      */
     @JsonProperty("rdma_shared_dev_plugin") val rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
     /**
-     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for
-     * the Kubernetes cluster.
+     * An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS
+     * should be enabled for the Kubernetes cluster.
      */
     @JsonProperty("coredns_autoscaler") val corednsAutoscaler: CorednsAutoscaler? = null,
-    /** The fields to send as null, such as `ClusterUpdateRequest::maintenancePolicy`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ClusterUpdateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ClusterUpdateRequest::maintenancePolicy`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ClusterUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

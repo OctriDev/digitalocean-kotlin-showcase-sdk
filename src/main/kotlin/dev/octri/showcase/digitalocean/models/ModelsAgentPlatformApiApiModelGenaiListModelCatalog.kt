@@ -7,61 +7,41 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * List item for ListModelCatalog
- */
+/** List item for ListModelCatalog */
 data class ApiModelCatalogEntry(
     val availability: List<String>? = null,
-    /**
-     * Badges for models
-     */
+    /** Badges for models */
     val badges: List<String>? = null,
-    /**
-     * Benchmark scores for this model, stored as arbitrary JSON
-     */
+    /** Benchmark scores for this model, stored as arbitrary JSON */
     @JsonProperty("benchmark_score") val benchmarkScore: Map<String, Any>? = null,
     val capabilities: List<String>? = null,
-    /**
-     * Specs (flat)
-     */
+    /** Specs (flat) */
     @JsonProperty("context_window") val contextWindow: String? = null,
-    /**
-     * RFC 3339 timestamp indicating when the model was added to the catalog.
-     */
+    /** RFC 3339 timestamp indicating when the model was added to the catalog. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Model creator/developer (e.g., "Meta", "Anthropic", "OpenAI")
-     */
+    /** Model creator/developer (e.g., "Meta", "Anthropic", "OpenAI") */
     val creator: String? = null,
     /**
-     * The Hugging Face repository ID (e.g. "meta-llama/Llama-3.3-70B-Instruct") the model is based on, when applicable.
-     * Omitted for models not sourced from Hugging Face.
+     * The Hugging Face repository ID (e.g. "meta-llama/Llama-3.3-70B-Instruct") the model is based
+     * on, when applicable. Omitted for models not sourced from Hugging Face.
      */
     @JsonProperty("hugging_face_id") val huggingFaceId: String? = null,
-    /**
-     * Identity
-     */
+    /** Identity */
     val id: String? = null,
-    /**
-     * The maximum number of output tokens the model can generate in a single response.
-     */
+    /** The maximum number of output tokens the model can generate in a single response. */
     @JsonProperty("max_output_tokens") val maxOutputTokens: String? = null,
-    /**
-     * Model identifier used for API calls (e.g., "llama3.1-70b-instruct")
-     */
+    /** Model identifier used for API calls (e.g., "llama3.1-70b-instruct") */
     @JsonProperty("model_id") val modelId: String? = null,
     val name: String? = null,
     @JsonProperty("parameter_count") val parameterCount: Double? = null,
-    /**
-     * Pricing per million tokens (aligns with existing ModelPrice pattern)
-     */
+    /** Pricing per million tokens (aligns with existing ModelPrice pattern) */
     val pricing: ApiModelPricing? = null,
     val provider: ApiModelProvider? = null,
     /**
-     * True when this model's pricing varies over time. Retrieve the model's details for the full pricing schedule.
-     * False for models with fixed pricing.
+     * True when this model's pricing varies over time. Retrieve the model's details for the full
+     * pricing schedule. False for models with fixed pricing.
      */
     @JsonProperty("scaled_pricing_enabled") val scaledPricingEnabled: Boolean? = null,
     @JsonProperty("short_description") val shortDescription: String? = null,
-    val type: String? = null
+    val type: String? = null,
 ) : SdkResource()

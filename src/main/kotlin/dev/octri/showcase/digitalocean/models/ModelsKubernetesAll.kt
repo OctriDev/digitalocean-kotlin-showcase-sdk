@@ -9,7 +9,7 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllClusters(
     val meta: MetaMeta,
     @JsonProperty("kubernetes_clusters") val kubernetesClusters: List<ClusterRead>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AllNodePools(

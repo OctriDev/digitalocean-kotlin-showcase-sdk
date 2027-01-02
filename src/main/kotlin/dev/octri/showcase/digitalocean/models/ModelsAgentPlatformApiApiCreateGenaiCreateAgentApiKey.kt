@@ -7,19 +7,13 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiCreateAgentAPIKeyInputPublic(
-    /**
-     * Agent id
-     */
+    /** Agent id */
     @JsonProperty("agent_uuid") val agentUuid: String? = null,
-    /**
-     * A human friendly name to identify the key
-     */
-    val name: String? = null
+    /** A human friendly name to identify the key */
+    val name: String? = null,
 ) : SdkResource()
 
 data class ApiCreateAgentAPIKeyOutput(
-    /**
-     * Agent API Key Info
-     */
+    /** Agent API Key Info */
     @JsonProperty("api_key_info") val apiKeyInfo: ApiAgentAPIKeyInfo? = null
 ) : SdkResource()

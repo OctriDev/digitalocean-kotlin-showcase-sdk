@@ -25,29 +25,33 @@ import kotlinx.coroutines.flow.Flow
 object LoadBalancers {
 
     /**
-     * Creates a load balancer in the specified region and assigns Droplets to it. Provide either `droplet_ids` to
-     * select Droplets individually or `tag` to select Droplets by tag; these methods are mutually exclusive. A 202
-     * response confirms acceptance and returns the load balancer object.
+     * Creates a load balancer in the specified region and assigns Droplets to it. Provide either
+     * `droplet_ids` to select Droplets individually or `tag` to select Droplets by tag; these
+     * methods are mutually exclusive. A 202 response confirms acceptance and returns the load
+     * balancer object.
      *
-     * To create a new load balancer instance, send a POST request to `/v2/load_balancers`. You can specify the Droplets
-     * that will sit behind the load balancer using one of two methods: * Set `droplet_ids` to a list of specific
-     * Droplet IDs. * Set `tag` to the name of a tag. All Droplets with this tag applied will be assigned to the load
-     * balancer. Additional Droplets will be automatically assigned as they are tagged. These methods are mutually
-     * exclusive.
+     * To create a new load balancer instance, send a POST request to `/v2/load_balancers`. You can
+     * specify the Droplets that will sit behind the load balancer using one of two methods: * Set
+     * `droplet_ids` to a list of specific Droplet IDs. * Set `tag` to the name of a tag. All
+     * Droplets with this tag applied will be assigned to the load balancer. Additional Droplets
+     * will be automatically assigned as they are tagged. These methods are mutually exclusive.
      */
     suspend fun loadBalancersCreate(
         clientConfig: ClientConfig,
         body: LoadBalancerCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): LoadBalancerCreateResponse {
         return loadBalancersCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [loadBalancersCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [loadBalancersCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun loadBalancersCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: LoadBalancerCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<LoadBalancerCreateResponse> {
         return SdkClient.request<LoadBalancerCreateResponse>(
             SdkClient.RequestSpec(
@@ -57,18 +61,20 @@ object LoadBalancers {
                 body = body,
                 operationId = "loadBalancersCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
+     * To list all of the load balancer instances on your account, send a GET request to
+     * `/v2/load_balancers`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -77,20 +83,27 @@ object LoadBalancers {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllLoadBalancers {
         return loadBalancersListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [loadBalancersList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [loadBalancersList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun loadBalancersListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllLoadBalancers> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -102,21 +115,27 @@ object LoadBalancers {
                 "GET",
                 "/v2/load_balancers",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "loadBalancersList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
+     * To list all of the load balancer instances on your account, send a GET request to
+     * `/v2/load_balancers`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -125,43 +144,47 @@ object LoadBalancers {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<LoadBalancer> =
-        sdkItems(loadBalancersListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<LoadBalancer> = sdkItems(loadBalancersListPages(clientConfig, perPage, page, options))
 
     /** The pages of [loadBalancersListPaginated], each with the answer it came in. */
     fun loadBalancersListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllLoadBalancers, LoadBalancer>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = loadBalancersList(clientConfig, perPage, count, options)
-        val found = answer.loadBalancers.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllLoadBalancers, LoadBalancer>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = loadBalancersList(clientConfig, perPage, count, options)
+            val found = answer.loadBalancers.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To show information about a load balancer instance, send a GET request to `/v2/load_balancers/$LOAD_BALANCER_ID`.
+     * To show information about a load balancer instance, send a GET request to
+     * `/v2/load_balancers/$LOAD_BALANCER_ID`.
      *
      * @param lbId A unique identifier for a load balancer.
      */
     suspend fun loadBalancersGet(
         clientConfig: ClientConfig,
         lbId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingLoadBalancer {
         return loadBalancersGetWithRawResponse(clientConfig, lbId, options).data
     }
 
-    /** [loadBalancersGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [loadBalancersGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun loadBalancersGetWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingLoadBalancer> {
         return SdkClient.request<ExistingLoadBalancer>(
             SdkClient.RequestSpec(
@@ -170,25 +193,28 @@ object LoadBalancers {
                 config = clientConfig,
                 operationId = "loadBalancersGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
-     * retain; any omitted attribute is reset to its default value. Choose either `droplet_ids` or `tag` to assign
-     * Droplets, and include `region` and `forwarding_rules`.
+     * Replaces the settings for a load balancer. Send a full representation, including existing
+     * attributes you want to retain; any omitted attribute is reset to its default value. Choose
+     * either `droplet_ids` or `tag` to assign Droplets, and include `region` and
+     * `forwarding_rules`.
      *
-     * To update a load balancer's settings, send a PUT request to `/v2/load_balancers/$LOAD_BALANCER_ID`. The request
-     * should contain a full representation of the load balancer including existing attributes. It may contain _one of_
-     * the `droplets_ids` or `tag` attributes as they are mutually exclusive. **Note that any attribute that is not
+     * To update a load balancer's settings, send a PUT request to
+     * `/v2/load_balancers/$LOAD_BALANCER_ID`. The request should contain a full representation of
+     * the load balancer including existing attributes. It may contain _one of_ the `droplets_ids`
+     * or `tag` attributes as they are mutually exclusive. **Note that any attribute that is not
      * provided will be reset to its default value.**
      *
      * @param lbId A unique identifier for a load balancer.
@@ -197,17 +223,20 @@ object LoadBalancers {
         clientConfig: ClientConfig,
         lbId: String,
         body: LoadBalancerUpdateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdatedLoadBalancer {
         return loadBalancersUpdateWithRawResponse(clientConfig, lbId, body, options).data
     }
 
-    /** [loadBalancersUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [loadBalancersUpdate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun loadBalancersUpdateWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         body: LoadBalancerUpdateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdatedLoadBalancer> {
         return SdkClient.request<UpdatedLoadBalancer>(
             SdkClient.RequestSpec(
@@ -217,33 +246,42 @@ object LoadBalancers {
                 body = body,
                 operationId = "loadBalancersUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a load balancer instance, disassociating any Droplets assigned to it and removing it from your account,
-     * send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID`. A successful request will receive a 204 status
-     * code with no body in response. This indicates that the request was processed successfully.
+     * To delete a load balancer instance, disassociating any Droplets assigned to it and removing
+     * it from your account, send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID`. A
+     * successful request will receive a 204 status code with no body in response. This indicates
+     * that the request was processed successfully.
      *
      * @param lbId A unique identifier for a load balancer.
      */
-    suspend fun loadBalancersDelete(clientConfig: ClientConfig, lbId: String, options: RequestOptions? = null): Unit {
+    suspend fun loadBalancersDelete(
+        clientConfig: ClientConfig,
+        lbId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return loadBalancersDeleteWithRawResponse(clientConfig, lbId, options).data
     }
 
-    /** [loadBalancersDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [loadBalancersDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun loadBalancersDeleteWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -253,39 +291,41 @@ object LoadBalancers {
                 operationId = "loadBalancersDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To delete a Global load balancer CDN cache, send a DELETE request to
-     * `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A successful request will receive a 204 status code with no body in
-     * response. This indicates that the request was processed successfully.
+     * `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A successful request will receive a 204 status
+     * code with no body in response. This indicates that the request was processed successfully.
      *
      * @param lbId A unique identifier for a load balancer.
      */
     suspend fun loadBalancersDeleteCache(
         clientConfig: ClientConfig,
         lbId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return loadBalancersDeleteCacheWithRawResponse(clientConfig, lbId, options).data
     }
 
     /**
-     * [loadBalancersDeleteCache], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [loadBalancersDeleteCache], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun loadBalancersDeleteCacheWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -295,45 +335,47 @@ object LoadBalancers {
                 operationId = "loadBalancersDeleteCache",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To assign a Droplet to a load balancer instance, send a POST request to
-     * `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
-     * attribute containing a list of Droplet IDs. Individual Droplets can not be added to a load balancer configured
-     * with a Droplet tag. Attempting to do so will result in a "422 Unprocessable Entity" response from the API. No
-     * response body will be sent back, but the response code will indicate success.…
+     * `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be
+     * a `droplet_ids` attribute containing a list of Droplet IDs. Individual Droplets can not be
+     * added to a load balancer configured with a Droplet tag. Attempting to do so will result in a
+     * "422 Unprocessable Entity" response from the API. No response body will be sent back, but the
+     * response code will indicate success.…
      *
      * @param lbId A unique identifier for a load balancer.
-     * @param dropletIds An array containing the IDs of the Droplets assigned to the
-     *   load balancer.
+     * @param dropletIds An array containing the IDs of the Droplets assigned to the load balancer.
      */
     suspend fun loadBalancersAddDroplets(
         clientConfig: ClientConfig,
         lbId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return loadBalancersAddDropletsWithRawResponse(clientConfig, lbId, dropletIds, options).data
     }
 
     /**
-     * [loadBalancersAddDroplets], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [loadBalancersAddDroplets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun loadBalancersAddDropletsWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -344,46 +386,47 @@ object LoadBalancers {
                 operationId = "loadBalancersAddDroplets",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To remove a Droplet from a load balancer instance, send a DELETE request to
-     * `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
-     * attribute containing a list of Droplet IDs. No response body will be sent back, but the response code will
-     * indicate success. Specifically, the response code will be a 204, which means that the action was successful with
-     * no returned body data.
+     * `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be
+     * a `droplet_ids` attribute containing a list of Droplet IDs. No response body will be sent
+     * back, but the response code will indicate success. Specifically, the response code will be a
+     * 204, which means that the action was successful with no returned body data.
      *
      * @param lbId A unique identifier for a load balancer.
-     * @param dropletIds An array containing the IDs of the Droplets assigned to the
-     *   load balancer.
+     * @param dropletIds An array containing the IDs of the Droplets assigned to the load balancer.
      */
     suspend fun loadBalancersRemoveDroplets(
         clientConfig: ClientConfig,
         lbId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return loadBalancersRemoveDropletsWithRawResponse(clientConfig, lbId, dropletIds, options).data
+        return loadBalancersRemoveDropletsWithRawResponse(clientConfig, lbId, dropletIds, options)
+            .data
     }
 
     /**
-     * [loadBalancersRemoveDroplets], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [loadBalancersRemoveDroplets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun loadBalancersRemoveDropletsWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -394,26 +437,29 @@ object LoadBalancers {
                 operationId = "loadBalancersRemoveDroplets",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
-     * required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
+     * Adds one or more forwarding rules to a load balancer. Provide at least one rule in
+     * `forwarding_rules`, with the required entry and target protocols and ports. A 204 response
+     * confirms the rules were added and returns no body.
      *
      * To add an additional forwarding rule to a load balancer instance, send a POST request to
-     * `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body of the request, there should be a
-     * `forwarding_rules` attribute containing an array of rules to be added. No response body will be sent back, but
-     * the response code will indicate success. Specifically, the response code will be a 204, which means that the
-     * action was successful with no returned body data.
+     * `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body of the request, there
+     * should be a `forwarding_rules` attribute containing an array of rules to be added. No
+     * response body will be sent back, but the response code will indicate success. Specifically,
+     * the response code will be a 204, which means that the action was successful with no returned
+     * body data.
      *
      * @param lbId A unique identifier for a load balancer.
      */
@@ -421,22 +467,32 @@ object LoadBalancers {
         clientConfig: ClientConfig,
         lbId: String,
         forwardingRules: List<ForwardingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return loadBalancersAddForwardingRulesWithRawResponse(clientConfig, lbId, forwardingRules, options).data
+        return loadBalancersAddForwardingRulesWithRawResponse(
+                clientConfig,
+                lbId,
+                forwardingRules,
+                options,
+            )
+            .data
     }
 
     /**
-     * [loadBalancersAddForwardingRules], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [loadBalancersAddForwardingRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun loadBalancersAddForwardingRulesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         forwardingRules: List<ForwardingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("forwarding_rules", forwardingRules, Validation.LengthOpts(min = 1))
+        Validation.validateItems(
+            "forwarding_rules",
+            forwardingRules,
+            Validation.LengthOpts(min = 1),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -448,27 +504,29 @@ object LoadBalancers {
                 operationId = "loadBalancersAddForwardingRules",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes one or more forwarding rules from a load balancer. Provide at least one rule in `forwarding_rules`,
-     * including each rule's entry and target protocols and ports. A 204 response confirms the rules were removed and
-     * returns no body.
+     * Removes one or more forwarding rules from a load balancer. Provide at least one rule in
+     * `forwarding_rules`, including each rule's entry and target protocols and ports. A 204
+     * response confirms the rules were removed and returns no body.
      *
      * To remove forwarding rules from a load balancer instance, send a DELETE request to
-     * `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body of the request, there should be a
-     * `forwarding_rules` attribute containing an array of rules to be removed. No response body will be sent back, but
-     * the response code will indicate success. Specifically, the response code will be a 204, which means that the
-     * action was successful with no returned body data.
+     * `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body of the request, there
+     * should be a `forwarding_rules` attribute containing an array of rules to be removed. No
+     * response body will be sent back, but the response code will indicate success. Specifically,
+     * the response code will be a 204, which means that the action was successful with no returned
+     * body data.
      *
      * @param lbId A unique identifier for a load balancer.
      */
@@ -476,22 +534,32 @@ object LoadBalancers {
         clientConfig: ClientConfig,
         lbId: String,
         forwardingRules: List<ForwardingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return loadBalancersRemoveForwardingRulesWithRawResponse(clientConfig, lbId, forwardingRules, options).data
+        return loadBalancersRemoveForwardingRulesWithRawResponse(
+                clientConfig,
+                lbId,
+                forwardingRules,
+                options,
+            )
+            .data
     }
 
     /**
-     * [loadBalancersRemoveForwardingRules], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [loadBalancersRemoveForwardingRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun loadBalancersRemoveForwardingRulesWithRawResponse(
         clientConfig: ClientConfig,
         lbId: String,
         forwardingRules: List<ForwardingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("forwarding_rules", forwardingRules, Validation.LengthOpts(min = 1))
+        Validation.validateItems(
+            "forwarding_rules",
+            forwardingRules,
+            Validation.LengthOpts(min = 1),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -503,15 +571,15 @@ object LoadBalancers {
                 operationId = "loadBalancersRemoveForwardingRules",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

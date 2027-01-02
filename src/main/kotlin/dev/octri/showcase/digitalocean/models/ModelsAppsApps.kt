@@ -12,41 +12,32 @@ import dev.octri.showcase.digitalocean.SdkResource
 import dev.octri.showcase.digitalocean.sdkNulls
 import kotlin.reflect.KProperty1
 
-data class AppsAlertResponse(
-    val alert: AppAlert? = null
-) : SdkResource()
+data class AppsAlertResponse(val alert: AppAlert? = null) : SdkResource()
 
 data class AppsAssignAppAlertDestinationsRequest(
     val emails: List<AppAlertEmail>? = null,
-    @JsonProperty("slack_webhooks") val slackWebhooks: List<AppAlertSlackWebhook>? = null
+    @JsonProperty("slack_webhooks") val slackWebhooks: List<AppAlertSlackWebhook>? = null,
 ) : SdkResource()
 
 data class AppsBitbucketSourceSpec(
-    /**
-     * The name of the branch to use
-     */
+    /** The name of the branch to use */
     val branch: String? = null,
-    /**
-     * Whether to automatically deploy new commits made to the repo
-     */
+    /** Whether to automatically deploy new commits made to the repo */
     @JsonProperty("deploy_on_push") val deployOnPush: Boolean? = null,
-    /**
-     * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
-     */
-    val repo: String? = null
+    /** The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang` */
+    val repo: String? = null,
 ) : SdkResource()
 
 data class AppsCorsPolicy(
-    /**
-     * The set of allowed CORS origins.
-     */
+    /** The set of allowed CORS origins. */
     @JsonProperty("allow_origins") val allowOrigins: List<AppsStringMatch>? = null,
     /**
      * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
      */
     @JsonProperty("allow_methods") val allowMethods: List<String>? = null,
     /**
-     * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+     * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers`
+     * header.
      */
     @JsonProperty("allow_headers") val allowHeaders: List<String>? = null,
     /**
@@ -55,117 +46,96 @@ data class AppsCorsPolicy(
      */
     @JsonProperty("expose_headers") val exposeHeaders: List<String>? = null,
     /**
-     * An optional duration specifying how long browsers can cache the results of a preflight request. This configures
-     * the `Access-Control-Max-Age` header.
+     * An optional duration specifying how long browsers can cache the results of a preflight
+     * request. This configures the `Access-Control-Max-Age` header.
      */
     @JsonProperty("max_age") val maxAge: String? = null,
     /**
-     * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials
-     * mode is include. This configures the `Access-Control-Allow-Credentials` header.
+     * Whether browsers should expose the response to the client-side JavaScript code when the
+     * request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials`
+     * header.
      */
-    @JsonProperty("allow_credentials") val allowCredentials: Boolean? = null
+    @JsonProperty("allow_credentials") val allowCredentials: Boolean? = null,
 ) : SdkResource()
 
-data class AppsDeleteAppResponse(
-    val id: String? = null
-) : SdkResource()
+data class AppsDeleteAppResponse(val id: String? = null) : SdkResource()
 
 data class AppsDeploymentsResponse(
     val meta: MetaMeta,
     val deployments: List<AppsDeployment>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AppsGithubSourceSpec(
-    /**
-     * The name of the branch to use
-     */
+    /** The name of the branch to use */
     val branch: String? = null,
-    /**
-     * Whether to automatically deploy new commits made to the repo
-     */
+    /** Whether to automatically deploy new commits made to the repo */
     @JsonProperty("deploy_on_push") val deployOnPush: Boolean? = null,
-    /**
-     * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
-     */
-    val repo: String? = null
+    /** The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang` */
+    val repo: String? = null,
 ) : SdkResource()
 
 data class AppsGitlabSourceSpec(
-    /**
-     * The name of the branch to use
-     */
+    /** The name of the branch to use */
     val branch: String? = null,
-    /**
-     * Whether to automatically deploy new commits made to the repo
-     */
+    /** Whether to automatically deploy new commits made to the repo */
     @JsonProperty("deploy_on_push") val deployOnPush: Boolean? = null,
-    /**
-     * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
-     */
-    val repo: String? = null
+    /** The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang` */
+    val repo: String? = null,
 ) : SdkResource()
 
 data class AppsGitSourceSpec(
-    /**
-     * The name of the branch to use
-     */
+    /** The name of the branch to use */
     val branch: String? = null,
-    /**
-     * The clone URL of the repo. Example: `github.com
-     */
-    @JsonProperty("repo_clone_url") val repoCloneUrl: String? = null
+    /** The clone URL of the repo. Example: `github.com */
+    @JsonProperty("repo_clone_url") val repoCloneUrl: String? = null,
 ) : SdkResource()
 
 data class AppsImageSourceSpecDeployOnPush(
     /**
-     * Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with
-     * an image tag, not a specific digest.
+     * Whether to automatically deploy new images. Can only be used for images hosted in DOCR and
+     * can only be used with an image tag, not a specific digest.
      */
     val enabled: Boolean? = null
 ) : SdkResource()
 
 data class AppsImageSourceSpec(
-    /**
-     * The registry name. Must be left empty for the `DOCR` registry type.
-     */
+    /** The registry name. Must be left empty for the `DOCR` registry type. */
     val registry: String? = null,
     /**
-     * - DOCKER_HUB: The DockerHub container registry type. - DOCR: The DigitalOcean container registry type. - GHCR:
-     *   The Github container registry type.
+     * - DOCKER_HUB: The DockerHub container registry type. - DOCR: The DigitalOcean container
+     *   registry type. - GHCR: The Github container registry type.
      */
     @JsonProperty("registry_type") val registryType: AppsImageSourceSpecRegistryTypeEnum? = null,
     /**
-     * The credentials to be able to pull the image. The value will be encrypted on first submission. On following
-     * submissions, the encrypted value should be used. - "$username:$access_token" for registries of type `DOCKER_HUB`. -
-     * "$username:$access_token" for registries of type `GHCR`.
+     * The credentials to be able to pull the image. The value will be encrypted on first
+     * submission. On following submissions, the encrypted value should be used. -
+     * "$username:$access_token" for registries of type `DOCKER_HUB`. - "$username:$access_token"
+     * for registries of type `GHCR`.
      */
     @JsonProperty("registry_credentials") val registryCredentials: String? = null,
-    /**
-     * The repository name.
-     */
+    /** The repository name. */
     val repository: String? = null,
     /**
-     * The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest
-     * is provided.
+     * The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be
+     * specified if digest is provided.
      */
     val tag: String? = null,
-    /**
-     * The image digest. Cannot be specified if tag is provided.
-     */
+    /** The image digest. Cannot be specified if tag is provided. */
     val digest: String? = null,
-    @JsonProperty("deploy_on_push") val deployOnPush: AppsImageSourceSpecDeployOnPush? = null
+    @JsonProperty("deploy_on_push") val deployOnPush: AppsImageSourceSpecDeployOnPush? = null,
 ) : SdkResource()
 
 /**
- * - DOCKER_HUB: The DockerHub container registry type. - DOCR: The DigitalOcean container registry type. - GHCR: The
- *   Github container registry type.
+ * - DOCKER_HUB: The DockerHub container registry type. - DOCR: The DigitalOcean container registry
+ *   type. - GHCR: The Github container registry type.
  */
-class AppsImageSourceSpecRegistryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsImageSourceSpecRegistryTypeEnum && value == other.value
+class AppsImageSourceSpecRegistryTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsImageSourceSpecRegistryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,7 +145,8 @@ class AppsImageSourceSpecRegistryTypeEnum private constructor(
         @JvmField val GHCR = AppsImageSourceSpecRegistryTypeEnum("GHCR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsImageSourceSpecRegistryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsImageSourceSpecRegistryTypeEnum(value)
     }
 }
 
@@ -193,14 +164,14 @@ data class AppsInstanceSize(
     @JsonProperty("tier_slug") val tierSlug: String? = null,
     @JsonProperty("tier_upgrade_to") val tierUpgradeTo: String? = null,
     @JsonProperty("usd_per_month") val usdPerMonth: String? = null,
-    @JsonProperty("usd_per_second") val usdPerSecond: String? = null
+    @JsonProperty("usd_per_second") val usdPerSecond: String? = null,
 ) : SdkResource()
 
-class InstanceSizeCpuType private constructor(
-    @get:JsonValue val value: String,
-) {
+class InstanceSizeCpuType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InstanceSizeCpuType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -210,82 +181,70 @@ class InstanceSizeCpuType private constructor(
         @JvmField val DEDICATED = InstanceSizeCpuType("DEDICATED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstanceSizeCpuType(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstanceSizeCpuType(value)
     }
 }
 
 data class AppsRegion(
     val continent: String? = null,
     @JsonProperty("data_centers") val dataCenters: List<String>? = null,
-    /**
-     * Whether or not the region is presented as the default.
-     */
+    /** Whether or not the region is presented as the default. */
     val default: Boolean? = null,
     val disabled: Boolean? = null,
     val flag: String? = null,
     val label: String? = null,
     val reason: String? = null,
-    val slug: String? = null
+    val slug: String? = null,
 ) : SdkResource()
 
 data class AppsResponse(
     val meta: MetaMeta,
     val apps: List<App>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-data class AppsRestartRequest(
-    val components: List<String>? = null
-) : SdkResource()
+data class AppsRestartRequest(val components: List<String>? = null) : SdkResource()
 
 data class AppsRollbackAppRequest(
-    /**
-     * The ID of the deployment to rollback to.
-     */
+    /** The ID of the deployment to rollback to. */
     @JsonProperty("deployment_id") val deploymentId: String? = null,
     /**
-     * Whether to skip pinning the rollback deployment. If false, the rollback deployment will be pinned and any new
-     * deployments including Auto Deploy on Push hooks will be disabled until the rollback is either manually committed
-     * or reverted via the CommitAppRollback or RevertAppRollback endpoints respectively. If true, the rollback will be
-     * immediately committed and the app will remain unpinned.
+     * Whether to skip pinning the rollback deployment. If false, the rollback deployment will be
+     * pinned and any new deployments including Auto Deploy on Push hooks will be disabled until the
+     * rollback is either manually committed or reverted via the CommitAppRollback or
+     * RevertAppRollback endpoints respectively. If true, the rollback will be immediately committed
+     * and the app will remain unpinned.
      */
-    @JsonProperty("skip_pin") val skipPin: Boolean? = null
+    @JsonProperty("skip_pin") val skipPin: Boolean? = null,
 ) : SdkResource()
 
 data class AppsStringMatch(
     /**
-     * Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and
-     * will be serialized explicitly rather than being omitted from the payload.
+     * Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a
+     * valid value and will be serialized explicitly rather than being omitted from the payload.
      */
     val exact: String? = null,
-    /**
-     * Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
-     */
+    /** Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. */
     val prefix: String? = null,
     /**
-     * RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2
-     * syntax, see: github.com
+     * RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more
+     * information about RE2 syntax, see: github.com
      */
     val regex: String? = null,
     /** The fields to send as null, such as `AppsStringMatch::exact`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AppsStringMatch, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<AppsStringMatch, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class AppsValidateRollback(
-    /**
-     * Indicates whether the app can be rolled back to the specified deployment.
-     */
+    /** Indicates whether the app can be rolled back to the specified deployment. */
     val valid: Boolean? = null,
-    /**
-     * Contains the failing condition that is causing the rollback to be invalid.
-     */
+    /** Contains the failing condition that is causing the rollback to be invalid. */
     val error: AppRollbackValidationCondition? = null,
     /**
      * Contains a list of warnings that may cause the rollback to run under unideal circumstances.
      */
-    val warnings: List<AppRollbackValidationCondition>? = null
+    val warnings: List<AppRollbackValidationCondition>? = null,
 ) : SdkResource()

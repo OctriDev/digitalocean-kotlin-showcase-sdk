@@ -6,22 +6,14 @@ package dev.octri.showcase.digitalocean.models
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class MetaMeta(
-    /**
-     * Number of objects returned by the request.
-     */
+    /** Number of objects returned by the request. */
     val total: Long
 ) : SdkResource()
 
-data class Meta(
-    val meta: MetaMeta
-) : SdkResource()
+data class Meta(val meta: MetaMeta) : SdkResource()
 
-/**
- * Information about the response itself.
- */
+/** Information about the response itself. */
 data class MetaProperties(
-    /**
-     * Number of objects returned by the request.
-     */
+    /** Number of objects returned by the request. */
     val total: Long? = null
 ) : SdkResource()

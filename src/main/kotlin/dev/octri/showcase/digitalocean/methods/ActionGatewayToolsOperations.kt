@@ -30,42 +30,48 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionGatewayToolsListOperation {
     /**
-     * Returns one page of the tools your team can use: released catalog tools plus the enabled tools of your team's MCP
-     * servers. definitions[i] describes tools[i]. Offset-paged with page and `per_page`; an unknown `toolkitId` returns
-     * an empty page.
+     * Returns one page of the tools your team can use: released catalog tools plus the enabled
+     * tools of your team's MCP servers. definitions[i] describes tools[i]. Offset-paged with page
+     * and `per_page`; an unknown `toolkitId` returns an empty page.
      *
-     * @param toolkitId Restricts the page to one provider. It accepts the provider
-     *   ID the catalog returns, including the `serverRef` of one of your team's MCP
-     *   servers.
-     * @param page 1-based page index; values below 1 are treated as 1. A page past
-     *   the end returns an empty tools list with the real total.
-     * @param perPage Page size. Defaults to 100 when omitted or 0; values above 100
-     *   are capped at 100.
+     * @param toolkitId Restricts the page to one provider. It accepts the provider ID the catalog
+     *   returns, including the `serverRef` of one of your team's MCP servers.
+     * @param page 1-based page index; values below 1 are treated as 1. A page past the end returns
+     *   an empty tools list with the real total.
+     * @param perPage Page size. Defaults to 100 when omitted or 0; values above 100 are capped
+     *   at 100.
      */
     suspend fun toolsList(
         clientConfig: ClientConfig,
         toolkitId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListToolsResponse {
         return toolsListWithRawResponse(clientConfig, toolkitId, page, perPage, options).data
     }
 
-    /** [toolsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolsListWithRawResponse(
         clientConfig: ClientConfig,
         toolkitId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListToolsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListToolsResponse>(
@@ -73,44 +79,44 @@ internal object ActionGatewayToolsListOperation {
                 "GET",
                 "/v2/action-gateway/tools",
                 config = clientConfig,
-                query = mapOf(
-                    "toolkit_id" to SdkClient.queryValue(toolkitId),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "toolkit_id" to SdkClient.queryValue(toolkitId),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "toolsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns one page of the tools your team can use: released catalog tools plus the enabled tools of your team's MCP
-     * servers. definitions[i] describes tools[i]. Offset-paged with page and `per_page`; an unknown `toolkitId` returns
-     * an empty page.
+     * Returns one page of the tools your team can use: released catalog tools plus the enabled
+     * tools of your team's MCP servers. definitions[i] describes tools[i]. Offset-paged with page
+     * and `per_page`; an unknown `toolkitId` returns an empty page.
      *
-     * @param toolkitId Restricts the page to one provider. It accepts the provider
-     *   ID the catalog returns, including the `serverRef` of one of your team's MCP
-     *   servers.
-     * @param page 1-based page index; values below 1 are treated as 1. A page past
-     *   the end returns an empty tools list with the real total.
-     * @param perPage Page size. Defaults to 100 when omitted or 0; values above 100
-     *   are capped at 100.
+     * @param toolkitId Restricts the page to one provider. It accepts the provider ID the catalog
+     *   returns, including the `serverRef` of one of your team's MCP servers.
+     * @param page 1-based page index; values below 1 are treated as 1. A page past the end returns
+     *   an empty tools list with the real total.
+     * @param perPage Page size. Defaults to 100 when omitted or 0; values above 100 are capped
+     *   at 100.
      */
     fun toolsListPaginated(
         clientConfig: ClientConfig,
         toolkitId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Tool> =
-        sdkItems(toolsListPages(clientConfig, toolkitId, page, perPage, options))
+        options: RequestOptions? = null,
+    ): Flow<Tool> = sdkItems(toolsListPages(clientConfig, toolkitId, page, perPage, options))
 
     /** The pages of [toolsListPaginated], each with the answer it came in. */
     fun toolsListPages(
@@ -118,32 +124,32 @@ internal object ActionGatewayToolsListOperation {
         toolkitId: String? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListToolsResponse, Tool>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = toolsList(clientConfig, toolkitId, count, perPage, options)
-        val found = answer.tools.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListToolsResponse, Tool>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = toolsList(clientConfig, toolkitId, count, perPage, options)
+            val found = answer.tools.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolsListHealthOperation {
     /**
-     * Returns availability and latency for each catalog tool over the requested window, sorted by provider and then
-     * tool slug. A tool with no calls in the window is listed with `data_status` `HEALTH_DATA_STATUS_NO_DATA`. Metrics
-     * are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers are not
-     * included. Offset-paged with page and `per_page`.
+     * Returns availability and latency for each catalog tool over the requested window, sorted by
+     * provider and then tool slug. A tool with no calls in the window is listed with `data_status`
+     * `HEALTH_DATA_STATUS_NO_DATA`. Metrics are aggregated across all customers; request volumes
+     * are not reported. Tools of your team's MCP servers are not included. Offset-paged with page
+     * and `per_page`.
      *
-     * @param provider Optional provider ID, matched exactly, to return only that
-     *   provider's tools.
+     * @param provider Optional provider ID, matched exactly, to return only that provider's tools.
      * @param window Window to aggregate over. Defaults to twenty-four hours. -
-     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`:
-     *   One hour; history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`:
-     *   Twenty-four hours; history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`:
-     *   Seven days; history points are 6 hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty
-     *   days; history points are 24 hours.
+     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`: One hour;
+     *   history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`: Twenty-four hours;
+     *   history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`: Seven days; history points are 6
+     *   hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
      */
@@ -153,26 +159,41 @@ internal object ActionGatewayToolsListHealthOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListToolHealthResponse {
-        return toolsListHealthWithRawResponse(clientConfig, provider, window, page, perPage, options).data
+        return toolsListHealthWithRawResponse(
+                clientConfig,
+                provider,
+                window,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [toolsListHealth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolsListHealth], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolsListHealthWithRawResponse(
         clientConfig: ClientConfig,
         provider: String? = null,
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListToolHealthResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListToolHealthResponse>(
@@ -180,39 +201,40 @@ internal object ActionGatewayToolsListHealthOperation {
                 "GET",
                 "/v2/action-gateway/tools/health",
                 config = clientConfig,
-                query = mapOf(
-                    "provider" to SdkClient.queryValue(provider),
-                    "window" to SdkClient.queryValue(window),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "provider" to SdkClient.queryValue(provider),
+                        "window" to SdkClient.queryValue(window),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "toolsListHealth",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns availability and latency for each catalog tool over the requested window, sorted by provider and then
-     * tool slug. A tool with no calls in the window is listed with `data_status` `HEALTH_DATA_STATUS_NO_DATA`. Metrics
-     * are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers are not
-     * included. Offset-paged with page and `per_page`.
+     * Returns availability and latency for each catalog tool over the requested window, sorted by
+     * provider and then tool slug. A tool with no calls in the window is listed with `data_status`
+     * `HEALTH_DATA_STATUS_NO_DATA`. Metrics are aggregated across all customers; request volumes
+     * are not reported. Tools of your team's MCP servers are not included. Offset-paged with page
+     * and `per_page`.
      *
-     * @param provider Optional provider ID, matched exactly, to return only that
-     *   provider's tools.
+     * @param provider Optional provider ID, matched exactly, to return only that provider's tools.
      * @param window Window to aggregate over. Defaults to twenty-four hours. -
-     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`:
-     *   One hour; history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`:
-     *   Twenty-four hours; history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`:
-     *   Seven days; history points are 6 hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty
-     *   days; history points are 24 hours.
+     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`: One hour;
+     *   history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`: Twenty-four hours;
+     *   history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`: Seven days; history points are 6
+     *   hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
      */
@@ -222,7 +244,7 @@ internal object ActionGatewayToolsListHealthOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolHealth> =
         sdkItems(toolsListHealthPages(clientConfig, provider, window, page, perPage, options))
 
@@ -233,31 +255,31 @@ internal object ActionGatewayToolsListHealthOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListToolHealthResponse, ToolHealth>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = toolsListHealth(clientConfig, provider, window, count, perPage, options)
-        val found = answer.tools.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListToolHealthResponse, ToolHealth>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = toolsListHealth(clientConfig, provider, window, count, perPage, options)
+            val found = answer.tools.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolsListHealthProvidersOperation {
     /**
-     * Returns availability and latency for each catalog provider over the requested window, sorted by provider ID.
-     * Metrics are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers
-     * are not included. Offset-paged with page and `per_page`.
+     * Returns availability and latency for each catalog provider over the requested window, sorted
+     * by provider ID. Metrics are aggregated across all customers; request volumes are not
+     * reported. Tools of your team's MCP servers are not included. Offset-paged with page and
+     * `per_page`.
      *
-     * @param provider Optional provider ID, matched exactly, to return only that
-     *   provider.
+     * @param provider Optional provider ID, matched exactly, to return only that provider.
      * @param window Window to aggregate over. Defaults to twenty-four hours. -
-     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`:
-     *   One hour; history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`:
-     *   Twenty-four hours; history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`:
-     *   Seven days; history points are 6 hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty
-     *   days; history points are 24 hours.
+     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`: One hour;
+     *   history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`: Twenty-four hours;
+     *   history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`: Seven days; history points are 6
+     *   hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
      */
@@ -267,13 +289,22 @@ internal object ActionGatewayToolsListHealthProvidersOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProviderHealthResponse {
-        return toolsListHealthProvidersWithRawResponse(clientConfig, provider, window, page, perPage, options).data
+        return toolsListHealthProvidersWithRawResponse(
+                clientConfig,
+                provider,
+                window,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [toolsListHealthProviders], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [toolsListHealthProviders], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun toolsListHealthProvidersWithRawResponse(
         clientConfig: ClientConfig,
@@ -281,14 +312,18 @@ internal object ActionGatewayToolsListHealthProvidersOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListProviderHealthResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListProviderHealthResponse>(
@@ -296,38 +331,39 @@ internal object ActionGatewayToolsListHealthProvidersOperation {
                 "GET",
                 "/v2/action-gateway/tools/health/providers",
                 config = clientConfig,
-                query = mapOf(
-                    "provider" to SdkClient.queryValue(provider),
-                    "window" to SdkClient.queryValue(window),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "provider" to SdkClient.queryValue(provider),
+                        "window" to SdkClient.queryValue(window),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "toolsListHealthProviders",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns availability and latency for each catalog provider over the requested window, sorted by provider ID.
-     * Metrics are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers
-     * are not included. Offset-paged with page and `per_page`.
+     * Returns availability and latency for each catalog provider over the requested window, sorted
+     * by provider ID. Metrics are aggregated across all customers; request volumes are not
+     * reported. Tools of your team's MCP servers are not included. Offset-paged with page and
+     * `per_page`.
      *
-     * @param provider Optional provider ID, matched exactly, to return only that
-     *   provider.
+     * @param provider Optional provider ID, matched exactly, to return only that provider.
      * @param window Window to aggregate over. Defaults to twenty-four hours. -
-     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`:
-     *   One hour; history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`:
-     *   Twenty-four hours; history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`:
-     *   Seven days; history points are 6 hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty
-     *   days; history points are 24 hours.
+     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`: One hour;
+     *   history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`: Twenty-four hours;
+     *   history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`: Seven days; history points are 6
+     *   hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
      */
@@ -337,9 +373,11 @@ internal object ActionGatewayToolsListHealthProvidersOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProviderHealth> =
-        sdkItems(toolsListHealthProvidersPages(clientConfig, provider, window, page, perPage, options))
+        sdkItems(
+            toolsListHealthProvidersPages(clientConfig, provider, window, page, perPage, options)
+        )
 
     /** The pages of [toolsListHealthProvidersPaginated], each with the answer it came in. */
     fun toolsListHealthProvidersPages(
@@ -348,50 +386,61 @@ internal object ActionGatewayToolsListHealthProvidersOperation {
         window: ToolsListHealthWindow? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListProviderHealthResponse, ProviderHealth>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = toolsListHealthProviders(clientConfig, provider, window, count, perPage, options)
-        val found = answer.providers.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListProviderHealthResponse, ProviderHealth>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                toolsListHealthProviders(clientConfig, provider, window, count, perPage, options)
+            val found = answer.providers.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolsGetHealthOperation {
     /**
-     * Returns availability and latency for one catalog tool over the requested window, optionally with a history
-     * series. Metrics are aggregated across all customers; request volumes are not reported. Returns 404 when
-     * `tool_slug` is not a catalog tool.
+     * Returns availability and latency for one catalog tool over the requested window, optionally
+     * with a history series. Metrics are aggregated across all customers; request volumes are not
+     * reported. Returns 404 when `tool_slug` is not a catalog tool.
      *
      * @param toolSlug Catalog tool slug, for example `exa_search`. Required.
      * @param window Window to aggregate over. Defaults to twenty-four hours. -
-     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`:
-     *   One hour; history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`:
-     *   Twenty-four hours; history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`:
-     *   Seven days; history points are 6 hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty
-     *   days; history points are 24 hours.
-     * @param includeHistory Additionally returns the window split into
-     *   resolution-aligned points (the history field below).
+     *   `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours. - `HEALTH_WINDOW_ONE_HOUR`: One hour;
+     *   history points are 10 minutes. - `HEALTH_WINDOW_TWENTY_FOUR_HOURS`: Twenty-four hours;
+     *   history points are 1 hour. - `HEALTH_WINDOW_SEVEN_DAYS`: Seven days; history points are 6
+     *   hours. - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
+     * @param includeHistory Additionally returns the window split into resolution-aligned points
+     *   (the history field below).
      */
     suspend fun toolsGetHealth(
         clientConfig: ClientConfig,
         toolSlug: String,
         window: ToolsListHealthWindow? = null,
         includeHistory: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetToolHealthResponse {
-        return toolsGetHealthWithRawResponse(clientConfig, toolSlug, window, includeHistory, options).data
+        return toolsGetHealthWithRawResponse(
+                clientConfig,
+                toolSlug,
+                window,
+                includeHistory,
+                options,
+            )
+            .data
     }
 
-    /** [toolsGetHealth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolsGetHealth], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolsGetHealthWithRawResponse(
         clientConfig: ClientConfig,
         toolSlug: String,
         window: ToolsListHealthWindow? = null,
         includeHistory: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetToolHealthResponse> {
         return SdkClient.request<GetToolHealthResponse>(
             SdkClient.RequestSpec(
@@ -399,20 +448,22 @@ internal object ActionGatewayToolsGetHealthOperation {
                 "/v2/action-gateway/tools/health/tools" +
                     "/${SdkClient.encodePathSegment(toolSlug, name = "tool_slug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "window" to SdkClient.queryValue(window),
-                    "include_history" to SdkClient.queryValue(includeHistory)
-                ),
+                query =
+                    mapOf(
+                        "window" to SdkClient.queryValue(window),
+                        "include_history" to SdkClient.queryValue(includeHistory),
+                    ),
                 operationId = "toolsGetHealth",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -420,18 +471,24 @@ internal object ActionGatewayToolsGetHealthOperation {
 
 internal object ActionGatewayToolsListProvidersOperation {
     /**
-     * Returns the active catalog providers with at least one released tool, sorted by display name, with the credential
-     * kinds each accepts and the parameters a connection or team credential needs. Your team's MCP servers are listed
-     * separately under `/v2/action-gateway/mcp-servers`.
+     * Returns the active catalog providers with at least one released tool, sorted by display name,
+     * with the credential kinds each accepts and the parameters a connection or team credential
+     * needs. Your team's MCP servers are listed separately under `/v2/action-gateway/mcp-servers`.
      */
-    suspend fun toolsListProviders(clientConfig: ClientConfig, options: RequestOptions? = null): ListProvidersResponse {
+    suspend fun toolsListProviders(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ListProvidersResponse {
         return toolsListProvidersWithRawResponse(clientConfig, options).data
     }
 
-    /** [toolsListProviders], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolsListProviders], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun toolsListProvidersWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListProvidersResponse> {
         return SdkClient.request<ListProvidersResponse>(
             SdkClient.RequestSpec(
@@ -440,12 +497,13 @@ internal object ActionGatewayToolsListProvidersOperation {
                 config = clientConfig,
                 operationId = "toolsListProviders",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -453,41 +511,52 @@ internal object ActionGatewayToolsListProvidersOperation {
 
 internal object ActionGatewayToolsListSearchProvidersOperation {
     /**
-     * Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description
-     * contains query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is
-     * reported.
+     * Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name,
+     * or description contains query, case-insensitively, sorted by name. Cursor-paged with
+     * `page_size` and `page_token`; no total is reported.
      *
-     * @param query Matched case-insensitively as a substring of name,
-     *   `display_name`, or description. It does not match the titles of the tools a
-     *   provider owns: "providers owning a tool that matches" is a tool search grouped
-     *   by the provider field of each result.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same query; otherwise the request is rejected with 400.
+     * @param query Matched case-insensitively as a substring of name, `display_name`, or
+     *   description. It does not match the titles of the tools a provider owns: "providers owning a
+     *   tool that matches" is a tool search grouped by the provider field of each result.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same
+     *   query; otherwise the request is rejected with 400.
      */
     suspend fun toolsListSearchProviders(
         clientConfig: ClientConfig,
         query: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchProvidersResponse {
-        return toolsListSearchProvidersWithRawResponse(clientConfig, query, pageSize, pageToken, options).data
+        return toolsListSearchProvidersWithRawResponse(
+                clientConfig,
+                query,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [toolsListSearchProviders], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [toolsListSearchProviders], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun toolsListSearchProvidersWithRawResponse(
         clientConfig: ClientConfig,
         query: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchProvidersResponse> {
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<SearchProvidersResponse>(
@@ -495,44 +564,45 @@ internal object ActionGatewayToolsListSearchProvidersOperation {
                 "GET",
                 "/v2/action-gateway/tools/providers/search",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "toolsListSearchProviders",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description
-     * contains query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is
-     * reported.
+     * Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name,
+     * or description contains query, case-insensitively, sorted by name. Cursor-paged with
+     * `page_size` and `page_token`; no total is reported.
      *
-     * @param query Matched case-insensitively as a substring of name,
-     *   `display_name`, or description. It does not match the titles of the tools a
-     *   provider owns: "providers owning a tool that matches" is a tool search grouped
-     *   by the provider field of each result.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same query; otherwise the request is rejected with 400.
+     * @param query Matched case-insensitively as a substring of name, `display_name`, or
+     *   description. It does not match the titles of the tools a provider owns: "providers owning a
+     *   tool that matches" is a tool search grouped by the provider field of each result.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same
+     *   query; otherwise the request is rejected with 400.
      */
     fun toolsListSearchProvidersPaginated(
         clientConfig: ClientConfig,
         query: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProviderSummary> =
         sdkItems(toolsListSearchProvidersPages(clientConfig, query, pageSize, pageToken, options))
 
@@ -542,38 +612,39 @@ internal object ActionGatewayToolsListSearchProvidersOperation {
         query: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchProvidersResponse, ProviderSummary>> = sdkPages(pageToken) { position ->
-        val answer = toolsListSearchProviders(clientConfig, query, pageSize, position, options)
-        val found = answer.providers.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchProvidersResponse, ProviderSummary>> =
+        sdkPages(pageToken) { position ->
+            val answer = toolsListSearchProviders(clientConfig, query, pageSize, position, options)
+            val found = answer.providers.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolsListSearchOperation {
     /**
-     * Returns the tools your team can use that match query, optionally restricted to some providers or to the members
-     * of one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then
-     * name or title prefixes, then name or title substrings, then other matches. Cursor-paged with `page_size` and
-     * `page_token`; no total is reported.
+     * Returns the tools your team can use that match query, optionally restricted to some providers
+     * or to the members of one of your toolbelts. Results are ranked across the whole result set:
+     * exact tool name matches first, then name or title prefixes, then name or title substrings,
+     * then other matches. Cursor-paged with `page_size` and `page_token`; no total is reported.
      *
-     * @param query Matched case- and accent-insensitively as a substring of the
-     *   tool's name, title, description, category, provider ID, or tool slug. Empty
-     *   matches every tool your team can use.
-     * @param provider Restricts results to these provider IDs, OR'd together. Repeat
-     *   the parameter to select several. An unknown ID matches nothing.
-     * @param toolbelt Restricts results to the members of that toolbelt of your team
-     *   at its latest version, combined with query and provider as AND. Members are
-     *   matched at the version the toolbelt pins, which is the same set and the same
-     *   versions `GET /v2/action-gateway/toolbelts/{name}` reports. An unknown or
-     *   deleted toolbelt returns 404 rather than an empty page.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken A `next_page_token` from the preceding response. It is pinned
-     *   to the query and filters that produced it: replaying one against a different
-     *   search is rejected with 400, not a silent restart from the top.
+     * @param query Matched case- and accent-insensitively as a substring of the tool's name, title,
+     *   description, category, provider ID, or tool slug. Empty matches every tool your team can
+     *   use.
+     * @param provider Restricts results to these provider IDs, OR'd together. Repeat the parameter
+     *   to select several. An unknown ID matches nothing.
+     * @param toolbelt Restricts results to the members of that toolbelt of your team at its latest
+     *   version, combined with query and provider as AND. Members are matched at the version the
+     *   toolbelt pins, which is the same set and the same versions `GET
+     *   /v2/action-gateway/toolbelts/{name}` reports. An unknown or deleted toolbelt returns 404
+     *   rather than an empty page.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken A `next_page_token` from the preceding response. It is pinned to the query
+     *   and filters that produced it: replaying one against a different search is rejected with
+     *   400, not a silent restart from the top.
      */
     suspend fun toolsListSearch(
         clientConfig: ClientConfig,
@@ -582,20 +653,24 @@ internal object ActionGatewayToolsListSearchOperation {
         toolbelt: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchToolsResponse {
         return toolsListSearchWithRawResponse(
-            clientConfig,
-            query,
-            provider,
-            toolbelt,
-            pageSize,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                query,
+                provider,
+                toolbelt,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [toolsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolsListSearchWithRawResponse(
         clientConfig: ClientConfig,
         query: String? = null,
@@ -603,10 +678,14 @@ internal object ActionGatewayToolsListSearchOperation {
         toolbelt: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchToolsResponse> {
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<SearchToolsResponse>(
@@ -614,48 +693,50 @@ internal object ActionGatewayToolsListSearchOperation {
                 "GET",
                 "/v2/action-gateway/tools/search",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "provider" to SdkClient.queryValue(provider),
-                    "toolbelt" to SdkClient.queryValue(toolbelt),
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "provider" to SdkClient.queryValue(provider),
+                        "toolbelt" to SdkClient.queryValue(toolbelt),
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "toolsListSearch",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the tools your team can use that match query, optionally restricted to some providers or to the members
-     * of one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then
-     * name or title prefixes, then name or title substrings, then other matches. Cursor-paged with `page_size` and
-     * `page_token`; no total is reported.
+     * Returns the tools your team can use that match query, optionally restricted to some providers
+     * or to the members of one of your toolbelts. Results are ranked across the whole result set:
+     * exact tool name matches first, then name or title prefixes, then name or title substrings,
+     * then other matches. Cursor-paged with `page_size` and `page_token`; no total is reported.
      *
-     * @param query Matched case- and accent-insensitively as a substring of the
-     *   tool's name, title, description, category, provider ID, or tool slug. Empty
-     *   matches every tool your team can use.
-     * @param provider Restricts results to these provider IDs, OR'd together. Repeat
-     *   the parameter to select several. An unknown ID matches nothing.
-     * @param toolbelt Restricts results to the members of that toolbelt of your team
-     *   at its latest version, combined with query and provider as AND. Members are
-     *   matched at the version the toolbelt pins, which is the same set and the same
-     *   versions `GET /v2/action-gateway/toolbelts/{name}` reports. An unknown or
-     *   deleted toolbelt returns 404 rather than an empty page.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken A `next_page_token` from the preceding response. It is pinned
-     *   to the query and filters that produced it: replaying one against a different
-     *   search is rejected with 400, not a silent restart from the top.
+     * @param query Matched case- and accent-insensitively as a substring of the tool's name, title,
+     *   description, category, provider ID, or tool slug. Empty matches every tool your team can
+     *   use.
+     * @param provider Restricts results to these provider IDs, OR'd together. Repeat the parameter
+     *   to select several. An unknown ID matches nothing.
+     * @param toolbelt Restricts results to the members of that toolbelt of your team at its latest
+     *   version, combined with query and provider as AND. Members are matched at the version the
+     *   toolbelt pins, which is the same set and the same versions `GET
+     *   /v2/action-gateway/toolbelts/{name}` reports. An unknown or deleted toolbelt returns 404
+     *   rather than an empty page.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken A `next_page_token` from the preceding response. It is pinned to the query
+     *   and filters that produced it: replaying one against a different search is rejected with
+     *   400, not a silent restart from the top.
      */
     fun toolsListSearchPaginated(
         clientConfig: ClientConfig,
@@ -664,9 +745,19 @@ internal object ActionGatewayToolsListSearchOperation {
         toolbelt: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolSearchResult> =
-        sdkItems(toolsListSearchPages(clientConfig, query, provider, toolbelt, pageSize, pageToken, options))
+        sdkItems(
+            toolsListSearchPages(
+                clientConfig,
+                query,
+                provider,
+                toolbelt,
+                pageSize,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [toolsListSearchPaginated], each with the answer it came in. */
     fun toolsListSearchPages(
@@ -676,29 +767,45 @@ internal object ActionGatewayToolsListSearchOperation {
         toolbelt: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchToolsResponse, ToolSearchResult>> = sdkPages(pageToken) { position ->
-        val answer = toolsListSearch(clientConfig, query, provider, toolbelt, pageSize, position, options)
-        val found = answer.tools.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchToolsResponse, ToolSearchResult>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                toolsListSearch(
+                    clientConfig,
+                    query,
+                    provider,
+                    toolbelt,
+                    pageSize,
+                    position,
+                    options,
+                )
+            val found = answer.tools.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolsListToolkitsOperation {
     /**
-     * Returns the providers (toolkits) whose tools your team can use: catalog providers with at least one released
-     * tool, plus your team's registered MCP servers.
+     * Returns the providers (toolkits) whose tools your team can use: catalog providers with at
+     * least one released tool, plus your team's registered MCP servers.
      */
-    suspend fun toolsListToolkits(clientConfig: ClientConfig, options: RequestOptions? = null): ListToolkitsResponse {
+    suspend fun toolsListToolkits(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ListToolkitsResponse {
         return toolsListToolkitsWithRawResponse(clientConfig, options).data
     }
 
-    /** [toolsListToolkits], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolsListToolkits], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun toolsListToolkitsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListToolkitsResponse> {
         return SdkClient.request<ListToolkitsResponse>(
             SdkClient.RequestSpec(
@@ -707,12 +814,13 @@ internal object ActionGatewayToolsListToolkitsOperation {
                 config = clientConfig,
                 operationId = "toolsListToolkits",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

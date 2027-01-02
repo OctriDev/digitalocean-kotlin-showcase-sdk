@@ -6,36 +6,24 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Data to create a knowledge base data source
- */
+/** Data to create a knowledge base data source */
 data class ApiCreateKnowledgeBaseDataSourceInputPublic(
-    /**
-     * AWS S3 Data Source
-     */
+    /** AWS S3 Data Source */
     @JsonProperty("aws_data_source") val awsDataSource: ApiAWSDataSource? = null,
     @JsonProperty("chunking_algorithm") val chunkingAlgorithm: ApiChunkingAlgorithm? = null,
     @JsonProperty("chunking_options") val chunkingOptions: ApiChunkingOptions? = null,
-    /**
-     * Knowledge base id
-     */
+    /** Knowledge base id */
     @JsonProperty("knowledge_base_uuid") val knowledgeBaseUuid: String? = null,
-    /**
-     * Spaces Bucket Data Source
-     */
+    /** Spaces Bucket Data Source */
     @JsonProperty("spaces_data_source") val spacesDataSource: ApiSpacesDataSource? = null,
-    /**
-     * WebCrawlerDataSource
-     */
-    @JsonProperty("web_crawler_data_source") val webCrawlerDataSource: ApiWebCrawlerDataSource? = null
+    /** WebCrawlerDataSource */
+    @JsonProperty("web_crawler_data_source")
+    val webCrawlerDataSource: ApiWebCrawlerDataSource? = null,
 ) : SdkResource()
 
-/**
- * Information about a newly created knowldege base data source
- */
+/** Information about a newly created knowldege base data source */
 data class ApiCreateKnowledgeBaseDataSourceOutput(
-    /**
-     * Data Source configuration for Knowledge Bases
-     */
-    @JsonProperty("knowledge_base_data_source") val knowledgeBaseDataSource: ApiKnowledgeBaseDataSource? = null
+    /** Data Source configuration for Knowledge Bases */
+    @JsonProperty("knowledge_base_data_source")
+    val knowledgeBaseDataSource: ApiKnowledgeBaseDataSource? = null
 ) : SdkResource()

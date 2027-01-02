@@ -12,148 +12,173 @@ import kotlinx.coroutines.flow.Flow
 
 class SnapshotsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
-     * be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of which
-     * will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to request
-     * filtered results by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
+     * To list all of the snapshots available on your account, send a GET request to
+     * `/v2/snapshots`. The response will be a JSON object with a key called `snapshots`. This will
+     * be set to an array of `snapshot` objects, each of which will contain the standard snapshot
+     * attributes. ### Filtering Results by Resource Type It's possible to request filtered results
+     * by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
      * based on Droplets, include the…
      */
     suspend fun list(
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SnapshotsResponse {
         return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsList(
             clientConfig,
             perPage,
             page,
             resourceType,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
-     * be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of which
-     * will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to request
-     * filtered results by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
+     * To list all of the snapshots available on your account, send a GET request to
+     * `/v2/snapshots`. The response will be a JSON object with a key called `snapshots`. This will
+     * be set to an array of `snapshot` objects, each of which will contain the standard snapshot
+     * attributes. ### Filtering Results by Resource Type It's possible to request filtered results
+     * by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
      * based on Droplets, include the…
      */
     fun listPaginated(
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Snapshots> {
         return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsListPaginated(
             clientConfig,
             perPage,
             page,
             resourceType,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
-     * be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of which
-     * will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to request
-     * filtered results by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
+     * To list all of the snapshots available on your account, send a GET request to
+     * `/v2/snapshots`. The response will be a JSON object with a key called `snapshots`. This will
+     * be set to an array of `snapshot` objects, each of which will contain the standard snapshot
+     * attributes. ### Filtering Results by Resource Type It's possible to request filtered results
+     * by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
      * based on Droplets, include the…
      */
     fun listPages(
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SnapshotsResponse, Snapshots>> {
         return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsListPages(
             clientConfig,
             perPage,
             page,
             resourceType,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve information about a snapshot, send a GET request to `/v2/snapshots/$SNAPSHOT_ID`. The response will
-     * be a JSON object with a key called `snapshot`. The value of this will be an snapshot object containing the
-     * standard snapshot attributes.
+     * To retrieve information about a snapshot, send a GET request to `/v2/snapshots/$SNAPSHOT_ID`.
+     * The response will be a JSON object with a key called `snapshot`. The value of this will be an
+     * snapshot object containing the standard snapshot attributes.
      */
-    suspend fun get(snapshotId: SnapshotsGetSnapshotId, options: RequestOptions? = null): SnapshotsExisting {
-        return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsGet(clientConfig, snapshotId, options)
+    suspend fun get(
+        snapshotId: SnapshotsGetSnapshotId,
+        options: RequestOptions? = null,
+    ): SnapshotsExisting {
+        return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsGet(
+            clientConfig,
+            snapshotId,
+            options,
+        )
     }
 
     /**
-     * Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To delete a snapshot, send a
-     * DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204 will be given. This indicates that the request
-     * was processed successfully, but that no response body is needed.
+     * Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To
+     * delete a snapshot, send a DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204
+     * will be given. This indicates that the request was processed successfully, but that no
+     * response body is needed.
      */
     suspend fun delete(snapshotId: SnapshotsGetSnapshotId, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsDelete(
             clientConfig,
             snapshotId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SnapshotsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SnapshotsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response
-         * will be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each
-         * of which will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible
-         * to request filtered results by including certain query parameters. #### List Droplet Snapshots To retrieve
-         * only snapshots based on Droplets, include the…
+         * To list all of the snapshots available on your account, send a GET request to
+         * `/v2/snapshots`. The response will be a JSON object with a key called `snapshots`. This
+         * will be set to an array of `snapshot` objects, each of which will contain the standard
+         * snapshot attributes. ### Filtering Results by Resource Type It's possible to request
+         * filtered results by including certain query parameters. #### List Droplet Snapshots To
+         * retrieve only snapshots based on Droplets, include the…
          */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
             resourceType: SnapshotsListResourceType? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SnapshotsResponse> {
-            return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsListWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                resourceType,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.SnapshotsMethods
+                .snapshotsListWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    resourceType,
+                    options,
+                )
         }
 
         /**
-         * To retrieve information about a snapshot, send a GET request to `/v2/snapshots/$SNAPSHOT_ID`. The response
-         * will be a JSON object with a key called `snapshot`. The value of this will be an snapshot object containing
-         * the standard snapshot attributes.
+         * To retrieve information about a snapshot, send a GET request to
+         * `/v2/snapshots/$SNAPSHOT_ID`. The response will be a JSON object with a key called
+         * `snapshot`. The value of this will be an snapshot object containing the standard snapshot
+         * attributes.
          */
         suspend fun get(
             snapshotId: SnapshotsGetSnapshotId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SnapshotsExisting> {
-            return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsGetWithRawResponse(
-                clientConfig,
-                snapshotId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.SnapshotsMethods
+                .snapshotsGetWithRawResponse(
+                    clientConfig,
+                    snapshotId,
+                    options,
+                )
         }
 
         /**
-         * Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To delete a snapshot,
-         * send a DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204 will be given. This indicates that the
-         * request was processed successfully, but that no response body is needed.
+         * Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To
+         * delete a snapshot, send a DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204
+         * will be given. This indicates that the request was processed successfully, but that no
+         * response body is needed.
          */
-        suspend fun delete(snapshotId: SnapshotsGetSnapshotId, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.SnapshotsMethods.snapshotsDeleteWithRawResponse(
-                clientConfig,
-                snapshotId,
-                options
-            )
+        suspend fun delete(
+            snapshotId: SnapshotsGetSnapshotId,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.SnapshotsMethods
+                .snapshotsDeleteWithRawResponse(
+                    clientConfig,
+                    snapshotId,
+                    options,
+                )
         }
-
     }
 }

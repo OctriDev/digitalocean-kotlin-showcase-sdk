@@ -12,9 +12,9 @@ import dev.octri.showcase.digitalocean.models.AppsDeploymentResponse
 
 internal object AppsRestartOperation {
     /**
-     * Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
-     * `components` to limit the restart; omit it to restart all components. A successful response includes the
-     * resulting deployment object.
+     * Triggers a rolling restart of an app, either across all components or only the components you
+     * specify. Pass `components` to limit the restart; omit it to restart all components. A
+     * successful response includes the resulting deployment object.
      *
      * Perform a rolling restart of all or specific components in an app.
      *
@@ -24,17 +24,20 @@ internal object AppsRestartOperation {
         clientConfig: ClientConfig,
         appId: String,
         components: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsDeploymentResponse {
         return appsRestartWithRawResponse(clientConfig, appId, components, options).data
     }
 
-    /** [appsRestart], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsRestart], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsRestartWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         components: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsDeploymentResponse> {
         return SdkClient.request<AppsDeploymentResponse>(
             SdkClient.RequestSpec(
@@ -44,13 +47,14 @@ internal object AppsRestartOperation {
                 body = SdkClient.bodyMap("components" to SdkClient.omitIfNull(components)),
                 operationId = "appsRestart",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

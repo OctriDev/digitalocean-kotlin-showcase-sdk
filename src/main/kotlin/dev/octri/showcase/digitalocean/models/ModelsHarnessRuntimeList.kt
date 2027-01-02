@@ -8,54 +8,43 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class ListAgentConfigsResponse(
     val configs: List<AgentConfigSummary>? = null,
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
 data class ListCheckpointsResponse(
-    /**
-     * Newest first.
-     */
+    /** Newest first. */
     val checkpoints: List<Checkpoint>? = null,
-    /**
-     * Opaque cursor for the next page. Empty when there are no further pages.
-     */
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    /** Opaque cursor for the next page. Empty when there are no further pages. */
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
 data class ListReusableSessionsResponse(
     val sessions: List<ReusableSession>? = null,
-    /**
-     * Opaque cursor for the next page. Empty when there are no further pages.
-     */
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    /** Opaque cursor for the next page. Empty when there are no further pages. */
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
 data class ListTemplateBuildsResponse(
     val builds: List<SandboxTemplateBuild>? = null,
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
 data class ListTemplatesResponse(
     val templates: List<SandboxTemplate>? = null,
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
 data class ListTriggerExecutionsResponse(
     val executions: List<TriggerExecution>? = null,
-    /**
-     * Opaque cursor for the next page. Empty when there are no further pages.
-     */
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    /** Opaque cursor for the next page. Empty when there are no further pages. */
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
 data class ListTriggersResponse(
     val triggers: List<Trigger>? = null,
-    /**
-     * Opaque cursor for the next page. Empty when there are no further pages.
-     */
-    @JsonProperty("next_page_token") val nextPageToken: String? = null
+    /** Opaque cursor for the next page. Empty when there are no further pages. */
+    @JsonProperty("next_page_token") val nextPageToken: String? = null,
 ) : SdkResource()
 
-data class ListWebhookProvidersResponse(
-    val providers: List<WebhookProvider>? = null
-) : SdkResource()
+data class ListWebhookProvidersResponse(val providers: List<WebhookProvider>? = null) :
+    SdkResource()

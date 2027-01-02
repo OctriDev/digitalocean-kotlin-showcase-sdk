@@ -22,170 +22,143 @@ import kotlin.reflect.KProperty1
 
 typealias TagsArrayRead = List<String>
 
-data class Volume(
-    val volume: VolumeFull? = null
-) : SdkResource()
+data class Volume(val volume: VolumeFull? = null) : SdkResource()
 
 data class VolumeBase(
-    /**
-     * The unique identifier for the block storage volume.
-     */
+    /** The unique identifier for the block storage volume. */
     val id: String? = null,
     /**
-     * An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only
-     * be attached to a single Droplet.
+     * An array containing the IDs of the Droplets the volume is attached to. Note that at this
+     * time, a volume can only be attached to a single Droplet.
      */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
     /**
-     * A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters
-     * and "-", up to a limit of 64 characters. The name must begin with a letter.
+     * A human-readable name for the block storage volume. Must be lowercase and be composed only of
+     * numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
      */
     val name: String? = null,
-    /**
-     * An optional free-form text field to describe a block storage volume.
-     */
+    /** An optional free-form text field to describe a block storage volume. */
     val description: String? = null,
     /**
-     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
-     * snapshot.
+     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating
+     * a volume from a snapshot.
      */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the block storage volume was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the block
+     * storage volume was created.
      */
     @JsonProperty("created_at") val createdAt: String? = null,
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
-     * tags. Requires `tag:create` scope.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for
+     * either existing or new tags. Requires `tag:create` scope.
      */
     val tags: TagsArray? = null,
     /** The fields to send as null, such as `VolumeBase::dropletIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VolumeBase, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<VolumeBase, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class VolumeBaseRead(
-    /**
-     * The unique identifier for the block storage volume.
-     */
+    /** The unique identifier for the block storage volume. */
     val id: String? = null,
     /**
-     * An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only
-     * be attached to a single Droplet.
+     * An array containing the IDs of the Droplets the volume is attached to. Note that at this
+     * time, a volume can only be attached to a single Droplet.
      */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
     /**
-     * A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters
-     * and "-", up to a limit of 64 characters. The name must begin with a letter.
+     * A human-readable name for the block storage volume. Must be lowercase and be composed only of
+     * numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
      */
     val name: String? = null,
-    /**
-     * An optional free-form text field to describe a block storage volume.
-     */
+    /** An optional free-form text field to describe a block storage volume. */
     val description: String? = null,
     /**
-     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
-     * snapshot.
+     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating
+     * a volume from a snapshot.
      */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the block storage volume was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the block
+     * storage volume was created.
      */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * A flat array of tag names as strings applied to the resource. Requires `tag:read` scope.
-     */
-    val tags: TagsArrayRead? = null
+    /** A flat array of tag names as strings applied to the resource. Requires `tag:read` scope. */
+    val tags: TagsArrayRead? = null,
 ) : SdkResource()
 
 data class VolumeBaseRequest(
     /**
-     * A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters
-     * and "-", up to a limit of 64 characters. The name must begin with a letter.
+     * A human-readable name for the block storage volume. Must be lowercase and be composed only of
+     * numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
      */
     val name: String? = null,
-    /**
-     * An optional free-form text field to describe a block storage volume.
-     */
+    /** An optional free-form text field to describe a block storage volume. */
     val description: String? = null,
     /**
-     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
-     * snapshot.
+     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating
+     * a volume from a snapshot.
      */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long? = null,
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
-     * tags. Requires `tag:create` scope.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for
+     * either existing or new tags. Requires `tag:create` scope.
      */
     val tags: TagsArray? = null,
-    /** The fields to send as null, such as `VolumeBaseRequest::tags`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VolumeBaseRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VolumeBaseRequest::tags`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VolumeBaseRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class VolumeFull(
-    /**
-     * The unique identifier for the block storage volume.
-     */
+    /** The unique identifier for the block storage volume. */
     val id: String? = null,
     /**
-     * An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only
-     * be attached to a single Droplet.
+     * An array containing the IDs of the Droplets the volume is attached to. Note that at this
+     * time, a volume can only be attached to a single Droplet.
      */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
     /**
-     * A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters
-     * and "-", up to a limit of 64 characters. The name must begin with a letter.
+     * A human-readable name for the block storage volume. Must be lowercase and be composed only of
+     * numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
      */
     val name: String? = null,
-    /**
-     * An optional free-form text field to describe a block storage volume.
-     */
+    /** An optional free-form text field to describe a block storage volume. */
     val description: String? = null,
     /**
-     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
-     * snapshot.
+     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating
+     * a volume from a snapshot.
      */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the block storage volume was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the block
+     * storage volume was created.
      */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * A flat array of tag names as strings applied to the resource. Requires `tag:read` scope.
-     */
+    /** A flat array of tag names as strings applied to the resource. Requires `tag:read` scope. */
     val tags: TagsArrayRead? = null,
     /**
-     * The region that the block storage volume is located in. When setting a region, the value should be the slug
-     * identifier for the region. When you query a block storage volume, the entire region object will be returned.
+     * The region that the block storage volume is located in. When setting a region, the value
+     * should be the slug identifier for the region. When you query a block storage volume, the
+     * entire region object will be returned.
      */
     val region: Region? = null,
-    /**
-     * The type of filesystem currently in-use on the volume.
-     */
+    /** The type of filesystem currently in-use on the volume. */
     @JsonProperty("filesystem_type") val filesystemType: String? = null,
-    /**
-     * The label currently applied to the filesystem.
-     */
-    @JsonProperty("filesystem_label") val filesystemLabel: String? = null
+    /** The label currently applied to the filesystem. */
+    @JsonProperty("filesystem_label") val filesystemLabel: String? = null,
 ) : SdkResource()
 
 data class Volumes(
-    /**
-     * Array of volumes.
-     */
+    /** Array of volumes. */
     val volumes: List<VolumeFull>,
     val meta: MetaMeta,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = VolumesCreateBody.Deserializer::class)
@@ -198,72 +171,74 @@ sealed interface VolumesCreateBody {
         ): VolumesCreateBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out VolumesCreateBody>> = listOf(
-                VolumesExt4Request::class.java,
-                VolumesXfs::class.java
-            )
-            dev.octri.showcase.digitalocean.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out VolumesCreateBody>> =
+                listOf(
+                    VolumesExt4Request::class.java,
+                    VolumesXfs::class.java,
+                )
+            dev.octri.showcase.digitalocean.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, VolumesCreateBody::class.java, "no VolumesCreateBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VolumesCreateBody::class.java,
+                        "no VolumesCreateBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VolumesExt4Request(
     /**
-     * A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters
-     * and "-", up to a limit of 64 characters. The name must begin with a letter.
+     * A human-readable name for the block storage volume. Must be lowercase and be composed only of
+     * numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
      */
     val name: String,
     /**
-     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
-     * snapshot.
+     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating
+     * a volume from a snapshot.
      */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
+    /** The slug identifier for the region where the resource will initially be available. */
     val region: RegionSlug,
-    /**
-     * An optional free-form text field to describe a block storage volume.
-     */
+    /** An optional free-form text field to describe a block storage volume. */
     val description: String? = null,
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
-     * tags. Requires `tag:create` scope.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for
+     * either existing or new tags. Requires `tag:create` scope.
      */
     val tags: TagsArray? = null,
-    /**
-     * The unique identifier for the volume snapshot from which to create the volume.
-     */
+    /** The unique identifier for the volume snapshot from which to create the volume. */
     @JsonProperty("snapshot_id") val snapshotId: String? = null,
     /**
-     * The name of the filesystem type to be used on the volume. When provided, the volume will automatically be
-     * formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`. Pre-formatted
-     * volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets
-     * created on or after April 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
+     * The name of the filesystem type to be used on the volume. When provided, the volume will
+     * automatically be formatted to the specified filesystem type. Currently, the available options
+     * are `ext4` and `xfs`. Pre-formatted volumes are automatically mounted when attached to
+     * Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April
+     * 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
      */
     @JsonProperty("filesystem_type") val filesystemType: String? = null,
     @JsonProperty("filesystem_label") val filesystemLabel: VolumeWriteFileSystemLabel? = null,
-    /** The fields to send as null, such as `VolumesExt4Request::undefined`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VolumesExt4Request, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VolumesExt4Request::undefined`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VolumesExt4Request, Any?>> = emptySet(),
 ) : SdkResource(), VolumesCreateBody {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The slug identifier for the region where the resource will initially be available.
- */
-class RegionSlug private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The slug identifier for the region where the resource will initially be available. */
+class RegionSlug private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RegionSlug && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -285,94 +260,84 @@ class RegionSlug private constructor(
         @JvmField val SYD1 = RegionSlug("syd1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RegionSlug(value)
+        @JvmStatic
+        fun fromValue(value: String) = RegionSlug(value)
     }
 }
 
-data class VolumeSnapshot(
-    val snapshot: Snapshots? = null
-) : SdkResource()
+data class VolumeSnapshot(val snapshot: Snapshots? = null) : SdkResource()
 
 data class VolumeSnapshotId(
-    /**
-     * The unique identifier for the volume snapshot from which to create the volume.
-     */
+    /** The unique identifier for the volume snapshot from which to create the volume. */
     @JsonProperty("snapshot_id") val snapshotId: String? = null
 ) : SdkResource()
 
 data class VolumeSnapshots(
     val meta: MetaMeta,
     val snapshots: List<Snapshots>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VolumesXfs(
     /**
-     * A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters
-     * and "-", up to a limit of 64 characters. The name must begin with a letter.
+     * A human-readable name for the block storage volume. Must be lowercase and be composed only of
+     * numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
      */
     val name: String,
     /**
-     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
-     * snapshot.
+     * The size of the block storage volume in GiB (1024^3). This field does not apply when creating
+     * a volume from a snapshot.
      */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Long,
-    /**
-     * The slug identifier for the region where the resource will initially be available.
-     */
+    /** The slug identifier for the region where the resource will initially be available. */
     val region: RegionSlug,
-    /**
-     * The unique identifier for the block storage volume.
-     */
+    /** The unique identifier for the block storage volume. */
     val id: String? = null,
     /**
-     * An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only
-     * be attached to a single Droplet.
+     * An array containing the IDs of the Droplets the volume is attached to. Note that at this
+     * time, a volume can only be attached to a single Droplet.
      */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null,
-    /**
-     * An optional free-form text field to describe a block storage volume.
-     */
+    /** An optional free-form text field to describe a block storage volume. */
     val description: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the block storage volume was
-     * created.
+     * A time value given in ISO8601 combined date and time format that represents when the block
+     * storage volume was created.
      */
     @JsonProperty("created_at") val createdAt: String? = null,
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
-     * tags. Requires `tag:create` scope.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for
+     * either existing or new tags. Requires `tag:create` scope.
      */
     val tags: TagsArray? = null,
-    /**
-     * The unique identifier for the volume snapshot from which to create the volume.
-     */
+    /** The unique identifier for the volume snapshot from which to create the volume. */
     @JsonProperty("snapshot_id") val snapshotId: String? = null,
     /**
-     * The name of the filesystem type to be used on the volume. When provided, the volume will automatically be
-     * formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`. Pre-formatted
-     * volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets
-     * created on or after April 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
+     * The name of the filesystem type to be used on the volume. When provided, the volume will
+     * automatically be formatted to the specified filesystem type. Currently, the available options
+     * are `ext4` and `xfs`. Pre-formatted volumes are automatically mounted when attached to
+     * Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April
+     * 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
      */
     @JsonProperty("filesystem_type") val filesystemType: String? = null,
     @JsonProperty("filesystem_label") val filesystemLabel: VolumeWriteFileSystemLabel? = null,
     /** The fields to send as null, such as `VolumesXfs::undefined`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VolumesXfs, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<VolumesXfs, Any?>> = emptySet(),
 ) : SdkResource(), VolumesCreateBody {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 typealias VolumeWriteFileSystemLabel = String
 
 data class VolumeWriteFileSystemType(
     /**
-     * The name of the filesystem type to be used on the volume. When provided, the volume will automatically be
-     * formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`. Pre-formatted
-     * volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets
-     * created on or after April 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
+     * The name of the filesystem type to be used on the volume. When provided, the volume will
+     * automatically be formatted to the specified filesystem type. Currently, the available options
+     * are `ext4` and `xfs`. Pre-formatted volumes are automatically mounted when attached to
+     * Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April
+     * 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
      */
     @JsonProperty("filesystem_type") val filesystemType: String? = null
 ) : SdkResource()

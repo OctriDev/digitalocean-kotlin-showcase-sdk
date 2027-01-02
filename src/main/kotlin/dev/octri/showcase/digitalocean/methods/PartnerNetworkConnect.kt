@@ -31,26 +31,16 @@ import kotlinx.coroutines.flow.Flow
 
 object PartnerNetworkConnect {
 
-    /**
-     * Optional BGP configurations
-     */
+    /** Optional BGP configurations */
     data class PartnerAttachmentWritableBgp(
-        /**
-         * IP of the DO router
-         */
+        /** IP of the DO router */
         @JsonProperty("local_router_ip") val localRouterIp: String,
-        /**
-         * IP of the Naas Provider router
-         */
+        /** IP of the Naas Provider router */
         @JsonProperty("peer_router_ip") val peerRouterIp: String,
-        /**
-         * ASN of the peer router
-         */
+        /** ASN of the peer router */
         @JsonProperty("peer_router_asn") val peerRouterAsn: Long,
-        /**
-         * BGP Auth Key
-         */
-        @JsonProperty("auth_key") val authKey: String
+        /** BGP Auth Key */
+        @JsonProperty("auth_key") val authKey: String,
     ) : SdkResource()
 
     /**
@@ -64,20 +54,27 @@ object PartnerNetworkConnect {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllPartnerAttachments {
         return partnerAttachmentsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [partnerAttachmentsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [partnerAttachmentsList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun partnerAttachmentsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllPartnerAttachments> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -89,16 +86,21 @@ object PartnerNetworkConnect {
                 "GET",
                 "/v2/partner_network_connect/attachments",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "partnerAttachmentsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -114,7 +116,7 @@ object PartnerNetworkConnect {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PartnerAttachment> =
         sdkItems(partnerAttachmentsListPages(clientConfig, perPage, page, options))
 
@@ -123,27 +125,30 @@ object PartnerNetworkConnect {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllPartnerAttachments, PartnerAttachment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = partnerAttachmentsList(clientConfig, perPage, count, options)
-        val found = answer.partnerAttachments.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllPartnerAttachments, PartnerAttachment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = partnerAttachmentsList(clientConfig, perPage, count, options)
+            val found = answer.partnerAttachments.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a partner attachment that connects VPCs through a partner network provider. Supply `name`,
-     * `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name must use alphanumeric
-     * characters, dashes, or periods, and the bandwidth and region must be supported values. A 202 response returns
-     * attachment details, including attached VPC network IDs and BGP configuration information.
+     * Creates a partner attachment that connects VPCs through a partner network provider. Supply
+     * `name`, `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name
+     * must use alphanumeric characters, dashes, or periods, and the bandwidth and region must be
+     * supported values. A 202 response returns attachment details, including attached VPC network
+     * IDs and BGP configuration information.
      *
-     * To create a new partner attachment, send a `POST` request to `/v2/partner_network_connect/attachments` with a
-     * JSON object containing the required configuration details.
+     * To create a new partner attachment, send a `POST` request to
+     * `/v2/partner_network_connect/attachments` with a JSON object containing the required
+     * configuration details.
      *
-     * @param name The name of the partner attachment. Must be unique and may only
-     *   contain alphanumeric characters, dashes, and periods.
+     * @param name The name of the partner attachment. Must be unique and may only contain
+     *   alphanumeric characters, dashes, and periods.
      * @param connectionBandwidthInMbps Bandwidth (in Mbps) of the connection.
      * @param region The region to create the partner attachment.
      * @param vpcIds An array of VPCs IDs.
@@ -161,24 +166,26 @@ object PartnerNetworkConnect {
         parentUuid: String? = null,
         bgp: PartnerAttachmentWritableBgp? = null,
         redundancyZone: PartnerAttachmentWritableRedundancyZoneEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachment {
         return partnerAttachmentsCreateWithRawResponse(
-            clientConfig,
-            name,
-            connectionBandwidthInMbps,
-            region,
-            naasProvider,
-            vpcIds,
-            parentUuid,
-            bgp,
-            redundancyZone,
-            options
-        ).data
+                clientConfig,
+                name,
+                connectionBandwidthInMbps,
+                region,
+                naasProvider,
+                vpcIds,
+                parentUuid,
+                bgp,
+                redundancyZone,
+                options,
+            )
+            .data
     }
 
     /**
-     * [partnerAttachmentsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [partnerAttachmentsCreate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun partnerAttachmentsCreateWithRawResponse(
         clientConfig: ClientConfig,
@@ -190,7 +197,7 @@ object PartnerNetworkConnect {
         parentUuid: String? = null,
         bgp: PartnerAttachmentWritableBgp? = null,
         redundancyZone: PartnerAttachmentWritableRedundancyZoneEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SinglePartnerAttachment> {
         Validation.validatePattern("name", name, "^[a-zA-Z0-9\\-\\.]+$")
 
@@ -201,26 +208,28 @@ object PartnerNetworkConnect {
                 "POST",
                 "/v2/partner_network_connect/attachments",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "connection_bandwidth_in_mbps" to connectionBandwidthInMbps,
-                    "region" to region,
-                    "naas_provider" to naasProvider,
-                    "vpc_ids" to vpcIds,
-                    "parent_uuid" to SdkClient.omitIfNull(parentUuid),
-                    "bgp" to SdkClient.omitIfNull(bgp),
-                    "redundancy_zone" to SdkClient.omitIfNull(redundancyZone)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "connection_bandwidth_in_mbps" to connectionBandwidthInMbps,
+                        "region" to region,
+                        "naas_provider" to naasProvider,
+                        "vpc_ids" to vpcIds,
+                        "parent_uuid" to SdkClient.omitIfNull(parentUuid),
+                        "bgp" to SdkClient.omitIfNull(bgp),
+                        "redundancy_zone" to SdkClient.omitIfNull(redundancyZone),
+                    ),
                 operationId = "partnerAttachmentsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -234,16 +243,19 @@ object PartnerNetworkConnect {
     suspend fun partnerAttachmentsGet(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachment {
         return partnerAttachmentsGetWithRawResponse(clientConfig, paId, options).data
     }
 
-    /** [partnerAttachmentsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [partnerAttachmentsGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun partnerAttachmentsGetWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SinglePartnerAttachment> {
         return SdkClient.request<SinglePartnerAttachment>(
             SdkClient.RequestSpec(
@@ -253,25 +265,27 @@ object PartnerNetworkConnect {
                 config = clientConfig,
                 operationId = "partnerAttachmentsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you want
-     * to change; attachment names may contain only letters, numbers, dashes, and periods, and `vpc_ids` must contain at
-     * least one ID. A 202 response returns attachment details, including attached VPC network IDs and BGP configuration
-     * information.
+     * Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply
+     * the fields you want to change; attachment names may contain only letters, numbers, dashes,
+     * and periods, and `vpc_ids` must contain at least one ID. A 202 response returns attachment
+     * details, including attached VPC network IDs and BGP configuration information.
      *
      * To update an existing partner attachment, send a `PATCH` request to
-     * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the fields to be updated.
+     * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the fields to
+     * be updated.
      *
      * @param paId A unique identifier for a partner attachment.
      */
@@ -279,19 +293,20 @@ object PartnerNetworkConnect {
         clientConfig: ClientConfig,
         paId: String,
         body: PartnerAttachmentUpdatable? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachment {
         return partnerAttachmentsPatchWithRawResponse(clientConfig, paId, body, options).data
     }
 
     /**
-     * [partnerAttachmentsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [partnerAttachmentsPatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun partnerAttachmentsPatchWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
         body: PartnerAttachmentUpdatable? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SinglePartnerAttachment> {
         return SdkClient.request<SinglePartnerAttachment>(
             SdkClient.RequestSpec(
@@ -302,13 +317,14 @@ object PartnerNetworkConnect {
                 body = body,
                 operationId = "partnerAttachmentsPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -322,18 +338,19 @@ object PartnerNetworkConnect {
     suspend fun partnerAttachmentsDelete(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachmentDeleting {
         return partnerAttachmentsDeleteWithRawResponse(clientConfig, paId, options).data
     }
 
     /**
-     * [partnerAttachmentsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [partnerAttachmentsDelete], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun partnerAttachmentsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SinglePartnerAttachmentDeleting> {
         return SdkClient.request<SinglePartnerAttachmentDeleting>(
             SdkClient.RequestSpec(
@@ -343,13 +360,14 @@ object PartnerNetworkConnect {
                 config = clientConfig,
                 operationId = "partnerAttachmentsDelete",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -363,19 +381,19 @@ object PartnerNetworkConnect {
     suspend fun partnerAttachmentsGetBgpAuthKey(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachmentBgpAuthKey {
         return partnerAttachmentsGetBgpAuthKeyWithRawResponse(clientConfig, paId, options).data
     }
 
     /**
-     * [partnerAttachmentsGetBgpAuthKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [partnerAttachmentsGetBgpAuthKey], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun partnerAttachmentsGetBgpAuthKeyWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SinglePartnerAttachmentBgpAuthKey> {
         return SdkClient.request<SinglePartnerAttachmentBgpAuthKey>(
             SdkClient.RequestSpec(
@@ -385,13 +403,14 @@ object PartnerNetworkConnect {
                 config = clientConfig,
                 operationId = "partnerAttachmentsGetBgpAuthKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -409,24 +428,35 @@ object PartnerNetworkConnect {
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllPartnerAttachmentRemoteRoutes {
-        return partnerAttachmentsListRemoteRoutesWithRawResponse(clientConfig, paId, perPage, page, options).data
+        return partnerAttachmentsListRemoteRoutesWithRawResponse(
+                clientConfig,
+                paId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [partnerAttachmentsListRemoteRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [partnerAttachmentsListRemoteRoutes], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun partnerAttachmentsListRemoteRoutesWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllPartnerAttachmentRemoteRoutes> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -439,16 +469,21 @@ object PartnerNetworkConnect {
                 "/v2/partner_network_connect/attachments" +
                     "/${SdkClient.encodePathSegment(paId, name = "pa_id")}/remote_routes",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "partnerAttachmentsListRemoteRoutes",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -466,25 +501,31 @@ object PartnerNetworkConnect {
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PartnerAttachmentRemoteRoute> =
-        sdkItems(partnerAttachmentsListRemoteRoutesPages(clientConfig, paId, perPage, page, options))
+        sdkItems(
+            partnerAttachmentsListRemoteRoutesPages(clientConfig, paId, perPage, page, options)
+        )
 
-    /** The pages of [partnerAttachmentsListRemoteRoutesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [partnerAttachmentsListRemoteRoutesPaginated], each with the answer it came in.
+     */
     fun partnerAttachmentsListRemoteRoutesPages(
         clientConfig: ClientConfig,
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllPartnerAttachmentRemoteRoutes, PartnerAttachmentRemoteRoute>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = partnerAttachmentsListRemoteRoutes(clientConfig, paId, perPage, count, options)
-        val found = answer.remoteRoutes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllPartnerAttachmentRemoteRoutes, PartnerAttachmentRemoteRoute>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                partnerAttachmentsListRemoteRoutes(clientConfig, paId, perPage, count, options)
+            val found = answer.remoteRoutes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To get the current service key for a partner attachment, send a `GET` request to
@@ -495,19 +536,19 @@ object PartnerNetworkConnect {
     suspend fun partnerAttachmentsGetServiceKey(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachmentServiceKey {
         return partnerAttachmentsGetServiceKeyWithRawResponse(clientConfig, paId, options).data
     }
 
     /**
-     * [partnerAttachmentsGetServiceKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [partnerAttachmentsGetServiceKey], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun partnerAttachmentsGetServiceKeyWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SinglePartnerAttachmentServiceKey> {
         return SdkClient.request<SinglePartnerAttachmentServiceKey>(
             SdkClient.RequestSpec(
@@ -517,40 +558,42 @@ object PartnerNetworkConnect {
                 config = clientConfig,
                 operationId = "partnerAttachmentsGetServiceKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * This operation generates a new service key for the specified partner attachment. The operation is asynchronous,
-     * and the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send a
-     * `GET` request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
+     * This operation generates a new service key for the specified partner attachment. The
+     * operation is asynchronous, and the response is an empty JSON object returned with a 202
+     * status code. To poll for the new service key, send a `GET` request to
+     * `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
      *
      * @param paId A unique identifier for a partner attachment.
      */
     suspend fun partnerAttachmentsCreateServiceKey(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return partnerAttachmentsCreateServiceKeyWithRawResponse(clientConfig, paId, options).data
     }
 
     /**
-     * [partnerAttachmentsCreateServiceKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [partnerAttachmentsCreateServiceKey], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun partnerAttachmentsCreateServiceKeyWithRawResponse(
         clientConfig: ClientConfig,
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -560,15 +603,15 @@ object PartnerNetworkConnect {
                 config = clientConfig,
                 operationId = "partnerAttachmentsCreateServiceKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

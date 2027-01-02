@@ -9,37 +9,29 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class EventsLogs(
-    /**
-     * ID of the particular event.
-     */
+    /** ID of the particular event. */
     val id: String? = null,
-    /**
-     * The name of cluster.
-     */
+    /** The name of cluster. */
     @JsonProperty("cluster_name") val clusterName: String? = null,
-    /**
-     * Type of the event.
-     */
+    /** Type of the event. */
     @JsonProperty("event_type") val eventType: EventsLogsEventTypeEnum? = null,
-    /**
-     * The time of the generation of a event.
-     */
-    @JsonProperty("create_time") val createTime: String? = null
+    /** The time of the generation of a event. */
+    @JsonProperty("create_time") val createTime: String? = null,
 ) : SdkResource()
 
-/**
- * Type of the event.
- */
-class EventsLogsEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EventsLogsEventTypeEnum && value == other.value
+/** Type of the event. */
+class EventsLogsEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EventsLogsEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CLUSTER_MAINTENANCE_PERFORM = EventsLogsEventTypeEnum("cluster_maintenance_perform")
+        @JvmField
+        val CLUSTER_MAINTENANCE_PERFORM = EventsLogsEventTypeEnum("cluster_maintenance_perform")
         @JvmField val CLUSTER_MASTER_PROMOTION = EventsLogsEventTypeEnum("cluster_master_promotion")
         @JvmField val CLUSTER_CREATE = EventsLogsEventTypeEnum("cluster_create")
         @JvmField val CLUSTER_UPDATE = EventsLogsEventTypeEnum("cluster_update")
@@ -48,10 +40,9 @@ class EventsLogsEventTypeEnum private constructor(
         @JvmField val CLUSTER_POWEROFF = EventsLogsEventTypeEnum("cluster_poweroff")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EventsLogsEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EventsLogsEventTypeEnum(value)
     }
 }
 
-data class EventsLogsResponse(
-    val events: List<EventsLogs>? = null
-) : SdkResource()
+data class EventsLogsResponse(val events: List<EventsLogs>? = null) : SdkResource()

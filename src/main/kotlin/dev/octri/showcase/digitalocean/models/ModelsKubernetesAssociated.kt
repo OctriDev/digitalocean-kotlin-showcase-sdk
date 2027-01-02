@@ -7,22 +7,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AssociatedKubernetesResource(
-    /**
-     * The ID of a resource associated with a Kubernetes cluster.
-     */
+    /** The ID of a resource associated with a Kubernetes cluster. */
     val id: String? = null,
-    /**
-     * The name of a resource associated with a Kubernetes cluster.
-     */
-    val name: String? = null
+    /** The name of a resource associated with a Kubernetes cluster. */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * An object containing the IDs of resources associated with a Kubernetes cluster.
- */
+/** An object containing the IDs of resources associated with a Kubernetes cluster. */
 data class AssociatedKubernetesResources(
     /**
-     * A list of names and IDs for associated load balancers that can be destroyed along with the cluster.
+     * A list of names and IDs for associated load balancers that can be destroyed along with the
+     * cluster.
      */
     @JsonProperty("load_balancers") val loadBalancers: List<AssociatedKubernetesResource>? = null,
     /**
@@ -30,7 +25,9 @@ data class AssociatedKubernetesResources(
      */
     val volumes: List<AssociatedKubernetesResource>? = null,
     /**
-     * A list of names and IDs for associated volume snapshots that can be destroyed along with the cluster.
+     * A list of names and IDs for associated volume snapshots that can be destroyed along with the
+     * cluster.
      */
-    @JsonProperty("volume_snapshots") val volumeSnapshots: List<AssociatedKubernetesResource>? = null
+    @JsonProperty("volume_snapshots")
+    val volumeSnapshots: List<AssociatedKubernetesResource>? = null,
 ) : SdkResource()

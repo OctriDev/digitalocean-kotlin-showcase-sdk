@@ -31,18 +31,18 @@ import kotlinx.coroutines.flow.Flow
 
 object Droplets {
     /**
-     * To list all Droplets in your account, send a GET request to `/v2/droplets`.
-     * The response body will be a JSON object with a key of `droplets`. This will be
-     * set to an array containing objects each representing a Droplet. These will
-     * contain the standard Droplet attributes.
+     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body
+     * will be a JSON object with a key of `droplets`. This will be set to an array containing
+     * objects each representing a Droplet. These will contain the standard Droplet attributes.
+     *
      * ### Filtering Results by Tag
-     * It's possible to request filtered results by including certain query parameters.
-     * To only list Droplets assigned to a specific tag, include the `tag_name` query
-     * parameter set to the name of the tag in your GET request. For example,
-     * `/v2/droplets?tag_name=$TAG_NAME`.
+     * It's possible to request filtered results by including certain query parameters. To only list
+     * Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name
+     * of the tag in your GET request. For example, `/v2/droplets?tag_name=$TAG_NAME`.
+     *
      * ### GPU Droplets
-     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set
-     * the `type` query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
+     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set the `type`
+     * query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
      */
     suspend fun dropletsList(
         clientConfig: ClientConfig,
@@ -51,7 +51,7 @@ object Droplets {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDroplets =
         dev.octri.showcase.digitalocean.methods.DropletsListOperation.dropletsList(
             clientConfig,
@@ -64,18 +64,18 @@ object Droplets {
         )
 
     /**
-     * To list all Droplets in your account, send a GET request to `/v2/droplets`.
-     * The response body will be a JSON object with a key of `droplets`. This will be
-     * set to an array containing objects each representing a Droplet. These will
-     * contain the standard Droplet attributes.
+     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body
+     * will be a JSON object with a key of `droplets`. This will be set to an array containing
+     * objects each representing a Droplet. These will contain the standard Droplet attributes.
+     *
      * ### Filtering Results by Tag
-     * It's possible to request filtered results by including certain query parameters.
-     * To only list Droplets assigned to a specific tag, include the `tag_name` query
-     * parameter set to the name of the tag in your GET request. For example,
-     * `/v2/droplets?tag_name=$TAG_NAME`.
+     * It's possible to request filtered results by including certain query parameters. To only list
+     * Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name
+     * of the tag in your GET request. For example, `/v2/droplets?tag_name=$TAG_NAME`.
+     *
      * ### GPU Droplets
-     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set
-     * the `type` query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
+     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set the `type`
+     * query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
      */
     suspend fun dropletsListWithRawResponse(
         clientConfig: ClientConfig,
@@ -84,7 +84,7 @@ object Droplets {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDroplets> =
         dev.octri.showcase.digitalocean.methods.DropletsListOperation.dropletsListWithRawResponse(
             clientConfig,
@@ -97,18 +97,19 @@ object Droplets {
         )
 
     /**
-     * Iterates through all pages: To list all Droplets in your account, send a GET request to `/v2/droplets`.
-     * The response body will be a JSON object with a key of `droplets`. This will be
-     * set to an array containing objects each representing a Droplet. These will
-     * contain the standard Droplet attributes.
+     * Iterates through all pages: To list all Droplets in your account, send a GET request to
+     * `/v2/droplets`. The response body will be a JSON object with a key of `droplets`. This will
+     * be set to an array containing objects each representing a Droplet. These will contain the
+     * standard Droplet attributes.
+     *
      * ### Filtering Results by Tag
-     * It's possible to request filtered results by including certain query parameters.
-     * To only list Droplets assigned to a specific tag, include the `tag_name` query
-     * parameter set to the name of the tag in your GET request. For example,
-     * `/v2/droplets?tag_name=$TAG_NAME`.
+     * It's possible to request filtered results by including certain query parameters. To only list
+     * Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name
+     * of the tag in your GET request. For example, `/v2/droplets?tag_name=$TAG_NAME`.
+     *
      * ### GPU Droplets
-     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set
-     * the `type` query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
+     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set the `type`
+     * query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
      */
     fun dropletsListPaginated(
         clientConfig: ClientConfig,
@@ -117,7 +118,7 @@ object Droplets {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Droplet> =
         dev.octri.showcase.digitalocean.methods.DropletsListOperation.dropletsListPaginated(
             clientConfig,
@@ -130,18 +131,18 @@ object Droplets {
         )
 
     /**
-     * To list all Droplets in your account, send a GET request to `/v2/droplets`.
-     * The response body will be a JSON object with a key of `droplets`. This will be
-     * set to an array containing objects each representing a Droplet. These will
-     * contain the standard Droplet attributes.
+     * To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body
+     * will be a JSON object with a key of `droplets`. This will be set to an array containing
+     * objects each representing a Droplet. These will contain the standard Droplet attributes.
+     *
      * ### Filtering Results by Tag
-     * It's possible to request filtered results by including certain query parameters.
-     * To only list Droplets assigned to a specific tag, include the `tag_name` query
-     * parameter set to the name of the tag in your GET request. For example,
-     * `/v2/droplets?tag_name=$TAG_NAME`.
+     * It's possible to request filtered results by including certain query parameters. To only list
+     * Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name
+     * of the tag in your GET request. For example, `/v2/droplets?tag_name=$TAG_NAME`.
+     *
      * ### GPU Droplets
-     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set
-     * the `type` query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
+     * By default, only non-GPU Droplets are returned. To list only GPU Droplets, set the `type`
+     * query parameter to `gpus`. For example, `/v2/droplets?type=gpus`.
      */
     fun dropletsListPages(
         clientConfig: ClientConfig,
@@ -150,7 +151,7 @@ object Droplets {
         tagName: String? = null,
         name: String? = null,
         type: DropletsListType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllDroplets, Droplet>> =
         dev.octri.showcase.digitalocean.methods.DropletsListOperation.dropletsListPages(
             clientConfig,
@@ -163,15 +164,16 @@ object Droplets {
         )
 
     /**
-     * Creates one or more Droplets using the supplied configuration. Include `size` and `image`, and provide either
-     * `name` for one Droplet or `names` for multiple Droplets; `names` supports up to ten Droplets per request. The 202
-     * response means the request was accepted for processing, not that creation is complete; use the returned `actions`
-     * links to check progress.
+     * Creates one or more Droplets using the supplied configuration. Include `size` and `image`,
+     * and provide either `name` for one Droplet or `names` for multiple Droplets; `names` supports
+     * up to ten Droplets per request. The 202 response means the request was accepted for
+     * processing, not that creation is complete; use the returned `actions` links to check
+     * progress.
      */
     suspend fun dropletsCreate(
         clientConfig: ClientConfig,
         body: DropletsCreateBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DropletsCreateResponse =
         dev.octri.showcase.digitalocean.methods.DropletsCreateOperation.dropletsCreate(
             clientConfig,
@@ -180,34 +182,35 @@ object Droplets {
         )
 
     /**
-     * Creates one or more Droplets using the supplied configuration. Include `size` and `image`, and provide either
-     * `name` for one Droplet or `names` for multiple Droplets; `names` supports up to ten Droplets per request. The 202
-     * response means the request was accepted for processing, not that creation is complete; use the returned `actions`
-     * links to check progress.
+     * Creates one or more Droplets using the supplied configuration. Include `size` and `image`,
+     * and provide either `name` for one Droplet or `names` for multiple Droplets; `names` supports
+     * up to ten Droplets per request. The 202 response means the request was accepted for
+     * processing, not that creation is complete; use the returned `actions` links to check
+     * progress.
      */
     suspend fun dropletsCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: DropletsCreateBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DropletsCreateResponse> =
-        dev.octri.showcase.digitalocean.methods.DropletsCreateOperation.dropletsCreateWithRawResponse(
-            clientConfig,
-            body,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsCreateOperation
+            .dropletsCreateWithRawResponse(
+                clientConfig,
+                body,
+                options,
+            )
 
     /**
-     * To delete **all** Droplets assigned to a specific tag, include the `tag_name`
-     * query parameter set to the name of the tag in your DELETE request. For
-     * example, `/v2/droplets?tag_name=$TAG_NAME`.
-     * This endpoint requires `tag:read` scope.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter
+     * set to the name of the tag in your DELETE request. For example,
+     * `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires `tag:read` scope. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      */
     suspend fun dropletsDestroyByTag(
         clientConfig: ClientConfig,
         tagName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.digitalocean.methods.DropletsDestroyByTagOperation.dropletsDestroyByTag(
             clientConfig,
@@ -216,23 +219,23 @@ object Droplets {
         )
 
     /**
-     * To delete **all** Droplets assigned to a specific tag, include the `tag_name`
-     * query parameter set to the name of the tag in your DELETE request. For
-     * example, `/v2/droplets?tag_name=$TAG_NAME`.
-     * This endpoint requires `tag:read` scope.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter
+     * set to the name of the tag in your DELETE request. For example,
+     * `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires `tag:read` scope. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      */
     suspend fun dropletsDestroyByTagWithRawResponse(
         clientConfig: ClientConfig,
         tagName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyByTagOperation.dropletsDestroyByTagWithRawResponse(
-            clientConfig,
-            tagName,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsDestroyByTagOperation
+            .dropletsDestroyByTagWithRawResponse(
+                clientConfig,
+                tagName,
+                options,
+            )
 
     /**
      * To show information about an individual Droplet, send a GET request to
@@ -241,7 +244,7 @@ object Droplets {
     suspend fun dropletsGet(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingDroplet =
         dev.octri.showcase.digitalocean.methods.DropletsGetOperation.dropletsGet(
             clientConfig,
@@ -256,7 +259,7 @@ object Droplets {
     suspend fun dropletsGetWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingDroplet> =
         dev.octri.showcase.digitalocean.methods.DropletsGetOperation.dropletsGetWithRawResponse(
             clientConfig,
@@ -265,11 +268,15 @@ object Droplets {
         )
 
     /**
-     * To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      */
-    suspend fun dropletsDestroy(clientConfig: ClientConfig, dropletId: Long, options: RequestOptions? = null): Unit =
+    suspend fun dropletsDestroy(
+        clientConfig: ClientConfig,
+        dropletId: Long,
+        options: RequestOptions? = null,
+    ): Unit =
         dev.octri.showcase.digitalocean.methods.DropletsDestroyOperation.dropletsDestroy(
             clientConfig,
             dropletId,
@@ -277,34 +284,34 @@ object Droplets {
         )
 
     /**
-     * To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`.
-     * A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful
+     * request will receive a 204 status code with no body in response. This indicates that the
+     * request was processed successfully.
      */
     suspend fun dropletsDestroyWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyOperation.dropletsDestroyWithRawResponse(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsDestroyOperation
+            .dropletsDestroyWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
      * To retrieve any backups associated with a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/backups`.
-     * You will get back a JSON object that has a `backups` key. This will be set to
-     * an array of backup objects, each of which contain the standard
-     * Droplet backup attributes.
+     * `/v2/droplets/$DROPLET_ID/backups`. You will get back a JSON object that has a `backups` key.
+     * This will be set to an array of backup objects, each of which contain the standard Droplet
+     * backup attributes.
      */
     suspend fun dropletsListBackups(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDropletBackups =
         dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation.dropletsListBackups(
             clientConfig,
@@ -316,261 +323,266 @@ object Droplets {
 
     /**
      * To retrieve any backups associated with a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/backups`.
-     * You will get back a JSON object that has a `backups` key. This will be set to
-     * an array of backup objects, each of which contain the standard
-     * Droplet backup attributes.
+     * `/v2/droplets/$DROPLET_ID/backups`. You will get back a JSON object that has a `backups` key.
+     * This will be set to an array of backup objects, each of which contain the standard Droplet
+     * backup attributes.
      */
     suspend fun dropletsListBackupsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDropletBackups> =
-        dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation.dropletsListBackupsWithRawResponse(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation
+            .dropletsListBackupsWithRawResponse(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To retrieve any backups associated with a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/backups`.
-     * You will get back a JSON object that has a `backups` key. This will be set to
-     * an array of backup objects, each of which contain the standard
-     * Droplet backup attributes.
+     * Iterates through all pages: To retrieve any backups associated with a Droplet, send a GET
+     * request to `/v2/droplets/$DROPLET_ID/backups`. You will get back a JSON object that has a
+     * `backups` key. This will be set to an array of backup objects, each of which contain the
+     * standard Droplet backup attributes.
      */
     fun dropletsListBackupsPaginated(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DropletSnapshot> =
-        dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation.dropletsListBackupsPaginated(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation
+            .dropletsListBackupsPaginated(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * To retrieve any backups associated with a Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/backups`.
-     * You will get back a JSON object that has a `backups` key. This will be set to
-     * an array of backup objects, each of which contain the standard
-     * Droplet backup attributes.
+     * `/v2/droplets/$DROPLET_ID/backups`. You will get back a JSON object that has a `backups` key.
+     * This will be set to an array of backup objects, each of which contain the standard Droplet
+     * backup attributes.
      */
     fun dropletsListBackupsPages(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllDropletBackups, DropletSnapshot>> =
-        dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation.dropletsListBackupsPages(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListBackupsOperation
+            .dropletsListBackupsPages(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To show information about an individual Droplet's backup policy, send a GET
-     * request to `/v2/droplets/$DROPLET_ID/backups/policy`.
+     * To show information about an individual Droplet's backup policy, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/backups/policy`.
      */
     suspend fun dropletsGetBackupPolicy(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DropletBackupPolicyResponse =
-        dev.octri.showcase.digitalocean.methods.DropletsGetBackupPolicyOperation.dropletsGetBackupPolicy(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsGetBackupPolicyOperation
+            .dropletsGetBackupPolicy(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To show information about an individual Droplet's backup policy, send a GET
-     * request to `/v2/droplets/$DROPLET_ID/backups/policy`.
+     * To show information about an individual Droplet's backup policy, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/backups/policy`.
      */
     suspend fun dropletsGetBackupPolicyWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DropletBackupPolicyResponse> =
-        dev.octri.showcase.digitalocean.methods.DropletsGetBackupPolicyOperation.dropletsGetBackupPolicyWithRawResponse(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsGetBackupPolicyOperation
+            .dropletsGetBackupPolicyWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To list information about the backup policies for all Droplets in the account,
-     * send a GET request to `/v2/droplets/backups/policies`.
+     * To list information about the backup policies for all Droplets in the account, send a GET
+     * request to `/v2/droplets/backups/policies`.
      */
     suspend fun listAllBackupPolicies(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDropletBackupPolicies =
-        dev.octri.showcase.digitalocean.methods.DropletsListAllBackupPoliciesOperation.listAllBackupPolicies(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListAllBackupPoliciesOperation
+            .listAllBackupPolicies(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To list information about the backup policies for all Droplets in the account,
-     * send a GET request to `/v2/droplets/backups/policies`.
+     * To list information about the backup policies for all Droplets in the account, send a GET
+     * request to `/v2/droplets/backups/policies`.
      */
     suspend fun listAllBackupPoliciesWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDropletBackupPolicies> =
-        dev.octri.showcase.digitalocean.methods.DropletsListAllBackupPoliciesOperation.listAllBackupPoliciesWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListAllBackupPoliciesOperation
+            .listAllBackupPoliciesWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of all supported Droplet backup policies, send a GET
-     * request to `/v2/droplets/backups/supported_policies`.
+     * To retrieve a list of all supported Droplet backup policies, send a GET request to
+     * `/v2/droplets/backups/supported_policies`.
      */
     suspend fun dropletsListSupportedBackupPolicies(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DropletsSupportedBackupPolicies =
-        dev.octri.showcase.digitalocean.methods.DropletsListSupportedBackupPoliciesOperation.dropletsListSupportedBackupPolicies(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListSupportedBackupPoliciesOperation
+            .dropletsListSupportedBackupPolicies(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To retrieve a list of all supported Droplet backup policies, send a GET
-     * request to `/v2/droplets/backups/supported_policies`.
+     * To retrieve a list of all supported Droplet backup policies, send a GET request to
+     * `/v2/droplets/backups/supported_policies`.
      */
     suspend fun dropletsListSupportedBackupPoliciesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DropletsSupportedBackupPolicies> =
-        dev.octri.showcase.digitalocean.methods.DropletsListSupportedBackupPoliciesOperation.dropletsListSupportedBackupPoliciesWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListSupportedBackupPoliciesOperation
+            .dropletsListSupportedBackupPoliciesWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To retrieve the snapshots that have been created from a Droplet, send a GET
-     * request to `/v2/droplets/$DROPLET_ID/snapshots`.
-     * You will get back a JSON object that has a `snapshots` key. This will be set
-     * to an array of snapshot objects, each of which contain the standard Droplet
-     * snapshot attributes.
+     * To retrieve the snapshots that have been created from a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots`
+     * key. This will be set to an array of snapshot objects, each of which contain the standard
+     * Droplet snapshot attributes.
      */
     suspend fun dropletsListSnapshots(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDropletSnapshots =
-        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation.dropletsListSnapshots(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation
+            .dropletsListSnapshots(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve the snapshots that have been created from a Droplet, send a GET
-     * request to `/v2/droplets/$DROPLET_ID/snapshots`.
-     * You will get back a JSON object that has a `snapshots` key. This will be set
-     * to an array of snapshot objects, each of which contain the standard Droplet
-     * snapshot attributes.
+     * To retrieve the snapshots that have been created from a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots`
+     * key. This will be set to an array of snapshot objects, each of which contain the standard
+     * Droplet snapshot attributes.
      */
     suspend fun dropletsListSnapshotsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDropletSnapshots> =
-        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation.dropletsListSnapshotsWithRawResponse(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation
+            .dropletsListSnapshotsWithRawResponse(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To retrieve the snapshots that have been created from a Droplet, send a GET
-     * request to `/v2/droplets/$DROPLET_ID/snapshots`.
-     * You will get back a JSON object that has a `snapshots` key. This will be set
-     * to an array of snapshot objects, each of which contain the standard Droplet
-     * snapshot attributes.
+     * Iterates through all pages: To retrieve the snapshots that have been created from a Droplet,
+     * send a GET request to `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object
+     * that has a `snapshots` key. This will be set to an array of snapshot objects, each of which
+     * contain the standard Droplet snapshot attributes.
      */
     fun dropletsListSnapshotsPaginated(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DropletSnapshot> =
-        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation.dropletsListSnapshotsPaginated(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation
+            .dropletsListSnapshotsPaginated(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve the snapshots that have been created from a Droplet, send a GET
-     * request to `/v2/droplets/$DROPLET_ID/snapshots`.
-     * You will get back a JSON object that has a `snapshots` key. This will be set
-     * to an array of snapshot objects, each of which contain the standard Droplet
-     * snapshot attributes.
+     * To retrieve the snapshots that have been created from a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots`
+     * key. This will be set to an array of snapshot objects, each of which contain the standard
+     * Droplet snapshot attributes.
      */
     fun dropletsListSnapshotsPages(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllDropletSnapshots, DropletSnapshot>> =
-        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation.dropletsListSnapshotsPages(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListSnapshotsOperation
+            .dropletsListSnapshotsPages(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of all kernels available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/kernels`
-     * The response will be a JSON object that has a key called `kernels`. This will
-     * be set to an array of `kernel` objects, each of which contain the standard
-     * `kernel` attributes.
+     * To retrieve a list of all kernels available to a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called
+     * `kernels`. This will be set to an array of `kernel` objects, each of which contain the
+     * standard `kernel` attributes.
      */
     suspend fun dropletsListKernels(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllKernels =
         dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation.dropletsListKernels(
             clientConfig,
@@ -581,252 +593,249 @@ object Droplets {
         )
 
     /**
-     * To retrieve a list of all kernels available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/kernels`
-     * The response will be a JSON object that has a key called `kernels`. This will
-     * be set to an array of `kernel` objects, each of which contain the standard
-     * `kernel` attributes.
+     * To retrieve a list of all kernels available to a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called
+     * `kernels`. This will be set to an array of `kernel` objects, each of which contain the
+     * standard `kernel` attributes.
      */
     suspend fun dropletsListKernelsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllKernels> =
-        dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation.dropletsListKernelsWithRawResponse(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation
+            .dropletsListKernelsWithRawResponse(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To retrieve a list of all kernels available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/kernels`
-     * The response will be a JSON object that has a key called `kernels`. This will
-     * be set to an array of `kernel` objects, each of which contain the standard
-     * `kernel` attributes.
+     * Iterates through all pages: To retrieve a list of all kernels available to a Droplet, send a
+     * GET request to `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has
+     * a key called `kernels`. This will be set to an array of `kernel` objects, each of which
+     * contain the standard `kernel` attributes.
      */
     fun dropletsListKernelsPaginated(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Kernel?> =
-        dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation.dropletsListKernelsPaginated(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation
+            .dropletsListKernelsPaginated(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of all kernels available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/kernels`
-     * The response will be a JSON object that has a key called `kernels`. This will
-     * be set to an array of `kernel` objects, each of which contain the standard
-     * `kernel` attributes.
+     * To retrieve a list of all kernels available to a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called
+     * `kernels`. This will be set to an array of `kernel` objects, each of which contain the
+     * standard `kernel` attributes.
      */
     fun dropletsListKernelsPages(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllKernels, Kernel?>> =
-        dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation.dropletsListKernelsPages(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListKernelsOperation
+            .dropletsListKernelsPages(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of all firewalls available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/firewalls`
-     * The response will be a JSON object that has a key called `firewalls`. This will
-     * be set to an array of `firewall` objects, each of which contain the standard
-     * `firewall` attributes.
+     * To retrieve a list of all firewalls available to a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called
+     * `firewalls`. This will be set to an array of `firewall` objects, each of which contain the
+     * standard `firewall` attributes.
      */
     suspend fun dropletsListFirewalls(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllFirewalls =
-        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation.dropletsListFirewalls(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation
+            .dropletsListFirewalls(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of all firewalls available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/firewalls`
-     * The response will be a JSON object that has a key called `firewalls`. This will
-     * be set to an array of `firewall` objects, each of which contain the standard
-     * `firewall` attributes.
+     * To retrieve a list of all firewalls available to a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called
+     * `firewalls`. This will be set to an array of `firewall` objects, each of which contain the
+     * standard `firewall` attributes.
      */
     suspend fun dropletsListFirewallsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllFirewalls> =
-        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation.dropletsListFirewallsWithRawResponse(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation
+            .dropletsListFirewallsWithRawResponse(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: To retrieve a list of all firewalls available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/firewalls`
-     * The response will be a JSON object that has a key called `firewalls`. This will
-     * be set to an array of `firewall` objects, each of which contain the standard
-     * `firewall` attributes.
+     * Iterates through all pages: To retrieve a list of all firewalls available to a Droplet, send
+     * a GET request to `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that
+     * has a key called `firewalls`. This will be set to an array of `firewall` objects, each of
+     * which contain the standard `firewall` attributes.
      */
     fun dropletsListFirewallsPaginated(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Firewall> =
-        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation.dropletsListFirewallsPaginated(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation
+            .dropletsListFirewallsPaginated(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of all firewalls available to a Droplet, send a GET request
-     * to `/v2/droplets/$DROPLET_ID/firewalls`
-     * The response will be a JSON object that has a key called `firewalls`. This will
-     * be set to an array of `firewall` objects, each of which contain the standard
-     * `firewall` attributes.
+     * To retrieve a list of all firewalls available to a Droplet, send a GET request to
+     * `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called
+     * `firewalls`. This will be set to an array of `firewall` objects, each of which contain the
+     * standard `firewall` attributes.
      */
     fun dropletsListFirewallsPages(
         clientConfig: ClientConfig,
         dropletId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllFirewalls, Firewall>> =
-        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation.dropletsListFirewallsPages(
-            clientConfig,
-            dropletId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListFirewallsOperation
+            .dropletsListFirewallsPages(
+                clientConfig,
+                dropletId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on
-     * the same physical hardware) for a specific Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/neighbors`.
-     * The results will be returned as a JSON object with a key of `droplets`. This
-     * will be set to an array containing objects representing any other Droplets
-     * that share the same physical hardware. An empty array indicates that the
-     * Droplet is not co-located any other Droplets associated with your account.
+     * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical
+     * hardware) for a specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`.
+     * The results will be returned as a JSON object with a key of `droplets`. This will be set to
+     * an array containing objects representing any other Droplets that share the same physical
+     * hardware. An empty array indicates that the Droplet is not co-located any other Droplets
+     * associated with your account.
      */
     suspend fun dropletsListNeighbors(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeighborDroplets =
-        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsOperation.dropletsListNeighbors(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsOperation
+            .dropletsListNeighbors(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on
-     * the same physical hardware) for a specific Droplet, send a GET request to
-     * `/v2/droplets/$DROPLET_ID/neighbors`.
-     * The results will be returned as a JSON object with a key of `droplets`. This
-     * will be set to an array containing objects representing any other Droplets
-     * that share the same physical hardware. An empty array indicates that the
-     * Droplet is not co-located any other Droplets associated with your account.
+     * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical
+     * hardware) for a specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`.
+     * The results will be returned as a JSON object with a key of `droplets`. This will be set to
+     * an array containing objects representing any other Droplets that share the same physical
+     * hardware. An empty array indicates that the Droplet is not co-located any other Droplets
+     * associated with your account.
      */
     suspend fun dropletsListNeighborsWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeighborDroplets> =
-        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsOperation.dropletsListNeighborsWithRawResponse(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsOperation
+            .dropletsListNeighborsWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To list the associated billable resources that can be destroyed along with a
-     * Droplet, send a GET request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint.
-     * This endpoint will only return resources that you are authorized to see. For
-     * example, to see associated Reserved IPs, include the `reserved_ip:read` scope.
-     * The response will be a JSON object containing `snapshots`, `volumes`, and
-     * `volume_snapshots` keys. Each will be set to an array of objects containing
-     * information about the associated resources.
+     * To list the associated billable resources that can be destroyed along with a Droplet, send a
+     * GET request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint.
+     * This endpoint will only return resources that you are authorized to see. For example, to see
+     * associated Reserved IPs, include the `reserved_ip:read` scope. The response will be a JSON
+     * object containing `snapshots`, `volumes`, and `volume_snapshots` keys. Each will be set to an
+     * array of objects containing information about the associated resources.
      */
     suspend fun dropletsListAssociatedResources(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssociatedResourcesList =
-        dev.octri.showcase.digitalocean.methods.DropletsListAssociatedResourcesOperation.dropletsListAssociatedResources(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListAssociatedResourcesOperation
+            .dropletsListAssociatedResources(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To list the associated billable resources that can be destroyed along with a
-     * Droplet, send a GET request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint.
-     * This endpoint will only return resources that you are authorized to see. For
-     * example, to see associated Reserved IPs, include the `reserved_ip:read` scope.
-     * The response will be a JSON object containing `snapshots`, `volumes`, and
-     * `volume_snapshots` keys. Each will be set to an array of objects containing
-     * information about the associated resources.
+     * To list the associated billable resources that can be destroyed along with a Droplet, send a
+     * GET request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint.
+     * This endpoint will only return resources that you are authorized to see. For example, to see
+     * associated Reserved IPs, include the `reserved_ip:read` scope. The response will be a JSON
+     * object containing `snapshots`, `volumes`, and `volume_snapshots` keys. Each will be set to an
+     * array of objects containing information about the associated resources.
      */
     suspend fun dropletsListAssociatedResourcesWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssociatedResourcesList> =
-        dev.octri.showcase.digitalocean.methods.DropletsListAssociatedResourcesOperation.dropletsListAssociatedResourcesWithRawResponse(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListAssociatedResourcesOperation
+            .dropletsListAssociatedResourcesWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To destroy a Droplet along with a sub-set of its associated resources, send a
-     * DELETE request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective`
-     * endpoint. The JSON body of the request should include `reserved_ips`, `snapshots`, `volumes`,
-     * or `volume_snapshots` keys each set to an array of IDs for the associated
-     * resources to be destroyed. The IDs can be found by querying the Droplet's
-     * associated resources. Any associated resource not included in the request
-     * will remain and continue to accrue changes on your account.
-     * A successful response will include a 202 response code and no content. Use
-     * the status endpoint to check on the success or failure of the destruction of
-     * the individual resources.
+     * To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request
+     * to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The
+     * JSON body of the request should include `reserved_ips`, `snapshots`, `volumes`, or
+     * `volume_snapshots` keys each set to an array of IDs for the associated resources to be
+     * destroyed. The IDs can be found by querying the Droplet's associated resources. Any
+     * associated resource not included in the request will remain and continue to accrue changes on
+     * your account. A successful response will include a 202 response code and no content. Use the
+     * status endpoint to check on the success or failure of the destruction of the individual
+     * resources.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesSelective(
         clientConfig: ClientConfig,
@@ -836,30 +845,31 @@ object Droplets {
         snapshots: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyWithAssociatedResourcesSelectiveOperation.dropletsDestroyWithAssociatedResourcesSelective(
-            clientConfig,
-            dropletId,
-            floatingIps,
-            reservedIps,
-            snapshots,
-            volumes,
-            volumeSnapshots,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .DropletsDestroyWithAssociatedResourcesSelectiveOperation
+            .dropletsDestroyWithAssociatedResourcesSelective(
+                clientConfig,
+                dropletId,
+                floatingIps,
+                reservedIps,
+                snapshots,
+                volumes,
+                volumeSnapshots,
+                options,
+            )
 
     /**
-     * To destroy a Droplet along with a sub-set of its associated resources, send a
-     * DELETE request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective`
-     * endpoint. The JSON body of the request should include `reserved_ips`, `snapshots`, `volumes`,
-     * or `volume_snapshots` keys each set to an array of IDs for the associated
-     * resources to be destroyed. The IDs can be found by querying the Droplet's
-     * associated resources. Any associated resource not included in the request
-     * will remain and continue to accrue changes on your account.
-     * A successful response will include a 202 response code and no content. Use
-     * the status endpoint to check on the success or failure of the destruction of
-     * the individual resources.
+     * To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request
+     * to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The
+     * JSON body of the request should include `reserved_ips`, `snapshots`, `volumes`, or
+     * `volume_snapshots` keys each set to an array of IDs for the associated resources to be
+     * destroyed. The IDs can be found by querying the Droplet's associated resources. Any
+     * associated resource not included in the request will remain and continue to accrue changes on
+     * your account. A successful response will include a 202 response code and no content. Use the
+     * status endpoint to check on the success or failure of the destruction of the individual
+     * resources.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesSelectiveWithRawResponse(
         clientConfig: ClientConfig,
@@ -869,169 +879,176 @@ object Droplets {
         snapshots: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyWithAssociatedResourcesSelectiveOperation.dropletsDestroyWithAssociatedResourcesSelectiveWithRawResponse(
-            clientConfig,
-            dropletId,
-            floatingIps,
-            reservedIps,
-            snapshots,
-            volumes,
-            volumeSnapshots,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .DropletsDestroyWithAssociatedResourcesSelectiveOperation
+            .dropletsDestroyWithAssociatedResourcesSelectiveWithRawResponse(
+                clientConfig,
+                dropletId,
+                floatingIps,
+                reservedIps,
+                snapshots,
+                volumes,
+                volumeSnapshots,
+                options,
+            )
 
     /**
-     * To destroy a Droplet along with all of its associated resources, send a DELETE
-     * request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous`
-     * endpoint. The headers of this request must include an `X-Dangerous` key set to
-     * `true`. To preview which resources will be destroyed, first query the
-     * Droplet's associated resources. This operation _can not_ be reverse and should
-     * be used with caution.
-     * A successful response will include a 202 response code and no content. Use the
-     * status endpoint to check on the success or failure of the destruction of the
-     * individual resources.
+     * To destroy a Droplet along with all of its associated resources, send a DELETE request to the
+     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers
+     * of this request must include an `X-Dangerous` key set to `true`. To preview which resources
+     * will be destroyed, first query the Droplet's associated resources. This operation _can not_
+     * be reverse and should be used with caution. A successful response will include a 202 response
+     * code and no content. Use the status endpoint to check on the success or failure of the
+     * destruction of the individual resources.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesDangerous(
         clientConfig: ClientConfig,
         dropletId: Long,
         xDangerous: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyWithAssociatedResourcesDangerousOperation.dropletsDestroyWithAssociatedResourcesDangerous(
-            clientConfig,
-            dropletId,
-            xDangerous,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .DropletsDestroyWithAssociatedResourcesDangerousOperation
+            .dropletsDestroyWithAssociatedResourcesDangerous(
+                clientConfig,
+                dropletId,
+                xDangerous,
+                options,
+            )
 
     /**
-     * To destroy a Droplet along with all of its associated resources, send a DELETE
-     * request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous`
-     * endpoint. The headers of this request must include an `X-Dangerous` key set to
-     * `true`. To preview which resources will be destroyed, first query the
-     * Droplet's associated resources. This operation _can not_ be reverse and should
-     * be used with caution.
-     * A successful response will include a 202 response code and no content. Use the
-     * status endpoint to check on the success or failure of the destruction of the
-     * individual resources.
+     * To destroy a Droplet along with all of its associated resources, send a DELETE request to the
+     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers
+     * of this request must include an `X-Dangerous` key set to `true`. To preview which resources
+     * will be destroyed, first query the Droplet's associated resources. This operation _can not_
+     * be reverse and should be used with caution. A successful response will include a 202 response
+     * code and no content. Use the status endpoint to check on the success or failure of the
+     * destruction of the individual resources.
      */
     suspend fun dropletsDestroyWithAssociatedResourcesDangerousWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
         xDangerous: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyWithAssociatedResourcesDangerousOperation.dropletsDestroyWithAssociatedResourcesDangerousWithRawResponse(
-            clientConfig,
-            dropletId,
-            xDangerous,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods
+            .DropletsDestroyWithAssociatedResourcesDangerousOperation
+            .dropletsDestroyWithAssociatedResourcesDangerousWithRawResponse(
+                clientConfig,
+                dropletId,
+                xDangerous,
+                options,
+            )
 
     /**
-     * To check on the status of a request to destroy a Droplet with its associated
-     * resources, send a GET request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.
+     * To check on the status of a request to destroy a Droplet with its associated resources, send
+     * a GET request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status`
+     * endpoint.
      */
     suspend fun dropletsGetDestroyAssociatedResourcesStatus(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssociatedResourceStatus =
-        dev.octri.showcase.digitalocean.methods.DropletsGetDestroyAssociatedResourcesStatusOperation.dropletsGetDestroyAssociatedResourcesStatus(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsGetDestroyAssociatedResourcesStatusOperation
+            .dropletsGetDestroyAssociatedResourcesStatus(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To check on the status of a request to destroy a Droplet with its associated
-     * resources, send a GET request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.
+     * To check on the status of a request to destroy a Droplet with its associated resources, send
+     * a GET request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status`
+     * endpoint.
      */
     suspend fun dropletsGetDestroyAssociatedResourcesStatusWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssociatedResourceStatus> =
-        dev.octri.showcase.digitalocean.methods.DropletsGetDestroyAssociatedResourcesStatusOperation.dropletsGetDestroyAssociatedResourcesStatusWithRawResponse(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsGetDestroyAssociatedResourcesStatusOperation
+            .dropletsGetDestroyAssociatedResourcesStatusWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * If the status of a request to destroy a Droplet with its associated resources
-     * reported any errors, it can be retried by sending a POST request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint.
-     * Only one destroy can be active at a time per Droplet. If a retry is issued
-     * while another destroy is in progress for the Droplet a 409 status code will
-     * be returned. A successful response will include a 202 response code and no
-     * content.
+     * If the status of a request to destroy a Droplet with its associated resources reported any
+     * errors, it can be retried by sending a POST request to the
+     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint. Only one destroy
+     * can be active at a time per Droplet. If a retry is issued while another destroy is in
+     * progress for the Droplet a 409 status code will be returned. A successful response will
+     * include a 202 response code and no content.
      */
     suspend fun dropletsDestroyRetryWithAssociatedResources(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyRetryWithAssociatedResourcesOperation.dropletsDestroyRetryWithAssociatedResources(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsDestroyRetryWithAssociatedResourcesOperation
+            .dropletsDestroyRetryWithAssociatedResources(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * If the status of a request to destroy a Droplet with its associated resources
-     * reported any errors, it can be retried by sending a POST request to the
-     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint.
-     * Only one destroy can be active at a time per Droplet. If a retry is issued
-     * while another destroy is in progress for the Droplet a 409 status code will
-     * be returned. A successful response will include a 202 response code and no
-     * content.
+     * If the status of a request to destroy a Droplet with its associated resources reported any
+     * errors, it can be retried by sending a POST request to the
+     * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint. Only one destroy
+     * can be active at a time per Droplet. If a retry is issued while another destroy is in
+     * progress for the Droplet a 409 status code will be returned. A successful response will
+     * include a 202 response code and no content.
      */
     suspend fun dropletsDestroyRetryWithAssociatedResourcesWithRawResponse(
         clientConfig: ClientConfig,
         dropletId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.digitalocean.methods.DropletsDestroyRetryWithAssociatedResourcesOperation.dropletsDestroyRetryWithAssociatedResourcesWithRawResponse(
-            clientConfig,
-            dropletId,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsDestroyRetryWithAssociatedResourcesOperation
+            .dropletsDestroyRetryWithAssociatedResourcesWithRawResponse(
+                clientConfig,
+                dropletId,
+                options,
+            )
 
     /**
-     * To retrieve a list of all Droplets that are co-located on the same physical
-     * hardware, send a GET request to `/v2/reports/droplet_neighbors_ids`.
-     * The results will be returned as a JSON object with a key of `neighbor_ids`.
-     * This will be set to an array of arrays. Each array will contain a set of
-     * Droplet IDs for Droplets that share a physical server. An empty array
-     * indicates that all Droplets associated with your account are located on
-     * separate physical hardware.
+     * To retrieve a list of all Droplets that are co-located on the same physical hardware, send a
+     * GET request to `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON
+     * object with a key of `neighbor_ids`. This will be set to an array of arrays. Each array will
+     * contain a set of Droplet IDs for Droplets that share a physical server. An empty array
+     * indicates that all Droplets associated with your account are located on separate physical
+     * hardware.
      */
-    suspend fun dropletsListNeighborsIds(clientConfig: ClientConfig, options: RequestOptions? = null): NeighborIds =
-        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsIdsOperation.dropletsListNeighborsIds(
-            clientConfig,
-            options,
-        )
+    suspend fun dropletsListNeighborsIds(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): NeighborIds =
+        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsIdsOperation
+            .dropletsListNeighborsIds(
+                clientConfig,
+                options,
+            )
 
     /**
-     * To retrieve a list of all Droplets that are co-located on the same physical
-     * hardware, send a GET request to `/v2/reports/droplet_neighbors_ids`.
-     * The results will be returned as a JSON object with a key of `neighbor_ids`.
-     * This will be set to an array of arrays. Each array will contain a set of
-     * Droplet IDs for Droplets that share a physical server. An empty array
-     * indicates that all Droplets associated with your account are located on
-     * separate physical hardware.
+     * To retrieve a list of all Droplets that are co-located on the same physical hardware, send a
+     * GET request to `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON
+     * object with a key of `neighbor_ids`. This will be set to an array of arrays. Each array will
+     * contain a set of Droplet IDs for Droplets that share a physical server. An empty array
+     * indicates that all Droplets associated with your account are located on separate physical
+     * hardware.
      */
     suspend fun dropletsListNeighborsIdsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeighborIds> =
-        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsIdsOperation.dropletsListNeighborsIdsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.digitalocean.methods.DropletsListNeighborsIdsOperation
+            .dropletsListNeighborsIdsWithRawResponse(
+                clientConfig,
+                options,
+            )
 }

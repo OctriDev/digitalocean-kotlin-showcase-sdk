@@ -33,70 +33,67 @@ import kotlinx.coroutines.flow.Flow
 object VpcNatGatewaysMethods {
 
     data class VpcNatGatewayCreateVpcsItem(
-        /**
-         * The unique identifier of the VPC to which the NAT gateway is attached.
-         */
+        /** The unique identifier of the VPC to which the NAT gateway is attached. */
         @JsonProperty("vpc_uuid") val vpcUuid: String,
-        /**
-         * The unique identifier of the VPC subnet to which the NAT gateway is attached.
-         */
+        /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
         @JsonProperty("subnet_uuid") val subnetUuid: String? = null,
         /**
          * The classification of the NAT gateway as the default egress route for the VPC traffic.
          */
-        @JsonProperty("default_gateway") val defaultGateway: Boolean? = null
+        @JsonProperty("default_gateway") val defaultGateway: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip` takes precedence if
-     * both are provided. The assigned address is returned in the `ipv4` field of GET and list responses.
+     * Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip`
+     * takes precedence if both are provided. The assigned address is returned in the `ipv4` field
+     * of GET and list responses.
      */
     data class VpcNatGatewayCreateEgressesPublicGatewaysItem(
         /**
-         * The public egress IP address to assign to the VPC NAT gateway, and the preferred field for setting it.
-         * Provide an unassigned Bring Your Own IP (BYOIP) address on your account in the same region to use your own IP
-         * address. This field is only applied when creating the gateway and cannot be changed afterward. The assigned
-         * address is returned as `ipv4` in GET and list responses.
+         * The public egress IP address to assign to the VPC NAT gateway, and the preferred field
+         * for setting it. Provide an unassigned Bring Your Own IP (BYOIP) address on your account
+         * in the same region to use your own IP address. This field is only applied when creating
+         * the gateway and cannot be changed afterward. The assigned address is returned as `ipv4`
+         * in GET and list responses.
          */
         val ip: String? = null,
         /**
-         * An alternative to `ip` for setting the public egress IP address on create. Accepts the same value as `ip`,
-         * which takes precedence if both are provided. This field is only applied when creating the gateway and cannot
-         * be changed afterward.
+         * An alternative to `ip` for setting the public egress IP address on create. Accepts the
+         * same value as `ip`, which takes precedence if both are provided. This field is only
+         * applied when creating the gateway and cannot be changed afterward.
          */
-        val ipv4: String? = null
+        val ipv4: String? = null,
     ) : SdkResource()
 
     /**
-     * An optional object specifying the public egress IP address to assign to the VPC NAT gateway. Provide this only to
-     * use a specific address. If omitted, DigitalOcean allocates a public IP address automatically.
+     * An optional object specifying the public egress IP address to assign to the VPC NAT gateway.
+     * Provide this only to use a specific address. If omitted, DigitalOcean allocates a public IP
+     * address automatically.
      */
     data class VpcNatGatewayCreateEgresses(
         /**
-         * An array containing a single public gateway object that sets the gateway's public egress IP address.
+         * An array containing a single public gateway object that sets the gateway's public egress
+         * IP address.
          */
-        @JsonProperty("public_gateways") val publicGateways: List<VpcNatGatewayCreateEgressesPublicGatewaysItem>? = null
+        @JsonProperty("public_gateways")
+        val publicGateways: List<VpcNatGatewayCreateEgressesPublicGatewaysItem>? = null
     ) : SdkResource()
 
     data class VpcNatGatewayUpdateVpcsItem(
-        /**
-         * The unique identifier of the VPC to which the NAT gateway is attached.
-         */
+        /** The unique identifier of the VPC to which the NAT gateway is attached. */
         @JsonProperty("vpc_uuid") val vpcUuid: String? = null,
-        /**
-         * The unique identifier of the VPC subnet to which the NAT gateway is attached.
-         */
+        /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
         @JsonProperty("subnet_uuid") val subnetUuid: String? = null,
         /**
          * The classification of the NAT gateway as the default egress route for the VPC traffic.
          */
-        @JsonProperty("default_gateway") val defaultGateway: Boolean? = null
+        @JsonProperty("default_gateway") val defaultGateway: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
-     * be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
-     * contain the standard VPC NAT gateway attributes.
+     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The
+     * response body will be a JSON object with a key of `vpc_nat_gateways` containing an array of
+     * VPC NAT gateway objects. These each contain the standard VPC NAT gateway attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -113,12 +110,25 @@ object VpcNatGatewaysMethods {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcNatGateways {
-        return vpcnatgatewaysListWithRawResponse(clientConfig, perPage, page, state, region, type, name, options).data
+        return vpcnatgatewaysListWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                state,
+                region,
+                type,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [vpcnatgatewaysList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcnatgatewaysList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcnatgatewaysListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
@@ -127,10 +137,14 @@ object VpcNatGatewaysMethods {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcNatGateways> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -142,30 +156,32 @@ object VpcNatGatewaysMethods {
                 "GET",
                 "/v2/vpc_nat_gateways",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "state" to SdkClient.queryValue(state),
-                    "region" to SdkClient.queryValue(region),
-                    "type" to SdkClient.queryValue(type),
-                    "name" to SdkClient.queryValue(name)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "state" to SdkClient.queryValue(state),
+                        "region" to SdkClient.queryValue(region),
+                        "type" to SdkClient.queryValue(type),
+                        "name" to SdkClient.queryValue(name),
+                    ),
                 operationId = "vpcnatgatewaysList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
-     * be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
-     * contain the standard VPC NAT gateway attributes.
+     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The
+     * response body will be a JSON object with a key of `vpc_nat_gateways` containing an array of
+     * VPC NAT gateway objects. These each contain the standard VPC NAT gateway attributes.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -182,9 +198,11 @@ object VpcNatGatewaysMethods {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcNatGatewayGet> =
-        sdkItems(vpcnatgatewaysListPages(clientConfig, perPage, page, state, region, type, name, options))
+        sdkItems(
+            vpcnatgatewaysListPages(clientConfig, perPage, page, state, region, type, name, options)
+        )
 
     /** The pages of [vpcnatgatewaysListPaginated], each with the answer it came in. */
     fun vpcnatgatewaysListPages(
@@ -195,20 +213,22 @@ object VpcNatGatewaysMethods {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VpcNatGateways, VpcNatGatewayGet>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = vpcnatgatewaysList(clientConfig, perPage, count, state, region, type, name, options)
-        val found = answer.vpcNatGateways.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VpcNatGateways, VpcNatGatewayGet>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                vpcnatgatewaysList(clientConfig, perPage, count, state, region, type, name, options)
+            val found = answer.vpcNatGateways.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required attributes.
-     * The response body will contain a JSON object with a key called `vpc_nat_gateway` containing the standard
-     * attributes for the new VPC NAT gateway.
+     * To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the
+     * required attributes. The response body will contain a JSON object with a key called
+     * `vpc_nat_gateway` containing the standard attributes for the new VPC NAT gateway.
      *
      * @param name The human-readable name of the VPC NAT gateway.
      * @param type The type of the VPC NAT gateway.
@@ -218,9 +238,9 @@ object VpcNatGatewaysMethods {
      * @param udpTimeoutSeconds The UDP timeout in seconds for the VPC NAT gateway.
      * @param icmpTimeoutSeconds The ICMP timeout in seconds for the VPC NAT gateway.
      * @param tcpTimeoutSeconds The TCP timeout in seconds for the VPC NAT gateway.
-     * @param egresses An optional object specifying the public egress IP address to
-     *   assign to the VPC NAT gateway. Provide this only to use a specific address. If
-     *   omitted, DigitalOcean allocates a public IP address automatically.
+     * @param egresses An optional object specifying the public egress IP address to assign to the
+     *   VPC NAT gateway. Provide this only to use a specific address. If omitted, DigitalOcean
+     *   allocates a public IP address automatically.
      */
     suspend fun vpcnatgatewaysCreate(
         clientConfig: ClientConfig,
@@ -233,24 +253,28 @@ object VpcNatGatewaysMethods {
         icmpTimeoutSeconds: Long? = null,
         tcpTimeoutSeconds: Long? = null,
         egresses: VpcNatGatewayCreateEgresses? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcNatGatewayCreateResponse {
         return vpcnatgatewaysCreateWithRawResponse(
-            clientConfig,
-            name,
-            type,
-            region,
-            size,
-            vpcs,
-            udpTimeoutSeconds,
-            icmpTimeoutSeconds,
-            tcpTimeoutSeconds,
-            egresses,
-            options
-        ).data
+                clientConfig,
+                name,
+                type,
+                region,
+                size,
+                vpcs,
+                udpTimeoutSeconds,
+                icmpTimeoutSeconds,
+                tcpTimeoutSeconds,
+                egresses,
+                options,
+            )
+            .data
     }
 
-    /** [vpcnatgatewaysCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcnatgatewaysCreate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcnatgatewaysCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -262,31 +286,34 @@ object VpcNatGatewaysMethods {
         icmpTimeoutSeconds: Long? = null,
         tcpTimeoutSeconds: Long? = null,
         egresses: VpcNatGatewayCreateEgresses? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcNatGatewayCreateResponse> {
         return SdkClient.request<VpcNatGatewayCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/vpc_nat_gateways",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "type" to type,
-                    "region" to region,
-                    "size" to size,
-                    "vpcs" to vpcs,
-                    "udp_timeout_seconds" to
-                            SdkClient.omitIfNull(udpTimeoutSeconds), "icmp_timeout_seconds" to
-                            SdkClient.omitIfNull(icmpTimeoutSeconds), "tcp_timeout_seconds" to
-                            SdkClient.omitIfNull(tcpTimeoutSeconds), "egresses" to SdkClient.omitIfNull(egresses)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "type" to type,
+                        "region" to region,
+                        "size" to size,
+                        "vpcs" to vpcs,
+                        "udp_timeout_seconds" to SdkClient.omitIfNull(udpTimeoutSeconds),
+                        "icmp_timeout_seconds" to SdkClient.omitIfNull(icmpTimeoutSeconds),
+                        "tcp_timeout_seconds" to SdkClient.omitIfNull(tcpTimeoutSeconds),
+                        "egresses" to SdkClient.omitIfNull(egresses),
+                    ),
                 operationId = "vpcnatgatewaysCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -300,16 +327,19 @@ object VpcNatGatewaysMethods {
     suspend fun vpcnatgatewaysGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcNatGateway {
         return vpcnatgatewaysGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [vpcnatgatewaysGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcnatgatewaysGet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun vpcnatgatewaysGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcNatGateway> {
         return SdkClient.request<VpcNatGateway>(
             SdkClient.RequestSpec(
@@ -318,21 +348,22 @@ object VpcNatGatewaysMethods {
                 config = clientConfig,
                 operationId = "vpcnatgatewaysGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To update the configuration of an existing VPC NAT Gateway, send a PUT request to
-     * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT Gateway
-     * including existing attributes.
+     * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of
+     * the VPC NAT Gateway including existing attributes.
      *
      * @param id The unique identifier of the VPC NAT gateway.
      * @param name The human-readable name of the VPC NAT gateway.
@@ -351,22 +382,26 @@ object VpcNatGatewaysMethods {
         udpTimeoutSeconds: Long? = null,
         icmpTimeoutSeconds: Long? = null,
         tcpTimeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcNatGatewayUpdateResponse {
         return vpcnatgatewaysUpdateWithRawResponse(
-            clientConfig,
-            id,
-            name,
-            size,
-            vpcs,
-            udpTimeoutSeconds,
-            icmpTimeoutSeconds,
-            tcpTimeoutSeconds,
-            options
-        ).data
+                clientConfig,
+                id,
+                name,
+                size,
+                vpcs,
+                udpTimeoutSeconds,
+                icmpTimeoutSeconds,
+                tcpTimeoutSeconds,
+                options,
+            )
+            .data
     }
 
-    /** [vpcnatgatewaysUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcnatgatewaysUpdate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcnatgatewaysUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -376,49 +411,59 @@ object VpcNatGatewaysMethods {
         udpTimeoutSeconds: Long? = null,
         icmpTimeoutSeconds: Long? = null,
         tcpTimeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VpcNatGatewayUpdateResponse> {
         return SdkClient.request<VpcNatGatewayUpdateResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v2/vpc_nat_gateways/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "size" to size,
-                    "vpcs" to SdkClient.omitIfNull(vpcs),
-                    "udp_timeout_seconds" to
-                            SdkClient.omitIfNull(udpTimeoutSeconds), "icmp_timeout_seconds" to
-                            SdkClient.omitIfNull(icmpTimeoutSeconds), "tcp_timeout_seconds" to
-                            SdkClient.omitIfNull(tcpTimeoutSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "size" to size,
+                        "vpcs" to SdkClient.omitIfNull(vpcs),
+                        "udp_timeout_seconds" to SdkClient.omitIfNull(udpTimeoutSeconds),
+                        "icmp_timeout_seconds" to SdkClient.omitIfNull(icmpTimeoutSeconds),
+                        "tcp_timeout_seconds" to SdkClient.omitIfNull(tcpTimeoutSeconds),
+                    ),
                 operationId = "vpcnatgatewaysUpdate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A
-     * successful response will include a 202 response code and no content.
+     * To destroy a VPC NAT Gateway, send a DELETE request to the
+     * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A successful response will include a 202
+     * response code and no content.
      *
      * @param id The unique identifier of the VPC NAT gateway.
      */
-    suspend fun vpcnatgatewaysDelete(clientConfig: ClientConfig, id: String, options: RequestOptions? = null): Unit {
+    suspend fun vpcnatgatewaysDelete(
+        clientConfig: ClientConfig,
+        id: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return vpcnatgatewaysDeleteWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [vpcnatgatewaysDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [vpcnatgatewaysDelete], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun vpcnatgatewaysDeleteWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -428,15 +473,15 @@ object VpcNatGatewaysMethods {
                 operationId = "vpcnatgatewaysDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

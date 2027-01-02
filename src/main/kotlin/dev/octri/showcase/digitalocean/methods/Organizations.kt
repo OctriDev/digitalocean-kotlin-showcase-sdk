@@ -15,66 +15,77 @@ import dev.octri.showcase.digitalocean.models.TeamInvitation
 object Organizations {
 
     /**
-     * To create a new team within an organization, send a POST request to `/v2/organizations/team`. This endpoint must
-     * be called in an organization context. Optionally include `invitations` to invite users to the new team. The
-     * `owner` role cannot be assigned via invitation.
+     * To create a new team within an organization, send a POST request to `/v2/organizations/team`.
+     * This endpoint must be called in an organization context. Optionally include `invitations` to
+     * invite users to the new team. The `owner` role cannot be assigned via invitation.
      *
      * @param name The human-readable name for the team to create.
-     * @param invitations Optional invitations to send when creating the team. Each
-     *   invitation includes an email address and a role. The `owner` role cannot be
-     *   assigned via invitation.
+     * @param invitations Optional invitations to send when creating the team. Each invitation
+     *   includes an email address and a role. The `owner` role cannot be assigned via invitation.
      */
     suspend fun organizationsCreateTeam(
         clientConfig: ClientConfig,
         name: String,
         invitations: List<TeamInvitation>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTeamResponse {
         return organizationsCreateTeamWithRawResponse(clientConfig, name, invitations, options).data
     }
 
     /**
-     * [organizationsCreateTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [organizationsCreateTeam], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun organizationsCreateTeamWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         invitations: List<TeamInvitation>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTeamResponse> {
         return SdkClient.request<CreateTeamResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/organizations/team",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "invitations" to SdkClient.omitIfNull(invitations)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "invitations" to SdkClient.omitIfNull(invitations),
+                    ),
                 operationId = "organizationsCreateTeam",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be
-     * called in an organization context.
+     * To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This
+     * endpoint must be called in an organization context.
      */
-    suspend fun organizationsListTeams(clientConfig: ClientConfig, options: RequestOptions? = null): ListTeams {
+    suspend fun organizationsListTeams(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ListTeams {
         return organizationsListTeamsWithRawResponse(clientConfig, options).data
     }
 
-    /** [organizationsListTeams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [organizationsListTeams], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun organizationsListTeamsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTeams> {
         return SdkClient.request<ListTeams>(
             SdkClient.RequestSpec(
@@ -83,16 +94,16 @@ object Organizations {
                 config = clientConfig,
                 operationId = "organizationsListTeams",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

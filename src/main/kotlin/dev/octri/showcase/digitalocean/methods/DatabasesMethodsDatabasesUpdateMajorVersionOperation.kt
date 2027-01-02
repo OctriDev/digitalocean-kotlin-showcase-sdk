@@ -13,32 +13,38 @@ import dev.octri.showcase.digitalocean.models.Version
 
 internal object DatabasesMethodsDatabasesUpdateMajorVersionOperation {
     /**
-     * To upgrade the major version of a database, send a PUT request to `/v2/databases/$DATABASE_ID/upgrade`,
-     * specifying the target version. A successful request will receive a 204 No Content status code with no body in
-     * response.
+     * To upgrade the major version of a database, send a PUT request to
+     * `/v2/databases/$DATABASE_ID/upgrade`, specifying the target version. A successful request
+     * will receive a 204 No Content status code with no body in response.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
-     * @param version A string representing the version of the database engine in use
-     *   for the cluster.
+     * @param version A string representing the version of the database engine in use for the
+     *   cluster.
      */
     suspend fun databasesUpdateMajorVersion(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         version: Version? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesUpdateMajorVersionWithRawResponse(clientConfig, databaseClusterUuid, version, options).data
+        return databasesUpdateMajorVersionWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                version,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateMajorVersion], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesUpdateMajorVersion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateMajorVersionWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         version: Version? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -53,13 +59,14 @@ internal object DatabasesMethodsDatabasesUpdateMajorVersionOperation {
                 operationId = "databasesUpdateMajorVersion",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

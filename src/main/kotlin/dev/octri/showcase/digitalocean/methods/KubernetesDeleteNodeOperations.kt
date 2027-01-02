@@ -19,25 +19,21 @@ import kotlin.Deprecated
 internal object KubernetesDeleteNodeOperation {
     /**
      * To delete a single node in a pool, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the `skip_drain=1`
-     * query parameter to the request causes node draining to be skipped. Omitting the query parameter or setting its
-     * value to `0` carries out draining prior to deletion. Appending the `replace=1` query parameter to the request
-     * causes the node to be replaced by a new one after deletion. Omitting the query…
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending
+     * the `skip_drain=1` query parameter to the request causes node draining to be skipped.
+     * Omitting the query parameter or setting its value to `0` carries out draining prior to
+     * deletion. Appending the `replace=1` query parameter to the request causes the node to be
+     * replaced by a new one after deletion. Omitting the query…
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node
-     *   pool.
-     * @param nodeId A unique ID that can be used to reference a node in a Kubernetes
-     *   node pool.
-     * @param skipDrain Specifies whether or not to drain workloads from a node
-     *   before it is deleted. Setting it to `1` causes node draining to be skipped.
-     *   Omitting the query parameter or setting its value to `0` carries out draining
-     *   prior to deletion.
-     * @param replace Specifies whether or not to replace a node after it has been
-     *   deleted. Setting it to `1` causes the node to be replaced by a new one after
-     *   deletion. Omitting the query parameter or setting its value to `0` deletes
-     *   without replacement.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node pool.
+     * @param nodeId A unique ID that can be used to reference a node in a Kubernetes node pool.
+     * @param skipDrain Specifies whether or not to drain workloads from a node before it is
+     *   deleted. Setting it to `1` causes node draining to be skipped. Omitting the query parameter
+     *   or setting its value to `0` carries out draining prior to deletion.
+     * @param replace Specifies whether or not to replace a node after it has been deleted. Setting
+     *   it to `1` causes the node to be replaced by a new one after deletion. Omitting the query
+     *   parameter or setting its value to `0` deletes without replacement.
      */
     suspend fun kubernetesDeleteNode(
         clientConfig: ClientConfig,
@@ -46,20 +42,24 @@ internal object KubernetesDeleteNodeOperation {
         nodeId: String,
         skipDrain: Long? = null,
         replace: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return kubernetesDeleteNodeWithRawResponse(
-            clientConfig,
-            clusterId,
-            nodePoolId,
-            nodeId,
-            skipDrain,
-            replace,
-            options
-        ).data
+                clientConfig,
+                clusterId,
+                nodePoolId,
+                nodeId,
+                skipDrain,
+                replace,
+                options,
+            )
+            .data
     }
 
-    /** [kubernetesDeleteNode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesDeleteNode], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesDeleteNodeWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
@@ -67,7 +67,7 @@ internal object KubernetesDeleteNodeOperation {
         nodeId: String,
         skipDrain: Long? = null,
         replace: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -76,7 +76,11 @@ internal object KubernetesDeleteNodeOperation {
         Validation.validateUuid("node_id", nodeId)
 
         if (skipDrain != null) {
-            Validation.validateRange("skip_drain", skipDrain, Validation.RangeOpts(min = 0.0, max = 1.0))
+            Validation.validateRange(
+                "skip_drain",
+                skipDrain,
+                Validation.RangeOpts(min = 0.0, max = 1.0),
+            )
         }
 
         if (replace != null) {
@@ -91,20 +95,22 @@ internal object KubernetesDeleteNodeOperation {
                     "/${SdkClient.encodePathSegment(nodePoolId, name = "node_pool_id")}/nodes" +
                     "/${SdkClient.encodePathSegment(nodeId, name = "node_id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "skip_drain" to SdkClient.queryValue(skipDrain),
-                    "replace" to SdkClient.queryValue(replace)
-                ),
+                query =
+                    mapOf(
+                        "skip_drain" to SdkClient.queryValue(skipDrain),
+                        "replace" to SdkClient.queryValue(replace),
+                    ),
                 operationId = "kubernetesDeleteNode",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -112,19 +118,18 @@ internal object KubernetesDeleteNodeOperation {
 
 internal object KubernetesRecycleNodePoolOperation {
     /**
-     * Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be removed
-     * on an unspecified date; use DELETE /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id}
-     * to remove an individual node instead.
+     * Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down
+     * and will be removed on an unspecified date; use DELETE
+     * /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to remove an
+     * individual node instead.
      *
      * The endpoint has been deprecated. Please use the DELETE
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method instead.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method
+     * instead.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node
-     *   pool.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param nodePoolId A unique ID that can be used to reference a Kubernetes node pool.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -133,13 +138,21 @@ internal object KubernetesRecycleNodePoolOperation {
         clusterId: String,
         nodePoolId: String,
         nodes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return kubernetesRecycleNodePoolWithRawResponse(clientConfig, clusterId, nodePoolId, nodes, options).data
+        return kubernetesRecycleNodePoolWithRawResponse(
+                clientConfig,
+                clusterId,
+                nodePoolId,
+                nodes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesRecycleNodePool], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesRecycleNodePool], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun kubernetesRecycleNodePoolWithRawResponse(
@@ -147,7 +160,7 @@ internal object KubernetesRecycleNodePoolOperation {
         clusterId: String,
         nodePoolId: String,
         nodes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -164,13 +177,14 @@ internal object KubernetesRecycleNodePoolOperation {
                 operationId = "kubernetesRecycleNodePool",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -181,24 +195,24 @@ internal object KubernetesGetClusterUserOperation {
      * To show information the user associated with a Kubernetes cluster, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/user`.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */
     suspend fun kubernetesGetClusterUser(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User2 {
         return kubernetesGetClusterUserWithRawResponse(clientConfig, clusterId, options).data
     }
 
     /**
-     * [kubernetesGetClusterUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesGetClusterUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesGetClusterUserWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User2> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -210,13 +224,14 @@ internal object KubernetesGetClusterUserOperation {
                 config = clientConfig,
                 operationId = "kubernetesGetClusterUser",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -224,22 +239,20 @@ internal object KubernetesGetClusterUserOperation {
 
 internal object KubernetesRunClusterLintOperation {
     /**
-     * Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to
-     * avoid common problems while operating or upgrading the clusters. To request a clusterlint run on your cluster,
-     * send a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present in
-     * the `doks` group by default, if a request body is not specified. Optionally specify the below attributes. For
-     * information about the available…
+     * Clusterlint helps operators conform to Kubernetes best practices around resources, security
+     * and reliability to avoid common problems while operating or upgrading the clusters. To
+     * request a clusterlint run on your cluster, send a POST request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present in
+     * the `doks` group by default, if a request body is not specified. Optionally specify the below
+     * attributes. For information about the available…
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param includeGroups An array of check groups that will be run when
-     *   clusterlint executes checks.
-     * @param includeChecks An array of checks that will be run when clusterlint
-     *   executes checks.
-     * @param excludeGroups An array of check groups that will be omitted when
-     *   clusterlint executes checks.
-     * @param excludeChecks An array of checks that will be run when clusterlint
-     *   executes checks.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param includeGroups An array of check groups that will be run when clusterlint executes
+     *   checks.
+     * @param includeChecks An array of checks that will be run when clusterlint executes checks.
+     * @param excludeGroups An array of check groups that will be omitted when clusterlint executes
+     *   checks.
+     * @param excludeChecks An array of checks that will be run when clusterlint executes checks.
      */
     suspend fun kubernetesRunClusterLint(
         clientConfig: ClientConfig,
@@ -248,21 +261,23 @@ internal object KubernetesRunClusterLintOperation {
         includeChecks: List<String>? = null,
         excludeGroups: List<String>? = null,
         excludeChecks: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClusterlintRun {
         return kubernetesRunClusterLintWithRawResponse(
-            clientConfig,
-            clusterId,
-            includeGroups,
-            includeChecks,
-            excludeGroups,
-            excludeChecks,
-            options
-        ).data
+                clientConfig,
+                clusterId,
+                includeGroups,
+                includeChecks,
+                excludeGroups,
+                excludeChecks,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesRunClusterLint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesRunClusterLint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesRunClusterLintWithRawResponse(
         clientConfig: ClientConfig,
@@ -271,7 +286,7 @@ internal object KubernetesRunClusterLintOperation {
         includeChecks: List<String>? = null,
         excludeGroups: List<String>? = null,
         excludeChecks: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ClusterlintRun> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -281,21 +296,23 @@ internal object KubernetesRunClusterLintOperation {
                 "/v2/kubernetes/clusters" +
                     "/${SdkClient.encodePathSegment(clusterId, name = "cluster_id")}/clusterlint",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "include_groups" to SdkClient.omitIfNull(includeGroups),
-                    "include_checks" to SdkClient.omitIfNull(includeChecks),
-                    "exclude_groups" to SdkClient.omitIfNull(excludeGroups),
-                    "exclude_checks" to SdkClient.omitIfNull(excludeChecks)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "include_groups" to SdkClient.omitIfNull(includeGroups),
+                        "include_checks" to SdkClient.omitIfNull(includeChecks),
+                        "exclude_groups" to SdkClient.omitIfNull(excludeGroups),
+                        "exclude_checks" to SdkClient.omitIfNull(excludeChecks),
+                    ),
                 operationId = "kubernetesRunClusterLint",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -304,32 +321,38 @@ internal object KubernetesRunClusterLintOperation {
 internal object KubernetesGetClusterLintResultsOperation {
     /**
      * To request clusterlint diagnostics for your cluster, send a GET request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
-     * diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to address
-     * clusterlint feedback, please refer to the clusterlint check documentation.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is
+     * provided, then the diagnostics for the specific run is fetched. By default, the latest
+     * results are shown. To find out how to address clusterlint feedback, please refer to the
+     * clusterlint check documentation.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
      * @param runId Specifies the clusterlint run whose results will be retrieved.
      */
     suspend fun kubernetesGetClusterLintResults(
         clientConfig: ClientConfig,
         clusterId: String,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClusterlintResults {
-        return kubernetesGetClusterLintResultsWithRawResponse(clientConfig, clusterId, runId, options).data
+        return kubernetesGetClusterLintResultsWithRawResponse(
+                clientConfig,
+                clusterId,
+                runId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [kubernetesGetClusterLintResults], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [kubernetesGetClusterLintResults], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun kubernetesGetClusterLintResultsWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ClusterlintResults> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -346,13 +369,14 @@ internal object KubernetesGetClusterLintResultsOperation {
                 query = mapOf("run_id" to SdkClient.queryValue(runId)),
                 operationId = "kubernetesGetClusterLintResults",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -361,32 +385,32 @@ internal object KubernetesGetClusterLintResultsOperation {
 internal object KubernetesGetStatusMessagesOperation {
     /**
      * To retrieve status messages for a Kubernetes cluster, send a GET request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that come
-     * up during the cluster lifecycle.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of
+     * any issues that come up during the cluster lifecycle.
      *
-     * @param clusterId A unique ID that can be used to reference a Kubernetes
-     *   cluster.
-     * @param since A timestamp used to return status messages emitted since the
-     *   specified time. The timestamp should be in ISO8601 format.
+     * @param clusterId A unique ID that can be used to reference a Kubernetes cluster.
+     * @param since A timestamp used to return status messages emitted since the specified time. The
+     *   timestamp should be in ISO8601 format.
      */
     suspend fun kubernetesGetStatusMessages(
         clientConfig: ClientConfig,
         clusterId: String,
         since: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StatusMessagesResponse {
-        return kubernetesGetStatusMessagesWithRawResponse(clientConfig, clusterId, since, options).data
+        return kubernetesGetStatusMessagesWithRawResponse(clientConfig, clusterId, since, options)
+            .data
     }
 
     /**
-     * [kubernetesGetStatusMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [kubernetesGetStatusMessages], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesGetStatusMessagesWithRawResponse(
         clientConfig: ClientConfig,
         clusterId: String,
         since: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StatusMessagesResponse> {
         Validation.validateUuid("cluster_id", clusterId)
 
@@ -403,13 +427,14 @@ internal object KubernetesGetStatusMessagesOperation {
                 query = mapOf("since" to SdkClient.queryValue(since, format = "date-time")),
                 operationId = "kubernetesGetStatusMessages",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

@@ -23,20 +23,21 @@ import dev.octri.showcase.digitalocean.sdkPages
 import kotlinx.coroutines.flow.Flow
 
 internal object AgentPlatformApiGenaiListWorkspacesOperation {
-    /**
-     * To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
-     */
+    /** To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`. */
     suspend fun genaiListWorkspaces(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListWorkspacesOutput {
         return genaiListWorkspacesWithRawResponse(clientConfig, options).data
     }
 
-    /** [genaiListWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiListWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiListWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListWorkspacesOutput> {
         return SdkClient.request<ApiListWorkspacesOutput>(
             SdkClient.RequestSpec(
@@ -45,13 +46,14 @@ internal object AgentPlatformApiGenaiListWorkspacesOperation {
                 config = clientConfig,
                 operationId = "genaiListWorkspaces",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -59,8 +61,8 @@ internal object AgentPlatformApiGenaiListWorkspacesOperation {
 
 internal object AgentPlatformApiGenaiCreateWorkspaceOperation {
     /**
-     * To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON
-     * object with the newly created workspace object.
+     * To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body
+     * contains a JSON object with the newly created workspace object.
      *
      * @param agentUuids Ids of the agents(s) to attach to the workspace
      * @param description Description of the workspace
@@ -71,38 +73,50 @@ internal object AgentPlatformApiGenaiCreateWorkspaceOperation {
         agentUuids: List<String>? = null,
         description: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiCreateWorkspaceOutput {
-        return genaiCreateWorkspaceWithRawResponse(clientConfig, agentUuids, description, name, options).data
+        return genaiCreateWorkspaceWithRawResponse(
+                clientConfig,
+                agentUuids,
+                description,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [genaiCreateWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiCreateWorkspace], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiCreateWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         agentUuids: List<String>? = null,
         description: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiCreateWorkspaceOutput> {
         return SdkClient.request<ApiCreateWorkspaceOutput>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/gen-ai/workspaces",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "agent_uuids" to SdkClient.omitIfNull(agentUuids),
-                    "description" to SdkClient.omitIfNull(description),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "agent_uuids" to SdkClient.omitIfNull(agentUuids),
+                        "description" to SdkClient.omitIfNull(description),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "genaiCreateWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -110,24 +124,27 @@ internal object AgentPlatformApiGenaiCreateWorkspaceOperation {
 
 internal object AgentPlatformApiGenaiGetWorkspaceOperation {
     /**
-     * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is
-     * a JSON object containing the workspace.
+     * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`.
+     * The response body is a JSON object containing the workspace.
      *
      * @param workspaceUuid Workspace UUID.
      */
     suspend fun genaiGetWorkspace(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiGetWorkspaceOutput {
         return genaiGetWorkspaceWithRawResponse(clientConfig, workspaceUuid, options).data
     }
 
-    /** [genaiGetWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiGetWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun genaiGetWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiGetWorkspaceOutput> {
         return SdkClient.request<ApiGetWorkspaceOutput>(
             SdkClient.RequestSpec(
@@ -137,13 +154,14 @@ internal object AgentPlatformApiGenaiGetWorkspaceOperation {
                 config = clientConfig,
                 operationId = "genaiGetWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -151,8 +169,8 @@ internal object AgentPlatformApiGenaiGetWorkspaceOperation {
 
 internal object AgentPlatformApiGenaiUpdateWorkspaceOperation {
     /**
-     * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
-     * JSON object containing the workspace.
+     * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The
+     * response body is a JSON object containing the workspace.
      *
      * @param workspaceUuid Workspace UUID.
      * @param description The new description of the workspace
@@ -165,26 +183,30 @@ internal object AgentPlatformApiGenaiUpdateWorkspaceOperation {
         description: String? = null,
         name: String? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiUpdateWorkspaceOutput {
         return genaiUpdateWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            description,
-            name,
-            workspaceUuid2,
-            options
-        ).data
+                clientConfig,
+                workspaceUuid,
+                description,
+                name,
+                workspaceUuid2,
+                options,
+            )
+            .data
     }
 
-    /** [genaiUpdateWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiUpdateWorkspace], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiUpdateWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
         description: String? = null,
         name: String? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiUpdateWorkspaceOutput> {
         return SdkClient.request<ApiUpdateWorkspaceOutput>(
             SdkClient.RequestSpec(
@@ -192,20 +214,22 @@ internal object AgentPlatformApiGenaiUpdateWorkspaceOperation {
                 "/v2/gen-ai/workspaces" +
                     "/${SdkClient.encodePathSegment(workspaceUuid, name = "workspace_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "description" to SdkClient.omitIfNull(description),
-                    "name" to SdkClient.omitIfNull(name),
-                    "workspace_uuid" to SdkClient.omitIfNull(workspaceUuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "description" to SdkClient.omitIfNull(description),
+                        "name" to SdkClient.omitIfNull(name),
+                        "workspace_uuid" to SdkClient.omitIfNull(workspaceUuid2),
+                    ),
                 operationId = "genaiUpdateWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -220,16 +244,19 @@ internal object AgentPlatformApiGenaiDeleteWorkspaceOperation {
     suspend fun genaiDeleteWorkspace(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiDeleteWorkspaceOutput {
         return genaiDeleteWorkspaceWithRawResponse(clientConfig, workspaceUuid, options).data
     }
 
-    /** [genaiDeleteWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [genaiDeleteWorkspace], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun genaiDeleteWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiDeleteWorkspaceOutput> {
         return SdkClient.request<ApiDeleteWorkspaceOutput>(
             SdkClient.RequestSpec(
@@ -239,13 +266,14 @@ internal object AgentPlatformApiGenaiDeleteWorkspaceOperation {
                 config = clientConfig,
                 operationId = "genaiDeleteWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -253,7 +281,8 @@ internal object AgentPlatformApiGenaiDeleteWorkspaceOperation {
 
 internal object AgentPlatformApiGenaiListAgentsByWorkspaceOperation {
     /**
-     * To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+     * To list all agents by a Workspace, send a GET request to
+     * `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      *
      * @param workspaceUuid Workspace UUID.
      * @param onlyDeployed Only list agents that are deployed.
@@ -266,20 +295,22 @@ internal object AgentPlatformApiGenaiListAgentsByWorkspaceOperation {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListAgentsByWorkspaceOutput {
         return genaiListAgentsByWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            onlyDeployed,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                workspaceUuid,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListAgentsByWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiListAgentsByWorkspace], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiListAgentsByWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
@@ -287,7 +318,7 @@ internal object AgentPlatformApiGenaiListAgentsByWorkspaceOperation {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListAgentsByWorkspaceOutput> {
         return SdkClient.request<ApiListAgentsByWorkspaceOutput>(
             SdkClient.RequestSpec(
@@ -295,26 +326,29 @@ internal object AgentPlatformApiGenaiListAgentsByWorkspaceOperation {
                 "/v2/gen-ai/workspaces" +
                     "/${SdkClient.encodePathSegment(workspaceUuid, name = "workspace_uuid")}/agents",
                 config = clientConfig,
-                query = mapOf(
-                    "only_deployed" to SdkClient.queryValue(onlyDeployed),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "only_deployed" to SdkClient.queryValue(onlyDeployed),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "genaiListAgentsByWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+     * To list all agents by a Workspace, send a GET request to
+     * `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      *
      * @param workspaceUuid Workspace UUID.
      * @param onlyDeployed Only list agents that are deployed.
@@ -327,9 +361,18 @@ internal object AgentPlatformApiGenaiListAgentsByWorkspaceOperation {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiAgent> =
-        sdkItems(genaiListAgentsByWorkspacePages(clientConfig, workspaceUuid, onlyDeployed, page, perPage, options))
+        sdkItems(
+            genaiListAgentsByWorkspacePages(
+                clientConfig,
+                workspaceUuid,
+                onlyDeployed,
+                page,
+                perPage,
+                options,
+            )
+        )
 
     /** The pages of [genaiListAgentsByWorkspacePaginated], each with the answer it came in. */
     fun genaiListAgentsByWorkspacePages(
@@ -338,15 +381,24 @@ internal object AgentPlatformApiGenaiListAgentsByWorkspaceOperation {
         onlyDeployed: Boolean? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiListAgentsByWorkspaceOutput, ApiAgent>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = genaiListAgentsByWorkspace(clientConfig, workspaceUuid, onlyDeployed, count, perPage, options)
-        val found = answer.agents.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiListAgentsByWorkspaceOutput, ApiAgent>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                genaiListAgentsByWorkspace(
+                    clientConfig,
+                    workspaceUuid,
+                    onlyDeployed,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.agents.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.meta?.pages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation {
@@ -363,26 +415,28 @@ internal object AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation {
         workspaceUuid: String,
         agentUuids: List<String>? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiMoveAgentsToWorkspaceOutput {
         return genaiUpdateAgentsWorkspaceWithRawResponse(
-            clientConfig,
-            workspaceUuid,
-            agentUuids,
-            workspaceUuid2,
-            options
-        ).data
+                clientConfig,
+                workspaceUuid,
+                agentUuids,
+                workspaceUuid2,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiUpdateAgentsWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [genaiUpdateAgentsWorkspace], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun genaiUpdateAgentsWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
         agentUuids: List<String>? = null,
         workspaceUuid2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiMoveAgentsToWorkspaceOutput> {
         return SdkClient.request<ApiMoveAgentsToWorkspaceOutput>(
             SdkClient.RequestSpec(
@@ -390,19 +444,21 @@ internal object AgentPlatformApiGenaiUpdateAgentsWorkspaceOperation {
                 "/v2/gen-ai/workspaces" +
                     "/${SdkClient.encodePathSegment(workspaceUuid, name = "workspace_uuid")}/agents",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "agent_uuids" to SdkClient.omitIfNull(agentUuids),
-                    "workspace_uuid" to SdkClient.omitIfNull(workspaceUuid2)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "agent_uuids" to SdkClient.omitIfNull(agentUuids),
+                        "workspace_uuid" to SdkClient.omitIfNull(workspaceUuid2),
+                    ),
                 operationId = "genaiUpdateAgentsWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -418,19 +474,24 @@ internal object AgentPlatformApiGenaiListEvaluationTestCasesByWorkspaceOperation
     suspend fun genaiListEvaluationTestCasesByWorkspace(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiListEvaluationTestCasesByWorkspaceOutput {
-        return genaiListEvaluationTestCasesByWorkspaceWithRawResponse(clientConfig, workspaceUuid, options).data
+        return genaiListEvaluationTestCasesByWorkspaceWithRawResponse(
+                clientConfig,
+                workspaceUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [genaiListEvaluationTestCasesByWorkspace], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [genaiListEvaluationTestCasesByWorkspace], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun genaiListEvaluationTestCasesByWorkspaceWithRawResponse(
         clientConfig: ClientConfig,
         workspaceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiListEvaluationTestCasesByWorkspaceOutput> {
         return SdkClient.request<ApiListEvaluationTestCasesByWorkspaceOutput>(
             SdkClient.RequestSpec(
@@ -441,13 +502,14 @@ internal object AgentPlatformApiGenaiListEvaluationTestCasesByWorkspaceOperation
                 config = clientConfig,
                 operationId = "genaiListEvaluationTestCasesByWorkspace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

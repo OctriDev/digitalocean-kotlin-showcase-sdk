@@ -10,60 +10,57 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * A single automation bound to exactly one agent/session (agent == session in v1). The nested block present depends on
- * `kind` (webhook xor cron) and `session_mode` (fresh => session_template; reuse => bound_session_id). `agent_kind` is
- * read-only and derived; the webhook secret, the output email address / Slack webhook URL, and any env values inside
- * session_template are write-only and never returned.
+ * A single automation bound to exactly one agent/session (agent == session in v1). The nested block
+ * present depends on `kind` (webhook xor cron) and `session_mode` (fresh => session_template; reuse
+ * => bound_session_id). `agent_kind` is read-only and derived; the webhook secret, the output email
+ * address / Slack webhook URL, and any env values inside session_template are write-only and never
+ * returned.
  */
 data class Trigger(
-    /**
-     * Server-allocated UUID; opaque to clients.
-     */
+    /** Server-allocated UUID; opaque to clients. */
     @JsonProperty("trigger_id") val triggerId: String? = null,
     /**
-     * How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after create.
+     * How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after
+     * create.
      */
     val kind: TriggerKind? = null,
-    /**
-     * Unique per team among non-deleted triggers. Same rules as session names; not UUID-form.
-     */
+    /** Unique per team among non-deleted triggers. Same rules as session names; not UUID-form. */
     val name: String? = null,
-    /**
-     * Trigger lifecycle state. Soft-deleted triggers are never returned (404).
-     */
+    /** Trigger lifecycle state. Soft-deleted triggers are never returned (404). */
     val status: TriggerStatus? = null,
     /**
-     * fresh = a new session is created from the trigger's spec on every firing and destroyed after. reuse = the trigger
-     * binds an existing PAUSED session, resumed on each firing and paused after; multiple triggers may bind one
-     * session.
+     * fresh = a new session is created from the trigger's spec on every firing and destroyed after.
+     * reuse = the trigger binds an existing PAUSED session, resumed on each firing and paused
+     * after; multiple triggers may bind one session.
      */
     @JsonProperty("session_mode") val sessionMode: TriggerSessionMode? = null,
     /**
-     * AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE, OPENCODE,
-     * CODEX_CLI, CURSOR_CLI, OPENAI_CODEX, LANGGRAPH, and CREWAI (the supported set is overridable via
-     * HARNESS_SUPPORTED_AGENT_KINDS); other values are rejected with 400. AGENT_KIND_OPENAI_CODEX is the OpenAI
-     * sandbox-provider kind (DO runs codex exec-server; the agent loop lives at OpenAI). AGENT_KIND_LANGGRAPH is the
-     * LangGraph framework adapter. AGENT_KIND_CREWAI is the CrewAI…
+     * AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE,
+     * OPENCODE, CODEX_CLI, CURSOR_CLI, OPENAI_CODEX, LANGGRAPH, and CREWAI (the supported set is
+     * overridable via HARNESS_SUPPORTED_AGENT_KINDS); other values are rejected with 400.
+     * AGENT_KIND_OPENAI_CODEX is the OpenAI sandbox-provider kind (DO runs codex exec-server; the
+     * agent loop lives at OpenAI). AGENT_KIND_LANGGRAPH is the LangGraph framework adapter.
+     * AGENT_KIND_CREWAI is the CrewAI…
      */
     @JsonProperty("agent_kind") val agentKind: AgentKind? = null,
     /**
-     * The prompt sent on each fire. Opaque to clients; payload-interpolation syntax is server-defined. For cron
-     * triggers it must not reference payload placeholders.
+     * The prompt sent on each fire. Opaque to clients; payload-interpolation syntax is
+     * server-defined. For cron triggers it must not reference payload placeholders.
      */
     @JsonProperty("prompt_template") val promptTemplate: String? = null,
     /**
-     * Output-delivery configuration as seen on reads. The email address and Slack webhook URL are write-only and never
-     * returned.
+     * Output-delivery configuration as seen on reads. The email address and Slack webhook URL are
+     * write-only and never returned.
      */
     val output: TriggerOutputRead? = null,
     /**
-     * Present iff session_mode=fresh. The agents.yaml Agent manifest used to CREATE a session on each fire, returned
-     * with its env values REDACTED.
+     * Present iff session_mode=fresh. The agents.yaml Agent manifest used to CREATE a session on
+     * each fire, returned with its env values REDACTED.
      */
     @JsonProperty("session_template") val sessionTemplate: String? = null,
     /**
-     * Present iff session_mode=reuse. UUID of the existing PAUSED session this trigger resumes; may be shared by
-     * multiple triggers.
+     * Present iff session_mode=reuse. UUID of the existing PAUSED session this trigger resumes; may
+     * be shared by multiple triggers.
      */
     @JsonProperty("bound_session_id") val boundSessionId: String? = null,
     /**
@@ -71,22 +68,18 @@ data class Trigger(
      * rotate_secret_response).
      */
     val webhook: WebhookConfig? = null,
-    /**
-     * Present iff kind=cron.
-     */
+    /** Present iff kind=cron. */
     val cron: CronConfig? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Trigger lifecycle state. Soft-deleted triggers are never returned (404).
- */
-class TriggerStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Trigger lifecycle state. Soft-deleted triggers are never returned (404). */
+class TriggerStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TriggerStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,59 +88,56 @@ class TriggerStatus private constructor(
         @JvmField val PAUSED = TriggerStatus("paused")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TriggerStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = TriggerStatus(value)
     }
 }
 
-/**
- * One row per firing (webhook delivery or cron tick).
- */
+/** One row per firing (webhook delivery or cron tick). */
 data class TriggerExecution(
     @JsonProperty("execution_id") val executionId: String? = null,
     @JsonProperty("trigger_id") val triggerId: String? = null,
-    /**
-     * Per-firing outcome.
-     */
+    /** Per-firing outcome. */
     val status: TriggerExecutionStatus? = null,
     /**
-     * The run's session. Populated once the session is created (fresh) or is known (reuse); empty before then.
+     * The run's session. Populated once the session is created (fresh) or is known (reuse); empty
+     * before then.
      */
     @JsonProperty("session_id") val sessionId: String? = null,
-    /**
-     * Populated once SendInput acks; correlation/audit only. May be empty.
-     */
+    /** Populated once SendInput acks; correlation/audit only. May be empty. */
     @JsonProperty("run_id") val runId: String? = null,
     /**
-     * Client-safe reason when status=failed; absent otherwise. One of a fixed set of messages; do not parse it or match
-     * on substrings. Quote the execution_id when contacting support.
+     * Client-safe reason when status=failed; absent otherwise. One of a fixed set of messages; do
+     * not parse it or match on substrings. Quote the execution_id when contacting support.
      */
     @JsonProperty("failure_reason") val failureReason: String? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
     /**
-     * The raw webhook body or cron tick metadata. Returned by GetTriggerExecution only; omitted from list items.
-     * Cleared for terminal executions after the payload retention window (default 7 days from creation).
+     * The raw webhook body or cron tick metadata. Returned by GetTriggerExecution only; omitted
+     * from list items. Cleared for terminal executions after the payload retention window (default
+     * 7 days from creation).
      */
     val payload: String? = null,
     /**
-     * The doctl-parity transcript rendered from the run's SPI events. Returned by GetTriggerExecution only; omitted
-     * from list items.
+     * The doctl-parity transcript rendered from the run's SPI events. Returned by
+     * GetTriggerExecution only; omitted from list items.
      */
     @JsonProperty("output_text") val outputText: String? = null,
     /**
-     * True when output_text is incomplete. Returned by GetTriggerExecution only; omitted from list items.
+     * True when output_text is incomplete. Returned by GetTriggerExecution only; omitted from list
+     * items.
      */
-    @JsonProperty("output_truncated") val outputTruncated: Boolean? = null
+    @JsonProperty("output_truncated") val outputTruncated: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Per-firing outcome.
- */
-class TriggerExecutionStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TriggerExecutionStatus && value == other.value
+/** Per-firing outcome. */
+class TriggerExecutionStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TriggerExecutionStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,41 +148,38 @@ class TriggerExecutionStatus private constructor(
         @JvmField val FAILED = TriggerExecutionStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TriggerExecutionStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = TriggerExecutionStatus(value)
     }
 }
 
 /**
- * Output-delivery configuration as seen on reads. The email address and Slack webhook URL are write-only and never
- * returned.
+ * Output-delivery configuration as seen on reads. The email address and Slack webhook URL are
+ * write-only and never returned.
  */
 data class TriggerOutputRead(
     /**
-     * none = nothing pushed; the result stays in run history for self-serve. email = the collected run output is
-     * emailed to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL
-     * (channel fixed by the webhook at install time).
+     * none = nothing pushed; the result stays in run history for self-serve. email = the collected
+     * run output is emailed to a configured address. slack = the collected run output is posted to
+     * a Slack incoming webhook URL (channel fixed by the webhook at install time).
      */
     val mode: TriggerOutputMode? = null,
-    /**
-     * True when an email address is stored (mode=email).
-     */
+    /** True when an email address is stored (mode=email). */
     @JsonProperty("email_configured") val emailConfigured: Boolean? = null,
-    /**
-     * True when a Slack incoming webhook URL is stored (mode=slack).
-     */
-    @JsonProperty("slack_configured") val slackConfigured: Boolean? = null
+    /** True when a Slack incoming webhook URL is stored (mode=slack). */
+    @JsonProperty("slack_configured") val slackConfigured: Boolean? = null,
 ) : SdkResource()
 
 /**
- * none = nothing pushed; the result stays in run history for self-serve. email = the collected run output is emailed to
- * a configured address. slack = the collected run output is posted to a Slack incoming webhook URL (channel fixed by
- * the webhook at install time).
+ * none = nothing pushed; the result stays in run history for self-serve. email = the collected run
+ * output is emailed to a configured address. slack = the collected run output is posted to a Slack
+ * incoming webhook URL (channel fixed by the webhook at install time).
  */
-class TriggerOutputMode private constructor(
-    @get:JsonValue val value: String,
-) {
+class TriggerOutputMode private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TriggerOutputMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -202,28 +189,27 @@ class TriggerOutputMode private constructor(
         @JvmField val SLACK = TriggerOutputMode("slack")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TriggerOutputMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = TriggerOutputMode(value)
     }
 }
 
 /**
- * Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode and
- * forbidden otherwise; destinations are stored encrypted and never returned.
+ * Output-delivery configuration on create/update. Exactly one of email / slack is required for the
+ * matching mode and forbidden otherwise; destinations are stored encrypted and never returned.
  */
 data class TriggerOutputWrite(
     /**
-     * none = nothing pushed; the result stays in run history for self-serve. email = the collected run output is
-     * emailed to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL
-     * (channel fixed by the webhook at install time).
+     * none = nothing pushed; the result stays in run history for self-serve. email = the collected
+     * run output is emailed to a configured address. slack = the collected run output is posted to
+     * a Slack incoming webhook URL (channel fixed by the webhook at install time).
      */
     val mode: TriggerOutputMode,
-    /**
-     * Destination address; required iff mode=email.
-     */
+    /** Destination address; required iff mode=email. */
     val email: String? = null,
     /**
-     * Slack destination on create/update. webhook_url is required when mode=slack; must be hooks.slack.com stored
-     * encrypted and never returned.
+     * Slack destination on create/update. webhook_url is required when mode=slack; must be
+     * hooks.slack.com stored encrypted and never returned.
      */
-    val slack: SlackOutputWrite? = null
+    val slack: SlackOutputWrite? = null,
 ) : SdkResource()

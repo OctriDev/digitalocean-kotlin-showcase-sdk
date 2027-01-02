@@ -11,53 +11,39 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class Snapshots(
-    /**
-     * The unique identifier for the snapshot.
-     */
+    /** The unique identifier for the snapshot. */
     val id: String,
-    /**
-     * A human-readable name for the snapshot.
-     */
+    /** A human-readable name for the snapshot. */
     val name: String,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the snapshot was created.
+     * A time value given in ISO8601 combined date and time format that represents when the snapshot
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * An array of the regions that the snapshot is available in. The regions are represented by their identifying slug
-     * values.
+     * An array of the regions that the snapshot is available in. The regions are represented by
+     * their identifying slug values.
      */
     val regions: List<String>,
-    /**
-     * The minimum size in GB required for a volume or Droplet to use this snapshot.
-     */
+    /** The minimum size in GB required for a volume or Droplet to use this snapshot. */
     @JsonProperty("min_disk_size") val minDiskSize: Long,
-    /**
-     * The billable size of the snapshot in gigabytes.
-     */
+    /** The billable size of the snapshot in gigabytes. */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Double,
-    /**
-     * The unique identifier for the resource that the snapshot originated from.
-     */
+    /** The unique identifier for the resource that the snapshot originated from. */
     @JsonProperty("resource_id") val resourceId: String,
-    /**
-     * The type of resource that the snapshot originated from.
-     */
+    /** The type of resource that the snapshot originated from. */
     @JsonProperty("resource_type") val resourceType: SnapshotsResourceTypeEnum,
-    /**
-     * An array of Tags the snapshot has been tagged with. Requires `tag:read` scope.
-     */
-    @get:JsonInclude val tags: List<String>?
+    /** An array of Tags the snapshot has been tagged with. Requires `tag:read` scope. */
+    @get:JsonInclude val tags: List<String>?,
 ) : SdkResource()
 
-/**
- * The type of resource that the snapshot originated from.
- */
-class SnapshotsResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SnapshotsResourceTypeEnum && value == other.value
+/** The type of resource that the snapshot originated from. */
+class SnapshotsResourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SnapshotsResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,30 +52,26 @@ class SnapshotsResourceTypeEnum private constructor(
         @JvmField val VOLUME = SnapshotsResourceTypeEnum("volume")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SnapshotsResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SnapshotsResourceTypeEnum(value)
     }
 }
 
 data class SnapshotsBase(
-    /**
-     * A human-readable name for the snapshot.
-     */
+    /** A human-readable name for the snapshot. */
     val name: String,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the snapshot was created.
+     * A time value given in ISO8601 combined date and time format that represents when the snapshot
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * An array of the regions that the snapshot is available in. The regions are represented by their identifying slug
-     * values.
+     * An array of the regions that the snapshot is available in. The regions are represented by
+     * their identifying slug values.
      */
     val regions: List<String>,
-    /**
-     * The minimum size in GB required for a volume or Droplet to use this snapshot.
-     */
+    /** The minimum size in GB required for a volume or Droplet to use this snapshot. */
     @JsonProperty("min_disk_size") val minDiskSize: Long,
-    /**
-     * The billable size of the snapshot in gigabytes.
-     */
-    @JsonProperty("size_gigabytes") val sizeGigabytes: Double
+    /** The billable size of the snapshot in gigabytes. */
+    @JsonProperty("size_gigabytes") val sizeGigabytes: Double,
 ) : SdkResource()

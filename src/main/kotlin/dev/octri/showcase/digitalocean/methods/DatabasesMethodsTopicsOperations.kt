@@ -15,26 +15,28 @@ import dev.octri.showcase.digitalocean.models.KafkaTopics
 
 internal object DatabasesMethodsDatabasesListKafkaTopicsOperation {
     /**
-     * To list all of a Kafka cluster's topics, send a GET request to `/v2/databases/$DATABASE_ID/topics`. The result
-     * will be a JSON object with a `topics` key.
+     * To list all of a Kafka cluster's topics, send a GET request to
+     * `/v2/databases/$DATABASE_ID/topics`. The result will be a JSON object with a `topics` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListKafkaTopics(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaTopics {
-        return databasesListKafkaTopicsWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesListKafkaTopicsWithRawResponse(clientConfig, databaseClusterUuid, options)
+            .data
     }
 
     /**
-     * [databasesListKafkaTopics], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesListKafkaTopics], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesListKafkaTopicsWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaTopics> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -47,13 +49,14 @@ internal object DatabasesMethodsDatabasesListKafkaTopicsOperation {
                 config = clientConfig,
                 operationId = "databasesListKafkaTopics",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -61,19 +64,18 @@ internal object DatabasesMethodsDatabasesListKafkaTopicsOperation {
 
 internal object DatabasesMethodsDatabasesCreateKafkaTopicOperation {
     /**
-     * Creates a Kafka topic attached to a database cluster. Provide `name` in the request body, and optionally
-     * configure its replication factor, partition count, and topic settings. A 201 response contains the created topic
-     * in a `topic` field.
+     * Creates a Kafka topic attached to a database cluster. Provide `name` in the request body, and
+     * optionally configure its replication factor, partition count, and topic settings. A 201
+     * response contains the created topic in a `topic` field.
      *
-     * To create a topic attached to a Kafka cluster, send a POST request to `/v2/databases/$DATABASE_ID/topics`. The
-     * result will be a JSON object with a `topic` key.
+     * To create a topic attached to a Kafka cluster, send a POST request to
+     * `/v2/databases/$DATABASE_ID/topics`. The result will be a JSON object with a `topic` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param name The name of the Kafka topic.
-     * @param replicationFactor The number of nodes to replicate data across the
-     *   cluster.
-     * @param partitionCount The number of partitions available for the topic. On
-     *   update, this value can only be increased.
+     * @param replicationFactor The number of nodes to replicate data across the cluster.
+     * @param partitionCount The number of partitions available for the topic. On update, this value
+     *   can only be increased.
      */
     suspend fun databasesCreateKafkaTopic(
         clientConfig: ClientConfig,
@@ -82,21 +84,23 @@ internal object DatabasesMethodsDatabasesCreateKafkaTopicOperation {
         replicationFactor: Long? = null,
         partitionCount: Long? = null,
         config: KafkaTopicConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaTopicResponse {
         return databasesCreateKafkaTopicWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            name,
-            replicationFactor,
-            partitionCount,
-            config,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                name,
+                replicationFactor,
+                partitionCount,
+                config,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesCreateKafkaTopic], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesCreateKafkaTopic], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesCreateKafkaTopicWithRawResponse(
         clientConfig: ClientConfig,
@@ -105,7 +109,7 @@ internal object DatabasesMethodsDatabasesCreateKafkaTopicOperation {
         replicationFactor: Long? = null,
         partitionCount: Long? = null,
         config: KafkaTopicConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaTopicResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -116,19 +120,23 @@ internal object DatabasesMethodsDatabasesCreateKafkaTopicOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/topics",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "replication_factor" to
-                        SdkClient.omitIfNull(replicationFactor),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "replication_factor" to SdkClient.omitIfNull(replicationFactor),
                         "partition_count" to SdkClient.omitIfNull(partitionCount),
-                        "config" to SdkClient.omitIfNull(config)),
+                        "config" to SdkClient.omitIfNull(config),
+                    ),
                 operationId = "databasesCreateKafkaTopic",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -136,8 +144,9 @@ internal object DatabasesMethodsDatabasesCreateKafkaTopicOperation {
 
 internal object DatabasesMethodsDatabasesGetKafkaTopicOperation {
     /**
-     * To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET request to
-     * `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
+     * To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET
+     * request to `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object
+     * with a `topic` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param topicName The name used to identify the Kafka topic.
@@ -146,17 +155,26 @@ internal object DatabasesMethodsDatabasesGetKafkaTopicOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaTopicResponse {
-        return databasesGetKafkaTopicWithRawResponse(clientConfig, databaseClusterUuid, topicName, options).data
+        return databasesGetKafkaTopicWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                topicName,
+                options,
+            )
+            .data
     }
 
-    /** [databasesGetKafkaTopic], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [databasesGetKafkaTopic], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun databasesGetKafkaTopicWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaTopicResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -169,13 +187,14 @@ internal object DatabasesMethodsDatabasesGetKafkaTopicOperation {
                 config = clientConfig,
                 operationId = "databasesGetKafkaTopic",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -183,19 +202,19 @@ internal object DatabasesMethodsDatabasesGetKafkaTopicOperation {
 
 internal object DatabasesMethodsDatabasesUpdateKafkaTopicOperation {
     /**
-     * Updates a Kafka topic's replication factor, partition count, or configuration within a database cluster. Supply
-     * the cluster UUID and topic name in the path, and include only the topic settings you want to change. The
-     * partition count can only be increased.
+     * Updates a Kafka topic's replication factor, partition count, or configuration within a
+     * database cluster. Supply the cluster UUID and topic name in the path, and include only the
+     * topic settings you want to change. The partition count can only be increased.
      *
      * To update a topic attached to a Kafka cluster, send a PUT request to
-     * `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
+     * `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a
+     * `topic` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param topicName The name used to identify the Kafka topic.
-     * @param replicationFactor The number of nodes to replicate data across the
-     *   cluster.
-     * @param partitionCount The number of partitions available for the topic. On
-     *   update, this value can only be increased.
+     * @param replicationFactor The number of nodes to replicate data across the cluster.
+     * @param partitionCount The number of partitions available for the topic. On update, this value
+     *   can only be increased.
      */
     suspend fun databasesUpdateKafkaTopic(
         clientConfig: ClientConfig,
@@ -204,21 +223,23 @@ internal object DatabasesMethodsDatabasesUpdateKafkaTopicOperation {
         replicationFactor: Long? = null,
         partitionCount: Long? = null,
         config: KafkaTopicConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KafkaTopicResponse {
         return databasesUpdateKafkaTopicWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            topicName,
-            replicationFactor,
-            partitionCount,
-            config,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                topicName,
+                replicationFactor,
+                partitionCount,
+                config,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateKafkaTopic], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesUpdateKafkaTopic], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateKafkaTopicWithRawResponse(
         clientConfig: ClientConfig,
@@ -227,7 +248,7 @@ internal object DatabasesMethodsDatabasesUpdateKafkaTopicOperation {
         replicationFactor: Long? = null,
         partitionCount: Long? = null,
         config: KafkaTopicConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KafkaTopicResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -238,19 +259,22 @@ internal object DatabasesMethodsDatabasesUpdateKafkaTopicOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/topics/${SdkClient.encodePathSegment(topicName, name = "topic_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("replication_factor" to
-                        SdkClient.omitIfNull(replicationFactor),
+                body =
+                    SdkClient.bodyMap(
+                        "replication_factor" to SdkClient.omitIfNull(replicationFactor),
                         "partition_count" to SdkClient.omitIfNull(partitionCount),
-                        "config" to SdkClient.omitIfNull(config)),
+                        "config" to SdkClient.omitIfNull(config),
+                    ),
                 operationId = "databasesUpdateKafkaTopic",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -259,8 +283,8 @@ internal object DatabasesMethodsDatabasesUpdateKafkaTopicOperation {
 internal object DatabasesMethodsDatabasesDeleteKafkaTopicOperation {
     /**
      * To delete a single topic within a Kafka cluster, send a DELETE request to
-     * `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This indicates that the request
-     * was processed successfully, but that no response body is needed.
+     * `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This
+     * indicates that the request was processed successfully, but that no response body is needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param topicName The name used to identify the Kafka topic.
@@ -269,19 +293,26 @@ internal object DatabasesMethodsDatabasesDeleteKafkaTopicOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return databasesDeleteKafkaTopicWithRawResponse(clientConfig, databaseClusterUuid, topicName, options).data
+        return databasesDeleteKafkaTopicWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                topicName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesDeleteKafkaTopic], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesDeleteKafkaTopic], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDeleteKafkaTopicWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -295,13 +326,14 @@ internal object DatabasesMethodsDatabasesDeleteKafkaTopicOperation {
                 operationId = "databasesDeleteKafkaTopic",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

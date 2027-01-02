@@ -8,50 +8,44 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class GetCheckpointResponse(
     /**
-     * Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at the
-     * cut. READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate checkpoint
-     * id, event_seq) are never serialized.
+     * Checkpoint is a durable capture of a session's live sandbox machine state bound to the
+     * event-log cursor at the cut. READY checkpoints seed forks (ForkSession) and rollback.
+     * Internal fields (team_id, the substrate checkpoint id, event_seq) are never serialized.
      */
     val checkpoint: Checkpoint? = null
 ) : SdkResource()
 
 data class GetIngressUrlResponse(
     /**
-     * A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is stable while the
-     * session runs; it is revoked on pause and lock, and rollback moves the session to a new sandbox, so re-fetch after
-     * resume, unlock or rollback. Requests must carry the caller's DO token as a Bearer header.
+     * A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is
+     * stable while the session runs; it is revoked on pause and lock, and rollback moves the
+     * session to a new sandbox, so re-fetch after resume, unlock or rollback. Requests must carry
+     * the caller's DO token as a Bearer header.
      */
     @JsonProperty("ingress_url") val ingressUrl: SessionIngressUrl? = null
 ) : SdkResource()
 
 data class GetSessionResponse(
-    /**
-     * Session is the user-facing record of a environment session + sandbox pair.
-     */
+    /** Session is the user-facing record of a environment session + sandbox pair. */
     val session: DefinitionsSession? = null
 ) : SdkResource()
 
-data class GetTemplateBuildResponse(
-    val build: SandboxTemplateBuild? = null
-) : SdkResource()
+data class GetTemplateBuildResponse(val build: SandboxTemplateBuild? = null) : SdkResource()
 
-data class GetTemplateResponse(
-    val template: SandboxTemplate? = null
-) : SdkResource()
+data class GetTemplateResponse(val template: SandboxTemplate? = null) : SdkResource()
 
 data class GetTriggerExecutionResponse(
-    /**
-     * One row per firing (webhook delivery or cron tick).
-     */
+    /** One row per firing (webhook delivery or cron tick). */
     val execution: TriggerExecution? = null
 ) : SdkResource()
 
 data class GetTriggerResponse(
     /**
-     * A single automation bound to exactly one agent/session (agent == session in v1). The nested block present depends
-     * on `kind` (webhook xor cron) and `session_mode` (fresh => session_template; reuse => bound_session_id).
-     * `agent_kind` is read-only and derived; the webhook secret, the output email address / Slack webhook URL, and any
-     * env values inside session_template are write-only and never returned.
+     * A single automation bound to exactly one agent/session (agent == session in v1). The nested
+     * block present depends on `kind` (webhook xor cron) and `session_mode` (fresh =>
+     * session_template; reuse => bound_session_id). `agent_kind` is read-only and derived; the
+     * webhook secret, the output email address / Slack webhook URL, and any env values inside
+     * session_template are write-only and never returned.
      */
     val trigger: Trigger? = null
 ) : SdkResource()

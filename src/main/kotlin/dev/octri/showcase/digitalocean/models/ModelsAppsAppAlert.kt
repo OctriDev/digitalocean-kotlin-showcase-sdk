@@ -16,14 +16,14 @@ data class AppAlert(
     val emails: List<AppAlertEmail>? = null,
     @JsonProperty("slack_webhooks") val slackWebhooks: List<AppAlertSlackWebhook>? = null,
     val phase: AppAlertPhase? = null,
-    val progress: AppAlertProgress? = null
+    val progress: AppAlertProgress? = null,
 ) : SdkResource()
 
-class AppAlertPhase private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppAlertPhase private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppAlertPhase && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -35,29 +35,29 @@ class AppAlertPhase private constructor(
         @JvmField val ERROR = AppAlertPhase("ERROR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppAlertPhase(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppAlertPhase(value)
     }
 }
 
 typealias AppAlertEmail = String
 
-data class AppAlertProgress(
-    val steps: List<AppAlertProgressStep>? = null
-) : SdkResource()
+data class AppAlertProgress(val steps: List<AppAlertProgressStep>? = null) : SdkResource()
 
 data class AppAlertProgressStep(
     val name: String? = null,
     val status: AppAlertProgressStepStatus? = null,
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     @JsonProperty("ended_at") val endedAt: OffsetDateTime? = null,
-    val reason: AppAlertProgressStepReason? = null
+    val reason: AppAlertProgressStepReason? = null,
 ) : SdkResource()
 
-class AppAlertProgressStepStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppAlertProgressStepStatus && value == other.value
+class AppAlertProgressStepStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppAlertProgressStepStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,39 +69,36 @@ class AppAlertProgressStepStatus private constructor(
         @JvmField val SUCCESS = AppAlertProgressStepStatus("SUCCESS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppAlertProgressStepStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppAlertProgressStepStatus(value)
     }
 }
 
 data class AppAlertProgressStepReason(
     val code: String? = null,
-    val message: String? = null
+    val message: String? = null,
 ) : SdkResource()
 
 data class AppAlertSlackWebhook(
     val url: String? = null,
-    val channel: String? = null
+    val channel: String? = null,
 ) : SdkResource()
 
 data class AppAlertSpec(
     val rule: AppAlertSpecRule? = null,
-    /**
-     * Is the alert disabled?
-     */
+    /** Is the alert disabled? */
     val disabled: Boolean? = null,
     val operator: AppAlertSpecOperator? = null,
-    /**
-     * Threshold value for alert
-     */
+    /** Threshold value for alert */
     val value: Double? = null,
-    val window: AppAlertSpecWindow? = null
+    val window: AppAlertSpecWindow? = null,
 ) : SdkResource()
 
-class AppAlertSpecRule private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppAlertSpecRule private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppAlertSpecRule && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,24 +114,30 @@ class AppAlertSpecRule private constructor(
         @JvmField val AUTOSCALE_FAILED = AppAlertSpecRule("AUTOSCALE_FAILED")
         @JvmField val AUTOSCALE_SUCCEEDED = AppAlertSpecRule("AUTOSCALE_SUCCEEDED")
         @JvmField val FUNCTIONS_ACTIVATION_COUNT = AppAlertSpecRule("FUNCTIONS_ACTIVATION_COUNT")
-        @JvmField val FUNCTIONS_AVERAGE_DURATION_MS = AppAlertSpecRule("FUNCTIONS_AVERAGE_DURATION_MS")
-        @JvmField val FUNCTIONS_ERROR_RATE_PER_MINUTE = AppAlertSpecRule("FUNCTIONS_ERROR_RATE_PER_MINUTE")
-        @JvmField val FUNCTIONS_AVERAGE_WAIT_TIME_MS = AppAlertSpecRule("FUNCTIONS_AVERAGE_WAIT_TIME_MS")
+        @JvmField
+        val FUNCTIONS_AVERAGE_DURATION_MS = AppAlertSpecRule("FUNCTIONS_AVERAGE_DURATION_MS")
+        @JvmField
+        val FUNCTIONS_ERROR_RATE_PER_MINUTE = AppAlertSpecRule("FUNCTIONS_ERROR_RATE_PER_MINUTE")
+        @JvmField
+        val FUNCTIONS_AVERAGE_WAIT_TIME_MS = AppAlertSpecRule("FUNCTIONS_AVERAGE_WAIT_TIME_MS")
         @JvmField val FUNCTIONS_ERROR_COUNT = AppAlertSpecRule("FUNCTIONS_ERROR_COUNT")
-        @JvmField val FUNCTIONS_GB_RATE_PER_SECOND = AppAlertSpecRule("FUNCTIONS_GB_RATE_PER_SECOND")
+        @JvmField
+        val FUNCTIONS_GB_RATE_PER_SECOND = AppAlertSpecRule("FUNCTIONS_GB_RATE_PER_SECOND")
         @JvmField val REQUESTS_PER_SECOND = AppAlertSpecRule("REQUESTS_PER_SECOND")
         @JvmField val REQUEST_DURATION_P95_MS = AppAlertSpecRule("REQUEST_DURATION_P95_MS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppAlertSpecRule(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppAlertSpecRule(value)
     }
 }
 
-class AppAlertSpecOperator private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppAlertSpecOperator && value == other.value
+class AppAlertSpecOperator private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppAlertSpecOperator && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -144,15 +147,16 @@ class AppAlertSpecOperator private constructor(
         @JvmField val LESS_THAN = AppAlertSpecOperator("LESS_THAN")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppAlertSpecOperator(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppAlertSpecOperator(value)
     }
 }
 
-class AppAlertSpecWindow private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppAlertSpecWindow private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppAlertSpecWindow && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -164,6 +168,7 @@ class AppAlertSpecWindow private constructor(
         @JvmField val ONE_HOUR = AppAlertSpecWindow("ONE_HOUR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppAlertSpecWindow(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppAlertSpecWindow(value)
     }
 }

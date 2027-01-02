@@ -7,18 +7,14 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Specification for app egress configurations.
- */
-data class AppEgressSpec(
-    val type: AppEgressTypeSpec? = null
-) : SdkResource()
+/** Specification for app egress configurations. */
+data class AppEgressSpec(val type: AppEgressTypeSpec? = null) : SdkResource()
 
-class AppEgressTypeSpec private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppEgressTypeSpec private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppEgressTypeSpec && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -27,6 +23,7 @@ class AppEgressTypeSpec private constructor(
         @JvmField val DEDICATED_IP = AppEgressTypeSpec("DEDICATED_IP")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppEgressTypeSpec(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppEgressTypeSpec(value)
     }
 }

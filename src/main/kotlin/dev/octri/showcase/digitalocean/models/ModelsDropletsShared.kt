@@ -10,66 +10,55 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class DropletBackupPolicyRecord(
-    /**
-     * The unique identifier for the Droplet.
-     */
+    /** The unique identifier for the Droplet. */
     @JsonProperty("droplet_id") val dropletId: Long? = null,
-    /**
-     * A boolean value indicating whether backups are enabled for the Droplet.
-     */
+    /** A boolean value indicating whether backups are enabled for the Droplet. */
     @JsonProperty("backup_enabled") val backupEnabled: Boolean? = null,
-    /**
-     * An object specifying the backup policy for the Droplet.
-     */
+    /** An object specifying the backup policy for the Droplet. */
     @JsonProperty("backup_policy") val backupPolicy: DropletBackupPolicy? = null,
     /**
-     * An object containing keys with the start and end times of the window during which the backup will occur.
+     * An object containing keys with the start and end times of the window during which the backup
+     * will occur.
      */
-    @JsonProperty("next_backup_window") val nextBackupWindow: DropletNextBackupWindow? = null
+    @JsonProperty("next_backup_window") val nextBackupWindow: DropletNextBackupWindow? = null,
 ) : SdkResource()
 
 data class DropletSnapshot(
-    /**
-     * The unique identifier for the snapshot or backup.
-     */
+    /** The unique identifier for the snapshot or backup. */
     val id: Long,
-    /**
-     * A human-readable name for the snapshot.
-     */
+    /** A human-readable name for the snapshot. */
     val name: String,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the snapshot was created.
+     * A time value given in ISO8601 combined date and time format that represents when the snapshot
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * An array of the regions that the snapshot is available in. The regions are represented by their identifying slug
-     * values.
+     * An array of the regions that the snapshot is available in. The regions are represented by
+     * their identifying slug values.
      */
     val regions: List<String>,
-    /**
-     * The minimum size in GB required for a volume or Droplet to use this snapshot.
-     */
+    /** The minimum size in GB required for a volume or Droplet to use this snapshot. */
     @JsonProperty("min_disk_size") val minDiskSize: Long,
-    /**
-     * The billable size of the snapshot in gigabytes.
-     */
+    /** The billable size of the snapshot in gigabytes. */
     @JsonProperty("size_gigabytes") val sizeGigabytes: Double,
     /**
-     * Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether an image is a
-     * user-generated Droplet snapshot or automatically created Droplet backup.
+     * Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether
+     * an image is a user-generated Droplet snapshot or automatically created Droplet backup.
      */
-    val type: DropletSnapshotTypeEnum
+    val type: DropletSnapshotTypeEnum,
 ) : SdkResource()
 
 /**
- * Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether an image is a
- * user-generated Droplet snapshot or automatically created Droplet backup.
+ * Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether an
+ * image is a user-generated Droplet snapshot or automatically created Droplet backup.
  */
-class DropletSnapshotTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DropletSnapshotTypeEnum && value == other.value
+class DropletSnapshotTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DropletSnapshotTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,6 +67,7 @@ class DropletSnapshotTypeEnum private constructor(
         @JvmField val BACKUP = DropletSnapshotTypeEnum("backup")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DropletSnapshotTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DropletSnapshotTypeEnum(value)
     }
 }

@@ -6,11 +6,11 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UsersListSort private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsersListSort private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is UsersListSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,15 +21,17 @@ class UsersListSort private constructor(
         @JvmField val CONNECTION_COUNT = UsersListSort("connection_count")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsersListSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsersListSort(value)
     }
 }
 
-class UsersListSortDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsersListSortDirection && value == other.value
+class UsersListSortDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsersListSortDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,15 +40,17 @@ class UsersListSortDirection private constructor(
         @JvmField val DESC = UsersListSortDirection("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsersListSortDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsersListSortDirection(value)
     }
 }
 
-class VpcnatgatewaysListRegion private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcnatgatewaysListRegion && value == other.value
+class VpcnatgatewaysListRegion private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcnatgatewaysListRegion && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,15 +72,17 @@ class VpcnatgatewaysListRegion private constructor(
         @JvmField val ATL1 = VpcnatgatewaysListRegion("atl1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcnatgatewaysListRegion(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcnatgatewaysListRegion(value)
     }
 }
 
-class VpcnatgatewaysListState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcnatgatewaysListState && value == other.value
+class VpcnatgatewaysListState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcnatgatewaysListState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,15 +95,17 @@ class VpcnatgatewaysListState private constructor(
         @JvmField val INVALID = VpcnatgatewaysListState("invalid")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcnatgatewaysListState(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcnatgatewaysListState(value)
     }
 }
 
-class VpcnatgatewaysListType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcnatgatewaysListType && value == other.value
+class VpcnatgatewaysListType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcnatgatewaysListType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,15 +113,17 @@ class VpcnatgatewaysListType private constructor(
         @JvmField val PUBLIC = VpcnatgatewaysListType("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcnatgatewaysListType(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcnatgatewaysListType(value)
     }
 }
 
-class VpcsListMembersResourceType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcsListMembersResourceType && value == other.value
+class VpcsListMembersResourceType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcsListMembersResourceType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -127,15 +137,17 @@ class VpcsListMembersResourceType private constructor(
         @JvmField val NFS_SHARE = VpcsListMembersResourceType("nfs_share")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcsListMembersResourceType(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcsListMembersResourceType(value)
     }
 }
 
-class VpcSubnetsListMembersResourceType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VpcSubnetsListMembersResourceType && value == other.value
+class VpcSubnetsListMembersResourceType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VpcSubnetsListMembersResourceType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,6 +161,7 @@ class VpcSubnetsListMembersResourceType private constructor(
         @JvmField val NFS_SHARE = VpcSubnetsListMembersResourceType("nfs_share")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VpcSubnetsListMembersResourceType(value)
+        @JvmStatic
+        fun fromValue(value: String) = VpcSubnetsListMembersResourceType(value)
     }
 }

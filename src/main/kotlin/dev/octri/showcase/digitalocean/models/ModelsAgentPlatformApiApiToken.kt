@@ -6,22 +6,14 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Token pricing breakdown for a single model.
- */
+/** Token pricing breakdown for a single model. */
 data class ApiTokenPricing(
-    /**
-     * Cost of input tokens.
-     */
+    /** Cost of input tokens. */
     @JsonProperty("input_cost") val inputCost: Double? = null,
-    /**
-     * Cost of output tokens.
-     */
+    /** Cost of output tokens. */
     @JsonProperty("output_cost") val outputCost: Double? = null,
-    /**
-     * Total cost (input + output).
-     */
-    @JsonProperty("total_cost") val totalCost: Double? = null
+    /** Total cost (input + output). */
+    @JsonProperty("total_cost") val totalCost: Double? = null,
 ) : SdkResource()
 
 data class ApiTokenUsage(
@@ -30,5 +22,5 @@ data class ApiTokenUsage(
     @JsonProperty("total_candidate_tokens") val totalCandidateTokens: String? = null,
     @JsonProperty("total_judge_input_tokens") val totalJudgeInputTokens: String? = null,
     @JsonProperty("total_judge_output_tokens") val totalJudgeOutputTokens: String? = null,
-    @JsonProperty("total_judge_tokens") val totalJudgeTokens: String? = null
+    @JsonProperty("total_judge_tokens") val totalJudgeTokens: String? = null,
 ) : SdkResource()

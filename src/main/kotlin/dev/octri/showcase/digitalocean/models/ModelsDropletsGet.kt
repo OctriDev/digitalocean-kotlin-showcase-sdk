@@ -5,6 +5,4 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class ExistingDroplet(
-    val droplet: Droplet? = null
-) : SdkResource()
+data class ExistingDroplet(val droplet: Droplet? = null) : SdkResource()

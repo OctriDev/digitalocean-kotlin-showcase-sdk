@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllDropletSnapshots(
     val meta: MetaMeta,
     val snapshots: List<DropletSnapshot>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

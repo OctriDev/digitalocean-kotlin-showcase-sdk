@@ -9,28 +9,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Evaluation condition for the alert rule.
- */
+/** Evaluation condition for the alert rule. */
 data class AlertCondition(
     /**
-     * Time window over which the metric is evaluated. Allowed values: - `EVALUATION_WINDOW_1M` = `1m` -
-     * `EVALUATION_WINDOW_5M` = `5m` - `EVALUATION_WINDOW_10M` = `10m` - `EVALUATION_WINDOW_15M` = `15m` -
-     * `EVALUATION_WINDOW_30M` = `30m` - `EVALUATION_WINDOW_1H` = `1h`
+     * Time window over which the metric is evaluated. Allowed values: - `EVALUATION_WINDOW_1M` =
+     * `1m` - `EVALUATION_WINDOW_5M` = `5m` - `EVALUATION_WINDOW_10M` = `10m` -
+     * `EVALUATION_WINDOW_15M` = `15m` - `EVALUATION_WINDOW_30M` = `30m` - `EVALUATION_WINDOW_1H` =
+     * `1h`
      */
     val window: AlertConditionWindowEnum? = null
 ) : SdkResource()
 
 /**
  * Time window over which the metric is evaluated. Allowed values: - `EVALUATION_WINDOW_1M` = `1m` -
- * `EVALUATION_WINDOW_5M` = `5m` - `EVALUATION_WINDOW_10M` = `10m` - `EVALUATION_WINDOW_15M` = `15m` -
- * `EVALUATION_WINDOW_30M` = `30m` - `EVALUATION_WINDOW_1H` = `1h`
+ * `EVALUATION_WINDOW_5M` = `5m` - `EVALUATION_WINDOW_10M` = `10m` - `EVALUATION_WINDOW_15M` =
+ * `15m` - `EVALUATION_WINDOW_30M` = `30m` - `EVALUATION_WINDOW_1H` = `1h`
  */
-class AlertConditionWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertConditionWindowEnum && value == other.value
+class AlertConditionWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertConditionWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,65 +43,45 @@ class AlertConditionWindowEnum private constructor(
         @JvmField val EVALUATION_WINDOW_1H = AlertConditionWindowEnum("EVALUATION_WINDOW_1H")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertConditionWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertConditionWindowEnum(value)
     }
 }
 
-/**
- * A read-only record of an alert rule firing against a resource.
- */
+/** A read-only record of an alert rule firing against a resource. */
 data class AlertInstance(
-    /**
-     * A unique identifier for the alert instance.
-     */
+    /** A unique identifier for the alert instance. */
     val id: String,
-    /**
-     * ID of the alert rule that fired this alert instance.
-     */
+    /** ID of the alert rule that fired this alert instance. */
     @JsonProperty("rule_id") val ruleId: String,
-    /**
-     * Severity of the breached threshold.
-     */
+    /** Severity of the breached threshold. */
     val severity: AlertInstanceSeverityEnum,
-    /**
-     * Current status of the alert instance.
-     */
+    /** Current status of the alert instance. */
     val status: AlertInstanceStatusEnum,
-    /**
-     * The observed metric value that breached the threshold.
-     */
+    /** The observed metric value that breached the threshold. */
     val value: Double,
-    /**
-     * Time the alert instance first fired.
-     */
+    /** Time the alert instance first fired. */
     @JsonProperty("triggered_at") val triggeredAt: OffsetDateTime,
-    /**
-     * Time the alert instance most recently fired.
-     */
+    /** Time the alert instance most recently fired. */
     @JsonProperty("last_triggered_at") val lastTriggeredAt: OffsetDateTime,
     /**
-     * URN of the DigitalOcean resource the alert fired for. May be an empty string for alerts fired on
-     * non-resource-bound signals (for example, cluster/pod/namespace-scoped Kubernetes alerts).
+     * URN of the DigitalOcean resource the alert fired for. May be an empty string for alerts fired
+     * on non-resource-bound signals (for example, cluster/pod/namespace-scoped Kubernetes alerts).
      */
     @JsonProperty("resource_urn") val resourceUrn: String? = null,
-    /**
-     * Time the alert instance resolved. Only present when `status` is `resolved`.
-     */
+    /** Time the alert instance resolved. Only present when `status` is `resolved`. */
     @JsonProperty("resolved_at") val resolvedAt: OffsetDateTime? = null,
-    /**
-     * Time a notification was last sent for this alert instance.
-     */
-    @JsonProperty("last_notified_at") val lastNotifiedAt: OffsetDateTime? = null
+    /** Time a notification was last sent for this alert instance. */
+    @JsonProperty("last_notified_at") val lastNotifiedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Severity of the breached threshold.
- */
-class AlertInstanceSeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertInstanceSeverityEnum && value == other.value
+/** Severity of the breached threshold. */
+class AlertInstanceSeverityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertInstanceSeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,18 +90,18 @@ class AlertInstanceSeverityEnum private constructor(
         @JvmField val CRITICAL = AlertInstanceSeverityEnum("critical")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertInstanceSeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertInstanceSeverityEnum(value)
     }
 }
 
-/**
- * Current status of the alert instance.
- */
-class AlertInstanceStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertInstanceStatusEnum && value == other.value
+/** Current status of the alert instance. */
+class AlertInstanceStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertInstanceStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,55 +110,46 @@ class AlertInstanceStatusEnum private constructor(
         @JvmField val RESOLVED = AlertInstanceStatusEnum("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertInstanceStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertInstanceStatusEnum(value)
     }
 }
 
 data class AlertInstanceResponse(
-    /**
-     * A read-only record of an alert rule firing against a resource.
-     */
+    /** A read-only record of an alert rule firing against a resource. */
     @JsonProperty("alert_instance") val alertInstance: AlertInstance
 ) : SdkResource()
 
-/**
- * An Insights alert rule.
- */
+/** An Insights alert rule. */
 data class AlertRule(
-    /**
-     * A unique identifier for the alert rule.
-     */
+    /** A unique identifier for the alert rule. */
     val id: String,
     /**
      * Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`, and at least one
-     * `notification_channels` binding are required. On update, omit `notification_channels` to keep existing bindings;
-     * an explicit empty list is rejected.
+     * `notification_channels` binding are required. On update, omit `notification_channels` to keep
+     * existing bindings; an explicit empty list is rejected.
      */
     val spec: AlertRuleSpec,
     /**
-     * Current alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active - `ALERT_RULE_STATUS_PAUSED` =
-     * paused
+     * Current alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active -
+     * `ALERT_RULE_STATUS_PAUSED` = paused
      */
     val status: AlertRuleStatusEnum,
-    /**
-     * Time the alert rule was created.
-     */
+    /** Time the alert rule was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Time the alert rule was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** Time the alert rule was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
 /**
- * Current alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active - `ALERT_RULE_STATUS_PAUSED` =
- * paused
+ * Current alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active -
+ * `ALERT_RULE_STATUS_PAUSED` = paused
  */
-class AlertRuleStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AlertRuleStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AlertRuleStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -187,154 +158,159 @@ class AlertRuleStatusEnum private constructor(
         @JvmField val ALERT_RULE_STATUS_PAUSED = AlertRuleStatusEnum("ALERT_RULE_STATUS_PAUSED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertRuleStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertRuleStatusEnum(value)
     }
 }
 
 data class AlertRuleCreateRequestSpec(
-    /**
-     * A human-readable name for the alert rule.
-     */
+    /** A human-readable name for the alert rule. */
     val name: String,
     /**
-     * Metrics query that the alert rule evaluates. `metric` must be a dotted OpenTelemetry name (for example
-     * `do.droplets.cpu_utilization`). Underscored Prometheus-style names are rejected. When `resource_urns` is omitted
-     * or empty, the rule is not scoped to specific resources.
+     * Metrics query that the alert rule evaluates. `metric` must be a dotted OpenTelemetry name
+     * (for example `do.droplets.cpu_utilization`). Underscored Prometheus-style names are rejected.
+     * When `resource_urns` is omitted or empty, the rule is not scoped to specific resources.
      */
     val query: MetricsQuery,
     /**
-     * Threshold configuration for the alert rule. At least one of `warning` or `critical` must be set.
+     * Threshold configuration for the alert rule. At least one of `warning` or `critical` must be
+     * set.
      */
     val thresholds: AlertThresholds,
-    /**
-     * Notification channels to notify when the rule fires.
-     */
-    @JsonProperty("notification_channels") val notificationChannels: List<NotificationChannelBinding>,
-    /**
-     * Evaluation condition for the alert rule.
-     */
+    /** Notification channels to notify when the rule fires. */
+    @JsonProperty("notification_channels")
+    val notificationChannels: List<NotificationChannelBinding>,
+    /** Evaluation condition for the alert rule. */
     val condition: AlertCondition? = null,
     /**
-     * Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on create when omitted.
-     * Allowed values: - `RE_ALERT_DURATION_30M` = `30m` - `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` -
-     * `RE_ALERT_DURATION_NEVER` = never
+     * Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on
+     * create when omitted. Allowed values: - `RE_ALERT_DURATION_30M` = `30m` -
+     * `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` - `RE_ALERT_DURATION_NEVER` =
+     * never
      */
-    @JsonProperty("re_alert_duration") val reAlertDuration: AlertRuleSpecReAlertDurationEnum? = null
+    @JsonProperty("re_alert_duration")
+    val reAlertDuration: AlertRuleSpecReAlertDurationEnum? = null,
 ) : SdkResource()
 
 /**
- * Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on create when omitted.
- * Allowed values: - `RE_ALERT_DURATION_30M` = `30m` - `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` -
- * `RE_ALERT_DURATION_NEVER` = never
+ * Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on
+ * create when omitted. Allowed values: - `RE_ALERT_DURATION_30M` = `30m` - `RE_ALERT_DURATION_1H` =
+ * `1h` - `RE_ALERT_DURATION_4H` = `4h` - `RE_ALERT_DURATION_NEVER` = never
  */
-class AlertRuleSpecReAlertDurationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertRuleSpecReAlertDurationEnum && value == other.value
+class AlertRuleSpecReAlertDurationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertRuleSpecReAlertDurationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val RE_ALERT_DURATION_30M = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_30M")
-        @JvmField val RE_ALERT_DURATION_1H = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_1H")
-        @JvmField val RE_ALERT_DURATION_4H = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_4H")
-        @JvmField val RE_ALERT_DURATION_NEVER = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_NEVER")
+        @JvmField
+        val RE_ALERT_DURATION_30M = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_30M")
+        @JvmField
+        val RE_ALERT_DURATION_1H = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_1H")
+        @JvmField
+        val RE_ALERT_DURATION_4H = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_4H")
+        @JvmField
+        val RE_ALERT_DURATION_NEVER = AlertRuleSpecReAlertDurationEnum("RE_ALERT_DURATION_NEVER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertRuleSpecReAlertDurationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertRuleSpecReAlertDurationEnum(value)
     }
 }
 
 data class AlertRuleCreateRequest(
     val spec: AlertRuleCreateRequestSpec,
     /**
-     * Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active - `ALERT_RULE_STATUS_PAUSED` =
-     * paused
+     * Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active -
+     * `ALERT_RULE_STATUS_PAUSED` = paused
      */
-    val status: AlertRuleRequestStatusEnum? = null
+    val status: AlertRuleRequestStatusEnum? = null,
 ) : SdkResource()
 
 /**
- * Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active - `ALERT_RULE_STATUS_PAUSED` =
- * paused
+ * Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active -
+ * `ALERT_RULE_STATUS_PAUSED` = paused
  */
-class AlertRuleRequestStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertRuleRequestStatusEnum && value == other.value
+class AlertRuleRequestStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertRuleRequestStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALERT_RULE_STATUS_ACTIVE = AlertRuleRequestStatusEnum("ALERT_RULE_STATUS_ACTIVE")
-        @JvmField val ALERT_RULE_STATUS_PAUSED = AlertRuleRequestStatusEnum("ALERT_RULE_STATUS_PAUSED")
+        @JvmField
+        val ALERT_RULE_STATUS_ACTIVE = AlertRuleRequestStatusEnum("ALERT_RULE_STATUS_ACTIVE")
+        @JvmField
+        val ALERT_RULE_STATUS_PAUSED = AlertRuleRequestStatusEnum("ALERT_RULE_STATUS_PAUSED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertRuleRequestStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertRuleRequestStatusEnum(value)
     }
 }
 
 /**
- * Create or update body for an alert rule. `spec` is required. `status` is optional; create defaults to
- * `ALERT_RULE_STATUS_ACTIVE`, and update keeps the existing status when omitted.
+ * Create or update body for an alert rule. `spec` is required. `status` is optional; create
+ * defaults to `ALERT_RULE_STATUS_ACTIVE`, and update keeps the existing status when omitted.
  */
 data class AlertRuleRequest(
     /**
      * Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`, and at least one
-     * `notification_channels` binding are required. On update, omit `notification_channels` to keep existing bindings;
-     * an explicit empty list is rejected.
+     * `notification_channels` binding are required. On update, omit `notification_channels` to keep
+     * existing bindings; an explicit empty list is rejected.
      */
     val spec: AlertRuleSpec,
     /**
-     * Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active - `ALERT_RULE_STATUS_PAUSED` =
-     * paused
+     * Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active -
+     * `ALERT_RULE_STATUS_PAUSED` = paused
      */
-    val status: AlertRuleRequestStatusEnum? = null
+    val status: AlertRuleRequestStatusEnum? = null,
 ) : SdkResource()
 
 data class AlertRuleResponse(
-    /**
-     * An Insights alert rule.
-     */
+    /** An Insights alert rule. */
     @JsonProperty("alert_rule") val alertRule: AlertRule
 ) : SdkResource()
 
 /**
- * Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`, and at least one `notification_channels`
- * binding are required. On update, omit `notification_channels` to keep existing bindings; an explicit empty list is
- * rejected.
+ * Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`, and at least one
+ * `notification_channels` binding are required. On update, omit `notification_channels` to keep
+ * existing bindings; an explicit empty list is rejected.
  */
 data class AlertRuleSpec(
-    /**
-     * A human-readable name for the alert rule.
-     */
+    /** A human-readable name for the alert rule. */
     val name: String,
     /**
-     * Metrics query that the alert rule evaluates. `metric` must be a dotted OpenTelemetry name (for example
-     * `do.droplets.cpu_utilization`). Underscored Prometheus-style names are rejected. When `resource_urns` is omitted
-     * or empty, the rule is not scoped to specific resources.
+     * Metrics query that the alert rule evaluates. `metric` must be a dotted OpenTelemetry name
+     * (for example `do.droplets.cpu_utilization`). Underscored Prometheus-style names are rejected.
+     * When `resource_urns` is omitted or empty, the rule is not scoped to specific resources.
      */
     val query: MetricsQuery,
     /**
-     * Threshold configuration for the alert rule. At least one of `warning` or `critical` must be set.
+     * Threshold configuration for the alert rule. At least one of `warning` or `critical` must be
+     * set.
      */
     val thresholds: AlertThresholds,
-    /**
-     * Evaluation condition for the alert rule.
-     */
+    /** Evaluation condition for the alert rule. */
     val condition: AlertCondition? = null,
+    /** Notification channels to notify when the rule fires. */
+    @JsonProperty("notification_channels")
+    val notificationChannels: List<NotificationChannelBinding>? = null,
     /**
-     * Notification channels to notify when the rule fires.
+     * Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on
+     * create when omitted. Allowed values: - `RE_ALERT_DURATION_30M` = `30m` -
+     * `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` - `RE_ALERT_DURATION_NEVER` =
+     * never
      */
-    @JsonProperty("notification_channels") val notificationChannels: List<NotificationChannelBinding>? = null,
-    /**
-     * Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on create when omitted.
-     * Allowed values: - `RE_ALERT_DURATION_30M` = `30m` - `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` -
-     * `RE_ALERT_DURATION_NEVER` = never
-     */
-    @JsonProperty("re_alert_duration") val reAlertDuration: AlertRuleSpecReAlertDurationEnum? = null
+    @JsonProperty("re_alert_duration")
+    val reAlertDuration: AlertRuleSpecReAlertDurationEnum? = null,
 ) : SdkResource()
 
 /**
@@ -342,49 +318,57 @@ data class AlertRuleSpec(
  */
 data class AlertThresholds(
     /**
-     * Comparison operator applied to the aggregated metric value. Allowed values: - `THRESHOLD_OPERATOR_EQUAL` = equal -
-     * `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` = `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` = `less_than` -
-     * `THRESHOLD_OPERATOR_GREATER_THAN` = `greater_than` - `THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL` =
-     * `greater_than_or_equal` - `THRESHOLD_OPERATOR_NOT_EQUAL` = `not_equal`
+     * Comparison operator applied to the aggregated metric value. Allowed values: -
+     * `THRESHOLD_OPERATOR_EQUAL` = equal - `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` =
+     * `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` = `less_than` -
+     * `THRESHOLD_OPERATOR_GREATER_THAN` = `greater_than` -
+     * `THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal` -
+     * `THRESHOLD_OPERATOR_NOT_EQUAL` = `not_equal`
      */
     val operator: AlertThresholdsOperatorEnum,
-    /**
-     * Warning threshold value.
-     */
+    /** Warning threshold value. */
     val warning: Double? = null,
-    /**
-     * Critical threshold value.
-     */
-    val critical: Double? = null
+    /** Critical threshold value. */
+    val critical: Double? = null,
 ) : SdkResource()
 
 /**
- * Comparison operator applied to the aggregated metric value. Allowed values: - `THRESHOLD_OPERATOR_EQUAL` = equal -
- * `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` = `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` = `less_than` -
+ * Comparison operator applied to the aggregated metric value. Allowed values: -
+ * `THRESHOLD_OPERATOR_EQUAL` = equal - `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` =
+ * `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` = `less_than` -
  * `THRESHOLD_OPERATOR_GREATER_THAN` = `greater_than` - `THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL` =
  * `greater_than_or_equal` - `THRESHOLD_OPERATOR_NOT_EQUAL` = `not_equal`
  */
-class AlertThresholdsOperatorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AlertThresholdsOperatorEnum && value == other.value
+class AlertThresholdsOperatorEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AlertThresholdsOperatorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val THRESHOLD_OPERATOR_EQUAL = AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_EQUAL")
         @JvmField
-        val THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL = AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL")
-        @JvmField val THRESHOLD_OPERATOR_LESS_THAN = AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_LESS_THAN")
-        @JvmField val THRESHOLD_OPERATOR_GREATER_THAN = AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_GREATER_THAN")
+        val THRESHOLD_OPERATOR_EQUAL = AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_EQUAL")
         @JvmField
-        val THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL = AlertThresholdsOperatorEnum(
-            "THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL"
-        )
-        @JvmField val THRESHOLD_OPERATOR_NOT_EQUAL = AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_NOT_EQUAL")
+        val THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL =
+            AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL")
+        @JvmField
+        val THRESHOLD_OPERATOR_LESS_THAN =
+            AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_LESS_THAN")
+        @JvmField
+        val THRESHOLD_OPERATOR_GREATER_THAN =
+            AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_GREATER_THAN")
+        @JvmField
+        val THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL =
+            AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL")
+        @JvmField
+        val THRESHOLD_OPERATOR_NOT_EQUAL =
+            AlertThresholdsOperatorEnum("THRESHOLD_OPERATOR_NOT_EQUAL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AlertThresholdsOperatorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AlertThresholdsOperatorEnum(value)
     }
 }

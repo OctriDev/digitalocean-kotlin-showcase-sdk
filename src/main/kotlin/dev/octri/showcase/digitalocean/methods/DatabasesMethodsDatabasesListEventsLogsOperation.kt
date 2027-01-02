@@ -13,26 +13,28 @@ import dev.octri.showcase.digitalocean.models.EventsLogsResponse
 
 internal object DatabasesMethodsDatabasesListEventsLogsOperation {
     /**
-     * To list all of the cluster events, send a GET request to `/v2/databases/$DATABASE_ID/events`. The result will be
-     * a JSON object with a `events` key.
+     * To list all of the cluster events, send a GET request to `/v2/databases/$DATABASE_ID/events`.
+     * The result will be a JSON object with a `events` key.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      */
     suspend fun databasesListEventsLogs(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EventsLogsResponse {
-        return databasesListEventsLogsWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesListEventsLogsWithRawResponse(clientConfig, databaseClusterUuid, options)
+            .data
     }
 
     /**
-     * [databasesListEventsLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesListEventsLogs], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesListEventsLogsWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EventsLogsResponse> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -45,13 +47,14 @@ internal object DatabasesMethodsDatabasesListEventsLogsOperation {
                 config = clientConfig,
                 operationId = "databasesListEventsLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

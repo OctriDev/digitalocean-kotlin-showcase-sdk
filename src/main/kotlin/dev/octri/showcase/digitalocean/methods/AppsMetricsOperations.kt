@@ -17,27 +17,27 @@ internal object AppsGetMetricsBandwidthDailyOperation {
      * Retrieve daily bandwidth usage metrics for a single app.
      *
      * @param appId The app ID
-     * @param date Optional day to query. Only the date component of the timestamp
-     *   will be considered. Default: yesterday.
+     * @param date Optional day to query. Only the date component of the timestamp will be
+     *   considered. Default: yesterday.
      */
     suspend fun appsGetMetricsBandwidthDaily(
         clientConfig: ClientConfig,
         appId: String,
         date: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppMetricsBandwidthUsage {
         return appsGetMetricsBandwidthDailyWithRawResponse(clientConfig, appId, date, options).data
     }
 
     /**
-     * [appsGetMetricsBandwidthDaily], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsGetMetricsBandwidthDaily], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsGetMetricsBandwidthDailyWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
         date: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppMetricsBandwidthUsage> {
         if (date != null) {
             Validation.validateDateTime("date", date)
@@ -52,13 +52,14 @@ internal object AppsGetMetricsBandwidthDailyOperation {
                 query = mapOf("date" to SdkClient.queryValue(date, format = "date-time")),
                 operationId = "appsGetMetricsBandwidthDaily",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -69,27 +70,28 @@ internal object AppsListMetricsBandwidthDailyOperation {
      * Retrieve daily bandwidth usage metrics for multiple apps.
      *
      * @param appIds A list of app IDs to query bandwidth metrics for.
-     * @param date Optional day to query. Only the date component of the timestamp
-     *   will be considered. Default: yesterday.
+     * @param date Optional day to query. Only the date component of the timestamp will be
+     *   considered. Default: yesterday.
      */
     suspend fun appsListMetricsBandwidthDaily(
         clientConfig: ClientConfig,
         appIds: List<String>,
         date: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppMetricsBandwidthUsage {
-        return appsListMetricsBandwidthDailyWithRawResponse(clientConfig, appIds, date, options).data
+        return appsListMetricsBandwidthDailyWithRawResponse(clientConfig, appIds, date, options)
+            .data
     }
 
     /**
-     * [appsListMetricsBandwidthDaily], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsListMetricsBandwidthDaily], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsListMetricsBandwidthDailyWithRawResponse(
         clientConfig: ClientConfig,
         appIds: List<String>,
         date: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppMetricsBandwidthUsage> {
         Validation.validateItems("app_ids", appIds, Validation.LengthOpts(max = 100))
 
@@ -105,13 +107,14 @@ internal object AppsListMetricsBandwidthDailyOperation {
                 body = SdkClient.bodyMap("app_ids" to appIds, "date" to SdkClient.omitIfNull(date)),
                 operationId = "appsListMetricsBandwidthDaily",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

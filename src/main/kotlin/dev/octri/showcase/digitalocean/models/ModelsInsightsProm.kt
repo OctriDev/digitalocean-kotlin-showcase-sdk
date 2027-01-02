@@ -18,21 +18,17 @@ import dev.octri.showcase.digitalocean.SdkResource
 
 data class PromError(
     val status: PromErrorStatusEnum,
-    /**
-     * Prometheus error category.
-     */
+    /** Prometheus error category. */
     val errorType: PromErrorErrorTypeEnum,
-    /**
-     * Human-readable error message.
-     */
-    val error: String
+    /** Human-readable error message. */
+    val error: String,
 ) : SdkResource(), dev.octri.showcase.digitalocean.ErrorBody
 
-class PromErrorStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PromErrorStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PromErrorStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,18 +36,18 @@ class PromErrorStatusEnum private constructor(
         @JvmField val ERROR = PromErrorStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromErrorStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromErrorStatusEnum(value)
     }
 }
 
-/**
- * Prometheus error category.
- */
-class PromErrorErrorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromErrorErrorTypeEnum && value == other.value
+/** Prometheus error category. */
+class PromErrorErrorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromErrorErrorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,23 +60,26 @@ class PromErrorErrorTypeEnum private constructor(
         @JvmField val UNAVAILABLE = PromErrorErrorTypeEnum("unavailable")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromErrorErrorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromErrorErrorTypeEnum(value)
     }
 }
 
 data class PromMatrixData(
     val resultType: PromMatrixDataResultTypeEnum,
     /**
-     * One entry per matching series, each carrying the samples evaluated at every step across the requested range.
+     * One entry per matching series, each carrying the samples evaluated at every step across the
+     * requested range.
      */
-    val result: List<PromMatrixSample>
+    val result: List<PromMatrixSample>,
 ) : SdkResource()
 
-class PromMatrixDataResultTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromMatrixDataResultTypeEnum && value == other.value
+class PromMatrixDataResultTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromMatrixDataResultTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,18 +87,19 @@ class PromMatrixDataResultTypeEnum private constructor(
         @JvmField val MATRIX = PromMatrixDataResultTypeEnum("matrix")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromMatrixDataResultTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromMatrixDataResultTypeEnum(value)
     }
 }
 
 data class PromMatrixSample(
     /**
-     * Metric labels as key/value pairs. By default, metric names in responses use Prometheus underscored spelling (for
-     * example `do_droplets_cpu_time`), even when the request used a dotted selector (for example
-     * `do.droplets.cpu_time`).
+     * Metric labels as key/value pairs. By default, metric names in responses use Prometheus
+     * underscored spelling (for example `do_droplets_cpu_time`), even when the request used a
+     * dotted selector (for example `do.droplets.cpu_time`).
      */
     val metric: PromMetricLabels,
-    val values: List<PromSample>
+    val values: List<PromSample>,
 ) : SdkResource()
 
 typealias PromMetricLabels = Map<String, String>
@@ -107,17 +107,18 @@ typealias PromMetricLabels = Map<String, String>
 data class PromQueryData(
     val resultType: PromQueryDataResultTypeEnum,
     /**
-     * Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays. `scalar` and `string` both
-     * use a `[timestamp, value]` sample pair.
+     * Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays.
+     * `scalar` and `string` both use a `[timestamp, value]` sample pair.
      */
-    val result: PromQueryDataResult
+    val result: PromQueryDataResult,
 ) : SdkResource()
 
-class PromQueryDataResultTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromQueryDataResultTypeEnum && value == other.value
+class PromQueryDataResultTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromQueryDataResultTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,13 +129,14 @@ class PromQueryDataResultTypeEnum private constructor(
         @JvmField val STRING = PromQueryDataResultTypeEnum("string")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromQueryDataResultTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromQueryDataResultTypeEnum(value)
     }
 }
 
 /**
- * Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays. `scalar` and `string` both use
- * a `[timestamp, value]` sample pair.
+ * Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays. `scalar`
+ * and `string` both use a `[timestamp, value]` sample pair.
  */
 @JsonDeserialize(using = PromQueryDataResult.Deserializer::class)
 sealed interface PromQueryDataResult {
@@ -156,44 +158,63 @@ sealed interface PromQueryDataResult {
             }
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<PromVectorSample>>() {}))
+                    return ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<PromVectorSample>>() {},
+                        )
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> PromMatrixSampleListValue(
-                    mapper.convertValue(node, object : TypeReference<List<PromMatrixSample>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, PromQueryDataResult::class.java, "no PromQueryDataResult branch accepts this payload")
+                node.isArray ->
+                    PromMatrixSampleListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<PromMatrixSample>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PromQueryDataResult::class.java,
+                        "no PromQueryDataResult branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<PromVectorSample>) : PromQueryDataResult
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class PromMatrixSampleListValue(@get:JsonValue val value: List<PromMatrixSample>) : PromQueryDataResult
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class PromMatrixSampleListValue(@get:JsonValue val value: List<PromMatrixSample>) :
+        PromQueryDataResult
 
     companion object {
         fun of(value: List<PromVectorSample>): PromQueryDataResult = ListValue(value)
+
         @JvmName("ofPromMatrixSampleListValue")
-        fun of(value: List<PromMatrixSample>): PromQueryDataResult = PromMatrixSampleListValue(value)
+        fun of(value: List<PromMatrixSample>): PromQueryDataResult =
+            PromMatrixSampleListValue(value)
     }
 }
 
 data class PromQueryRangeResponse(
     val status: PromQueryRangeResponseStatusEnum,
-    val data: PromMatrixData
+    val data: PromMatrixData,
 ) : SdkResource()
 
-class PromQueryRangeResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromQueryRangeResponseStatusEnum && value == other.value
+class PromQueryRangeResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromQueryRangeResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,20 +222,22 @@ class PromQueryRangeResponseStatusEnum private constructor(
         @JvmField val SUCCESS = PromQueryRangeResponseStatusEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromQueryRangeResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromQueryRangeResponseStatusEnum(value)
     }
 }
 
 data class PromQueryResponse(
     val status: PromQueryResponseStatusEnum,
-    val data: PromQueryData
+    val data: PromQueryData,
 ) : SdkResource()
 
-class PromQueryResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromQueryResponseStatusEnum && value == other.value
+class PromQueryResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromQueryResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -222,14 +245,16 @@ class PromQueryResponseStatusEnum private constructor(
         @JvmField val SUCCESS = PromQueryResponseStatusEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromQueryResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromQueryResponseStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class PromSample @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<PromSampleItem>
-) : PromQueryDataResult
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class PromSample
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<PromSampleItem>) : PromQueryDataResult
 
 @JsonDeserialize(using = PromSampleItem.Deserializer::class)
 sealed interface PromSampleItem {
@@ -242,36 +267,46 @@ sealed interface PromSampleItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, PromSampleItem::class.java, "no PromSampleItem branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PromSampleItem::class.java,
+                        "no PromSampleItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : PromSampleItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : PromSampleItem
 
     companion object {
         fun of(value: Double): PromSampleItem = DoubleValue(value)
+
         fun of(value: String): PromSampleItem = StringValue(value)
     }
 }
 
 data class PromSeriesResponse(
     val status: PromSeriesResponseStatusEnum,
-    val data: List<PromMetricLabels>
+    val data: List<PromMetricLabels>,
 ) : SdkResource()
 
-class PromSeriesResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromSeriesResponseStatusEnum && value == other.value
+class PromSeriesResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromSeriesResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -279,20 +314,22 @@ class PromSeriesResponseStatusEnum private constructor(
         @JvmField val SUCCESS = PromSeriesResponseStatusEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromSeriesResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromSeriesResponseStatusEnum(value)
     }
 }
 
 data class PromStringListResponse(
     val status: PromStringListResponseStatusEnum,
-    val data: List<String>
+    val data: List<String>,
 ) : SdkResource()
 
-class PromStringListResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromStringListResponseStatusEnum && value == other.value
+class PromStringListResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromStringListResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,19 +337,21 @@ class PromStringListResponseStatusEnum private constructor(
         @JvmField val SUCCESS = PromStringListResponseStatusEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromStringListResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromStringListResponseStatusEnum(value)
     }
 }
 
 data class PromVectorSample(
     /**
-     * Metric labels as key/value pairs. By default, metric names in responses use Prometheus underscored spelling (for
-     * example `do_droplets_cpu_time`), even when the request used a dotted selector (for example
-     * `do.droplets.cpu_time`).
+     * Metric labels as key/value pairs. By default, metric names in responses use Prometheus
+     * underscored spelling (for example `do_droplets_cpu_time`), even when the request used a
+     * dotted selector (for example `do.droplets.cpu_time`).
      */
     val metric: PromMetricLabels,
     /**
-     * A Prometheus sample as `[timestamp_seconds, value]`. The timestamp is a UNIX epoch float; the value is a string.
+     * A Prometheus sample as `[timestamp_seconds, value]`. The timestamp is a UNIX epoch float; the
+     * value is a string.
      */
-    val value: PromSample
+    val value: PromSample,
 ) : SdkResource()

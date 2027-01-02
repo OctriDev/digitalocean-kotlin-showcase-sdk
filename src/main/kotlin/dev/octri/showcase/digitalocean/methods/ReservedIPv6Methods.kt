@@ -21,7 +21,8 @@ import kotlinx.coroutines.flow.Flow
 object ReservedIPv6Methods {
 
     /**
-     * To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
+     * To list all of the reserved IPv6s available on your account, send a GET request to
+     * `/v2/reserved_ipv6`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -30,20 +31,27 @@ object ReservedIPv6Methods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIPv6ListResponse {
         return reservedIPv6ListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [reservedIPv6List], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIPv6List], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reservedIPv6ListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIPv6ListResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -55,21 +63,27 @@ object ReservedIPv6Methods {
                 "GET",
                 "/v2/reserved_ipv6",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reservedIPv6List",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
+     * To list all of the reserved IPv6s available on your account, send a GET request to
+     * `/v2/reserved_ipv6`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -78,7 +92,7 @@ object ReservedIPv6Methods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ReservedIpv6ListReservedIpv6sItem> =
         sdkItems(reservedIPv6ListPages(clientConfig, perPage, page, options))
 
@@ -87,36 +101,40 @@ object ReservedIPv6Methods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ReservedIPv6ListResponse, ReservedIpv6ListReservedIpv6sItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = reservedIPv6List(clientConfig, perPage, count, options)
-        val found = answer.reservedIpv6s.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ReservedIPv6ListResponse, ReservedIpv6ListReservedIpv6sItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = reservedIPv6List(clientConfig, perPage, count, options)
+            val found = answer.reservedIpv6s.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * On creation, a reserved IPv6 must be reserved to a region. * To create a new reserved IPv6 reserved to a region,
-     * send a POST request to `/v2/reserved_ipv6` with the `region_slug` attribute.
+     * On creation, a reserved IPv6 must be reserved to a region. * To create a new reserved IPv6
+     * reserved to a region, send a POST request to `/v2/reserved_ipv6` with the `region_slug`
+     * attribute.
      *
-     * @param regionSlug The slug identifier for the region the reserved IPv6 will be
-     *   reserved to.
+     * @param regionSlug The slug identifier for the region the reserved IPv6 will be reserved to.
      */
     suspend fun reservedIPv6Create(
         clientConfig: ClientConfig,
         regionSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpv6CreateResponse {
         return reservedIPv6CreateWithRawResponse(clientConfig, regionSlug, options).data
     }
 
-    /** [reservedIPv6Create], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIPv6Create], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reservedIPv6CreateWithRawResponse(
         clientConfig: ClientConfig,
         regionSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpv6CreateResponse> {
         return SdkClient.request<ReservedIpv6CreateResponse>(
             SdkClient.RequestSpec(
@@ -126,34 +144,39 @@ object ReservedIPv6Methods {
                 body = SdkClient.bodyMap("region_slug" to regionSlug),
                 operationId = "reservedIPv6Create",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
+     * To show information about a reserved IPv6, send a GET request to
+     * `/v2/reserved_ipv6/$RESERVED_IPV6`.
      *
      * @param reservedIpv6 A reserved IPv6 address.
      */
     suspend fun reservedIPv6Get(
         clientConfig: ClientConfig,
         reservedIpv6: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpv6Response {
         return reservedIPv6GetWithRawResponse(clientConfig, reservedIpv6, options).data
     }
 
-    /** [reservedIPv6Get], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIPv6Get], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reservedIPv6GetWithRawResponse(
         clientConfig: ClientConfig,
         reservedIpv6: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpv6Response> {
         return SdkClient.request<ReservedIpv6Response>(
             SdkClient.RequestSpec(
@@ -163,37 +186,41 @@ object ReservedIPv6Methods {
                 config = clientConfig,
                 operationId = "reservedIPv6Get",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To delete a reserved IP and remove it from your account, send a DELETE request to
-     * `/v2/reserved_ipv6/$RESERVED_IPV6`. A successful request will receive a 204 status code with no body in response.
-     * This indicates that the request was processed successfully.
+     * `/v2/reserved_ipv6/$RESERVED_IPV6`. A successful request will receive a 204 status code with
+     * no body in response. This indicates that the request was processed successfully.
      *
      * @param reservedIpv6 A reserved IPv6 address.
      */
     suspend fun reservedIPv6Delete(
         clientConfig: ClientConfig,
         reservedIpv6: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reservedIPv6DeleteWithRawResponse(clientConfig, reservedIpv6, options).data
     }
 
-    /** [reservedIPv6Delete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIPv6Delete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reservedIPv6DeleteWithRawResponse(
         clientConfig: ClientConfig,
         reservedIpv6: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -204,16 +231,16 @@ object ReservedIPv6Methods {
                 operationId = "reservedIPv6Delete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

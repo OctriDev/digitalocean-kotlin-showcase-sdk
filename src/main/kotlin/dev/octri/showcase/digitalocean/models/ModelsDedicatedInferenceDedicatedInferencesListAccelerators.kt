@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AcceleratorsList(
     val meta: MetaMeta,
     val accelerators: List<DedicatedInferenceAccelerator>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

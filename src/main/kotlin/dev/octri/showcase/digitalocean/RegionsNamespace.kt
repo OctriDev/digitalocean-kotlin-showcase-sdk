@@ -9,63 +9,86 @@ import kotlinx.coroutines.flow.Flow
 
 class RegionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-     * object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-     * contain the standard region attributes.
+     * To list all of the regions that are available, send a GET request to `/v2/regions`. The
+     * response will be a JSON object with a key called `regions`. The value of this will be an
+     * array of `region` objects, each of which will contain the standard region attributes.
      */
-    suspend fun list(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): AllRegions {
-        return dev.octri.showcase.digitalocean.methods.Regions.regionsList(clientConfig, perPage, page, options)
-    }
-
-    /**
-     * To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-     * object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-     * contain the standard region attributes.
-     */
-    fun listPaginated(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Flow<Region> {
-        return dev.octri.showcase.digitalocean.methods.Regions.regionsListPaginated(
+    suspend fun list(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): AllRegions {
+        return dev.octri.showcase.digitalocean.methods.Regions.regionsList(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-     * object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-     * contain the standard region attributes.
+     * To list all of the regions that are available, send a GET request to `/v2/regions`. The
+     * response will be a JSON object with a key called `regions`. The value of this will be an
+     * array of `region` objects, each of which will contain the standard region attributes.
+     */
+    fun listPaginated(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Region> {
+        return dev.octri.showcase.digitalocean.methods.Regions.regionsListPaginated(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
+    }
+
+    /**
+     * To list all of the regions that are available, send a GET request to `/v2/regions`. The
+     * response will be a JSON object with a key called `regions`. The value of this will be an
+     * array of `region` objects, each of which will contain the standard region attributes.
      */
     fun listPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllRegions, Region>> {
-        return dev.octri.showcase.digitalocean.methods.Regions.regionsListPages(clientConfig, perPage, page, options)
+        return dev.octri.showcase.digitalocean.methods.Regions.regionsListPages(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [RegionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [RegionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a
-         * JSON object with a key called `regions`. The value of this will be an array of `region` objects, each of
-         * which will contain the standard region attributes.
+         * To list all of the regions that are available, send a GET request to `/v2/regions`. The
+         * response will be a JSON object with a key called `regions`. The value of this will be an
+         * array of `region` objects, each of which will contain the standard region attributes.
          */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllRegions> {
             return dev.octri.showcase.digitalocean.methods.Regions.regionsListWithRawResponse(
                 clientConfig,
                 perPage,
                 page,
-                options
+                options,
             )
         }
-
     }
 }

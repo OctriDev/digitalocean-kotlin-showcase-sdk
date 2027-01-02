@@ -22,8 +22,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object InsightsListNotificationChannelsOperation {
     /**
-     * To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
-     * Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
+     * To list all notification channels for your account, send a GET request to
+     * `/v2/insights/notification-channels`. Results are paginated with `page` and `per_page`
+     * (default `20`, maximum `200`).
      *
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page
@@ -32,27 +33,32 @@ internal object InsightsListNotificationChannelsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InsightsListNotificationChannelsResponse {
-        return insightsListNotificationChannelsWithRawResponse(clientConfig, page, perPage, options).data
+        return insightsListNotificationChannelsWithRawResponse(clientConfig, page, perPage, options)
+            .data
     }
 
     /**
-     * [insightsListNotificationChannels], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [insightsListNotificationChannels], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun insightsListNotificationChannelsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InsightsListNotificationChannelsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         return SdkClient.request<InsightsListNotificationChannelsResponse>(
@@ -60,22 +66,28 @@ internal object InsightsListNotificationChannelsOperation {
                 "GET",
                 "/v2/insights/notification-channels",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "insightsListNotificationChannels",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
-     * Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
+     * To list all notification channels for your account, send a GET request to
+     * `/v2/insights/notification-channels`. Results are paginated with `page` and `per_page`
+     * (default `20`, maximum `200`).
      *
      * @param page Which 'page' of paginated results to return.
      * @param perPage Number of items returned per page
@@ -84,46 +96,49 @@ internal object InsightsListNotificationChannelsOperation {
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NotificationChannel> =
         sdkItems(insightsListNotificationChannelsPages(clientConfig, page, perPage, options))
 
-    /** The pages of [insightsListNotificationChannelsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [insightsListNotificationChannelsPaginated], each with the answer it came in.
+     */
     fun insightsListNotificationChannelsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<InsightsListNotificationChannelsResponse, NotificationChannel>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = insightsListNotificationChannels(clientConfig, count, perPage, options)
-        val found = answer.notificationChannels.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<InsightsListNotificationChannelsResponse, NotificationChannel>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = insightsListNotificationChannels(clientConfig, count, perPage, options)
+            val found = answer.notificationChannels.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object InsightsCreateNotificationChannelOperation {
     /**
-     * To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
-     * exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook
-     * URLs must use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads
-     * never return secret values; they include optional `*_status` objects when a secret is configured.
+     * To create a notification channel, send a POST request to `/v2/insights/notification-channels`
+     * with a `name` and exactly one of `email`, `slack`, or `webhook`. Email recipients must be
+     * verified team member addresses. Webhook URLs must use HTTPS. Secret fields
+     * (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads never return
+     * secret values; they include optional `*_status` objects when a secret is configured.
      *
      * @param name A human-readable name for the notification channel.
-     * @param email Email notification channel configuration. Recipients must be
-     *   verified team member email addresses.
-     * @param slack Slack notification channel configuration for create and update
-     *   requests. `webhook_url` is write-only: send the full value to set or rotate.
-     *   Omit `webhook_url` on update to keep the existing secret.
-     * @param webhook Generic HTTPS webhook notification channel configuration for
-     *   create and update requests. The URL must use HTTPS and must not include
-     *   userinfo. Optionally configure either `basic_auth` or `bearer_token` (not
-     *   both), custom headers, and a signing secret. `url` is not a secret and is
-     *   returned in full on read. Credential fields (`basic_auth.password`,
-     *   `bearer_token.token`, `signature.secret`) are write-only: send the full value
-     *   to set or rotate. Omit a secret field on update to…
+     * @param email Email notification channel configuration. Recipients must be verified team
+     *   member email addresses.
+     * @param slack Slack notification channel configuration for create and update requests.
+     *   `webhook_url` is write-only: send the full value to set or rotate. Omit `webhook_url` on
+     *   update to keep the existing secret.
+     * @param webhook Generic HTTPS webhook notification channel configuration for create and update
+     *   requests. The URL must use HTTPS and must not include userinfo. Optionally configure either
+     *   `basic_auth` or `bearer_token` (not both), custom headers, and a signing secret. `url` is
+     *   not a secret and is returned in full on read. Credential fields (`basic_auth.password`,
+     *   `bearer_token.token`, `signature.secret`) are write-only: send the full value to set or
+     *   rotate. Omit a secret field on update to…
      */
     suspend fun insightsCreateNotificationChannel(
         clientConfig: ClientConfig,
@@ -131,14 +146,22 @@ internal object InsightsCreateNotificationChannelOperation {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NotificationChannelResponse {
-        return insightsCreateNotificationChannelWithRawResponse(clientConfig, name, email, slack, webhook, options).data
+        return insightsCreateNotificationChannelWithRawResponse(
+                clientConfig,
+                name,
+                email,
+                slack,
+                webhook,
+                options,
+            )
+            .data
     }
 
     /**
-     * [insightsCreateNotificationChannel], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [insightsCreateNotificationChannel], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun insightsCreateNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
@@ -146,28 +169,30 @@ internal object InsightsCreateNotificationChannelOperation {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NotificationChannelResponse> {
         return SdkClient.request<NotificationChannelResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/insights/notification-channels",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "email" to SdkClient.omitIfNull(email),
-                    "slack" to SdkClient.omitIfNull(slack),
-                    "webhook" to SdkClient.omitIfNull(webhook)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "email" to SdkClient.omitIfNull(email),
+                        "slack" to SdkClient.omitIfNull(slack),
+                        "webhook" to SdkClient.omitIfNull(webhook),
+                    ),
                 operationId = "insightsCreateNotificationChannel",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -175,28 +200,29 @@ internal object InsightsCreateNotificationChannelOperation {
 
 internal object InsightsGetNotificationChannelOperation {
     /**
-     * To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
-     * credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
-     * (for example `webhook_url_status`) with `configured: true`.
+     * To retrieve a notification channel, send a GET request to
+     * `/v2/insights/notification-channels/{id}`. Secret credentials are never returned. When a
+     * secret is configured, the response includes an optional `*_status` object (for example
+     * `webhook_url_status`) with `configured: true`.
      *
      * @param id A unique identifier for a notification channel.
      */
     suspend fun insightsGetNotificationChannel(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NotificationChannelResponse {
         return insightsGetNotificationChannelWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [insightsGetNotificationChannel], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [insightsGetNotificationChannel], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun insightsGetNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NotificationChannelResponse> {
         Validation.validateUuid("id", id)
 
@@ -208,13 +234,14 @@ internal object InsightsGetNotificationChannelOperation {
                 config = clientConfig,
                 operationId = "insightsGetNotificationChannel",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -222,25 +249,25 @@ internal object InsightsGetNotificationChannelOperation {
 
 internal object InsightsUpdateNotificationChannelOperation {
     /**
-     * To update a notification channel, send a PUT request to `/v2/insights/notification-channels/{id}` with a `name`
-     * and exactly one of `email`, `slack`, or `webhook`. Sending a secret field rotates it; omitting the secret field
-     * keeps the existing value. Responses never return secret values; they include optional `*_status` objects when a
+     * To update a notification channel, send a PUT request to
+     * `/v2/insights/notification-channels/{id}` with a `name` and exactly one of `email`, `slack`,
+     * or `webhook`. Sending a secret field rotates it; omitting the secret field keeps the existing
+     * value. Responses never return secret values; they include optional `*_status` objects when a
      * secret is configured.
      *
      * @param id A unique identifier for a notification channel.
      * @param name A human-readable name for the notification channel.
-     * @param email Email notification channel configuration. Recipients must be
-     *   verified team member email addresses.
-     * @param slack Slack notification channel configuration for create and update
-     *   requests. `webhook_url` is write-only: send the full value to set or rotate.
-     *   Omit `webhook_url` on update to keep the existing secret.
-     * @param webhook Generic HTTPS webhook notification channel configuration for
-     *   create and update requests. The URL must use HTTPS and must not include
-     *   userinfo. Optionally configure either `basic_auth` or `bearer_token` (not
-     *   both), custom headers, and a signing secret. `url` is not a secret and is
-     *   returned in full on read. Credential fields (`basic_auth.password`,
-     *   `bearer_token.token`, `signature.secret`) are write-only: send the full value
-     *   to set or rotate. Omit a secret field on update to…
+     * @param email Email notification channel configuration. Recipients must be verified team
+     *   member email addresses.
+     * @param slack Slack notification channel configuration for create and update requests.
+     *   `webhook_url` is write-only: send the full value to set or rotate. Omit `webhook_url` on
+     *   update to keep the existing secret.
+     * @param webhook Generic HTTPS webhook notification channel configuration for create and update
+     *   requests. The URL must use HTTPS and must not include userinfo. Optionally configure either
+     *   `basic_auth` or `bearer_token` (not both), custom headers, and a signing secret. `url` is
+     *   not a secret and is returned in full on read. Credential fields (`basic_auth.password`,
+     *   `bearer_token.token`, `signature.secret`) are write-only: send the full value to set or
+     *   rotate. Omit a secret field on update to…
      */
     suspend fun insightsUpdateNotificationChannel(
         clientConfig: ClientConfig,
@@ -249,22 +276,23 @@ internal object InsightsUpdateNotificationChannelOperation {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NotificationChannelResponse {
         return insightsUpdateNotificationChannelWithRawResponse(
-            clientConfig,
-            id,
-            name,
-            email,
-            slack,
-            webhook,
-            options
-        ).data
+                clientConfig,
+                id,
+                name,
+                email,
+                slack,
+                webhook,
+                options,
+            )
+            .data
     }
 
     /**
-     * [insightsUpdateNotificationChannel], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [insightsUpdateNotificationChannel], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun insightsUpdateNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
@@ -273,7 +301,7 @@ internal object InsightsUpdateNotificationChannelOperation {
         email: EmailNotificationConfig? = null,
         slack: SlackNotificationConfigRequest? = null,
         webhook: WebhookNotificationConfigRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NotificationChannelResponse> {
         Validation.validateUuid("id", id)
 
@@ -283,22 +311,24 @@ internal object InsightsUpdateNotificationChannelOperation {
                 "/v2/insights/notification-channels" +
                     "/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "email" to SdkClient.omitIfNull(email),
-                    "slack" to SdkClient.omitIfNull(slack),
-                    "webhook" to SdkClient.omitIfNull(webhook)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "email" to SdkClient.omitIfNull(email),
+                        "slack" to SdkClient.omitIfNull(slack),
+                        "webhook" to SdkClient.omitIfNull(webhook),
+                    ),
                 operationId = "insightsUpdateNotificationChannel",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -306,27 +336,28 @@ internal object InsightsUpdateNotificationChannelOperation {
 
 internal object InsightsDeleteNotificationChannelOperation {
     /**
-     * To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
-     * channel that is still referenced by one or more alert rules returns `409 Conflict`.
+     * To delete a notification channel, send a DELETE request to
+     * `/v2/insights/notification-channels/{id}`. Deleting a channel that is still referenced by one
+     * or more alert rules returns `409 Conflict`.
      *
      * @param id A unique identifier for a notification channel.
      */
     suspend fun insightsDeleteNotificationChannel(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return insightsDeleteNotificationChannelWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [insightsDeleteNotificationChannel], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [insightsDeleteNotificationChannel], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun insightsDeleteNotificationChannelWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("id", id)
 
@@ -339,14 +370,15 @@ internal object InsightsDeleteNotificationChannelOperation {
                 operationId = "insightsDeleteNotificationChannel",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

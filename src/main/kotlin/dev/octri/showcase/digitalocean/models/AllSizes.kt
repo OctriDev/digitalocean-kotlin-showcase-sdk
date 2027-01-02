@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllSizes(
     val sizes: List<Size>,
     val meta: MetaMeta,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

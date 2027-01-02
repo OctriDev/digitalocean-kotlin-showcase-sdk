@@ -22,7 +22,8 @@ import kotlinx.coroutines.flow.Flow
 object ReservedIps {
 
     /**
-     * To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
+     * To list all of the reserved IPs available on your account, send a GET request to
+     * `/v2/reserved_ips`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -31,20 +32,27 @@ object ReservedIps {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpList {
         return reservedIpsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [reservedIpsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reservedIpsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -56,21 +64,27 @@ object ReservedIps {
                 "GET",
                 "/v2/reserved_ips",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reservedIpsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
+     * To list all of the reserved IPs available on your account, send a GET request to
+     * `/v2/reserved_ips`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -79,49 +93,52 @@ object ReservedIps {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<ReservedIp> =
-        sdkItems(reservedIpsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<ReservedIp> = sdkItems(reservedIpsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [reservedIpsListPaginated], each with the answer it came in. */
     fun reservedIpsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ReservedIpList, ReservedIp>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = reservedIpsList(clientConfig, perPage, count, options)
-        val found = answer.reservedIps.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ReservedIpList, ReservedIp>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = reservedIpsList(clientConfig, perPage, count, options)
+            val found = answer.reservedIps.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a reserved IP and either assigns it to a Droplet or reserves it to a region. Provide `droplet_id` for a
-     * Droplet assignment, or `region` to reserve the address to a region; `project_id` can optionally associate it with
-     * a project. When you assign the address during creation, the response includes links to the Droplet and the
-     * assignment action.
+     * Creates a reserved IP and either assigns it to a Droplet or reserves it to a region. Provide
+     * `droplet_id` for a Droplet assignment, or `region` to reserve the address to a region;
+     * `project_id` can optionally associate it with a project. When you assign the address during
+     * creation, the response includes links to the Droplet and the assignment action.
      *
-     * On creation, a reserved IP must be either assigned to a Droplet or reserved to a region. * To create a new
-     * reserved IP assigned to a Droplet, send a POST request to `/v2/reserved_ips` with the `droplet_id` attribute. *
-     * To create a new reserved IP reserved to a region, send a POST request to `/v2/reserved_ips` with the `region`
-     * attribute.
+     * On creation, a reserved IP must be either assigned to a Droplet or reserved to a region. * To
+     * create a new reserved IP assigned to a Droplet, send a POST request to `/v2/reserved_ips`
+     * with the `droplet_id` attribute. * To create a new reserved IP reserved to a region, send a
+     * POST request to `/v2/reserved_ips` with the `region` attribute.
      */
     suspend fun reservedIpsCreate(
         clientConfig: ClientConfig,
         body: ReservedIpCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpCreated {
         return reservedIpsCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [reservedIpsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reservedIpsCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: ReservedIpCreate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpCreated> {
         return SdkClient.request<ReservedIpCreated>(
             SdkClient.RequestSpec(
@@ -131,34 +148,39 @@ object ReservedIps {
                 body = body,
                 operationId = "reservedIpsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
+     * To show information about a reserved IP, send a GET request to
+     * `/v2/reserved_ips/$RESERVED_IP_ADDR`.
      *
      * @param reservedIp A reserved IP address.
      */
     suspend fun reservedIpsGet(
         clientConfig: ClientConfig,
         reservedIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpResponse {
         return reservedIpsGetWithRawResponse(clientConfig, reservedIp, options).data
     }
 
-    /** [reservedIpsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reservedIpsGetWithRawResponse(
         clientConfig: ClientConfig,
         reservedIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpResponse> {
         return SdkClient.request<ReservedIpResponse>(
             SdkClient.RequestSpec(
@@ -168,37 +190,41 @@ object ReservedIps {
                 config = clientConfig,
                 operationId = "reservedIpsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To delete a reserved IP and remove it from your account, send a DELETE request to
-     * `/v2/reserved_ips/$RESERVED_IP_ADDR`. A successful request will receive a 204 status code with no body in
-     * response. This indicates that the request was processed successfully.
+     * `/v2/reserved_ips/$RESERVED_IP_ADDR`. A successful request will receive a 204 status code
+     * with no body in response. This indicates that the request was processed successfully.
      *
      * @param reservedIp A reserved IP address.
      */
     suspend fun reservedIpsDelete(
         clientConfig: ClientConfig,
         reservedIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reservedIpsDeleteWithRawResponse(clientConfig, reservedIp, options).data
     }
 
-    /** [reservedIpsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reservedIpsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reservedIpsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         reservedIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -209,15 +235,15 @@ object ReservedIps {
                 operationId = "reservedIpsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

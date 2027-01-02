@@ -12,79 +12,72 @@ import dev.octri.showcase.digitalocean.SdkResource
 import dev.octri.showcase.digitalocean.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Request body for image generation.
- */
+/** Request body for image generation. */
 data class CreateImageRequest(
     /**
-     * A text description of the desired image(s). Supports up to 32,000 characters and provides automatic prompt
-     * optimization for best results.
+     * A text description of the desired image(s). Supports up to 32,000 characters and provides
+     * automatic prompt optimization for best results.
      */
     val prompt: String,
-    /**
-     * The model to use for image generation.
-     */
+    /** The model to use for image generation. */
     val model: String,
-    /**
-     * The number of images to generate. Must be between 1 and 10.
-     */
+    /** The number of images to generate. Must be between 1 and 10. */
     val n: Long,
-    /**
-     * The moderation setting for the image generation. Supported values: low, auto.
-     */
+    /** The moderation setting for the image generation. Supported values: low, auto. */
     val moderation: String? = null,
     /**
      * The background setting for the image generation. Supported values: transparent, opaque, auto.
      */
     val background: String? = null,
-    /**
-     * The output format for the image generation. Supported values: png, webp, jpeg.
-     */
+    /** The output format for the image generation. Supported values: png, webp, jpeg. */
     @JsonProperty("output_format") val outputFormat: String? = null,
-    /**
-     * The output compression level for the image generation (0-100).
-     */
+    /** The output compression level for the image generation (0-100). */
     @JsonProperty("output_compression") val outputCompression: Long? = null,
     /**
      * The quality of the image that will be generated. Supported values: auto, high, medium, low.
      */
     val quality: String? = null,
     /**
-     * The size of the generated images. GPT-IMAGE-1 supports: auto (automatically select best size), 1536x1024
-     * (landscape), 1024x1536 (portrait).
+     * The size of the generated images. GPT-IMAGE-1 supports: auto (automatically select best
+     * size), 1536x1024 (landscape), 1024x1536 (portrait).
      */
     val size: CreateImageRequestSizeEnum? = null,
     /**
-     * If set to true, partial image data will be streamed as the image is being generated. The response will be sent as
-     * server-sent events with partial image chunks. When stream is true, partial_images must be greater than 0.
+     * If set to true, partial image data will be streamed as the image is being generated. The
+     * response will be sent as server-sent events with partial image chunks. When stream is true,
+     * partial_images must be greater than 0.
      */
     val stream: Boolean? = null,
     /**
-     * The number of partial image chunks to return during streaming generation. Defaults to 0. When stream=true, this
-     * must be greater than 0 to receive progressive updates of the image as it is being generated.
+     * The number of partial image chunks to return during streaming generation. Defaults to 0. When
+     * stream=true, this must be greater than 0 to receive progressive updates of the image as it is
+     * being generated.
      */
     @JsonProperty("partial_images") val partialImages: Long? = null,
     /**
-     * A unique identifier representing your end-user, which can help DigitalOcean to monitor and detect abuse.
+     * A unique identifier representing your end-user, which can help DigitalOcean to monitor and
+     * detect abuse.
      */
     val user: String? = null,
-    /** The fields to send as null, such as `CreateImageRequest::moderation`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateImageRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateImageRequest::moderation`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateImageRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The size of the generated images. GPT-IMAGE-1 supports: auto (automatically select best size), 1536x1024 (landscape),
- * 1024x1536 (portrait).
+ * The size of the generated images. GPT-IMAGE-1 supports: auto (automatically select best size),
+ * 1536x1024 (landscape), 1024x1536 (portrait).
  */
-class CreateImageRequestSizeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageRequestSizeEnum && value == other.value
+class CreateImageRequestSizeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageRequestSizeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -94,6 +87,7 @@ class CreateImageRequestSizeEnum private constructor(
         @JvmField val V1024X1536 = CreateImageRequestSizeEnum("1024x1536")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageRequestSizeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageRequestSizeEnum(value)
     }
 }

@@ -12,25 +12,29 @@ import dev.octri.showcase.digitalocean.models.AppInstances
 
 internal object AppsGetInstancesOperation {
     /**
-     * Retrieve the list of running instances for a given application, including instance names and component types.
-     * Please note that these instances are ephemeral and may change over time. It is recommended not to make persistent
-     * changes or develop scripts that rely on their persistence.
+     * Retrieve the list of running instances for a given application, including instance names and
+     * component types. Please note that these instances are ephemeral and may change over time. It
+     * is recommended not to make persistent changes or develop scripts that rely on their
+     * persistence.
      *
      * @param appId The app ID
      */
     suspend fun appsGetInstances(
         clientConfig: ClientConfig,
         appId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppInstances {
         return appsGetInstancesWithRawResponse(clientConfig, appId, options).data
     }
 
-    /** [appsGetInstances], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetInstances], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsGetInstancesWithRawResponse(
         clientConfig: ClientConfig,
         appId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppInstances> {
         return SdkClient.request<AppInstances>(
             SdkClient.RequestSpec(
@@ -39,13 +43,14 @@ internal object AppsGetInstancesOperation {
                 config = clientConfig,
                 operationId = "appsGetInstances",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

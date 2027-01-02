@@ -17,9 +17,9 @@ import kotlinx.coroutines.flow.Flow
 
 class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
-     * be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
-     * contain the standard VPC NAT gateway attributes.
+     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The
+     * response body will be a JSON object with a key of `vpc_nat_gateways` containing an array of
+     * VPC NAT gateway objects. These each contain the standard VPC NAT gateway attributes.
      */
     suspend fun list(
         perPage: Long? = null,
@@ -28,7 +28,7 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcNatGateways {
         return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysList(
             clientConfig,
@@ -38,14 +38,14 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
             region,
             type,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
-     * be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
-     * contain the standard VPC NAT gateway attributes.
+     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The
+     * response body will be a JSON object with a key of `vpc_nat_gateways` containing an array of
+     * VPC NAT gateway objects. These each contain the standard VPC NAT gateway attributes.
      */
     fun listPaginated(
         perPage: Long? = null,
@@ -54,24 +54,25 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VpcNatGatewayGet> {
-        return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysListPaginated(
-            clientConfig,
-            perPage,
-            page,
-            state,
-            region,
-            type,
-            name,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+            .vpcnatgatewaysListPaginated(
+                clientConfig,
+                perPage,
+                page,
+                state,
+                region,
+                type,
+                name,
+                options,
+            )
     }
 
     /**
-     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
-     * be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
-     * contain the standard VPC NAT gateway attributes.
+     * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The
+     * response body will be a JSON object with a key of `vpc_nat_gateways` containing an array of
+     * VPC NAT gateway objects. These each contain the standard VPC NAT gateway attributes.
      */
     fun listPages(
         perPage: Long? = null,
@@ -80,36 +81,42 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
         region: VpcnatgatewaysListRegion? = null,
         type: VpcnatgatewaysListType? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VpcNatGateways, VpcNatGatewayGet>> {
-        return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysListPages(
-            clientConfig,
-            perPage,
-            page,
-            state,
-            region,
-            type,
-            name,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+            .vpcnatgatewaysListPages(
+                clientConfig,
+                perPage,
+                page,
+                state,
+                region,
+                type,
+                name,
+                options,
+            )
     }
 
     /**
-     * To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required attributes.
-     * The response body will contain a JSON object with a key called `vpc_nat_gateway` containing the standard
-     * attributes for the new VPC NAT gateway.
+     * To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the
+     * required attributes. The response body will contain a JSON object with a key called
+     * `vpc_nat_gateway` containing the standard attributes for the new VPC NAT gateway.
      */
     suspend fun create(
         name: String,
         type: VpcNatGatewayCreateTypeEnum,
         region: VpcNatGatewayCreateRegionEnum,
         size: Long,
-        vpcs: List<dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateVpcsItem>,
+        vpcs:
+            List<
+                dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateVpcsItem
+            >,
         udpTimeoutSeconds: Long? = null,
         icmpTimeoutSeconds: Long? = null,
         tcpTimeoutSeconds: Long? = null,
-        egresses: dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateEgresses? = null,
-        options: RequestOptions? = null
+        egresses:
+            dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateEgresses? =
+            null,
+        options: RequestOptions? = null,
     ): VpcNatGatewayCreateResponse {
         return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysCreate(
             clientConfig,
@@ -122,7 +129,7 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
             icmpTimeoutSeconds,
             tcpTimeoutSeconds,
             egresses,
-            options
+            options,
         )
     }
 
@@ -134,24 +141,28 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysGet(
             clientConfig,
             id,
-            options
+            options,
         )
     }
 
     /**
      * To update the configuration of an existing VPC NAT Gateway, send a PUT request to
-     * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT Gateway
-     * including existing attributes.
+     * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of
+     * the VPC NAT Gateway including existing attributes.
      */
     suspend fun update(
         id: String,
         name: String,
         size: Long,
-        vpcs: List<dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayUpdateVpcsItem>? = null,
+        vpcs:
+            List<
+                dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayUpdateVpcsItem
+            >? =
+            null,
         udpTimeoutSeconds: Long? = null,
         icmpTimeoutSeconds: Long? = null,
         tcpTimeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VpcNatGatewayUpdateResponse {
         return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysUpdate(
             clientConfig,
@@ -162,31 +173,39 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
             udpTimeoutSeconds,
             icmpTimeoutSeconds,
             tcpTimeoutSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A
-     * successful response will include a 202 response code and no content.
+     * To destroy a VPC NAT Gateway, send a DELETE request to the
+     * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A successful response will include a 202
+     * response code and no content.
      */
     suspend fun delete(id: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysDelete(
             clientConfig,
             id,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [VpcNatGatewaysNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [VpcNatGatewaysNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body
-         * will be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These
-         * each contain the standard VPC NAT gateway attributes.
+         * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`.
+         * The response body will be a JSON object with a key of `vpc_nat_gateways` containing an
+         * array of VPC NAT gateway objects. These each contain the standard VPC NAT gateway
+         * attributes.
          */
         suspend fun list(
             perPage: Long? = null,
@@ -195,50 +214,57 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
             region: VpcnatgatewaysListRegion? = null,
             type: VpcnatgatewaysListType? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VpcNatGateways> {
-            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysListWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                state,
-                region,
-                type,
-                name,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+                .vpcnatgatewaysListWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    state,
+                    region,
+                    type,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required
-         * attributes. The response body will contain a JSON object with a key called `vpc_nat_gateway` containing the
-         * standard attributes for the new VPC NAT gateway.
+         * To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting
+         * the required attributes. The response body will contain a JSON object with a key called
+         * `vpc_nat_gateway` containing the standard attributes for the new VPC NAT gateway.
          */
         suspend fun create(
             name: String,
             type: VpcNatGatewayCreateTypeEnum,
             region: VpcNatGatewayCreateRegionEnum,
             size: Long,
-            vpcs: List<dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateVpcsItem>,
+            vpcs:
+                List<
+                    dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateVpcsItem
+                >,
             udpTimeoutSeconds: Long? = null,
             icmpTimeoutSeconds: Long? = null,
             tcpTimeoutSeconds: Long? = null,
-            egresses: dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateEgresses? = null,
-            options: RequestOptions? = null
+            egresses:
+                dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayCreateEgresses? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<VpcNatGatewayCreateResponse> {
-            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysCreateWithRawResponse(
-                clientConfig,
-                name,
-                type,
-                region,
-                size,
-                vpcs,
-                udpTimeoutSeconds,
-                icmpTimeoutSeconds,
-                tcpTimeoutSeconds,
-                egresses,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+                .vpcnatgatewaysCreateWithRawResponse(
+                    clientConfig,
+                    name,
+                    type,
+                    region,
+                    size,
+                    vpcs,
+                    udpTimeoutSeconds,
+                    icmpTimeoutSeconds,
+                    tcpTimeoutSeconds,
+                    egresses,
+                    options,
+                )
         }
 
         /**
@@ -246,53 +272,59 @@ class VpcNatGatewaysNamespace(private val clientConfig: ClientConfig) {
          * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
          */
         suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<VpcNatGateway> {
-            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysGetWithRawResponse(
-                clientConfig,
-                id,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+                .vpcnatgatewaysGetWithRawResponse(
+                    clientConfig,
+                    id,
+                    options,
+                )
         }
 
         /**
          * To update the configuration of an existing VPC NAT Gateway, send a PUT request to
-         * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT
-         * Gateway including existing attributes.
+         * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full
+         * representation of the VPC NAT Gateway including existing attributes.
          */
         suspend fun update(
             id: String,
             name: String,
             size: Long,
-            vpcs: List<dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayUpdateVpcsItem>? =
+            vpcs:
+                List<
+                    dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.VpcNatGatewayUpdateVpcsItem
+                >? =
                 null,
             udpTimeoutSeconds: Long? = null,
             icmpTimeoutSeconds: Long? = null,
             tcpTimeoutSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VpcNatGatewayUpdateResponse> {
-            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysUpdateWithRawResponse(
-                clientConfig,
-                id,
-                name,
-                size,
-                vpcs,
-                udpTimeoutSeconds,
-                icmpTimeoutSeconds,
-                tcpTimeoutSeconds,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+                .vpcnatgatewaysUpdateWithRawResponse(
+                    clientConfig,
+                    id,
+                    name,
+                    size,
+                    vpcs,
+                    udpTimeoutSeconds,
+                    icmpTimeoutSeconds,
+                    tcpTimeoutSeconds,
+                    options,
+                )
         }
 
         /**
-         * To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`
-         * endpoint. A successful response will include a 202 response code and no content.
+         * To destroy a VPC NAT Gateway, send a DELETE request to the
+         * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A successful response will include a
+         * 202 response code and no content.
          */
         suspend fun delete(id: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods.vpcnatgatewaysDeleteWithRawResponse(
-                clientConfig,
-                id,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.VpcNatGatewaysMethods
+                .vpcnatgatewaysDeleteWithRawResponse(
+                    clientConfig,
+                    id,
+                    options,
+                )
         }
-
     }
 }

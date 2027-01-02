@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.Flow
 
 class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
-     * Direction.
+     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be
+     * used with Sort Direction.
      */
     suspend fun list(
         perPage: Long? = null,
@@ -24,7 +24,7 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyList {
         return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyList(
             clientConfig,
@@ -35,13 +35,13 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
             name,
             bucket,
             permission,
-            options
+            options,
         )
     }
 
     /**
-     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
-     * Direction.
+     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be
+     * used with Sort Direction.
      */
     fun listPaginated(
         perPage: Long? = null,
@@ -51,7 +51,7 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Key> {
         return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyListPaginated(
             clientConfig,
@@ -62,13 +62,13 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
             name,
             bucket,
             permission,
-            options
+            options,
         )
     }
 
     /**
-     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
-     * Direction.
+     * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be
+     * used with Sort Direction.
      */
     fun listPages(
         perPage: Long? = null,
@@ -78,7 +78,7 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         bucket: String? = null,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<KeyList, Key>> {
         return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyListPages(
             clientConfig,
@@ -89,81 +89,106 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
             name,
             bucket,
             permission,
-            options
+            options,
         )
     }
 
     /**
-     * To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment, you cannot mix a
-     * fullaccess permission with scoped permissions. A fullaccess permission will be prioritized if fullaccess and
-     * scoped permissions are both added.
+     * To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment,
+     * you cannot mix a fullaccess permission with scoped permissions. A fullaccess permission will
+     * be prioritized if fullaccess and scoped permissions are both added.
      */
-    suspend fun create(name: String? = null, grants: List<Grant>? = null, options: RequestOptions? = null): KeyCreate {
-        return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyCreate(clientConfig, name, grants, options)
+    suspend fun create(
+        name: String? = null,
+        grants: List<Grant>? = null,
+        options: RequestOptions? = null,
+    ): KeyCreate {
+        return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyCreate(
+            clientConfig,
+            name,
+            grants,
+            options,
+        )
     }
 
     /**
-     * To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will return
-     * the Access Key.
+     * To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful
+     * request will return the Access Key.
      */
     suspend fun get(accessKey: String, options: RequestOptions? = null): KeyGet {
-        return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyGet(clientConfig, accessKey, options)
+        return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyGet(
+            clientConfig,
+            accessKey,
+            options,
+        )
     }
 
     /**
-     * To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
-     * return a `204 No Content` status code.
+     * To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A
+     * successful request will return a `204 No Content` status code.
      */
     suspend fun delete(accessKey: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyDelete(clientConfig, accessKey, options)
+        return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyDelete(
+            clientConfig,
+            accessKey,
+            options,
+        )
     }
 
     /**
-     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
-     * cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At
+     * the moment, you cannot convert a fullaccess key to a scoped key or vice versa. You can only
+     * update the name of the key.
      */
     suspend fun update(
         accessKey: String,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyUpdate {
         return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyUpdate(
             clientConfig,
             accessKey,
             name,
             grants,
-            options
+            options,
         )
     }
 
     /**
-     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
-     * cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+     * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At
+     * the moment, you cannot convert a fullaccess key to a scoped key or vice versa. You can only
+     * update the name of the key.
      */
     suspend fun patch(
         accessKey: String,
         name: String? = null,
         grants: List<Grant>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KeyUpdate {
         return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyPatch(
             clientConfig,
             accessKey,
             name,
             grants,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SpacesKeysNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SpacesKeysNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
-         * Direction.
+         * To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must
+         * be used with Sort Direction.
          */
         suspend fun list(
             perPage: Long? = null,
@@ -173,7 +198,7 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             bucket: String? = null,
             permission: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<KeyList> {
             return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyListWithRawResponse(
                 clientConfig,
@@ -184,89 +209,93 @@ class SpacesKeysNamespace(private val clientConfig: ClientConfig) {
                 name,
                 bucket,
                 permission,
-                options
+                options,
             )
         }
 
         /**
-         * To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment, you cannot mix a
-         * fullaccess permission with scoped permissions. A fullaccess permission will be prioritized if fullaccess and
-         * scoped permissions are both added.
+         * To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the
+         * moment, you cannot mix a fullaccess permission with scoped permissions. A fullaccess
+         * permission will be prioritized if fullaccess and scoped permissions are both added.
          */
         suspend fun create(
             name: String? = null,
             grants: List<Grant>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<KeyCreate> {
-            return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyCreateWithRawResponse(
-                clientConfig,
-                name,
-                grants,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.SpacesKeys
+                .spacesKeyCreateWithRawResponse(
+                    clientConfig,
+                    name,
+                    grants,
+                    options,
+                )
         }
 
         /**
-         * To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
-         * return the Access Key.
+         * To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A
+         * successful request will return the Access Key.
          */
         suspend fun get(accessKey: String, options: RequestOptions? = null): SdkResponse<KeyGet> {
             return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyGetWithRawResponse(
                 clientConfig,
                 accessKey,
-                options
+                options,
             )
         }
 
         /**
-         * To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request
-         * will return a `204 No Content` status code.
+         * To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A
+         * successful request will return a `204 No Content` status code.
          */
         suspend fun delete(accessKey: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyDeleteWithRawResponse(
-                clientConfig,
-                accessKey,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.SpacesKeys
+                .spacesKeyDeleteWithRawResponse(
+                    clientConfig,
+                    accessKey,
+                    options,
+                )
         }
 
         /**
-         * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
-         * cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+         * To update Spaces Access Key, send a PUT or PATCH request to
+         * `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you cannot convert a fullaccess key to a
+         * scoped key or vice versa. You can only update the name of the key.
          */
         suspend fun update(
             accessKey: String,
             name: String? = null,
             grants: List<Grant>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<KeyUpdate> {
-            return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyUpdateWithRawResponse(
-                clientConfig,
-                accessKey,
-                name,
-                grants,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.SpacesKeys
+                .spacesKeyUpdateWithRawResponse(
+                    clientConfig,
+                    accessKey,
+                    name,
+                    grants,
+                    options,
+                )
         }
 
         /**
-         * To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
-         * cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+         * To update Spaces Access Key, send a PUT or PATCH request to
+         * `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you cannot convert a fullaccess key to a
+         * scoped key or vice versa. You can only update the name of the key.
          */
         suspend fun patch(
             accessKey: String,
             name: String? = null,
             grants: List<Grant>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<KeyUpdate> {
             return dev.octri.showcase.digitalocean.methods.SpacesKeys.spacesKeyPatchWithRawResponse(
                 clientConfig,
                 accessKey,
                 name,
                 grants,
-                options
+                options,
             )
         }
-
     }
 }

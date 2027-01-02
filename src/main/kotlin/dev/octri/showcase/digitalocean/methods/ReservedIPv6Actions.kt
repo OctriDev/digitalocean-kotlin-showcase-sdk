@@ -14,13 +14,15 @@ import dev.octri.showcase.digitalocean.models.ReservedIpv6Action
 object ReservedIPv6Actions {
 
     /**
-     * Triggers an action on a reserved IPv6 address to assign it to a Droplet or unassign it. Set `type` to `assign` or
-     * `unassign`, and include `droplet_id` when assigning the address. A 201 response returns the created action
-     * object.
+     * Triggers an action on a reserved IPv6 address to assign it to a Droplet or unassign it. Set
+     * `type` to `assign` or `unassign`, and include `droplet_id` when assigning the address. A 201
+     * response returns the created action object.
      *
-     * To initiate an action on a reserved IPv6 send a POST request to `/v2/reserved_ipv6/$RESERVED_IPV6/actions`. In
-     * the JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
-     * `assign` | Assigns a reserved IPv6 to a Droplet | `unassign` | Unassign a reserved IPv6 from a Droplet
+     * To initiate an action on a reserved IPv6 send a POST request to
+     * `/v2/reserved_ipv6/$RESERVED_IPV6/actions`. In the JSON body to the request, set the `type`
+     * attribute to on of the supported action types: | Action | Details |------------|-------- |
+     * `assign` | Assigns a reserved IPv6 to a Droplet | `unassign` | Unassign a reserved IPv6 from
+     * a Droplet
      *
      * @param reservedIpv6 A reserved IPv6 address.
      */
@@ -28,19 +30,21 @@ object ReservedIPv6Actions {
         clientConfig: ClientConfig,
         reservedIpv6: String,
         body: ReservedIPv6ActionsPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReservedIpv6Action {
-        return reservedIPv6ActionsPostWithRawResponse(clientConfig, reservedIpv6, body, options).data
+        return reservedIPv6ActionsPostWithRawResponse(clientConfig, reservedIpv6, body, options)
+            .data
     }
 
     /**
-     * [reservedIPv6ActionsPost], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reservedIPv6ActionsPost], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reservedIPv6ActionsPostWithRawResponse(
         clientConfig: ClientConfig,
         reservedIpv6: String,
         body: ReservedIPv6ActionsPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReservedIpv6Action> {
         return SdkClient.request<ReservedIpv6Action>(
             SdkClient.RequestSpec(
@@ -51,15 +55,15 @@ object ReservedIPv6Actions {
                 body = body,
                 operationId = "reservedIPv6ActionsPost",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

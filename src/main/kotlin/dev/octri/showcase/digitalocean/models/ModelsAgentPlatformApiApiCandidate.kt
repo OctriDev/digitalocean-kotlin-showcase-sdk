@@ -6,35 +6,26 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Configuration of the candidate agent under test for a simulation run.
- */
+/** Configuration of the candidate agent under test for a simulation run. */
 data class ApiCandidateAgentConfig(
-    /**
-     * Optional agent deployment to run. Defaults to the agent's current deployment when unset.
-     */
+    /** Optional agent deployment to run. Defaults to the agent's current deployment when unset. */
     @JsonProperty("agent_deployment_uuid") val agentDeploymentUuid: String? = null,
-    /**
-     * UUID of the agent to exercise as the candidate.
-     */
+    /** UUID of the agent to exercise as the candidate. */
     @JsonProperty("agent_uuid") val agentUuid: String? = null,
-    /**
-     * Display name of the candidate agent. Persisted with the run.
-     */
-    val name: String? = null
+    /** Display name of the candidate agent. Persisted with the run. */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * Inference configuration for the candidate model during evaluation.
- */
+/** Inference configuration for the candidate model during evaluation. */
 data class ApiCandidateInferenceConfig(
     @JsonProperty("max_tokens") val maxTokens: Long? = null,
     /**
-     * Reasoning effort for reasoning-capable models (e.g. "low", "medium", "high"). Validated against the candidate
-     * model's supported values; a model that advertises none rejects this field.
+     * Reasoning effort for reasoning-capable models (e.g. "low", "medium", "high"). Validated
+     * against the candidate model's supported values; a model that advertises none rejects this
+     * field.
      */
     @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
     @JsonProperty("stop_token") val stopToken: String? = null,
     @JsonProperty("system_prompt") val systemPrompt: String? = null,
-    val temperature: Double? = null
+    val temperature: Double? = null,
 ) : SdkResource()

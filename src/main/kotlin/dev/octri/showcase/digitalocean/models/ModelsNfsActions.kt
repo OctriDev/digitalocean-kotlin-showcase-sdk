@@ -13,23 +13,15 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Specifies the action that will be taken on the NFS share.
- */
+/** Specifies the action that will be taken on the NFS share. */
 data class NfsAction(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
-    val region: String? = null
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
+    val region: String? = null,
 ) : SdkResource()
 
-/**
- * The type of action to initiate for the NFS share (such as resize or snapshot).
- */
+/** The type of action to initiate for the NFS share (such as resize or snapshot). */
 enum class NfsActionTypeEnum(@JsonValue val value: String) {
     RESIZE("resize"),
     SNAPSHOT("snapshot"),
@@ -43,150 +35,115 @@ enum class NfsActionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class NfsActionAttachParams(
-    /**
-     * The ID of the VPC to which the NFS share will be attached
-     */
+    /** The ID of the VPC to which the NFS share will be attached */
     @JsonProperty("vpc_id") val vpcId: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NfsActionAttach(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
     val region: String? = null,
-    val params: NfsActionAttachParams? = null
+    val params: NfsActionAttachParams? = null,
 ) : SdkResource(), NfsCreateActionBody
 
 data class NfsActionDetachParams(
-    /**
-     * The ID of the VPC from which the NFS share will be detached
-     */
+    /** The ID of the VPC from which the NFS share will be detached */
     @JsonProperty("vpc_id") val vpcId: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NfsActionDetach(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
     val region: String? = null,
-    val params: NfsActionDetachParams? = null
+    val params: NfsActionDetachParams? = null,
 ) : SdkResource(), NfsCreateActionBody
 
 data class NfsActionReassignParams(
-    /**
-     * The ID of the VPC from which the NFS share will be reassigned
-     */
+    /** The ID of the VPC from which the NFS share will be reassigned */
     @JsonProperty("old_vpc_id") val oldVpcId: String,
-    /**
-     * The ID of the VPC to which the NFS share will be reassigned
-     */
-    @JsonProperty("new_vpc_id") val newVpcId: String
+    /** The ID of the VPC to which the NFS share will be reassigned */
+    @JsonProperty("new_vpc_id") val newVpcId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NfsActionReassign(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
     val region: String? = null,
-    val params: NfsActionReassignParams? = null
+    val params: NfsActionReassignParams? = null,
 ) : SdkResource(), NfsCreateActionBody
 
 data class NfsActionResizeParams(
-    /**
-     * The new size for the NFS share.
-     */
+    /** The new size for the NFS share. */
     @JsonProperty("size_gib") val sizeGib: Long
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NfsActionResize(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
     val region: String? = null,
-    val params: NfsActionResizeParams? = null
+    val params: NfsActionResizeParams? = null,
 ) : SdkResource(), NfsCreateActionBody
 
 data class NfsActionSnapshotParams(
-    /**
-     * Snapshot name of the NFS share
-     */
+    /** Snapshot name of the NFS share */
     val name: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NfsActionSnapshot(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
     val region: String? = null,
-    val params: NfsActionSnapshotParams? = null
+    val params: NfsActionSnapshotParams? = null,
 ) : SdkResource(), NfsCreateActionBody
 
-/**
- * Action response of an NFS share.
- */
+/** Action response of an NFS share. */
 data class NfsActionsResponse(
-    /**
-     * The action that was submitted.
-     */
+    /** The action that was submitted. */
     val action: NfsAction2
 ) : SdkResource()
 
 data class NfsActionSwitchPerformanceTierParams(
-    /**
-     * The performance tier to which the NFS share will be switched (e.g., standard, high).
-     */
+    /** The performance tier to which the NFS share will be switched (e.g., standard, high). */
     @JsonProperty("performance_tier") val performanceTier: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NfsActionSwitchPerformanceTier(
-    /**
-     * The type of action to initiate for the NFS share (such as resize or snapshot).
-     */
+    /** The type of action to initiate for the NFS share (such as resize or snapshot). */
     val type: NfsActionTypeEnum,
-    /**
-     * The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
-     */
+    /** The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides. */
     val region: String? = null,
-    val params: NfsActionSwitchPerformanceTierParams? = null
+    val params: NfsActionSwitchPerformanceTierParams? = null,
 ) : SdkResource(), NfsCreateActionBody
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = NfsCreateActionBody.Unknown::class
+    defaultImpl = NfsCreateActionBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = NfsActionResize::class, name = "resize"),
@@ -194,15 +151,20 @@ data class NfsActionSwitchPerformanceTier(
     JsonSubTypes.Type(value = NfsActionAttach::class, name = "attach"),
     JsonSubTypes.Type(value = NfsActionDetach::class, name = "detach"),
     JsonSubTypes.Type(value = NfsActionReassign::class, name = "reassign"),
-    JsonSubTypes.Type(value = NfsActionSwitchPerformanceTier::class, name = "switch_performance_tier")
+    JsonSubTypes.Type(
+        value = NfsActionSwitchPerformanceTier::class,
+        name = "switch_performance_tier",
+    ),
 )
 sealed interface NfsCreateActionBody {
     /** A [NfsCreateActionBody] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : NfsCreateActionBody {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : NfsCreateActionBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

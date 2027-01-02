@@ -22,10 +22,11 @@ import kotlinx.coroutines.flow.Flow
 object SnapshotsMethods {
 
     /**
-     * To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
-     * be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of which
-     * will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to request
-     * filtered results by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
+     * To list all of the snapshots available on your account, send a GET request to
+     * `/v2/snapshots`. The response will be a JSON object with a key called `snapshots`. This will
+     * be set to an array of `snapshot` objects, each of which will contain the standard snapshot
+     * attributes. ### Filtering Results by Resource Type It's possible to request filtered results
+     * by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
      * based on Droplets, include the…
      *
      * @param perPage Number of items returned per page
@@ -37,21 +38,28 @@ object SnapshotsMethods {
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SnapshotsResponse {
         return snapshotsListWithRawResponse(clientConfig, perPage, page, resourceType, options).data
     }
 
-    /** [snapshotsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [snapshotsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun snapshotsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SnapshotsResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -63,28 +71,31 @@ object SnapshotsMethods {
                 "GET",
                 "/v2/snapshots",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "resource_type" to SdkClient.queryValue(resourceType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "resource_type" to SdkClient.queryValue(resourceType),
+                    ),
                 operationId = "snapshotsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
-     * be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of which
-     * will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to request
-     * filtered results by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
+     * To list all of the snapshots available on your account, send a GET request to
+     * `/v2/snapshots`. The response will be a JSON object with a key called `snapshots`. This will
+     * be set to an array of `snapshot` objects, each of which will contain the standard snapshot
+     * attributes. ### Filtering Results by Resource Type It's possible to request filtered results
+     * by including certain query parameters. #### List Droplet Snapshots To retrieve only snapshots
      * based on Droplets, include the…
      *
      * @param perPage Number of items returned per page
@@ -96,7 +107,7 @@ object SnapshotsMethods {
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Snapshots> =
         sdkItems(snapshotsListPages(clientConfig, perPage, page, resourceType, options))
 
@@ -106,37 +117,41 @@ object SnapshotsMethods {
         perPage: Long? = null,
         page: Long? = null,
         resourceType: SnapshotsListResourceType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SnapshotsResponse, Snapshots>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = snapshotsList(clientConfig, perPage, count, resourceType, options)
-        val found = answer.snapshots.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SnapshotsResponse, Snapshots>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = snapshotsList(clientConfig, perPage, count, resourceType, options)
+            val found = answer.snapshots.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To retrieve information about a snapshot, send a GET request to `/v2/snapshots/$SNAPSHOT_ID`. The response will
-     * be a JSON object with a key called `snapshot`. The value of this will be an snapshot object containing the
-     * standard snapshot attributes.
+     * To retrieve information about a snapshot, send a GET request to `/v2/snapshots/$SNAPSHOT_ID`.
+     * The response will be a JSON object with a key called `snapshot`. The value of this will be an
+     * snapshot object containing the standard snapshot attributes.
      *
-     * @param snapshotId Either the ID of an existing snapshot. This will be an
-     *   integer for a Droplet snapshot or a string for a volume snapshot.
+     * @param snapshotId Either the ID of an existing snapshot. This will be an integer for a
+     *   Droplet snapshot or a string for a volume snapshot.
      */
     suspend fun snapshotsGet(
         clientConfig: ClientConfig,
         snapshotId: SnapshotsGetSnapshotId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SnapshotsExisting {
         return snapshotsGetWithRawResponse(clientConfig, snapshotId, options).data
     }
 
-    /** [snapshotsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [snapshotsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun snapshotsGetWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: SnapshotsGetSnapshotId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SnapshotsExisting> {
         return SdkClient.request<SnapshotsExisting>(
             SdkClient.RequestSpec(
@@ -145,39 +160,44 @@ object SnapshotsMethods {
                 config = clientConfig,
                 operationId = "snapshotsGet",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To delete a snapshot, send a
-     * DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204 will be given. This indicates that the request
-     * was processed successfully, but that no response body is needed.
+     * Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To
+     * delete a snapshot, send a DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204
+     * will be given. This indicates that the request was processed successfully, but that no
+     * response body is needed.
      *
-     * @param snapshotId Either the ID of an existing snapshot. This will be an
-     *   integer for a Droplet snapshot or a string for a volume snapshot.
+     * @param snapshotId Either the ID of an existing snapshot. This will be an integer for a
+     *   Droplet snapshot or a string for a volume snapshot.
      */
     suspend fun snapshotsDelete(
         clientConfig: ClientConfig,
         snapshotId: SnapshotsGetSnapshotId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return snapshotsDeleteWithRawResponse(clientConfig, snapshotId, options).data
     }
 
-    /** [snapshotsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [snapshotsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun snapshotsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: SnapshotsGetSnapshotId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -187,16 +207,16 @@ object SnapshotsMethods {
                 operationId = "snapshotsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

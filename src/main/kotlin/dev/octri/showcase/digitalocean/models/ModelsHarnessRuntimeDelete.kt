@@ -7,17 +7,13 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DeleteCheckpointResponse(
-    /**
-     * Echo of the requested checkpoint id.
-     */
+    /** Echo of the requested checkpoint id. */
     @JsonProperty("checkpoint_id") val checkpointId: String? = null,
-    /**
-     * Always true on 200 (delete is idempotent).
-     */
-    val deleted: Boolean? = null
+    /** Always true on 200 (delete is idempotent). */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class DeleteTemplateResponse(
     @JsonProperty("template_id") val templateId: String? = null,
-    val deleted: Boolean? = null
+    val deleted: Boolean? = null,
 ) : SdkResource()

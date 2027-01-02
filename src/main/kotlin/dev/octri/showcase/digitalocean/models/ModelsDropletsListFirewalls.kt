@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllFirewalls(
     val meta: MetaMeta,
     val firewalls: List<Firewall>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

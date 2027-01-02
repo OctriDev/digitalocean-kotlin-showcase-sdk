@@ -7,23 +7,15 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class DedicatedInferenceCreateRequestRequest(
-    /**
-     * Structured configuration for a Dedicated Inference deployment.
-     */
+    /** Structured configuration for a Dedicated Inference deployment. */
     val spec: DedicatedInferenceSpecRequest,
-    /**
-     * Key-value pairs for provider tokens (e.g. Hugging Face).
-     */
-    @JsonProperty("access_tokens") val accessTokens: Map<String, String>? = null
+    /** Key-value pairs for provider tokens (e.g. Hugging Face). */
+    @JsonProperty("access_tokens") val accessTokens: Map<String, String>? = null,
 ) : SdkResource()
 
 data class DedicatedInferenceProvisioning(
-    /**
-     * A Dedicated Inference instance.
-     */
+    /** A Dedicated Inference instance. */
     @JsonProperty("dedicated_inference") val dedicatedInference: DedicatedInference? = null,
-    /**
-     * Access token for authenticating to Dedicated Inference endpoints.
-     */
-    val token: DedicatedInferenceAccessToken? = null
+    /** Access token for authenticating to Dedicated Inference endpoints. */
+    val token: DedicatedInferenceAccessToken? = null,
 ) : SdkResource()

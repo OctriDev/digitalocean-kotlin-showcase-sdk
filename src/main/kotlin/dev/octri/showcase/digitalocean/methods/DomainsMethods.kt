@@ -21,7 +21,8 @@ import kotlinx.coroutines.flow.Flow
 object DomainsMethods {
 
     /**
-     * To retrieve a list of all of the domains in your account, send a GET request to `/v2/domains`.
+     * To retrieve a list of all of the domains in your account, send a GET request to
+     * `/v2/domains`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -30,20 +31,27 @@ object DomainsMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDomainsResponse {
         return domainsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [domainsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun domainsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllDomainsResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -55,21 +63,27 @@ object DomainsMethods {
                 "GET",
                 "/v2/domains",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "domainsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve a list of all of the domains in your account, send a GET request to `/v2/domains`.
+     * To retrieve a list of all of the domains in your account, send a GET request to
+     * `/v2/domains`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -78,70 +92,73 @@ object DomainsMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Domain> =
-        sdkItems(domainsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Domain> = sdkItems(domainsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [domainsListPaginated], each with the answer it came in. */
     fun domainsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllDomainsResponse, Domain>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = domainsList(clientConfig, perPage, count, options)
-        val found = answer.domains.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllDomainsResponse, Domain>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = domainsList(clientConfig, perPage, count, options)
+            val found = answer.domains.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * To create a new domain, send a POST request to `/v2/domains`. Set the "name" attribute to the domain name you are
-     * adding. Optionally, you may set the "ip_address" attribute, and an A record will be automatically created
-     * pointing to the apex domain.
+     * To create a new domain, send a POST request to `/v2/domains`. Set the "name" attribute to the
+     * domain name you are adding. Optionally, you may set the "ip_address" attribute, and an A
+     * record will be automatically created pointing to the apex domain.
      *
-     * @param name The name of the domain itself. This should follow the standard
-     *   domain format of domain.TLD. For instance, `example.com` is a valid domain
-     *   name.
-     * @param ipAddress This optional attribute may contain an IP address. When
-     *   provided, an A record will be automatically created pointing to the apex
-     *   domain.
+     * @param name The name of the domain itself. This should follow the standard domain format of
+     *   domain.TLD. For instance, `example.com` is a valid domain name.
+     * @param ipAddress This optional attribute may contain an IP address. When provided, an A
+     *   record will be automatically created pointing to the apex domain.
      */
     suspend fun domainsCreate(
         clientConfig: ClientConfig,
         name: String? = null,
         ipAddress: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDomainResponse {
         return domainsCreateWithRawResponse(clientConfig, name, ipAddress, options).data
     }
 
-    /** [domainsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun domainsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         ipAddress: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateDomainResponse> {
         return SdkClient.request<CreateDomainResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/domains",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "ip_address" to SdkClient.omitIfNull(ipAddress)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "ip_address" to SdkClient.omitIfNull(ipAddress),
+                    ),
                 operationId = "domainsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -154,16 +171,19 @@ object DomainsMethods {
     suspend fun domainsGet(
         clientConfig: ClientConfig,
         domainName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingDomain {
         return domainsGetWithRawResponse(clientConfig, domainName, options).data
     }
 
-    /** [domainsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun domainsGetWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExistingDomain> {
         return SdkClient.request<ExistingDomain>(
             SdkClient.RequestSpec(
@@ -172,13 +192,14 @@ object DomainsMethods {
                 config = clientConfig,
                 operationId = "domainsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -188,15 +209,22 @@ object DomainsMethods {
      *
      * @param domainName The name of the domain itself.
      */
-    suspend fun domainsDelete(clientConfig: ClientConfig, domainName: String, options: RequestOptions? = null): Unit {
+    suspend fun domainsDelete(
+        clientConfig: ClientConfig,
+        domainName: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return domainsDeleteWithRawResponse(clientConfig, domainName, options).data
     }
 
-    /** [domainsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [domainsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun domainsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         domainName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -206,15 +234,15 @@ object DomainsMethods {
                 operationId = "domainsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -27,10 +27,8 @@ object Nfs {
      * To create a new NFS share, send a POST request to `/v2/nfs`.
      *
      * @param name The human-readable name of the share.
-     * @param sizeGib The desired/provisioned size of the share in GiB (Gibibytes).
-     *   Must be >= 50.
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
+     * @param sizeGib The desired/provisioned size of the share in GiB (Gibibytes). Must be >= 50.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
      * @param vpcIds List of VPC IDs that should be able to access the share.
      * @param performanceTier The performance tier of the share.
      */
@@ -41,12 +39,24 @@ object Nfs {
         region: String,
         vpcIds: List<String>,
         performanceTier: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsCreateResponse {
-        return nfsCreateWithRawResponse(clientConfig, name, sizeGib, region, vpcIds, performanceTier, options).data
+        return nfsCreateWithRawResponse(
+                clientConfig,
+                name,
+                sizeGib,
+                region,
+                vpcIds,
+                performanceTier,
+                options,
+            )
+            .data
     }
 
-    /** [nfsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun nfsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -54,53 +64,57 @@ object Nfs {
         region: String,
         vpcIds: List<String>,
         performanceTier: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NfsCreateResponse> {
         return SdkClient.request<NfsCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/nfs",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "size_gib" to sizeGib,
-                    "region" to region,
-                    "vpc_ids" to vpcIds,
-                    "performance_tier" to SdkClient.omitIfNull(performanceTier)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "size_gib" to sizeGib,
+                        "region" to region,
+                        "vpc_ids" to vpcIds,
+                        "performance_tier" to SdkClient.omitIfNull(performanceTier),
+                    ),
                 operationId = "nfsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all NFS
-     * shares belonging to the authenticated user.
+     * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request
+     * will return all NFS shares belonging to the authenticated user.
      *
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
      */
     suspend fun nfsList(
         clientConfig: ClientConfig,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsListResponse {
         return nfsListWithRawResponse(clientConfig, region, options).data
     }
 
-    /** [nfsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun nfsListWithRawResponse(
         clientConfig: ClientConfig,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NfsListResponse> {
         return SdkClient.request<NfsListResponse>(
             SdkClient.RequestSpec(
@@ -110,40 +124,42 @@ object Nfs {
                 query = mapOf("region" to SdkClient.queryValue(region)),
                 operationId = "nfsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return
-     * the NFS share.
+     * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful
+     * request will return the NFS share.
      *
      * @param nfsId The unique ID of the NFS share
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
      */
     suspend fun nfsGet(
         clientConfig: ClientConfig,
         nfsId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsGetResponse {
         return nfsGetWithRawResponse(clientConfig, nfsId, region, options).data
     }
 
-    /** [nfsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     */
     suspend fun nfsGetWithRawResponse(
         clientConfig: ClientConfig,
         nfsId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NfsGetResponse> {
         return SdkClient.request<NfsGetResponse>(
             SdkClient.RequestSpec(
@@ -153,40 +169,43 @@ object Nfs {
                 query = mapOf("region" to SdkClient.queryValue(region)),
                 operationId = "nfsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
-     * return a `204 No Content` status code.
+     * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A
+     * successful request will return a `204 No Content` status code.
      *
      * @param nfsId The unique ID of the NFS share
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
      */
     suspend fun nfsDelete(
         clientConfig: ClientConfig,
         nfsId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return nfsDeleteWithRawResponse(clientConfig, nfsId, region, options).data
     }
 
-    /** [nfsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun nfsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         nfsId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -197,85 +216,97 @@ object Nfs {
                 operationId = "nfsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
-     * successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
-     * Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
+     * To list all NFS snapshots, send a GET request to
+     * `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A successful request will return
+     * all NFS snapshots belonging to the authenticated user in the specified region. Optionally,
+     * you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
      *
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
-     * @param shareId The unique ID of an NFS share. If provided, only snapshots of
-     *   this specific share will be returned.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
+     * @param shareId The unique ID of an NFS share. If provided, only snapshots of this specific
+     *   share will be returned.
      */
     suspend fun nfsListSnapshot(
         clientConfig: ClientConfig,
         region: String? = null,
         shareId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsSnapshotListResponse {
         return nfsListSnapshotWithRawResponse(clientConfig, region, shareId, options).data
     }
 
-    /** [nfsListSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsListSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun nfsListSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         region: String? = null,
         shareId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NfsSnapshotListResponse> {
         return SdkClient.request<NfsSnapshotListResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/nfs/snapshots",
                 config = clientConfig,
-                query = mapOf("region" to SdkClient.queryValue(region), "share_id" to SdkClient.queryValue(shareId)),
+                query =
+                    mapOf(
+                        "region" to SdkClient.queryValue(region),
+                        "share_id" to SdkClient.queryValue(shareId),
+                    ),
                 operationId = "nfsListSnapshot",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-     * successful request will return the NFS snapshot.
+     * To get an NFS snapshot, send a GET request to
+     * `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful request will return the
+     * NFS snapshot.
      *
      * @param nfsSnapshotId The unique ID of the NFS snapshot
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
      */
     suspend fun nfsGetSnapshot(
         clientConfig: ClientConfig,
         nfsSnapshotId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsSnapshotGetResponse {
         return nfsGetSnapshotWithRawResponse(clientConfig, nfsSnapshotId, region, options).data
     }
 
-    /** [nfsGetSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsGetSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun nfsGetSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         nfsSnapshotId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NfsSnapshotGetResponse> {
         return SdkClient.request<NfsSnapshotGetResponse>(
             SdkClient.RequestSpec(
@@ -286,40 +317,44 @@ object Nfs {
                 query = mapOf("region" to SdkClient.queryValue(region)),
                 operationId = "nfsGetSnapshot",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-     * successful request will return a `204 No Content` status code.
+     * To delete an NFS snapshot, send a DELETE request to
+     * `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful request will return a
+     * `204 No Content` status code.
      *
      * @param nfsSnapshotId The unique ID of the NFS snapshot
-     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
-     *   share resides.
+     * @param region The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
      */
     suspend fun nfsDeleteSnapshot(
         clientConfig: ClientConfig,
         nfsSnapshotId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return nfsDeleteSnapshotWithRawResponse(clientConfig, nfsSnapshotId, region, options).data
     }
 
-    /** [nfsDeleteSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsDeleteSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun nfsDeleteSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         nfsSnapshotId: String,
         region: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -331,39 +366,38 @@ object Nfs {
                 operationId = "nfsDeleteSnapshot",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To create a new access point on an NFS share, send a POST request to `/v2/nfs/shares/{share_id}/access_points`. A
-     * successful request will return the newly created access point and an action object. The parent share must be in
-     * `ACTIVE` or `INACTIVE` status. Validation failures and precondition errors (such as an ineligible share state)
-     * return `400 Bad Request`. Duplicate name or path conflicts return `409 Conflict`.
+     * To create a new access point on an NFS share, send a POST request to
+     * `/v2/nfs/shares/{share_id}/access_points`. A successful request will return the newly created
+     * access point and an action object. The parent share must be in `ACTIVE` or `INACTIVE` status.
+     * Validation failures and precondition errors (such as an ineligible share state) return `400
+     * Bad Request`. Duplicate name or path conflicts return `409 Conflict`.
      *
      * @param shareId The unique identifier of the NFS share.
-     * @param name The name for the access point. Must be unique per share. Must be
-     *   2–63 characters and match `^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$`. The
-     *   name `default` is reserved (case-insensitive) for the implicit default access
-     *   point created with each share.
-     * @param path The export sub-path. Must start with `/`, must not be exactly `/`
-     *   (reserved for the default access point), must be at most 1024 characters, may
-     *   contain only alphanumerics, `-`, `_`, `.`, and `/`, and must not contain `..`
-     *   path segments.
-     * @param accessPolicy Provider-agnostic NFS access policy for an access point.
-     *   Network CIDRs are managed by attach, detach, and managed-access workflows and
-     *   are not part of this policy.
-     * @param vpcId Required. The VPC this access point will be pinned to. A storage
-     *   gateway is provisioned (or reused) in this VPC, and the access point becomes
-     *   mountable from this VPC regardless of whether the parent share is currently
-     *   attached to it.
+     * @param name The name for the access point. Must be unique per share. Must be 2–63 characters
+     *   and match `^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$`. The name `default` is reserved
+     *   (case-insensitive) for the implicit default access point created with each share.
+     * @param path The export sub-path. Must start with `/`, must not be exactly `/` (reserved for
+     *   the default access point), must be at most 1024 characters, may contain only alphanumerics,
+     *   `-`, `_`, `.`, and `/`, and must not contain `..` path segments.
+     * @param accessPolicy Provider-agnostic NFS access policy for an access point. Network CIDRs
+     *   are managed by attach, detach, and managed-access workflows and are not part of this
+     *   policy.
+     * @param vpcId Required. The VPC this access point will be pinned to. A storage gateway is
+     *   provisioned (or reused) in this VPC, and the access point becomes mountable from this VPC
+     *   regardless of whether the parent share is currently attached to it.
      */
     suspend fun nfsCreateAccessPoint(
         clientConfig: ClientConfig,
@@ -372,12 +406,24 @@ object Nfs {
         path: String,
         accessPolicy: AccessPolicy,
         vpcId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessPointActionResponse {
-        return nfsCreateAccessPointWithRawResponse(clientConfig, shareId, name, path, accessPolicy, vpcId, options).data
+        return nfsCreateAccessPointWithRawResponse(
+                clientConfig,
+                shareId,
+                name,
+                path,
+                accessPolicy,
+                vpcId,
+                options,
+            )
+            .data
     }
 
-    /** [nfsCreateAccessPoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsCreateAccessPoint], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun nfsCreateAccessPointWithRawResponse(
         clientConfig: ClientConfig,
         shareId: String,
@@ -385,7 +431,7 @@ object Nfs {
         path: String,
         accessPolicy: AccessPolicy,
         vpcId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessPointActionResponse> {
         Validation.validateUuid("share_id", shareId)
 
@@ -395,31 +441,34 @@ object Nfs {
                 "/v2/nfs/shares/${SdkClient.encodePathSegment(shareId, name = "share_id")}" +
                     "/access_points",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "path" to path,
-                    "access_policy" to accessPolicy,
-                    "vpc_id" to vpcId
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "path" to path,
+                        "access_policy" to accessPolicy,
+                        "vpc_id" to vpcId,
+                    ),
                 operationId = "nfsCreateAccessPoint",
                 options = options,
-                errors = mapOf(
-                    "400" to NfsApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to NfsApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to NfsApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to NfsApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may
-     * use query parameters to filter by status. A successful request will return a list of NFS access points ordered
-     * with the default access point first, then by `created_at` ascending.
+     * To list access points for an NFS share, send a GET request to
+     * `/v2/nfs/shares/{share_id}/access_points`. You may use query parameters to filter by status.
+     * A successful request will return a list of NFS access points ordered with the default access
+     * point first, then by `created_at` ascending.
      *
      * @param shareId The unique identifier of the NFS share.
      * @param status Filter access points by status.
@@ -428,17 +477,20 @@ object Nfs {
         clientConfig: ClientConfig,
         shareId: String,
         status: NfsListAccessPointsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessPointListResponse {
         return nfsListAccessPointsWithRawResponse(clientConfig, shareId, status, options).data
     }
 
-    /** [nfsListAccessPoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsListAccessPoints], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun nfsListAccessPointsWithRawResponse(
         clientConfig: ClientConfig,
         shareId: String,
         status: NfsListAccessPointsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessPointListResponse> {
         Validation.validateUuid("share_id", shareId)
 
@@ -451,37 +503,41 @@ object Nfs {
                 query = mapOf("status" to SdkClient.queryValue(status)),
                 operationId = "nfsListAccessPoints",
                 options = options,
-                errors = mapOf(
-                    "400" to NfsApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to NfsApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful request
-     * will return the NFS access point.
+     * To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`.
+     * A successful request will return the NFS access point.
      *
      * @param accessPointId The unique identifier of the NFS access point.
      */
     suspend fun nfsGetAccessPoint(
         clientConfig: ClientConfig,
         accessPointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessPointGetResponse {
         return nfsGetAccessPointWithRawResponse(clientConfig, accessPointId, options).data
     }
 
-    /** [nfsGetAccessPoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsGetAccessPoint], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun nfsGetAccessPointWithRawResponse(
         clientConfig: ClientConfig,
         accessPointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessPointGetResponse> {
         Validation.validateUuid("access_point_id", accessPointId)
 
@@ -493,39 +549,44 @@ object Nfs {
                 config = clientConfig,
                 operationId = "nfsGetAccessPoint",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A successful
-     * request will soft-delete the access point and return the deleted access point with status `ACCESS_POINT_DELETED`
-     * and an action object indicating the delete operation. The default access point (`is_default: true`) cannot be
-     * deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status return `400 Bad
-     * Request`.
+     * To delete an NFS access point, send a DELETE request to
+     * `/v2/nfs/access_points/{access_point_id}`. A successful request will soft-delete the access
+     * point and return the deleted access point with status `ACCESS_POINT_DELETED` and an action
+     * object indicating the delete operation. The default access point (`is_default: true`) cannot
+     * be deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status
+     * return `400 Bad Request`.
      *
      * @param accessPointId The unique identifier of the NFS access point.
      */
     suspend fun nfsDeleteAccessPoint(
         clientConfig: ClientConfig,
         accessPointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessPointActionResponse {
         return nfsDeleteAccessPointWithRawResponse(clientConfig, accessPointId, options).data
     }
 
-    /** [nfsDeleteAccessPoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [nfsDeleteAccessPoint], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun nfsDeleteAccessPointWithRawResponse(
         clientConfig: ClientConfig,
         accessPointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessPointActionResponse> {
         Validation.validateUuid("access_point_id", accessPointId)
 
@@ -537,16 +598,16 @@ object Nfs {
                 config = clientConfig,
                 operationId = "nfsDeleteAccessPoint",
                 options = options,
-                errors = mapOf(
-                    "400" to NfsApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to NfsApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

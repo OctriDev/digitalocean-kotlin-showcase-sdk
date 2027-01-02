@@ -14,10 +14,11 @@ import kotlinx.coroutines.flow.Flow
 class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
     /**
      * To get a listing of all records configured for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and `type`
-     * query parameters. For example, to only include A records for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified record name. For example, to only
-     * include records matching `sub.example.com`, send a GET request to…
+     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the
+     * `name` and `type` query parameters. For example, to only include A records for a domain, send
+     * a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified
+     * record name. For example, to only include records matching `sub.example.com`, send a GET
+     * request to…
      */
     suspend fun domainsListRecords(
         domainName: String,
@@ -25,7 +26,7 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllDomainRecordsResponse {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsListRecords(
             clientConfig,
@@ -34,16 +35,17 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             type,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
      * To get a listing of all records configured for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and `type`
-     * query parameters. For example, to only include A records for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified record name. For example, to only
-     * include records matching `sub.example.com`, send a GET request to…
+     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the
+     * `name` and `type` query parameters. For example, to only include A records for a domain, send
+     * a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified
+     * record name. For example, to only include records matching `sub.example.com`, send a GET
+     * request to…
      */
     fun domainsListRecordsPaginated(
         domainName: String,
@@ -51,7 +53,7 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DomainRecord> {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsListRecordsPaginated(
             clientConfig,
@@ -60,16 +62,17 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             type,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
      * To get a listing of all records configured for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and `type`
-     * query parameters. For example, to only include A records for a domain, send a GET request to
-     * `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified record name. For example, to only
-     * include records matching `sub.example.com`, send a GET request to…
+     * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the
+     * `name` and `type` query parameters. For example, to only include A records for a domain, send
+     * a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified
+     * record name. For example, to only include records matching `sub.example.com`, send a GET
+     * request to…
      */
     fun domainsListRecordsPages(
         domainName: String,
@@ -77,7 +80,7 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
         type: DomainsListRecordsType? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllDomainRecordsResponse, DomainRecord>> {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsListRecordsPages(
             clientConfig,
@@ -86,51 +89,55 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             type,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a DNS record for the specified domain. Supply `type` and the attributes required for that record type,
-     * such as `name` and `data` where applicable. The response includes the created record with its generated `id`.
+     * Creates a DNS record for the specified domain. Supply `type` and the attributes required for
+     * that record type, such as `name` and `data` where applicable. The response includes the
+     * created record with its generated `id`.
      *
-     * To create a new record to a domain, send a POST request to `/v2/domains/$DOMAIN_NAME/records`. The request must
-     * include all of the required fields for the domain record type being added. See the attribute table for details
-     * regarding record types and their respective required attributes.
+     * To create a new record to a domain, send a POST request to
+     * `/v2/domains/$DOMAIN_NAME/records`. The request must include all of the required fields for
+     * the domain record type being added. See the attribute table for details regarding record
+     * types and their respective required attributes.
      */
     suspend fun domainsCreateRecord(
         domainName: String,
         body: DomainsCreateRecordBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreatedDomainRecord {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsCreateRecord(
             clientConfig,
             domainName,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
+     * To retrieve a specific domain record, send a GET request to
+     * `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
      */
     suspend fun domainsGetRecord(
         domainName: String,
         domainRecordId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainRecordResponse {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsGetRecord(
             clientConfig,
             domainName,
             domainRecordId,
-            options
+            options,
         )
     }
 
     /**
-     * To update an existing record, send a PATCH request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-     * attribute valid for the record type can be set to a new value for the record. See the attribute table for details
-     * regarding record types and their respective attributes.
+     * To update an existing record, send a PATCH request to
+     * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for the record type
+     * can be set to a new value for the record. See the attribute table for details regarding
+     * record types and their respective attributes.
      */
     suspend fun domainsPatchRecord(
         domainName: String,
@@ -144,7 +151,7 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
         weight: Long? = null,
         flags: Long? = null,
         tag: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainRecordResponse {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsPatchRecord(
             clientConfig,
@@ -159,14 +166,15 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             weight,
             flags,
             tag,
-            options
+            options,
         )
     }
 
     /**
-     * To update an existing record, send a PUT request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-     * attribute valid for the record type can be set to a new value for the record. See the attribute table for details
-     * regarding record types and their respective attributes.
+     * To update an existing record, send a PUT request to
+     * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for the record type
+     * can be set to a new value for the record. See the attribute table for details regarding
+     * record types and their respective attributes.
      */
     suspend fun domainsUpdateRecord(
         domainName: String,
@@ -180,7 +188,7 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
         weight: Long? = null,
         flags: Long? = null,
         tag: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainRecordResponse {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsUpdateRecord(
             clientConfig,
@@ -195,35 +203,46 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             weight,
             flags,
             tag,
-            options
+            options,
         )
     }
 
     /**
-     * To delete a record for a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`.
-     * The record will be deleted and the response status will be a 204. This indicates a successful request with no
-     * body returned.
+     * To delete a record for a domain, send a DELETE request to
+     * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. The record will be deleted and the
+     * response status will be a 204. This indicates a successful request with no body returned.
      */
-    suspend fun domainsDeleteRecord(domainName: String, domainRecordId: Long, options: RequestOptions? = null): Unit {
+    suspend fun domainsDeleteRecord(
+        domainName: String,
+        domainRecordId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsDeleteRecord(
             clientConfig,
             domainName,
             domainRecordId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DomainRecordsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DomainRecordsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
          * To get a listing of all records configured for a domain, send a GET request to
-         * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and
-         * `type` query parameters. For example, to only include A records for a domain, send a GET request to
-         * `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a fully qualified record name. For example, to only
-         * include records matching `sub.example.com`, send a GET request to…
+         * `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using
+         * the `name` and `type` query parameters. For example, to only include A records for a
+         * domain, send a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a
+         * fully qualified record name. For example, to only include records matching
+         * `sub.example.com`, send a GET request to…
          */
         suspend fun domainsListRecords(
             domainName: String,
@@ -231,61 +250,67 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             type: DomainsListRecordsType? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllDomainRecordsResponse> {
-            return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsListRecordsWithRawResponse(
-                clientConfig,
-                domainName,
-                name,
-                type,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.DomainRecords
+                .domainsListRecordsWithRawResponse(
+                    clientConfig,
+                    domainName,
+                    name,
+                    type,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Creates a DNS record for the specified domain. Supply `type` and the attributes required for that record
-         * type, such as `name` and `data` where applicable. The response includes the created record with its generated
-         * `id`.
+         * Creates a DNS record for the specified domain. Supply `type` and the attributes required
+         * for that record type, such as `name` and `data` where applicable. The response includes
+         * the created record with its generated `id`.
          *
-         * To create a new record to a domain, send a POST request to `/v2/domains/$DOMAIN_NAME/records`. The request
-         * must include all of the required fields for the domain record type being added. See the attribute table for
-         * details regarding record types and their respective required attributes.
+         * To create a new record to a domain, send a POST request to
+         * `/v2/domains/$DOMAIN_NAME/records`. The request must include all of the required fields
+         * for the domain record type being added. See the attribute table for details regarding
+         * record types and their respective required attributes.
          */
         suspend fun domainsCreateRecord(
             domainName: String,
             body: DomainsCreateRecordBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreatedDomainRecord> {
-            return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsCreateRecordWithRawResponse(
-                clientConfig,
-                domainName,
-                body,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.DomainRecords
+                .domainsCreateRecordWithRawResponse(
+                    clientConfig,
+                    domainName,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
+         * To retrieve a specific domain record, send a GET request to
+         * `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
          */
         suspend fun domainsGetRecord(
             domainName: String,
             domainRecordId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DomainRecordResponse> {
-            return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsGetRecordWithRawResponse(
-                clientConfig,
-                domainName,
-                domainRecordId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.DomainRecords
+                .domainsGetRecordWithRawResponse(
+                    clientConfig,
+                    domainName,
+                    domainRecordId,
+                    options,
+                )
         }
 
         /**
-         * To update an existing record, send a PATCH request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`.
-         * Any attribute valid for the record type can be set to a new value for the record. See the attribute table for
-         * details regarding record types and their respective attributes.
+         * To update an existing record, send a PATCH request to
+         * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for the record
+         * type can be set to a new value for the record. See the attribute table for details
+         * regarding record types and their respective attributes.
          */
         suspend fun domainsPatchRecord(
             domainName: String,
@@ -299,29 +324,31 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             weight: Long? = null,
             flags: Long? = null,
             tag: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DomainRecordResponse> {
-            return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsPatchRecordWithRawResponse(
-                clientConfig,
-                domainName,
-                domainRecordId,
-                type,
-                name,
-                data,
-                priority,
-                port,
-                ttl,
-                weight,
-                flags,
-                tag,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.DomainRecords
+                .domainsPatchRecordWithRawResponse(
+                    clientConfig,
+                    domainName,
+                    domainRecordId,
+                    type,
+                    name,
+                    data,
+                    priority,
+                    port,
+                    ttl,
+                    weight,
+                    flags,
+                    tag,
+                    options,
+                )
         }
 
         /**
-         * To update an existing record, send a PUT request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-         * attribute valid for the record type can be set to a new value for the record. See the attribute table for
-         * details regarding record types and their respective attributes.
+         * To update an existing record, send a PUT request to
+         * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for the record
+         * type can be set to a new value for the record. See the attribute table for details
+         * regarding record types and their respective attributes.
          */
         suspend fun domainsUpdateRecord(
             domainName: String,
@@ -335,42 +362,43 @@ class DomainRecordsNamespace(private val clientConfig: ClientConfig) {
             weight: Long? = null,
             flags: Long? = null,
             tag: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DomainRecordResponse> {
-            return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsUpdateRecordWithRawResponse(
-                clientConfig,
-                domainName,
-                domainRecordId,
-                type,
-                name,
-                data,
-                priority,
-                port,
-                ttl,
-                weight,
-                flags,
-                tag,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.DomainRecords
+                .domainsUpdateRecordWithRawResponse(
+                    clientConfig,
+                    domainName,
+                    domainRecordId,
+                    type,
+                    name,
+                    data,
+                    priority,
+                    port,
+                    ttl,
+                    weight,
+                    flags,
+                    tag,
+                    options,
+                )
         }
 
         /**
          * To delete a record for a domain, send a DELETE request to
-         * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. The record will be deleted and the response status will
-         * be a 204. This indicates a successful request with no body returned.
+         * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. The record will be deleted and the
+         * response status will be a 204. This indicates a successful request with no body returned.
          */
         suspend fun domainsDeleteRecord(
             domainName: String,
             domainRecordId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.DomainRecords.domainsDeleteRecordWithRawResponse(
-                clientConfig,
-                domainName,
-                domainRecordId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.DomainRecords
+                .domainsDeleteRecordWithRawResponse(
+                    clientConfig,
+                    domainName,
+                    domainRecordId,
+                    options,
+                )
         }
-
     }
 }

@@ -36,24 +36,30 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ContainerRegistryRegistryGetOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
-     * your container registry, send a GET request to `/v2/registry`. This operation is not compatible with multiple
-     * registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about your container registry, send a GET request to `/v2/registry`. This
+     * operation is not compatible with multiple registries in a DO account. You should use
+     * `/v2/registries/{registry_name}` instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun registryGet(clientConfig: ClientConfig, options: RequestOptions? = null): RegistryInfo {
+    suspend fun registryGet(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): RegistryInfo {
         return registryGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [registryGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [registryGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RegistryInfo> {
         return SdkClient.request<RegistryInfo>(
             SdkClient.RequestSpec(
@@ -62,13 +68,14 @@ internal object ContainerRegistryRegistryGetOperation {
                 config = clientConfig,
                 operationId = "registryGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -76,20 +83,18 @@ internal object ContainerRegistryRegistryGetOperation {
 
 internal object ContainerRegistryRegistryCreateOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To create your container
-     * registry, send a POST request to `/v2/registry`. The `name` becomes part of the URL for images stored in the
-     * registry. For example, if your registry is called `example`, an image in it will have the URL
-     * `registry.digitalocean.com/example/image:tag`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * create your container registry, send a POST request to `/v2/registry`. The `name` becomes
+     * part of the URL for images stored in the registry. For example, if your registry is called
+     * `example`, an image in it will have the URL `registry.digitalocean.com/example/image:tag`.
      *
-     * @param name A globally unique name for the container registry. Must be
-     *   lowercase and be composed only of numbers, letters and `-`, up to a limit of
-     *   63 characters.
-     * @param subscriptionTierSlug The slug of the subscription tier to sign up for.
-     *   Valid values can be retrieved using the options endpoint.
-     * @param region Slug of the region where registry data is stored. When not
-     *   provided, a region will be selected.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param name A globally unique name for the container registry. Must be lowercase and be
+     *   composed only of numbers, letters and `-`, up to a limit of 63 characters.
+     * @param subscriptionTierSlug The slug of the subscription tier to sign up for. Valid values
+     *   can be retrieved using the options endpoint.
+     * @param region Slug of the region where registry data is stored. When not provided, a region
+     *   will be selected.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -98,19 +103,29 @@ internal object ContainerRegistryRegistryCreateOperation {
         name: String,
         subscriptionTierSlug: RegistryCreateSubscriptionTierSlugEnum,
         region: RegistryCreateRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RegistryInfo {
-        return registryCreateWithRawResponse(clientConfig, name, subscriptionTierSlug, region, options).data
+        return registryCreateWithRawResponse(
+                clientConfig,
+                name,
+                subscriptionTierSlug,
+                region,
+                options,
+            )
+            .data
     }
 
-    /** [registryCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [registryCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         subscriptionTierSlug: RegistryCreateSubscriptionTierSlugEnum,
         region: RegistryCreateRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RegistryInfo> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 63))
         Validation.validatePattern("name", name, "^[a-z0-9-]{1,63}$")
@@ -120,19 +135,21 @@ internal object ContainerRegistryRegistryCreateOperation {
                 "POST",
                 "/v2/registry",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "subscription_tier_slug" to subscriptionTierSlug,
-                    "region" to SdkClient.omitIfNull(region)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "subscription_tier_slug" to subscriptionTierSlug,
+                        "region" to SdkClient.omitIfNull(region),
+                    ),
                 operationId = "registryCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -140,13 +157,12 @@ internal object ContainerRegistryRegistryCreateOperation {
 
 internal object ContainerRegistryRegistryDeleteOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete your container
-     * registry, destroying all container image data stored in it, send a DELETE request to `/v2/registry`. This
-     * operation is not compatible with multiple registries in a DO account. You should use
-     * `/v2/registries/{registry_name}` instead.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete your container registry, destroying all container image data stored in it, send a
+     * DELETE request to `/v2/registry`. This operation is not compatible with multiple registries
+     * in a DO account. You should use `/v2/registries/{registry_name}` instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -154,11 +170,14 @@ internal object ContainerRegistryRegistryDeleteOperation {
         return registryDeleteWithRawResponse(clientConfig, options).data
     }
 
-    /** [registryDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [registryDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryDeleteWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -168,14 +187,15 @@ internal object ContainerRegistryRegistryDeleteOperation {
                 operationId = "registryDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -183,29 +203,29 @@ internal object ContainerRegistryRegistryDeleteOperation {
 
 internal object ContainerRegistryRegistryGetSubscriptionOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
-     * automatically created when you configure your container registry. To get information about your subscription,
-     * send a GET request to `/v2/registry/subscription`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A
+     * subscription is automatically created when you configure your container registry. To get
+     * information about your subscription, send a GET request to `/v2/registry/subscription`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetSubscription(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubscriptionResponse {
         return registryGetSubscriptionWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [registryGetSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [registryGetSubscription], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryGetSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubscriptionResponse> {
         return SdkClient.request<SubscriptionResponse>(
             SdkClient.RequestSpec(
@@ -214,12 +234,13 @@ internal object ContainerRegistryRegistryGetSubscriptionOperation {
                 config = clientConfig,
                 operationId = "registryGetSubscription",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -227,32 +248,32 @@ internal object ContainerRegistryRegistryGetSubscriptionOperation {
 
 internal object ContainerRegistryRegistryUpdateSubscriptionOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** After creating your
-     * registry, you can switch to a different subscription tier to better suit your needs. To do this, send a POST
-     * request to `/v2/registry/subscription`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
+     * After creating your registry, you can switch to a different subscription tier to better suit
+     * your needs. To do this, send a POST request to `/v2/registry/subscription`.
      *
      * @param tierSlug The slug of the subscription tier to sign up for.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryUpdateSubscription(
         clientConfig: ClientConfig,
         tierSlug: RegistryUpdateSubscriptionTierSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubscriptionResponse {
         return registryUpdateSubscriptionWithRawResponse(clientConfig, tierSlug, options).data
     }
 
     /**
-     * [registryUpdateSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [registryUpdateSubscription], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryUpdateSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         tierSlug: RegistryUpdateSubscriptionTierSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubscriptionResponse> {
         return SdkClient.request<SubscriptionResponse>(
             SdkClient.RequestSpec(
@@ -262,13 +283,14 @@ internal object ContainerRegistryRegistryUpdateSubscriptionOperation {
                 body = SdkClient.bodyMap("tier_slug" to SdkClient.omitIfNull(tierSlug)),
                 operationId = "registryUpdateSubscription",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -276,18 +298,18 @@ internal object ContainerRegistryRegistryUpdateSubscriptionOperation {
 
 internal object ContainerRegistryRegistryGetDockerCredentialsOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In order to access your
-     * container registry with the Docker client or from a Kubernetes cluster, you will need to configure
-     * authentication. The necessary JSON configuration can be retrieved by sending a GET request to
-     * `/v2/registry/docker-credentials`. The response will be in the format of a Docker `config.json` file. To use the
-     * config in your Kubernetes cluster, create a Secret with:…
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In
+     * order to access your container registry with the Docker client or from a Kubernetes cluster,
+     * you will need to configure authentication. The necessary JSON configuration can be retrieved
+     * by sending a GET request to `/v2/registry/docker-credentials`. The response will be in the
+     * format of a Docker `config.json` file. To use the config in your Kubernetes cluster, create a
+     * Secret with:…
      *
-     * @param expirySeconds The duration in seconds that the returned registry
-     *   credentials will be valid. If not set or 0, the credentials will not expire.
-     * @param readWrite By default, the registry credentials allow for read-only
-     *   access. Set this query parameter to `true` to obtain read-write credentials.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param expirySeconds The duration in seconds that the returned registry credentials will be
+     *   valid. If not set or 0, the credentials will not expire.
+     * @param readWrite By default, the registry credentials allow for read-only access. Set this
+     *   query parameter to `true` to obtain read-write credentials.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -295,24 +317,34 @@ internal object ContainerRegistryRegistryGetDockerCredentialsOperation {
         clientConfig: ClientConfig,
         expirySeconds: Long? = null,
         readWrite: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DockerCredentials {
-        return registryGetDockerCredentialsWithRawResponse(clientConfig, expirySeconds, readWrite, options).data
+        return registryGetDockerCredentialsWithRawResponse(
+                clientConfig,
+                expirySeconds,
+                readWrite,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryGetDockerCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryGetDockerCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryGetDockerCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         expirySeconds: Long? = null,
         readWrite: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DockerCredentials> {
         if (expirySeconds != null) {
-            Validation.validateRange("expiry_seconds", expirySeconds, Validation.RangeOpts(min = 0.0))
+            Validation.validateRange(
+                "expiry_seconds",
+                expirySeconds,
+                Validation.RangeOpts(min = 0.0),
+            )
         }
 
         return SdkClient.request<DockerCredentials>(
@@ -320,18 +352,20 @@ internal object ContainerRegistryRegistryGetDockerCredentialsOperation {
                 "GET",
                 "/v2/registry/docker-credentials",
                 config = clientConfig,
-                query = mapOf(
-                    "expiry_seconds" to SdkClient.queryValue(expirySeconds),
-                    "read_write" to SdkClient.queryValue(readWrite)
-                ),
+                query =
+                    mapOf(
+                        "expiry_seconds" to SdkClient.queryValue(expirySeconds),
+                        "read_write" to SdkClient.queryValue(readWrite),
+                    ),
                 operationId = "registryGetDockerCredentials",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -339,29 +373,35 @@ internal object ContainerRegistryRegistryGetDockerCredentialsOperation {
 
 internal object ContainerRegistryRegistryValidateNameOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To validate that a
-     * container registry name is available for use, send a POST request to `/v2/registry/validate-name`. If the name is
-     * both formatted correctly and available, the response code will be 204 and contain no body. If the name is already
-     * in use, the response will be a 409 Conflict.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * validate that a container registry name is available for use, send a POST request to
+     * `/v2/registry/validate-name`. If the name is both formatted correctly and available, the
+     * response code will be 204 and contain no body. If the name is already in use, the response
+     * will be a 409 Conflict.
      *
-     * @param name A globally unique name for the container registry. Must be
-     *   lowercase and be composed only of numbers, letters and `-`, up to a limit of
-     *   63 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param name A globally unique name for the container registry. Must be lowercase and be
+     *   composed only of numbers, letters and `-`, up to a limit of 63 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun registryValidateName(clientConfig: ClientConfig, name: String, options: RequestOptions? = null): Unit {
+    suspend fun registryValidateName(
+        clientConfig: ClientConfig,
+        name: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return registryValidateNameWithRawResponse(clientConfig, name, options).data
     }
 
-    /** [registryValidateName], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [registryValidateName], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryValidateNameWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 63))
         Validation.validatePattern("name", name, "^[a-z0-9-]{1,63}$")
@@ -375,13 +415,14 @@ internal object ContainerRegistryRegistryValidateNameOperation {
                 operationId = "registryValidateName",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -389,15 +430,15 @@ internal object ContainerRegistryRegistryValidateNameOperation {
 
 internal object ContainerRegistryRegistryListRepositoriesOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint has been
-     * deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint. To list all repositories in
-     * your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositories`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This
+     * endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_
+     * endpoint. To list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories`.
      *
      * @param registryName The name of a container registry.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -406,13 +447,21 @@ internal object ContainerRegistryRegistryListRepositoriesOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllRepositories {
-        return registryListRepositoriesWithRawResponse(clientConfig, registryName, perPage, page, options).data
+        return registryListRepositoriesWithRawResponse(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryListRepositories], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [registryListRepositories], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryListRepositoriesWithRawResponse(
@@ -420,10 +469,14 @@ internal object ContainerRegistryRegistryListRepositoriesOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllRepositories> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -437,30 +490,35 @@ internal object ContainerRegistryRegistryListRepositoriesOperation {
                     "/${SdkClient.encodePathSegment(registryName, name = "registry_name")}" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "registryListRepositories",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint has been
-     * deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint. To list all repositories in
-     * your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositories`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This
+     * endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_
+     * endpoint. To list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories`.
      *
      * @param registryName The name of a container registry.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -469,7 +527,7 @@ internal object ContainerRegistryRegistryListRepositoriesOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> =
         sdkItems(registryListRepositoriesPages(clientConfig, registryName, perPage, page, options))
 
@@ -481,30 +539,32 @@ internal object ContainerRegistryRegistryListRepositoriesOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllRepositories, Repository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = registryListRepositories(clientConfig, registryName, perPage, count, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllRepositories, Repository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                registryListRepositories(clientConfig, registryName, perPage, count, options)
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContainerRegistryRegistryListRepositoriesV2Operation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all repositories
-     * in your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
      *
      * @param registryName The name of a container registry.
      * @param perPage Number of items returned per page
-     * @param page Which 'page' of paginated results to return. Ignored when
-     *   'page_token' is provided.
-     * @param pageToken Token to retrieve of the next or previous set of results more
-     *   quickly than using 'page'.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param page Which 'page' of paginated results to return. Ignored when 'page_token' is
+     *   provided.
+     * @param pageToken Token to retrieve of the next or previous set of results more quickly than
+     *   using 'page'.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -514,20 +574,22 @@ internal object ContainerRegistryRegistryListRepositoriesV2Operation {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllRepositoriesV2 {
         return registryListRepositoriesV2WithRawResponse(
-            clientConfig,
-            registryName,
-            perPage,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryListRepositoriesV2], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [registryListRepositoriesV2], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryListRepositoriesV2WithRawResponse(
@@ -536,10 +598,14 @@ internal object ContainerRegistryRegistryListRepositoriesV2Operation {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllRepositoriesV2> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -553,37 +619,39 @@ internal object ContainerRegistryRegistryListRepositoriesV2Operation {
                     "/${SdkClient.encodePathSegment(registryName, name = "registry_name")}" +
                     "/repositoriesV2",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "registryListRepositoriesV2",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all repositories
-     * in your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all repositories in your container registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
      *
      * @param registryName The name of a container registry.
      * @param perPage Number of items returned per page
-     * @param page Which 'page' of paginated results to return. Ignored when
-     *   'page_token' is provided.
-     * @param pageToken Token to retrieve of the next or previous set of results more
-     *   quickly than using 'page'.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param page Which 'page' of paginated results to return. Ignored when 'page_token' is
+     *   provided.
+     * @param pageToken Token to retrieve of the next or previous set of results more quickly than
+     *   using 'page'.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -593,9 +661,18 @@ internal object ContainerRegistryRegistryListRepositoriesV2Operation {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryV2> =
-        sdkItems(registryListRepositoriesV2Pages(clientConfig, registryName, perPage, page, pageToken, options))
+        sdkItems(
+            registryListRepositoriesV2Pages(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [registryListRepositoriesV2Paginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -606,33 +683,41 @@ internal object ContainerRegistryRegistryListRepositoriesV2Operation {
         perPage: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AllRepositoriesV2, RepositoryV2>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = registryListRepositoriesV2(clientConfig, registryName, perPage, count, pageToken, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AllRepositoriesV2, RepositoryV2>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                registryListRepositoriesV2(
+                    clientConfig,
+                    registryName,
+                    perPage,
+                    count,
+                    pageToken,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContainerRegistryRegistryListRepositoryTagsOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all tags in your
-     * container registry repository, send a GET request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your repository name contains `/`
-     * characters, it must be URL-encoded in the request URL. For example, to list tags for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all tags in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list tags for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/tags`.
      *
      * @param registryName The name of a container registry.
-     * @param repositoryName The name of a container registry repository. If the name
-     *   contains `/` characters, they must be URL-encoded, e.g. `%2F`.
+     * @param repositoryName The name of a container registry repository. If the name contains `/`
+     *   characters, they must be URL-encoded, e.g. `%2F`.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -642,20 +727,22 @@ internal object ContainerRegistryRegistryListRepositoryTagsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryTags {
         return registryListRepositoryTagsWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryListRepositoryTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [registryListRepositoryTags], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryListRepositoryTagsWithRawResponse(
@@ -664,10 +751,14 @@ internal object ContainerRegistryRegistryListRepositoryTagsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryTags> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -682,35 +773,39 @@ internal object ContainerRegistryRegistryListRepositoryTagsOperation {
                     "/repositories" +
                     "/${SdkClient.encodePathSegment(repositoryName, name = "repository_name")}/tags",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "registryListRepositoryTags",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all tags in your
-     * container registry repository, send a GET request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your repository name contains `/`
-     * characters, it must be URL-encoded in the request URL. For example, to list tags for
-     * `registry.digitalocean.com/example/my/repo`, the path would be
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all tags in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list tags for `registry.digitalocean.com/example/my/repo`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/tags`.
      *
      * @param registryName The name of a container registry.
-     * @param repositoryName The name of a container registry repository. If the name
-     *   contains `/` characters, they must be URL-encoded, e.g. `%2F`.
+     * @param repositoryName The name of a container registry repository. If the name contains `/`
+     *   characters, they must be URL-encoded, e.g. `%2F`.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -720,9 +815,18 @@ internal object ContainerRegistryRegistryListRepositoryTagsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryTag> =
-        sdkItems(registryListRepositoryTagsPages(clientConfig, registryName, repositoryName, perPage, page, options))
+        sdkItems(
+            registryListRepositoryTagsPages(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [registryListRepositoryTagsPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -733,31 +837,40 @@ internal object ContainerRegistryRegistryListRepositoryTagsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RepositoryTags, RepositoryTag>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = registryListRepositoryTags(clientConfig, registryName, repositoryName, perPage, count, options)
-        val found = answer.tags.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RepositoryTags, RepositoryTag>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                registryListRepositoryTags(
+                    clientConfig,
+                    registryName,
+                    repositoryName,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.tags.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContainerRegistryRegistryDeleteRepositoryTagOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
-     * repository tag, send a DELETE request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`.
-     * Note that if your repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete a container repository tag, send a DELETE request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
      * example, to delete `registry.digitalocean.com/example/my/repo:mytag`, the path would be
      * `/v2/registry/example/repositories/my%2Frepo/tags/mytag`. A…
      *
      * @param registryName The name of a container registry.
-     * @param repositoryName The name of a container registry repository. If the name
-     *   contains `/` characters, they must be URL-encoded, e.g. `%2F`.
+     * @param repositoryName The name of a container registry repository. If the name contains `/`
+     *   characters, they must be URL-encoded, e.g. `%2F`.
      * @param repositoryTag The name of a container registry repository tag.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -766,20 +879,21 @@ internal object ContainerRegistryRegistryDeleteRepositoryTagOperation {
         registryName: String,
         repositoryName: String,
         repositoryTag: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return registryDeleteRepositoryTagWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            repositoryTag,
-            options
-        ).data
+                clientConfig,
+                registryName,
+                repositoryName,
+                repositoryTag,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryDeleteRepositoryTag], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryDeleteRepositoryTag], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryDeleteRepositoryTagWithRawResponse(
@@ -787,7 +901,7 @@ internal object ContainerRegistryRegistryDeleteRepositoryTagOperation {
         registryName: String,
         repositoryName: String,
         repositoryTag: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -801,13 +915,14 @@ internal object ContainerRegistryRegistryDeleteRepositoryTagOperation {
                 operationId = "registryDeleteRepositoryTag",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -815,19 +930,19 @@ internal object ContainerRegistryRegistryDeleteRepositoryTagOperation {
 
 internal object ContainerRegistryRegistryListRepositoryManifestsOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all manifests in
-     * your container registry repository, send a GET request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your repository name contains
-     * `/` characters, it must be URL-encoded in the request URL. For example, to list manifests for
-     * `registry.digitalocean.com/example/my/repo`, the path would be…
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all manifests in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list manifests for `registry.digitalocean.com/example/my/repo`, the path would
+     * be…
      *
      * @param registryName The name of a container registry.
-     * @param repositoryName The name of a container registry repository. If the name
-     *   contains `/` characters, they must be URL-encoded, e.g. `%2F`.
+     * @param repositoryName The name of a container registry repository. If the name contains `/`
+     *   characters, they must be URL-encoded, e.g. `%2F`.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -837,21 +952,22 @@ internal object ContainerRegistryRegistryListRepositoryManifestsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryManifests {
         return registryListRepositoryManifestsWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryListRepositoryManifests], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryListRepositoryManifests], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryListRepositoryManifestsWithRawResponse(
@@ -860,10 +976,14 @@ internal object ContainerRegistryRegistryListRepositoryManifestsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryManifests> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -879,34 +999,39 @@ internal object ContainerRegistryRegistryListRepositoryManifestsOperation {
                     "/${SdkClient.encodePathSegment(repositoryName, name = "repository_name")}" +
                     "/digests",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "registryListRepositoryManifests",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all manifests in
-     * your container registry repository, send a GET request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your repository name contains
-     * `/` characters, it must be URL-encoded in the request URL. For example, to list manifests for
-     * `registry.digitalocean.com/example/my/repo`, the path would be…
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * list all manifests in your container registry repository, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your
+     * repository name contains `/` characters, it must be URL-encoded in the request URL. For
+     * example, to list manifests for `registry.digitalocean.com/example/my/repo`, the path would
+     * be…
      *
      * @param registryName The name of a container registry.
-     * @param repositoryName The name of a container registry repository. If the name
-     *   contains `/` characters, they must be URL-encoded, e.g. `%2F`.
+     * @param repositoryName The name of a container registry repository. If the name contains `/`
+     *   characters, they must be URL-encoded, e.g. `%2F`.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -916,10 +1041,17 @@ internal object ContainerRegistryRegistryListRepositoryManifestsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryManifest> =
         sdkItems(
-            registryListRepositoryManifestsPages(clientConfig, registryName, repositoryName, perPage, page, options)
+            registryListRepositoryManifestsPages(
+                clientConfig,
+                registryName,
+                repositoryName,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [registryListRepositoryManifestsPaginated], each with the answer it came in. */
@@ -931,39 +1063,40 @@ internal object ContainerRegistryRegistryListRepositoryManifestsOperation {
         repositoryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RepositoryManifests, RepositoryManifest>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = registryListRepositoryManifests(
-            clientConfig,
-            registryName,
-            repositoryName,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.manifests.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RepositoryManifests, RepositoryManifest>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                registryListRepositoryManifests(
+                    clientConfig,
+                    registryName,
+                    repositoryName,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.manifests.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContainerRegistryRegistryDeleteRepositoryManifestOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
-     * repository manifest by digest, send a DELETE request to
-     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note that if your
-     * repository name contains `/` characters, it must be URL-encoded in the request URL. For example, to delete
-     * `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path would be…
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * delete a container repository manifest by digest, send a DELETE request to
+     * `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note
+     * that if your repository name contains `/` characters, it must be URL-encoded in the request
+     * URL. For example, to delete `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path
+     * would be…
      *
      * @param registryName The name of a container registry.
-     * @param repositoryName The name of a container registry repository. If the name
-     *   contains `/` characters, they must be URL-encoded, e.g. `%2F`.
-     * @param manifestDigest The manifest digest of a container registry repository
-     *   tag.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param repositoryName The name of a container registry repository. If the name contains `/`
+     *   characters, they must be URL-encoded, e.g. `%2F`.
+     * @param manifestDigest The manifest digest of a container registry repository tag.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -972,20 +1105,21 @@ internal object ContainerRegistryRegistryDeleteRepositoryManifestOperation {
         registryName: String,
         repositoryName: String,
         manifestDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return registryDeleteRepositoryManifestWithRawResponse(
-            clientConfig,
-            registryName,
-            repositoryName,
-            manifestDigest,
-            options
-        ).data
+                clientConfig,
+                registryName,
+                repositoryName,
+                manifestDigest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryDeleteRepositoryManifest], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryDeleteRepositoryManifest], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryDeleteRepositoryManifestWithRawResponse(
@@ -993,7 +1127,7 @@ internal object ContainerRegistryRegistryDeleteRepositoryManifestOperation {
         registryName: String,
         repositoryName: String,
         manifestDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1008,13 +1142,14 @@ internal object ContainerRegistryRegistryDeleteRepositoryManifestOperation {
                 operationId = "registryDeleteRepositoryManifest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1022,16 +1157,16 @@ internal object ContainerRegistryRegistryDeleteRepositoryManifestOperation {
 
 internal object ContainerRegistryRegistryRunGarbageCollectionOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** Garbage collection
-     * enables users to clear out unreferenced blobs (layer & manifest data) after deleting one or more manifests from a
-     * repository. If there are no unreferenced blobs resulting from the deletion of one or more manifests, garbage
-     * collection is effectively a noop. See here for more information about how and why you should clean up your
-     * container registry periodically. To…
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.**
+     * Garbage collection enables users to clear out unreferenced blobs (layer & manifest data)
+     * after deleting one or more manifests from a repository. If there are no unreferenced blobs
+     * resulting from the deletion of one or more manifests, garbage collection is effectively a
+     * noop. See here for more information about how and why you should clean up your container
+     * registry periodically. To…
      *
      * @param registryName The name of a container registry.
      * @param type Type of the garbage collection to run against this registry
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1039,21 +1174,27 @@ internal object ContainerRegistryRegistryRunGarbageCollectionOperation {
         clientConfig: ClientConfig,
         registryName: String,
         type: RegistryRunGcTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollectionResponse {
-        return registryRunGarbageCollectionWithRawResponse(clientConfig, registryName, type, options).data
+        return registryRunGarbageCollectionWithRawResponse(
+                clientConfig,
+                registryName,
+                type,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryRunGarbageCollection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryRunGarbageCollection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryRunGarbageCollectionWithRawResponse(
         clientConfig: ClientConfig,
         registryName: String,
         type: RegistryRunGcTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollectionResponse> {
         return SdkClient.request<GarbageCollectionResponse>(
             SdkClient.RequestSpec(
@@ -1065,13 +1206,14 @@ internal object ContainerRegistryRegistryRunGarbageCollectionOperation {
                 body = SdkClient.bodyMap("type" to SdkClient.omitIfNull(type)),
                 operationId = "registryRunGarbageCollection",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1079,33 +1221,32 @@ internal object ContainerRegistryRegistryRunGarbageCollectionOperation {
 
 internal object ContainerRegistryRegistryGetGarbageCollectionOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
-     * the currently-active garbage collection for a registry, send a GET request to
-     * `/v2/registry/$REGISTRY_NAME/garbage-collection`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about the currently-active garbage collection for a registry, send a GET
+     * request to `/v2/registry/$REGISTRY_NAME/garbage-collection`.
      *
      * @param registryName The name of a container registry.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetGarbageCollection(
         clientConfig: ClientConfig,
         registryName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollectionResponse {
         return registryGetGarbageCollectionWithRawResponse(clientConfig, registryName, options).data
     }
 
     /**
-     * [registryGetGarbageCollection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryGetGarbageCollection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryGetGarbageCollectionWithRawResponse(
         clientConfig: ClientConfig,
         registryName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollectionResponse> {
         return SdkClient.request<GarbageCollectionResponse>(
             SdkClient.RequestSpec(
@@ -1116,13 +1257,14 @@ internal object ContainerRegistryRegistryGetGarbageCollectionOperation {
                 config = clientConfig,
                 operationId = "registryGetGarbageCollection",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1130,14 +1272,14 @@ internal object ContainerRegistryRegistryGetGarbageCollectionOperation {
 
 internal object ContainerRegistryRegistryListGarbageCollectionsOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
-     * past garbage collections for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about past garbage collections for a registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      *
      * @param registryName The name of a container registry.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1146,14 +1288,21 @@ internal object ContainerRegistryRegistryListGarbageCollectionsOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollections {
-        return registryListGarbageCollectionsWithRawResponse(clientConfig, registryName, perPage, page, options).data
+        return registryListGarbageCollectionsWithRawResponse(
+                clientConfig,
+                registryName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryListGarbageCollections], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryListGarbageCollections], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryListGarbageCollectionsWithRawResponse(
@@ -1161,10 +1310,14 @@ internal object ContainerRegistryRegistryListGarbageCollectionsOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollections> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -1178,29 +1331,34 @@ internal object ContainerRegistryRegistryListGarbageCollectionsOperation {
                     "/${SdkClient.encodePathSegment(registryName, name = "registry_name")}" +
                     "/garbage-collections",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "registryListGarbageCollections",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
-     * past garbage collections for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * get information about past garbage collections for a registry, send a GET request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      *
      * @param registryName The name of a container registry.
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1209,9 +1367,11 @@ internal object ContainerRegistryRegistryListGarbageCollectionsOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GarbageCollection> =
-        sdkItems(registryListGarbageCollectionsPages(clientConfig, registryName, perPage, page, options))
+        sdkItems(
+            registryListGarbageCollectionsPages(clientConfig, registryName, perPage, page, options)
+        )
 
     /** The pages of [registryListGarbageCollectionsPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -1221,29 +1381,30 @@ internal object ContainerRegistryRegistryListGarbageCollectionsOperation {
         registryName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GarbageCollections, GarbageCollection>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = registryListGarbageCollections(clientConfig, registryName, perPage, count, options)
-        val found = answer.garbageCollections.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<GarbageCollections, GarbageCollection>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                registryListGarbageCollections(clientConfig, registryName, perPage, count, options)
+            val found = answer.garbageCollections.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContainerRegistryRegistryUpdateGarbageCollectionOperation {
     /**
-     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To cancel the
-     * currently-active garbage collection for a registry, send a PUT request to
-     * `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below.
+     * **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To
+     * cancel the currently-active garbage collection for a registry, send a PUT request to
+     * `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the
+     * attributes below.
      *
      * @param registryName The name of a container registry.
      * @param garbageCollectionUuid The UUID of a garbage collection run.
-     * @param cancel A boolean value indicating that the garbage collection should be
-     *   cancelled.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param cancel A boolean value indicating that the garbage collection should be cancelled.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1252,20 +1413,21 @@ internal object ContainerRegistryRegistryUpdateGarbageCollectionOperation {
         registryName: String,
         garbageCollectionUuid: String,
         cancel: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GarbageCollectionResponse {
         return registryUpdateGarbageCollectionWithRawResponse(
-            clientConfig,
-            registryName,
-            garbageCollectionUuid,
-            cancel,
-            options
-        ).data
+                clientConfig,
+                registryName,
+                garbageCollectionUuid,
+                cancel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registryUpdateGarbageCollection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registryUpdateGarbageCollection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryUpdateGarbageCollectionWithRawResponse(
@@ -1273,7 +1435,7 @@ internal object ContainerRegistryRegistryUpdateGarbageCollectionOperation {
         registryName: String,
         garbageCollectionUuid: String,
         cancel: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GarbageCollectionResponse> {
         return SdkClient.request<GarbageCollectionResponse>(
             SdkClient.RequestSpec(
@@ -1286,13 +1448,14 @@ internal object ContainerRegistryRegistryUpdateGarbageCollectionOperation {
                 body = SdkClient.bodyMap("cancel" to SdkClient.omitIfNull(cancel)),
                 operationId = "registryUpdateGarbageCollection",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1300,29 +1463,32 @@ internal object ContainerRegistryRegistryUpdateGarbageCollectionOperation {
 
 internal object ContainerRegistryRegistryGetOptionsOperation {
     /**
-     * **Note: This endpoint is deprecated and may be removed in a future version. There is no alternative.****Note:
-     * This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint serves to provide
-     * additional information as to which option values are available when creating a container registry. There are
-     * multiple subscription tiers available for container registry. Each tier allows a different number of image
-     * repositories to be created in your…
+     * **Note: This endpoint is deprecated and may be removed in a future version. There is no
+     * alternative.****Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
+     * instead.** This endpoint serves to provide additional information as to which option values
+     * are available when creating a container registry. There are multiple subscription tiers
+     * available for container registry. Each tier allows a different number of image repositories
+     * to be created in your…
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun registryGetOptions(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RegistryOptionsResponse {
         return registryGetOptionsWithRawResponse(clientConfig, options).data
     }
 
-    /** [registryGetOptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [registryGetOptions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun registryGetOptionsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RegistryOptionsResponse> {
         return SdkClient.request<RegistryOptionsResponse>(
             SdkClient.RequestSpec(
@@ -1331,12 +1497,13 @@ internal object ContainerRegistryRegistryGetOptionsOperation {
                 config = clientConfig,
                 operationId = "registryGetOptions",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

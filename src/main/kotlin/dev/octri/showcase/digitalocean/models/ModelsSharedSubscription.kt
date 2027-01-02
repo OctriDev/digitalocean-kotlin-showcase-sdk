@@ -9,53 +9,38 @@ import java.time.OffsetDateTime
 
 data class Subscription(
     val tier: SubscriptionTierBase? = null,
-    /**
-     * The time at which the subscription was created.
-     */
+    /** The time at which the subscription was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time at which the subscription was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** The time at which the subscription was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-data class SubscriptionResponse(
-    val subscription: Subscription? = null
-) : SdkResource()
+data class SubscriptionResponse(val subscription: Subscription? = null) : SdkResource()
 
 data class SubscriptionTierBase(
-    /**
-     * The name of the subscription tier.
-     */
+    /** The name of the subscription tier. */
     val name: String? = null,
-    /**
-     * The slug identifier of the subscription tier.
-     */
+    /** The slug identifier of the subscription tier. */
     val slug: String? = null,
     /**
-     * The number of repositories included in the subscription tier. `0` indicates that the subscription tier includes
-     * unlimited repositories.
+     * The number of repositories included in the subscription tier. `0` indicates that the
+     * subscription tier includes unlimited repositories.
      */
     @JsonProperty("included_repositories") val includedRepositories: Long? = null,
-    /**
-     * The amount of storage included in the subscription tier in bytes.
-     */
+    /** The amount of storage included in the subscription tier in bytes. */
     @JsonProperty("included_storage_bytes") val includedStorageBytes: Long? = null,
     /**
-     * A boolean indicating whether the subscription tier supports additional storage above what is included in the base
-     * plan at an additional cost per GiB used.
+     * A boolean indicating whether the subscription tier supports additional storage above what is
+     * included in the base plan at an additional cost per GiB used.
      */
     @JsonProperty("allow_storage_overage") val allowStorageOverage: Boolean? = null,
-    /**
-     * The amount of outbound data transfer included in the subscription tier in bytes.
-     */
+    /** The amount of outbound data transfer included in the subscription tier in bytes. */
     @JsonProperty("included_bandwidth_bytes") val includedBandwidthBytes: Long? = null,
-    /**
-     * The monthly cost of the subscription tier in cents.
-     */
+    /** The monthly cost of the subscription tier in cents. */
     @JsonProperty("monthly_price_in_cents") val monthlyPriceInCents: Long? = null,
     /**
-     * The price paid in cents per GiB for additional storage beyond what is included in the subscription plan.
+     * The price paid in cents per GiB for additional storage beyond what is included in the
+     * subscription plan.
      */
-    @JsonProperty("storage_overage_price_in_cents") val storageOveragePriceInCents: Long? = null
+    @JsonProperty("storage_overage_price_in_cents") val storageOveragePriceInCents: Long? = null,
 ) : SdkResource()

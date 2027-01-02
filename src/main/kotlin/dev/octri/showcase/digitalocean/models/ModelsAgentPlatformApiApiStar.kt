@@ -10,21 +10,17 @@ data class ApiStarMetric(
     @JsonProperty("metric_uuid") val metricUuid: String? = null,
     val name: String? = null,
     /**
-     * The success threshold for the star metric. This is a value that the metric must reach to be considered
-     * successful.
+     * The success threshold for the star metric. This is a value that the metric must reach to be
+     * considered successful.
      */
     @JsonProperty("success_threshold") val successThreshold: Double? = null,
-    /**
-     * The success threshold for the star metric. This is a percentage value between 0 and 100.
-     */
-    @JsonProperty("success_threshold_pct") val successThresholdPct: Int? = null
+    /** The success threshold for the star metric. This is a percentage value between 0 and 100. */
+    @JsonProperty("success_threshold_pct") val successThresholdPct: Int? = null,
 ) : SdkResource()
 
-/**
- * Star metric summary with identifying details and threshold.
- */
+/** Star metric summary with identifying details and threshold. */
 data class ApiStarMetricSummary(
     @JsonProperty("metric_name") val metricName: String? = null,
     @JsonProperty("metric_uuid") val metricUuid: String? = null,
-    val threshold: Double? = null
+    val threshold: Double? = null,
 ) : SdkResource()

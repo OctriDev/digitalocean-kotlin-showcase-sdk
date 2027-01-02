@@ -9,69 +9,56 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-data class DefaultProject(
-    val project: Project? = null
-) : SdkResource()
+data class DefaultProject(val project: Project? = null) : SdkResource()
 
-data class ExistingProject(
-    val project: Project? = null
-) : SdkResource()
+data class ExistingProject(val project: Project? = null) : SdkResource()
 
 data class Project(
-    /**
-     * The unique universal identifier of this project.
-     */
+    /** The unique universal identifier of this project. */
     val id: String? = null,
-    /**
-     * The unique universal identifier of the project owner.
-     */
+    /** The unique universal identifier of the project owner. */
     @JsonProperty("owner_uuid") val ownerUuid: String? = null,
-    /**
-     * The integer id of the project owner.
-     */
+    /** The integer id of the project owner. */
     @JsonProperty("owner_id") val ownerId: Long? = null,
     /**
-     * The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
+     * The human-readable name for the project. The maximum length is 175 characters and the name
+     * must be unique.
      */
     val name: String? = null,
-    /**
-     * The description of the project. The maximum length is 255 characters.
-     */
+    /** The description of the project. The maximum length is 255 characters. */
     val description: String? = null,
     /**
-     * The purpose of the project. The maximum length is 255 characters. It can have one of the following values: - Just
-     * trying out DigitalOcean - Class project / Educational purposes - Website or blog - Web Application - Service or
-     * API - Mobile Application - Machine learning / AI / Data processing - IoT - Operational / Developer tooling If
-     * another value for purpose is specified, for example, "your custom purpose", your purpose will be stored as
-     * `Other: your custom purpose`.
+     * The purpose of the project. The maximum length is 255 characters. It can have one of the
+     * following values: - Just trying out DigitalOcean - Class project / Educational purposes -
+     * Website or blog - Web Application - Service or API - Mobile Application - Machine learning /
+     * AI / Data processing - IoT - Operational / Developer tooling If another value for purpose is
+     * specified, for example, "your custom purpose", your purpose will be stored as `Other: your
+     * custom purpose`.
      */
     val purpose: String? = null,
-    /**
-     * The environment of the project's resources.
-     */
+    /** The environment of the project's resources. */
     val environment: ProjectBaseEnvironmentEnum? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the project was created.
+     * A time value given in ISO8601 combined date and time format that represents when the project
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the project was updated.
+     * A time value given in ISO8601 combined date and time format that represents when the project
+     * was updated.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * If true, all resources will be added to this project if no project is specified.
-     */
-    @JsonProperty("is_default") val isDefault: Boolean? = null
+    /** If true, all resources will be added to this project if no project is specified. */
+    @JsonProperty("is_default") val isDefault: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The environment of the project's resources.
- */
-class ProjectBaseEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectBaseEnvironmentEnum && value == other.value
+/** The environment of the project's resources. */
+class ProjectBaseEnvironmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectBaseEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,84 +68,76 @@ class ProjectBaseEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ProjectBaseEnvironmentEnum("Production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBaseEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBaseEnvironmentEnum(value)
     }
 }
 
 data class ProjectBase(
-    /**
-     * The unique universal identifier of this project.
-     */
+    /** The unique universal identifier of this project. */
     val id: String? = null,
-    /**
-     * The unique universal identifier of the project owner.
-     */
+    /** The unique universal identifier of the project owner. */
     @JsonProperty("owner_uuid") val ownerUuid: String? = null,
-    /**
-     * The integer id of the project owner.
-     */
+    /** The integer id of the project owner. */
     @JsonProperty("owner_id") val ownerId: Long? = null,
     /**
-     * The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
+     * The human-readable name for the project. The maximum length is 175 characters and the name
+     * must be unique.
      */
     val name: String? = null,
-    /**
-     * The description of the project. The maximum length is 255 characters.
-     */
+    /** The description of the project. The maximum length is 255 characters. */
     val description: String? = null,
     /**
-     * The purpose of the project. The maximum length is 255 characters. It can have one of the following values: - Just
-     * trying out DigitalOcean - Class project / Educational purposes - Website or blog - Web Application - Service or
-     * API - Mobile Application - Machine learning / AI / Data processing - IoT - Operational / Developer tooling If
-     * another value for purpose is specified, for example, "your custom purpose", your purpose will be stored as
-     * `Other: your custom purpose`.
+     * The purpose of the project. The maximum length is 255 characters. It can have one of the
+     * following values: - Just trying out DigitalOcean - Class project / Educational purposes -
+     * Website or blog - Web Application - Service or API - Mobile Application - Machine learning /
+     * AI / Data processing - IoT - Operational / Developer tooling If another value for purpose is
+     * specified, for example, "your custom purpose", your purpose will be stored as `Other: your
+     * custom purpose`.
      */
     val purpose: String? = null,
-    /**
-     * The environment of the project's resources.
-     */
+    /** The environment of the project's resources. */
     val environment: ProjectBaseEnvironmentEnum? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the project was created.
+     * A time value given in ISO8601 combined date and time format that represents when the project
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the project was updated.
+     * A time value given in ISO8601 combined date and time format that represents when the project
+     * was updated.
      */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class ProjectBaseRequest(
     /**
-     * The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
+     * The human-readable name for the project. The maximum length is 175 characters and the name
+     * must be unique.
      */
     val name: String? = null,
-    /**
-     * The description of the project. The maximum length is 255 characters.
-     */
+    /** The description of the project. The maximum length is 255 characters. */
     val description: String? = null,
     /**
-     * The purpose of the project. The maximum length is 255 characters. It can have one of the following values: - Just
-     * trying out DigitalOcean - Class project / Educational purposes - Website or blog - Web Application - Service or
-     * API - Mobile Application - Machine learning / AI / Data processing - IoT - Operational / Developer tooling If
-     * another value for purpose is specified, for example, "your custom purpose", your purpose will be stored as
-     * `Other: your custom purpose`.
+     * The purpose of the project. The maximum length is 255 characters. It can have one of the
+     * following values: - Just trying out DigitalOcean - Class project / Educational purposes -
+     * Website or blog - Web Application - Service or API - Mobile Application - Machine learning /
+     * AI / Data processing - IoT - Operational / Developer tooling If another value for purpose is
+     * specified, for example, "your custom purpose", your purpose will be stored as `Other: your
+     * custom purpose`.
      */
     val purpose: String? = null,
-    /**
-     * The environment of the project's resources.
-     */
-    val environment: ProjectBaseRequestEnvironmentEnum? = null
+    /** The environment of the project's resources. */
+    val environment: ProjectBaseRequestEnvironmentEnum? = null,
 ) : SdkResource()
 
-/**
- * The environment of the project's resources.
- */
-class ProjectBaseRequestEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectBaseRequestEnvironmentEnum && value == other.value
+/** The environment of the project's resources. */
+class ProjectBaseRequestEnvironmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectBaseRequestEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -168,39 +147,36 @@ class ProjectBaseRequestEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ProjectBaseRequestEnvironmentEnum("Production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBaseRequestEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBaseRequestEnvironmentEnum(value)
     }
 }
 
 data class ProjectRequest(
     /**
-     * The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
+     * The human-readable name for the project. The maximum length is 175 characters and the name
+     * must be unique.
      */
     val name: String? = null,
-    /**
-     * The description of the project. The maximum length is 255 characters.
-     */
+    /** The description of the project. The maximum length is 255 characters. */
     val description: String? = null,
     /**
-     * The purpose of the project. The maximum length is 255 characters. It can have one of the following values: - Just
-     * trying out DigitalOcean - Class project / Educational purposes - Website or blog - Web Application - Service or
-     * API - Mobile Application - Machine learning / AI / Data processing - IoT - Operational / Developer tooling If
-     * another value for purpose is specified, for example, "your custom purpose", your purpose will be stored as
-     * `Other: your custom purpose`.
+     * The purpose of the project. The maximum length is 255 characters. It can have one of the
+     * following values: - Just trying out DigitalOcean - Class project / Educational purposes -
+     * Website or blog - Web Application - Service or API - Mobile Application - Machine learning /
+     * AI / Data processing - IoT - Operational / Developer tooling If another value for purpose is
+     * specified, for example, "your custom purpose", your purpose will be stored as `Other: your
+     * custom purpose`.
      */
     val purpose: String? = null,
-    /**
-     * The environment of the project's resources.
-     */
+    /** The environment of the project's resources. */
     val environment: ProjectBaseRequestEnvironmentEnum? = null,
-    /**
-     * If true, all resources will be added to this project if no project is specified.
-     */
-    @JsonProperty("is_default") val isDefault: Boolean? = null
+    /** If true, all resources will be added to this project if no project is specified. */
+    @JsonProperty("is_default") val isDefault: Boolean? = null,
 ) : SdkResource()
 
 data class ProjectsList(
     val meta: MetaMeta,
     val projects: List<Project>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

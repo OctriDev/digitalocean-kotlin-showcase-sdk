@@ -8,21 +8,24 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 /**
- * Filesystem boundary, enforced by the microVM (read-only root + bind-mounted writable roots) for every agent.
+ * Filesystem boundary, enforced by the microVM (read-only root + bind-mounted writable roots) for
+ * every agent.
  */
 data class PermissionFilesystem(
     val mode: PermissionFilesystemModeEnum? = null,
     /**
-     * Additional writable paths beyond the workspace. Values must not contain shell-style ${VAR}/$VAR expansions.
+     * Additional writable paths beyond the workspace. Values must not contain shell-style
+     * ${VAR}/$VAR expansions.
      */
-    val allowWrite: List<String>? = null
+    val allowWrite: List<String>? = null,
 ) : SdkResource()
 
-class PermissionFilesystemModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PermissionFilesystemModeEnum && value == other.value
+class PermissionFilesystemModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PermissionFilesystemModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -31,24 +34,26 @@ class PermissionFilesystemModeEnum private constructor(
         @JvmField val WORKSPACE_WRITE = PermissionFilesystemModeEnum("workspace-write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PermissionFilesystemModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PermissionFilesystemModeEnum(value)
     }
 }
 
 /**
- * Network boundary. Narrows (subtract-only) spec.sandbox.egress; link-local/internal addresses stay blocked by the
- * broader egress policy.
+ * Network boundary. Narrows (subtract-only) spec.sandbox.egress; link-local/internal addresses stay
+ * blocked by the broader egress policy.
  */
 data class PermissionNetwork(
     val default: PermissionNetworkDefaultEnum? = null,
-    val allow: List<String>? = null
+    val allow: List<String>? = null,
 ) : SdkResource()
 
-class PermissionNetworkDefaultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PermissionNetworkDefaultEnum && value == other.value
+class PermissionNetworkDefaultEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PermissionNetworkDefaultEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,7 +62,8 @@ class PermissionNetworkDefaultEnum private constructor(
         @JvmField val DENY = PermissionNetworkDefaultEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PermissionNetworkDefaultEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PermissionNetworkDefaultEnum(value)
     }
 }
 
@@ -68,23 +74,24 @@ data class PermissionRule(
     val tool: String,
     val action: PermissionRuleActionEnum,
     /**
-     * Optional keys narrowing the rule (e.g. {"command": "npm run deploy"} for bash). Values are globs and must not
-     * contain shell-style ${VAR}/$VAR expansions.
+     * Optional keys narrowing the rule (e.g. {"command": "npm run deploy"} for bash). Values are
+     * globs and must not contain shell-style ${VAR}/$VAR expansions.
      */
     val match: Map<String, String>? = null,
     /**
-     * What happens when the agent cannot enforce the rule exactly. "strict" rejects the session; "best-effort" degrades
-     * to the closest more-restrictive form and warns (never widens). Defaults to strict for deny rules, best-effort
-     * otherwise.
+     * What happens when the agent cannot enforce the rule exactly. "strict" rejects the session;
+     * "best-effort" degrades to the closest more-restrictive form and warns (never widens).
+     * Defaults to strict for deny rules, best-effort otherwise.
      */
-    val enforcement: PermissionRuleEnforcementEnum? = null
+    val enforcement: PermissionRuleEnforcementEnum? = null,
 ) : SdkResource()
 
-class PermissionRuleActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PermissionRuleActionEnum && value == other.value
+class PermissionRuleActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PermissionRuleActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -94,19 +101,22 @@ class PermissionRuleActionEnum private constructor(
         @JvmField val DENY = PermissionRuleActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PermissionRuleActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PermissionRuleActionEnum(value)
     }
 }
 
 /**
- * What happens when the agent cannot enforce the rule exactly. "strict" rejects the session; "best-effort" degrades to
- * the closest more-restrictive form and warns (never widens). Defaults to strict for deny rules, best-effort otherwise.
+ * What happens when the agent cannot enforce the rule exactly. "strict" rejects the session;
+ * "best-effort" degrades to the closest more-restrictive form and warns (never widens). Defaults to
+ * strict for deny rules, best-effort otherwise.
  */
-class PermissionRuleEnforcementEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PermissionRuleEnforcementEnum && value == other.value
+class PermissionRuleEnforcementEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PermissionRuleEnforcementEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -115,6 +125,7 @@ class PermissionRuleEnforcementEnum private constructor(
         @JvmField val BEST_EFFORT = PermissionRuleEnforcementEnum("best-effort")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PermissionRuleEnforcementEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PermissionRuleEnforcementEnum(value)
     }
 }

@@ -8,9 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Creates an evaluation dataset for an agent
- */
+/** Creates an evaluation dataset for an agent */
 data class ApiCreateEvaluationDatasetInputPublic(
     /**
      * EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the surface in
@@ -18,70 +16,70 @@ data class ApiCreateEvaluationDatasetInputPublic(
      */
     @JsonProperty("dataset_paradigm") val datasetParadigm: ApiEvaluationDatasetParadigm? = null,
     @JsonProperty("dataset_type") val datasetType: ApiEvaluationDatasetType? = null,
-    /**
-     * File to upload as data source for knowledge base.
-     */
+    /** File to upload as data source for knowledge base. */
     @JsonProperty("file_upload_dataset") val fileUploadDataset: ApiFileUploadDataSource? = null,
-    /**
-     * The name of the agent evaluation dataset.
-     */
-    val name: String? = null
+    /** The name of the agent evaluation dataset. */
+    val name: String? = null,
 ) : SdkResource()
 
 /**
- * EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the surface in EvaluationDatasetType
- * (e.g. a model dataset can be single- or multi-turn).
+ * EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the surface in
+ * EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
  */
-class ApiEvaluationDatasetParadigm private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiEvaluationDatasetParadigm && value == other.value
+class ApiEvaluationDatasetParadigm private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiEvaluationDatasetParadigm && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EVALUATION_DATASET_PARADIGM_SINGLE_TURN = ApiEvaluationDatasetParadigm(
-            "EVALUATION_DATASET_PARADIGM_SINGLE_TURN"
-        )
+        val EVALUATION_DATASET_PARADIGM_SINGLE_TURN =
+            ApiEvaluationDatasetParadigm("EVALUATION_DATASET_PARADIGM_SINGLE_TURN")
         @JvmField
-        val EVALUATION_DATASET_PARADIGM_MULTI_TURN = ApiEvaluationDatasetParadigm(
-            "EVALUATION_DATASET_PARADIGM_MULTI_TURN"
-        )
+        val EVALUATION_DATASET_PARADIGM_MULTI_TURN =
+            ApiEvaluationDatasetParadigm("EVALUATION_DATASET_PARADIGM_MULTI_TURN")
         @JvmField
-        val EVALUATION_DATASET_PARADIGM_CODING = ApiEvaluationDatasetParadigm("EVALUATION_DATASET_PARADIGM_CODING")
+        val EVALUATION_DATASET_PARADIGM_CODING =
+            ApiEvaluationDatasetParadigm("EVALUATION_DATASET_PARADIGM_CODING")
         @JvmField
-        val EVALUATION_DATASET_PARADIGM_N_PLUS_1 = ApiEvaluationDatasetParadigm("EVALUATION_DATASET_PARADIGM_N_PLUS_1")
+        val EVALUATION_DATASET_PARADIGM_N_PLUS_1 =
+            ApiEvaluationDatasetParadigm("EVALUATION_DATASET_PARADIGM_N_PLUS_1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiEvaluationDatasetParadigm(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiEvaluationDatasetParadigm(value)
     }
 }
 
-class ApiEvaluationDatasetType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiEvaluationDatasetType && value == other.value
+class ApiEvaluationDatasetType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiEvaluationDatasetType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EVALUATION_DATASET_TYPE_UNKNOWN = ApiEvaluationDatasetType("EVALUATION_DATASET_TYPE_UNKNOWN")
-        @JvmField val EVALUATION_DATASET_TYPE_MODEL = ApiEvaluationDatasetType("EVALUATION_DATASET_TYPE_MODEL")
+        @JvmField
+        val EVALUATION_DATASET_TYPE_UNKNOWN =
+            ApiEvaluationDatasetType("EVALUATION_DATASET_TYPE_UNKNOWN")
+        @JvmField
+        val EVALUATION_DATASET_TYPE_MODEL =
+            ApiEvaluationDatasetType("EVALUATION_DATASET_TYPE_MODEL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiEvaluationDatasetType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiEvaluationDatasetType(value)
     }
 }
 
-/**
- * Output for creating an agent evaluation dataset
- */
+/** Output for creating an agent evaluation dataset */
 data class ApiCreateEvaluationDatasetOutput(
-    /**
-     * Evaluation dataset uuid.
-     */
+    /** Evaluation dataset uuid. */
     @JsonProperty("evaluation_dataset_uuid") val evaluationDatasetUuid: String? = null
 ) : SdkResource()

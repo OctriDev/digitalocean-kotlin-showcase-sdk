@@ -8,85 +8,55 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class ClusterlintRequest(
-    /**
-     * An array of check groups that will be run when clusterlint executes checks.
-     */
+    /** An array of check groups that will be run when clusterlint executes checks. */
     @JsonProperty("include_groups") val includeGroups: List<String>? = null,
-    /**
-     * An array of checks that will be run when clusterlint executes checks.
-     */
+    /** An array of checks that will be run when clusterlint executes checks. */
     @JsonProperty("include_checks") val includeChecks: List<String>? = null,
-    /**
-     * An array of check groups that will be omitted when clusterlint executes checks.
-     */
+    /** An array of check groups that will be omitted when clusterlint executes checks. */
     @JsonProperty("exclude_groups") val excludeGroups: List<String>? = null,
-    /**
-     * An array of checks that will be run when clusterlint executes checks.
-     */
-    @JsonProperty("exclude_checks") val excludeChecks: List<String>? = null
+    /** An array of checks that will be run when clusterlint executes checks. */
+    @JsonProperty("exclude_checks") val excludeChecks: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Metadata about the Kubernetes API object the diagnostic is reported on.
- */
+/** Metadata about the Kubernetes API object the diagnostic is reported on. */
 data class ClusterlintResultsDiagnosticsItemObject(
-    /**
-     * Name of the object
-     */
+    /** Name of the object */
     val name: String? = null,
-    /**
-     * The kind of Kubernetes API object
-     */
+    /** The kind of Kubernetes API object */
     val kind: String? = null,
-    /**
-     * The namespace the object resides in the cluster.
-     */
-    val namespace: String? = null
+    /** The namespace the object resides in the cluster. */
+    val namespace: String? = null,
 ) : SdkResource()
 
 data class ClusterlintResultsDiagnosticsItem(
-    /**
-     * The clusterlint check that resulted in the diagnostic.
-     */
+    /** The clusterlint check that resulted in the diagnostic. */
     @JsonProperty("check_name") val checkName: String? = null,
-    /**
-     * Can be one of error, warning or suggestion.
-     */
+    /** Can be one of error, warning or suggestion. */
     val severity: String? = null,
-    /**
-     * Feedback about the object for users to fix.
-     */
+    /** Feedback about the object for users to fix. */
     val message: String? = null,
-    /**
-     * Metadata about the Kubernetes API object the diagnostic is reported on.
-     */
-    @JsonProperty("object") val `object`: ClusterlintResultsDiagnosticsItemObject? = null
+    /** Metadata about the Kubernetes API object the diagnostic is reported on. */
+    @JsonProperty("object") val `object`: ClusterlintResultsDiagnosticsItemObject? = null,
 ) : SdkResource()
 
 data class ClusterlintResults(
-    /**
-     * Id of the clusterlint run that can be used later to fetch the diagnostics.
-     */
+    /** Id of the clusterlint run that can be used later to fetch the diagnostics. */
     @JsonProperty("run_id") val runId: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the schedule clusterlint run
-     * request was made.
+     * A time value given in ISO8601 combined date and time format that represents when the schedule
+     * clusterlint run request was made.
      */
     @JsonProperty("requested_at") val requestedAt: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the schedule clusterlint run
-     * request was completed.
+     * A time value given in ISO8601 combined date and time format that represents when the schedule
+     * clusterlint run request was completed.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * An array of diagnostics reporting potential problems for the given cluster.
-     */
-    val diagnostics: List<ClusterlintResultsDiagnosticsItem>? = null
+    /** An array of diagnostics reporting potential problems for the given cluster. */
+    val diagnostics: List<ClusterlintResultsDiagnosticsItem>? = null,
 ) : SdkResource()
 
 data class ClusterlintRun(
-    /**
-     * ID of the clusterlint run that can be used later to fetch the diagnostics.
-     */
+    /** ID of the clusterlint run that can be used later to fetch the diagnostics. */
     @JsonProperty("run_id") val runId: String? = null
 ) : SdkResource()

@@ -12,7 +12,8 @@ import dev.octri.showcase.digitalocean.models.ChatMessage
 
 class AgentInferenceNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
+     * Creates a model response for the given chat conversation via a customer-provisioned agent
+     * endpoint.
      */
     suspend fun createChatCompletion(
         agent: Boolean,
@@ -30,7 +31,8 @@ class AgentInferenceNamespace(private val clientConfig: ClientConfig) {
         logitBias: Map<String, Long>? = null,
         logprobs: Boolean? = null,
         n: Long? = null,
-        streamOptions: dev.octri.showcase.digitalocean.methods.AgentInference.ChatCompletionRequestStreamOptions? =
+        streamOptions:
+            dev.octri.showcase.digitalocean.methods.AgentInference.ChatCompletionRequestStreamOptions? =
             null,
         reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
         seed: Long? = null,
@@ -38,126 +40,10 @@ class AgentInferenceNamespace(private val clientConfig: ClientConfig) {
         temperature: Double? = null,
         topP: Double? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionResponse {
-        return dev.octri.showcase.digitalocean.methods.AgentInference.agentInferenceCreateChatCompletion(
-            clientConfig,
-            agent,
-            messages,
-            model,
-            maxTokens,
-            maxCompletionTokens,
-            frequencyPenalty,
-            presencePenalty,
-            topLogprobs,
-            tools,
-            toolChoice,
-            stream,
-            stop,
-            logitBias,
-            logprobs,
-            n,
-            streamOptions,
-            reasoningEffort,
-            seed,
-            metadata,
-            temperature,
-            topP,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
-     */
-    fun createChatCompletionStream(
-        agent: Boolean,
-        messages: List<ChatMessage>,
-        model: String,
-        maxTokens: Long? = null,
-        maxCompletionTokens: Long? = null,
-        frequencyPenalty: Double? = null,
-        presencePenalty: Double? = null,
-        topLogprobs: Long? = null,
-        tools: List<ChatCompletionTool>? = null,
-        toolChoice: ChatCompletionRequestToolChoice? = null,
-        stop: List<String>? = null,
-        logitBias: Map<String, Long>? = null,
-        logprobs: Boolean? = null,
-        n: Long? = null,
-        streamOptions: dev.octri.showcase.digitalocean.methods.AgentInference.ChatCompletionRequestStreamOptions? =
-            null,
-        reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
-        seed: Long? = null,
-        metadata: Map<String, String>? = null,
-        temperature: Double? = null,
-        topP: Double? = null,
-        user: String? = null,
-        options: RequestOptions? = null
-    ): SdkStream<ChatCompletionChunk> {
-        return dev.octri.showcase.digitalocean.methods.AgentInference.agentInferenceCreateChatCompletionStream(
-            clientConfig,
-            agent,
-            messages,
-            model,
-            maxTokens,
-            maxCompletionTokens,
-            frequencyPenalty,
-            presencePenalty,
-            topLogprobs,
-            tools,
-            toolChoice,
-            stop,
-            logitBias,
-            logprobs,
-            n,
-            streamOptions,
-            reasoningEffort,
-            seed,
-            metadata,
-            temperature,
-            topP,
-            user,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /** The operations of [AgentInferenceNamespace], returning the [SdkResponse] envelope around each result. */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
-         */
-        suspend fun createChatCompletion(
-            agent: Boolean,
-            messages: List<ChatMessage>,
-            model: String,
-            maxTokens: Long? = null,
-            maxCompletionTokens: Long? = null,
-            frequencyPenalty: Double? = null,
-            presencePenalty: Double? = null,
-            topLogprobs: Long? = null,
-            tools: List<ChatCompletionTool>? = null,
-            toolChoice: ChatCompletionRequestToolChoice? = null,
-            stream: Boolean? = null,
-            stop: List<String>? = null,
-            logitBias: Map<String, Long>? = null,
-            logprobs: Boolean? = null,
-            n: Long? = null,
-            streamOptions: dev.octri.showcase.digitalocean.methods.AgentInference.ChatCompletionRequestStreamOptions? =
-                null,
-            reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
-            seed: Long? = null,
-            metadata: Map<String, String>? = null,
-            temperature: Double? = null,
-            topP: Double? = null,
-            user: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<ChatCompletionResponse> {
-            return dev.octri.showcase.digitalocean.methods.AgentInference.agentInferenceCreateChatCompletionWithRawResponse(
+        return dev.octri.showcase.digitalocean.methods.AgentInference
+            .agentInferenceCreateChatCompletion(
                 clientConfig,
                 agent,
                 messages,
@@ -181,9 +67,137 @@ class AgentInferenceNamespace(private val clientConfig: ClientConfig) {
                 temperature,
                 topP,
                 user,
-                options
+                options,
             )
-        }
+    }
 
+    /**
+     * Creates a model response for the given chat conversation via a customer-provisioned agent
+     * endpoint.
+     */
+    fun createChatCompletionStream(
+        agent: Boolean,
+        messages: List<ChatMessage>,
+        model: String,
+        maxTokens: Long? = null,
+        maxCompletionTokens: Long? = null,
+        frequencyPenalty: Double? = null,
+        presencePenalty: Double? = null,
+        topLogprobs: Long? = null,
+        tools: List<ChatCompletionTool>? = null,
+        toolChoice: ChatCompletionRequestToolChoice? = null,
+        stop: List<String>? = null,
+        logitBias: Map<String, Long>? = null,
+        logprobs: Boolean? = null,
+        n: Long? = null,
+        streamOptions:
+            dev.octri.showcase.digitalocean.methods.AgentInference.ChatCompletionRequestStreamOptions? =
+            null,
+        reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
+        seed: Long? = null,
+        metadata: Map<String, String>? = null,
+        temperature: Double? = null,
+        topP: Double? = null,
+        user: String? = null,
+        options: RequestOptions? = null,
+    ): SdkStream<ChatCompletionChunk> {
+        return dev.octri.showcase.digitalocean.methods.AgentInference
+            .agentInferenceCreateChatCompletionStream(
+                clientConfig,
+                agent,
+                messages,
+                model,
+                maxTokens,
+                maxCompletionTokens,
+                frequencyPenalty,
+                presencePenalty,
+                topLogprobs,
+                tools,
+                toolChoice,
+                stop,
+                logitBias,
+                logprobs,
+                n,
+                streamOptions,
+                reasoningEffort,
+                seed,
+                metadata,
+                temperature,
+                topP,
+                user,
+                options,
+            )
+    }
+
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [AgentInferenceNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /**
+         * Creates a model response for the given chat conversation via a customer-provisioned agent
+         * endpoint.
+         */
+        suspend fun createChatCompletion(
+            agent: Boolean,
+            messages: List<ChatMessage>,
+            model: String,
+            maxTokens: Long? = null,
+            maxCompletionTokens: Long? = null,
+            frequencyPenalty: Double? = null,
+            presencePenalty: Double? = null,
+            topLogprobs: Long? = null,
+            tools: List<ChatCompletionTool>? = null,
+            toolChoice: ChatCompletionRequestToolChoice? = null,
+            stream: Boolean? = null,
+            stop: List<String>? = null,
+            logitBias: Map<String, Long>? = null,
+            logprobs: Boolean? = null,
+            n: Long? = null,
+            streamOptions:
+                dev.octri.showcase.digitalocean.methods.AgentInference.ChatCompletionRequestStreamOptions? =
+                null,
+            reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
+            seed: Long? = null,
+            metadata: Map<String, String>? = null,
+            temperature: Double? = null,
+            topP: Double? = null,
+            user: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<ChatCompletionResponse> {
+            return dev.octri.showcase.digitalocean.methods.AgentInference
+                .agentInferenceCreateChatCompletionWithRawResponse(
+                    clientConfig,
+                    agent,
+                    messages,
+                    model,
+                    maxTokens,
+                    maxCompletionTokens,
+                    frequencyPenalty,
+                    presencePenalty,
+                    topLogprobs,
+                    tools,
+                    toolChoice,
+                    stream,
+                    stop,
+                    logitBias,
+                    logprobs,
+                    n,
+                    streamOptions,
+                    reasoningEffort,
+                    seed,
+                    metadata,
+                    temperature,
+                    topP,
+                    user,
+                    options,
+                )
+        }
     }
 }

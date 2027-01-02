@@ -7,24 +7,18 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AllDedicatedInferencesLinks(
-    /**
-     * Pagination links (first, prev, next, last).
-     */
+    /** Pagination links (first, prev, next, last). */
     val pages: Map<String, String>? = null
 ) : SdkResource()
 
 data class AllDedicatedInferencesMeta(
-    /**
-     * Total number of results.
-     */
+    /** Total number of results. */
     val total: Long
 ) : SdkResource()
 
 data class AllDedicatedInferences(
-    /**
-     * Array of Dedicated Inference instances.
-     */
+    /** Array of Dedicated Inference instances. */
     @JsonProperty("dedicated_inferences") val dedicatedInferences: List<DedicatedInference>,
     val links: AllDedicatedInferencesLinks,
-    val meta: AllDedicatedInferencesMeta
+    val meta: AllDedicatedInferencesMeta,
 ) : SdkResource()

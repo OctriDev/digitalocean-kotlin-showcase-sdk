@@ -9,14 +9,16 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 /**
- * A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property
- * cannot be updated after creating the load balancer.
+ * A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking.
+ * This property cannot be updated after creating the load balancer.
  */
-class LoadBalancerBaseRequestNetworkStackEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LoadBalancerBaseRequestNetworkStackEnum && value == other.value
+class LoadBalancerBaseRequestNetworkStackEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LoadBalancerBaseRequestNetworkStackEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,19 +27,22 @@ class LoadBalancerBaseRequestNetworkStackEnum private constructor(
         @JvmField val DUALSTACK = LoadBalancerBaseRequestNetworkStackEnum("DUALSTACK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LoadBalancerBaseRequestNetworkStackEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LoadBalancerBaseRequestNetworkStackEnum(value)
     }
 }
 
 /**
- * A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network
- * load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+ * A string indicating whether the load balancer should be a standard regional HTTP load balancer, a
+ * regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global
+ * load balancer.
  */
-class LoadBalancerBaseRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LoadBalancerBaseRequestTypeEnum && value == other.value
+class LoadBalancerBaseRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LoadBalancerBaseRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,20 +52,22 @@ class LoadBalancerBaseRequestTypeEnum private constructor(
         @JvmField val GLOBAL = LoadBalancerBaseRequestTypeEnum("GLOBAL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LoadBalancerBaseRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LoadBalancerBaseRequestTypeEnum(value)
     }
 }
 
 /**
- * A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT`
- * or `STRONG`. The default value is `DEFAULT`.
+ * A string indicating the policy for the TLS cipher suites used by the load balancer. The possible
+ * values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
  */
-class LoadBalancerBaseRequestTlsCipherPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class LoadBalancerBaseRequestTlsCipherPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is LoadBalancerBaseRequestTlsCipherPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,54 +76,50 @@ class LoadBalancerBaseRequestTlsCipherPolicyEnum private constructor(
         @JvmField val STRONG = LoadBalancerBaseRequestTlsCipherPolicyEnum("STRONG")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LoadBalancerBaseRequestTlsCipherPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LoadBalancerBaseRequestTlsCipherPolicyEnum(value)
     }
 }
 
 data class LoadBalancerDropletIds(
-    /**
-     * An array containing the IDs of the Droplets assigned to the load balancer.
-     */
+    /** An array containing the IDs of the Droplets assigned to the load balancer. */
     @JsonProperty("droplet_ids") val dropletIds: List<Long>? = null
 ) : SdkResource()
 
 data class LoadBalancerDropletTag(
-    /**
-     * The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
-     */
+    /** The name of a Droplet tag corresponding to Droplets assigned to the load balancer. */
     val tag: String? = null
 ) : SdkResource()
 
-/**
- * An object specifying sticky sessions settings for the load balancer.
- */
+/** An object specifying sticky sessions settings for the load balancer. */
 data class StickySessions(
     /**
-     * An attribute indicating how and if requests from a client will be persistently served by the same backend
-     * Droplet. The possible values are `cookies` or `none`.
+     * An attribute indicating how and if requests from a client will be persistently served by the
+     * same backend Droplet. The possible values are `cookies` or `none`.
      */
     val type: StickySessionsTypeEnum? = null,
     /**
-     * The name of the cookie sent to the client. This attribute is only returned when using `cookies` for the sticky
-     * sessions type.
+     * The name of the cookie sent to the client. This attribute is only returned when using
+     * `cookies` for the sticky sessions type.
      */
     @JsonProperty("cookie_name") val cookieName: String? = null,
     /**
-     * The number of seconds until the cookie set by the load balancer expires. This attribute is only returned when
-     * using `cookies` for the sticky sessions type.
+     * The number of seconds until the cookie set by the load balancer expires. This attribute is
+     * only returned when using `cookies` for the sticky sessions type.
      */
-    @JsonProperty("cookie_ttl_seconds") val cookieTtlSeconds: Long? = null
+    @JsonProperty("cookie_ttl_seconds") val cookieTtlSeconds: Long? = null,
 ) : SdkResource()
 
 /**
- * An attribute indicating how and if requests from a client will be persistently served by the same backend Droplet.
- * The possible values are `cookies` or `none`.
+ * An attribute indicating how and if requests from a client will be persistently served by the same
+ * backend Droplet. The possible values are `cookies` or `none`.
  */
-class StickySessionsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is StickySessionsTypeEnum && value == other.value
+class StickySessionsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is StickySessionsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -125,6 +128,7 @@ class StickySessionsTypeEnum private constructor(
         @JvmField val NONE = StickySessionsTypeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StickySessionsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StickySessionsTypeEnum(value)
     }
 }

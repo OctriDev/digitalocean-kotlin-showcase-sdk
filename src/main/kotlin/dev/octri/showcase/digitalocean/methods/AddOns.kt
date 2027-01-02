@@ -20,16 +20,23 @@ import dev.octri.showcase.digitalocean.models.ApiError
 object AddOns {
 
     /**
-     * To fetch details of all available Add-On Applications, send a GET request to `/v2/add-ons/apps`.
+     * To fetch details of all available Add-On Applications, send a GET request to
+     * `/v2/add-ons/apps`.
      */
-    suspend fun addonsGetApp(clientConfig: ClientConfig, options: RequestOptions? = null): AddonsGetApp {
+    suspend fun addonsGetApp(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): AddonsGetApp {
         return addonsGetAppWithRawResponse(clientConfig, options).data
     }
 
-    /** [addonsGetApp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsGetApp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsGetAppWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsGetApp> {
         return SdkClient.request<AddonsGetApp>(
             SdkClient.RequestSpec(
@@ -38,12 +45,13 @@ object AddOns {
                 config = clientConfig,
                 operationId = "addonsGetApp",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -52,22 +60,24 @@ object AddOns {
      * To find out what metadata is required for a specific add-on, send a GET request to
      * `/v2/add-ons/apps/{app_slug}/metadata`. Metadata varies by application.
      *
-     * @param appSlug The slug identifier for the application whose metadata is being
-     *   requested.
+     * @param appSlug The slug identifier for the application whose metadata is being requested.
      */
     suspend fun addonsGetAppMetadata(
         clientConfig: ClientConfig,
         appSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddonsGetAppMetadata {
         return addonsGetAppMetadataWithRawResponse(clientConfig, appSlug, options).data
     }
 
-    /** [addonsGetAppMetadata], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsGetAppMetadata], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun addonsGetAppMetadataWithRawResponse(
         clientConfig: ClientConfig,
         appSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsGetAppMetadata> {
         return SdkClient.request<AddonsGetAppMetadata>(
             SdkClient.RequestSpec(
@@ -77,28 +87,33 @@ object AddOns {
                 config = clientConfig,
                 operationId = "addonsGetAppMetadata",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
-    /**
-     * To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
-     */
-    suspend fun addonsList(clientConfig: ClientConfig, options: RequestOptions? = null): AddonsList {
+    /** To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`. */
+    suspend fun addonsList(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): AddonsList {
         return addonsListWithRawResponse(clientConfig, options).data
     }
 
-    /** [addonsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsListWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsList> {
         return SdkClient.request<AddonsList>(
             SdkClient.RequestSpec(
@@ -107,30 +122,30 @@ object AddOns {
                 config = clientConfig,
                 operationId = "addonsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To create an add-on resource, send a POST request to `/v2/add-ons/saas` with required parameters. Some add-ons
-     * require additional metadata to be provided in the request body. To find out what metadata is required for a
-     * specific add-on, send a GET request to `/v2/add-ons/apps/{app_slug}/metadata`.
+     * To create an add-on resource, send a POST request to `/v2/add-ons/saas` with required
+     * parameters. Some add-ons require additional metadata to be provided in the request body. To
+     * find out what metadata is required for a specific add-on, send a GET request to
+     * `/v2/add-ons/apps/{app_slug}/metadata`.
      *
-     * @param appSlug The slug identifier for the application associated with the
-     *   resource.
+     * @param appSlug The slug identifier for the application associated with the resource.
      * @param planSlug The slug identifier for the plan associated with the resource.
      * @param name The name of the addon resource.
-     * @param metadata Metadata associated with the resource, set by the user.
-     *   Metadata expected varies per app, and can be verified with a GET request to
+     * @param metadata Metadata associated with the resource, set by the user. Metadata expected
+     *   varies per app, and can be verified with a GET request to
      *   "/v2/add-ons/apps/{app_slug}/metadata"
-     * @param linkedDropletId ID of the droplet to be linked to this resource, if
-     *   applicable.
+     * @param linkedDropletId ID of the droplet to be linked to this resource, if applicable.
      * @param fleetUuid UUID of the fleet/project to which this resource will belong.
      */
     suspend fun addonsCreate(
@@ -141,21 +156,25 @@ object AddOns {
         metadata: List<AddonsResourceMetadata>,
         linkedDropletId: Long? = null,
         fleetUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddonsCreate {
         return addonsCreateWithRawResponse(
-            clientConfig,
-            appSlug,
-            planSlug,
-            name,
-            metadata,
-            linkedDropletId,
-            fleetUuid,
-            options
-        ).data
+                clientConfig,
+                appSlug,
+                planSlug,
+                name,
+                metadata,
+                linkedDropletId,
+                fleetUuid,
+                options,
+            )
+            .data
     }
 
-    /** [addonsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsCreateWithRawResponse(
         clientConfig: ClientConfig,
         appSlug: String,
@@ -164,52 +183,58 @@ object AddOns {
         metadata: List<AddonsResourceMetadata>,
         linkedDropletId: Long? = null,
         fleetUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsCreate> {
         return SdkClient.request<AddonsCreate>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/add-ons/saas",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "app_slug" to appSlug,
-                    "plan_slug" to planSlug,
-                    "name" to name,
-                    "metadata" to metadata,
-                    "linked_droplet_id" to SdkClient.omitIfNull(linkedDropletId),
-                    "fleet_uuid" to SdkClient.omitIfNull(fleetUuid)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "app_slug" to appSlug,
+                        "plan_slug" to planSlug,
+                        "name" to name,
+                        "metadata" to metadata,
+                        "linked_droplet_id" to SdkClient.omitIfNull(linkedDropletId),
+                        "fleet_uuid" to SdkClient.omitIfNull(fleetUuid),
+                    ),
                 operationId = "addonsCreate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To fetch details of a specific Add-On Resource, send a GET request to `/v2/add-ons/saas/{resource_uuid}`. Replace
-     * `{resource_uuid}` with the UUID of the resource you want to retrieve.
+     * To fetch details of a specific Add-On Resource, send a GET request to
+     * `/v2/add-ons/saas/{resource_uuid}`. Replace `{resource_uuid}` with the UUID of the resource
+     * you want to retrieve.
      *
      * @param resourceUuid The UUID of the add-on resource to retrieve.
      */
     suspend fun addonsGet(
         clientConfig: ClientConfig,
         resourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddonsGet {
         return addonsGetWithRawResponse(clientConfig, resourceUuid, options).data
     }
 
-    /** [addonsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsGetWithRawResponse(
         clientConfig: ClientConfig,
         resourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsGet> {
         return SdkClient.request<AddonsGet>(
             SdkClient.RequestSpec(
@@ -219,33 +244,42 @@ object AddOns {
                 config = clientConfig,
                 operationId = "addonsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete an add-on resource, send a DELETE request to `/v2/add-ons/saas/{resource_uuid}` with the UUID of the
-     * resource to delete. You cannot retrieve the resource after it has been deleted. The response indicates a request
-     * was sent to the 3rd party add-on provider to delete the resource. You will no longer be billed for this resource.
+     * To delete an add-on resource, send a DELETE request to `/v2/add-ons/saas/{resource_uuid}`
+     * with the UUID of the resource to delete. You cannot retrieve the resource after it has been
+     * deleted. The response indicates a request was sent to the 3rd party add-on provider to delete
+     * the resource. You will no longer be billed for this resource.
      *
      * @param resourceUuid A unique identifier for the add-on resource.
      */
-    suspend fun addonsDelete(clientConfig: ClientConfig, resourceUuid: String, options: RequestOptions? = null): Unit {
+    suspend fun addonsDelete(
+        clientConfig: ClientConfig,
+        resourceUuid: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return addonsDeleteWithRawResponse(clientConfig, resourceUuid, options).data
     }
 
-    /** [addonsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         resourceUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("resource_uuid", resourceUuid)
 
@@ -258,20 +292,22 @@ object AddOns {
                 operationId = "addonsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To change the name of an Add-On Resource, send a PATCH request to `/v2/add-ons/saas/{resource_uuid}`. Replace
-     * `{resource_uuid}` with the UUID of the resource for which you want to change the name.
+     * To change the name of an Add-On Resource, send a PATCH request to
+     * `/v2/add-ons/saas/{resource_uuid}`. Replace `{resource_uuid}` with the UUID of the resource
+     * for which you want to change the name.
      *
      * @param resourceUuid The UUID of the add-on resource to rename.
      * @param name The new name for the add-on resource.
@@ -280,17 +316,20 @@ object AddOns {
         clientConfig: ClientConfig,
         resourceUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddonsUpdate {
         return addonsPatchWithRawResponse(clientConfig, resourceUuid, name, options).data
     }
 
-    /** [addonsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsPatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsPatchWithRawResponse(
         clientConfig: ClientConfig,
         resourceUuid: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsUpdate> {
         return SdkClient.request<AddonsUpdate>(
             SdkClient.RequestSpec(
@@ -301,41 +340,44 @@ object AddOns {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "addonsPatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * To change the plan associated with an Add-On Resource, send a PATCH request to
-     * `/v2/add-ons/saas/{resource_uuid}/plan`. Replace `{resource_uuid}` with the UUID of the resource for which you
-     * want to change the plan.
+     * `/v2/add-ons/saas/{resource_uuid}/plan`. Replace `{resource_uuid}` with the UUID of the
+     * resource for which you want to change the plan.
      *
      * @param resourceUuid The UUID of the add-on resource to update.
-     * @param planSlug The slug identifier for the new plan to apply to the add-on
-     *   resource.
+     * @param planSlug The slug identifier for the new plan to apply to the add-on resource.
      */
     suspend fun addonsPatchPlan(
         clientConfig: ClientConfig,
         resourceUuid: String,
         planSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddonsUpdate {
         return addonsPatchPlanWithRawResponse(clientConfig, resourceUuid, planSlug, options).data
     }
 
-    /** [addonsPatchPlan], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addonsPatchPlan], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addonsPatchPlanWithRawResponse(
         clientConfig: ClientConfig,
         resourceUuid: String,
         planSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddonsUpdate> {
         return SdkClient.request<AddonsUpdate>(
             SdkClient.RequestSpec(
@@ -346,15 +388,15 @@ object AddOns {
                 body = SdkClient.bodyMap("plan_slug" to planSlug),
                 operationId = "addonsPatchPlan",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

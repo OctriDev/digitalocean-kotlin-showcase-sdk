@@ -10,133 +10,81 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model response are always
- * included in the judge context.
+ * Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model
+ * response are always included in the judge context.
  */
 data class ApiCustomEvaluationMetricConfig(
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * When set, the custom metric is soft-deleted and must not appear in pickers.
-     */
+    /** When set, the custom metric is soft-deleted and must not appear in pickers. */
     @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
     /**
-     * When true, each row must provide ground truth and it is included in the judge context. When false, ground truth
-     * is not required and is not sent to the judge.
+     * When true, each row must provide ground truth and it is included in the judge context. When
+     * false, ground truth is not required and is not sent to the judge.
      */
     @JsonProperty("requires_ground_truth") val requiresGroundTruth: Boolean? = null,
-    /**
-     * Instructions for the judge model (multi-line).
-     */
+    /** Instructions for the judge model (multi-line). */
     @JsonProperty("scoring_prompt") val scoringPrompt: String? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
-) : SdkResource()
-
-/**
- * Custom model - user-imported model from HuggingFace, Spaces, etc.
- */
-data class ApiCustomModel(
-    /**
-     * List of active deployments using this model
-     */
-    @JsonProperty("active_deployments") val activeDeployments: List<CustomModelActiveDeployment>? = null,
-    /**
-     * Model architecture type (free-form string from config.json)
-     */
-    val architecture: String? = null,
-    /**
-     * Raw config.json contents from the model repository
-     */
-    @JsonProperty("config_json") val configJson: Map<String, Any>? = null,
-    /**
-     * Maximum context length supported by the model
-     */
-    @JsonProperty("context_length") val contextLength: Long? = null,
-    /**
-     * Estimated monthly cost in dollars for hosting
-     */
-    @JsonProperty("cost_estimate_per_month") val costEstimatePerMonth: Long? = null,
-    /**
-     * Timestamp when the model was created
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Description of the custom model
-     */
-    val description: String? = null,
-    /**
-     * User-facing reason the most recent import failed; empty otherwise.
-     */
-    @JsonProperty("error_message") val errorMessage: String? = null,
-    /**
-     * Number of files in the model
-     */
-    @JsonProperty("file_count") val fileCount: Long? = null,
-    /**
-     * Input modalities supported (e.g., text, image)
-     */
-    @JsonProperty("input_modalities") val inputModalities: List<String>? = null,
-    /**
-     * License under which the model is distributed
-     */
-    val license: String? = null,
-    /**
-     * Name of the custom model
-     */
-    val name: String? = null,
-    /**
-     * Output modalities supported (e.g., text, image)
-     */
-    @JsonProperty("output_modalities") val outputModalities: List<String>? = null,
-    /**
-     * Number of parameters in the model
-     */
-    val parameters: String? = null,
-    /**
-     * Reference to the original source of the model
-     */
-    @JsonProperty("source_ref") val sourceRef: CustomModelSourceRef? = null,
-    /**
-     * Source from which the model was imported
-     */
-    @JsonProperty("source_type") val sourceType: CustomModelSourceType? = null,
-    /**
-     * Import and deployment status of the custom model
-     */
-    val status: ApiCustomModelStatus? = null,
-    /**
-     * Region of the Spaces bucket where model files are stored
-     */
-    @JsonProperty("storage_region") val storageRegion: String? = null,
-    /**
-     * User-defined tags for organizing models
-     */
-    val tags: CustomModelTags? = null,
-    /**
-     * Team that owns the model
-     */
-    @JsonProperty("team_id") val teamId: String? = null,
-    /**
-     * Total size of model files in bytes
-     */
-    @JsonProperty("total_size_bytes") val totalSizeBytes: String? = null,
-    /**
-     * Timestamp when the model was last updated
-     */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Unique identifier for the custom model
-     */
-    val uuid: String? = null
 ) : SdkResource()
 
-/**
- * Source from which the model was imported
- */
-class CustomModelSourceType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CustomModelSourceType && value == other.value
+/** Custom model - user-imported model from HuggingFace, Spaces, etc. */
+data class ApiCustomModel(
+    /** List of active deployments using this model */
+    @JsonProperty("active_deployments")
+    val activeDeployments: List<CustomModelActiveDeployment>? = null,
+    /** Model architecture type (free-form string from config.json) */
+    val architecture: String? = null,
+    /** Raw config.json contents from the model repository */
+    @JsonProperty("config_json") val configJson: Map<String, Any>? = null,
+    /** Maximum context length supported by the model */
+    @JsonProperty("context_length") val contextLength: Long? = null,
+    /** Estimated monthly cost in dollars for hosting */
+    @JsonProperty("cost_estimate_per_month") val costEstimatePerMonth: Long? = null,
+    /** Timestamp when the model was created */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
+    /** Description of the custom model */
+    val description: String? = null,
+    /** User-facing reason the most recent import failed; empty otherwise. */
+    @JsonProperty("error_message") val errorMessage: String? = null,
+    /** Number of files in the model */
+    @JsonProperty("file_count") val fileCount: Long? = null,
+    /** Input modalities supported (e.g., text, image) */
+    @JsonProperty("input_modalities") val inputModalities: List<String>? = null,
+    /** License under which the model is distributed */
+    val license: String? = null,
+    /** Name of the custom model */
+    val name: String? = null,
+    /** Output modalities supported (e.g., text, image) */
+    @JsonProperty("output_modalities") val outputModalities: List<String>? = null,
+    /** Number of parameters in the model */
+    val parameters: String? = null,
+    /** Reference to the original source of the model */
+    @JsonProperty("source_ref") val sourceRef: CustomModelSourceRef? = null,
+    /** Source from which the model was imported */
+    @JsonProperty("source_type") val sourceType: CustomModelSourceType? = null,
+    /** Import and deployment status of the custom model */
+    val status: ApiCustomModelStatus? = null,
+    /** Region of the Spaces bucket where model files are stored */
+    @JsonProperty("storage_region") val storageRegion: String? = null,
+    /** User-defined tags for organizing models */
+    val tags: CustomModelTags? = null,
+    /** Team that owns the model */
+    @JsonProperty("team_id") val teamId: String? = null,
+    /** Total size of model files in bytes */
+    @JsonProperty("total_size_bytes") val totalSizeBytes: String? = null,
+    /** Timestamp when the model was last updated */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
+    /** Unique identifier for the custom model */
+    val uuid: String? = null,
+) : SdkResource()
+
+/** Source from which the model was imported */
+class CustomModelSourceType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CustomModelSourceType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -148,18 +96,18 @@ class CustomModelSourceType private constructor(
         @JvmField val SOURCE_TYPE_FINE_TUNING = CustomModelSourceType("SOURCE_TYPE_FINE_TUNING")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomModelSourceType(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomModelSourceType(value)
     }
 }
 
-/**
- * Import and deployment status of the custom model
- */
-class ApiCustomModelStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiCustomModelStatus && value == other.value
+/** Import and deployment status of the custom model */
+class ApiCustomModelStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiCustomModelStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -171,56 +119,33 @@ class ApiCustomModelStatus private constructor(
         @JvmField val STATUS_DELETED = ApiCustomModelStatus("STATUS_DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiCustomModelStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiCustomModelStatus(value)
     }
 }
 
-/**
- * Import job tracking for a custom model
- */
+/** Import job tracking for a custom model */
 data class ApiCustomModelImportJob(
-    /**
-     * Bytes imported so far
-     */
+    /** Bytes imported so far */
     @JsonProperty("bytes_done") val bytesDone: String? = null,
-    /**
-     * Total bytes to import
-     */
+    /** Total bytes to import */
     @JsonProperty("bytes_total") val bytesTotal: String? = null,
-    /**
-     * Timestamp when the import completed
-     */
+    /** Timestamp when the import completed */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * Timestamp when the job was created
-     */
+    /** Timestamp when the job was created */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Error message if import failed
-     */
+    /** Error message if import failed */
     @JsonProperty("error_message") val errorMessage: String? = null,
-    /**
-     * Step at which the error occurred
-     */
+    /** Step at which the error occurred */
     @JsonProperty("error_step") val errorStep: String? = null,
-    /**
-     * Number of files imported so far
-     */
+    /** Number of files imported so far */
     @JsonProperty("files_done") val filesDone: Long? = null,
-    /**
-     * Total number of files to import
-     */
+    /** Total number of files to import */
     @JsonProperty("files_total") val filesTotal: Long? = null,
-    /**
-     * Timestamp when the import started
-     */
+    /** Timestamp when the import started */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    /**
-     * Current status of the import job
-     */
+    /** Current status of the import job */
     val status: String? = null,
-    /**
-     * Unique identifier for the import job
-     */
-    val uuid: String? = null
+    /** Unique identifier for the import job */
+    val uuid: String? = null,
 ) : SdkResource()

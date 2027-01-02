@@ -9,68 +9,59 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class ApiListModelCatalogOutput(
-    /**
-     * All deployment availability values the client can offer in the availability filter UI.
-     */
+    /** All deployment availability values the client can offer in the availability filter UI. */
     @JsonProperty("available_availability") val availableAvailability: List<String>? = null,
-    /**
-     * All badge values the client can offer in the badges filter UI.
-     */
+    /** All badge values the client can offer in the badges filter UI. */
     @JsonProperty("available_badges") val availableBadges: List<String>? = null,
-    /**
-     * All model type values the client can offer in the type filter UI.
-     */
+    /** All model type values the client can offer in the type filter UI. */
     @JsonProperty("available_model_types") val availableModelTypes: List<String>? = null,
-    /**
-     * All provider values the client can offer in the provider filter UI.
-     */
+    /** All provider values the client can offer in the provider filter UI. */
     @JsonProperty("available_providers") val availableProviders: List<String>? = null,
-    /**
-     * All sort-by field values the client can offer in the sort UI.
-     */
+    /** All sort-by field values the client can offer in the sort UI. */
     @JsonProperty("available_sort_by") val availableSortBy: List<ApiModelCatalogSortBy>? = null,
-    /**
-     * All sort-direction values the client can offer in the sort UI.
-     */
-    @JsonProperty("available_sort_directions") val availableSortDirections: List<ApiSortDirection>? = null,
+    /** All sort-direction values the client can offer in the sort UI. */
+    @JsonProperty("available_sort_directions")
+    val availableSortDirections: List<ApiSortDirection>? = null,
     val data: List<ApiModelCatalogEntry>? = null,
-    /**
-     * Meta information about the data set
-     */
-    val meta: ApiMeta? = null
+    /** Meta information about the data set */
+    val meta: ApiMeta? = null,
 ) : SdkResource()
 
 /**
- * Field on which to sort model catalog results. - MODEL_CATALOG_SORT_BY_CREATED_AT: Default: sort by creation date. -
- * MODEL_CATALOG_SORT_BY_NAME: Sort by the model's display name (case-insensitive). - MODEL_CATALOG_SORT_BY_PRICE: Sort
- * by input token price.
+ * Field on which to sort model catalog results. - MODEL_CATALOG_SORT_BY_CREATED_AT: Default: sort
+ * by creation date. - MODEL_CATALOG_SORT_BY_NAME: Sort by the model's display name
+ * (case-insensitive). - MODEL_CATALOG_SORT_BY_PRICE: Sort by input token price.
  */
-class ApiModelCatalogSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiModelCatalogSortBy && value == other.value
+class ApiModelCatalogSortBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiModelCatalogSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MODEL_CATALOG_SORT_BY_CREATED_AT = ApiModelCatalogSortBy("MODEL_CATALOG_SORT_BY_CREATED_AT")
-        @JvmField val MODEL_CATALOG_SORT_BY_NAME = ApiModelCatalogSortBy("MODEL_CATALOG_SORT_BY_NAME")
-        @JvmField val MODEL_CATALOG_SORT_BY_PRICE = ApiModelCatalogSortBy("MODEL_CATALOG_SORT_BY_PRICE")
+        @JvmField
+        val MODEL_CATALOG_SORT_BY_CREATED_AT =
+            ApiModelCatalogSortBy("MODEL_CATALOG_SORT_BY_CREATED_AT")
+        @JvmField
+        val MODEL_CATALOG_SORT_BY_NAME = ApiModelCatalogSortBy("MODEL_CATALOG_SORT_BY_NAME")
+        @JvmField
+        val MODEL_CATALOG_SORT_BY_PRICE = ApiModelCatalogSortBy("MODEL_CATALOG_SORT_BY_PRICE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiModelCatalogSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiModelCatalogSortBy(value)
     }
 }
 
-/**
- * Sort direction shared by list endpoints that support sorting.
- */
-class ApiSortDirection private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Sort direction shared by list endpoints that support sorting. */
+class ApiSortDirection private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ApiSortDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,6 +71,7 @@ class ApiSortDirection private constructor(
         @JvmField val SORT_DIRECTION_DESC = ApiSortDirection("SORT_DIRECTION_DESC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiSortDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiSortDirection(value)
     }
 }

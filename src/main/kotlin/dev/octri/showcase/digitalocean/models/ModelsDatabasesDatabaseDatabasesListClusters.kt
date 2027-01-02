@@ -5,6 +5,4 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-data class DatabaseClusters(
-    val databases: List<DatabaseClusterRead>? = null
-) : SdkResource()
+data class DatabaseClusters(val databases: List<DatabaseClusterRead>? = null) : SdkResource()

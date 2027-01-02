@@ -43,54 +43,62 @@ import kotlinx.coroutines.flow.Flow
 
 class KubernetesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+     * To list all of the Kubernetes clusters on your account, send a GET request to
+     * `/v2/kubernetes/clusters`.
      */
-    suspend fun listClusters(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): AllClusters {
+    suspend fun listClusters(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): AllClusters {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListClusters(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+     * To list all of the Kubernetes clusters on your account, send a GET request to
+     * `/v2/kubernetes/clusters`.
      */
     fun listClustersPaginated(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ClusterRead> {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListClustersPaginated(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+     * To list all of the Kubernetes clusters on your account, send a GET request to
+     * `/v2/kubernetes/clusters`.
      */
     fun listClustersPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllClusters, ClusterRead>> {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListClustersPages(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The request must contain at
-     * least one node pool with at least one worker. The request may contain a maintenance window policy describing a
-     * time period when disruptive maintenance tasks may be carried out. Omitting the policy implies that a window will
-     * be chosen automatically. See here for details.
+     * To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The
+     * request must contain at least one node pool with at least one worker. The request may contain
+     * a maintenance window policy describing a time period when disruptive maintenance tasks may be
+     * carried out. Omitting the policy implies that a window will be chosen automatically. See here
+     * for details.
      */
     suspend fun createCluster(
         name: String,
@@ -121,7 +129,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         amdGpuDraDriver: AmdGpuDraDriver? = null,
         rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
         corednsAutoscaler: CorednsAutoscaler? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClusterCreate {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesCreateCluster(
             clientConfig,
@@ -153,7 +161,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             amdGpuDraDriver,
             rdmaSharedDevPlugin,
             corednsAutoscaler,
-            options
+            options,
         )
     }
 
@@ -162,12 +170,16 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
      */
     suspend fun getCluster(clusterId: String, options: RequestOptions? = null): ExistingCluster {
-        return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetCluster(clientConfig, clusterId, options)
+        return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetCluster(
+            clientConfig,
+            clusterId,
+            options,
+        )
     }
 
     /**
-     * To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one
-     * or more of the attributes below.
+     * To update a Kubernetes cluster, send a PUT request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or more of the attributes below.
      */
     suspend fun updateCluster(
         clusterId: String,
@@ -191,7 +203,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         amdGpuDraDriver: AmdGpuDraDriver? = null,
         rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
         corednsAutoscaler: CorednsAutoscaler? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdatedCluster {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesUpdateCluster(
             clientConfig,
@@ -216,140 +228,157 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             amdGpuDraDriver,
             rdmaSharedDevPlugin,
             corednsAutoscaler,
-            options
+            options,
         )
     }
 
     /**
      * To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
-     * successful request.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in
+     * response to a successful request.
      */
     suspend fun deleteCluster(clusterId: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDeleteCluster(
             clientConfig,
             clusterId,
-            options
+            options,
         )
     }
 
     /**
-     * To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the
+     * To list the associated billable resources that can be destroyed along with a cluster, send a
+     * GET request to the
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
      */
     suspend fun listAssociatedResources(
         clusterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssociatedKubernetesResources {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListAssociatedResources(
             clientConfig,
             clusterId,
-            options
+            options,
         )
     }
 
     /**
-     * To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the
-     * request should include `load_balancers`, `volumes`, or `volume_snapshots` keys each set to an array of IDs for
-     * the associated resources to be destroyed. The IDs can be found by querying the cluster's associated resources
-     * endpoint. Any associated resource not…
+     * To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE
+     * request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The
+     * JSON body of the request should include `load_balancers`, `volumes`, or `volume_snapshots`
+     * keys each set to an array of IDs for the associated resources to be destroyed. The IDs can be
+     * found by querying the cluster's associated resources endpoint. Any associated resource not…
      */
     suspend fun destroyAssociatedResourcesSelective(
         clusterId: String,
         loadBalancers: List<String>? = null,
         volumes: List<String>? = null,
         volumeSnapshots: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDestroyAssociatedResourcesSelective(
-            clientConfig,
-            clusterId,
-            loadBalancers,
-            volumes,
-            volumeSnapshots,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.Kubernetes
+            .kubernetesDestroyAssociatedResourcesSelective(
+                clientConfig,
+                clusterId,
+                loadBalancers,
+                volumes,
+                volumeSnapshots,
+                options,
+            )
     }
 
     /**
      * To delete a Kubernetes cluster with all of its associated resources, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204 status code with no
-     * body will be returned in response to a successful request.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204
+     * status code with no body will be returned in response to a successful request.
      */
-    suspend fun destroyAssociatedResourcesDangerous(clusterId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDestroyAssociatedResourcesDangerous(
-            clientConfig,
-            clusterId,
-            options
-        )
+    suspend fun destroyAssociatedResourcesDangerous(
+        clusterId: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.digitalocean.methods.Kubernetes
+            .kubernetesDestroyAssociatedResourcesDangerous(
+                clientConfig,
+                clusterId,
+                options,
+            )
     }
 
     /**
-     * This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the cluster
-     * using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files (e.g., client
-     * libraries). The resulting kubeconfig file uses token-based authentication for clusters supporting it, and
-     * certificate-based authentication otherwise. For a list of supported versions and more information, see "How to
-     * Connect to a DigitalOcean Kubernetes…
+     * This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and
+     * administer the cluster using the Kubernetes command line tool, `kubectl`, or other programs
+     * supporting kubeconfig files (e.g., client libraries). The resulting kubeconfig file uses
+     * token-based authentication for clusters supporting it, and certificate-based authentication
+     * otherwise. For a list of supported versions and more information, see "How to Connect to a
+     * DigitalOcean Kubernetes…
      */
     suspend fun getKubeconfig(
         clusterId: String,
         expirySeconds: Long? = null,
         type: KubernetesGetKubeconfigType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetKubeconfig(
             clientConfig,
             clusterId,
             expirySeconds,
             type,
-            options
+            options,
         )
     }
 
     /**
-     * This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which
-     * cannot parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters
-     * supporting it, and certificate-based authentication otherwise. For a list of supported versions and more
-     * information, see "How to Connect to a DigitalOcean Kubernetes Cluster". To retrieve credentials for accessing a
-     * Kubernetes cluster, send a GET request to…
+     * This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes
+     * clients which cannot parse kubeconfig files. The resulting JSON object contains token-based
+     * authentication for clusters supporting it, and certificate-based authentication otherwise.
+     * For a list of supported versions and more information, see "How to Connect to a DigitalOcean
+     * Kubernetes Cluster". To retrieve credentials for accessing a Kubernetes cluster, send a GET
+     * request to…
      */
     suspend fun getCredentials(
         clusterId: String,
         expirySeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Credentials {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetCredentials(
             clientConfig,
             clusterId,
             expirySeconds,
-            options
+            options,
         )
     }
 
     /**
-     * To determine whether a cluster can be upgraded, and the versions to which it can be upgraded, send a GET request
-     * to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+     * To determine whether a cluster can be upgraded, and the versions to which it can be upgraded,
+     * send a GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
      */
-    suspend fun getAvailableUpgrades(clusterId: String, options: RequestOptions? = null): AvailableUpgrades {
+    suspend fun getAvailableUpgrades(
+        clusterId: String,
+        options: RequestOptions? = null,
+    ): AvailableUpgrades {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetAvailableUpgrades(
             clientConfig,
             clusterId,
-            options
+            options,
         )
     }
 
     /**
-     * To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
-     * Available upgrade versions for a cluster can be fetched from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+     * To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a
+     * POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request
+     * must specify a version attribute. Available upgrade versions for a cluster can be fetched
+     * from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
      */
-    suspend fun upgradeCluster(clusterId: String, version: String? = null, options: RequestOptions? = null): Unit {
+    suspend fun upgradeCluster(
+        clusterId: String,
+        version: String? = null,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesUpgradeCluster(
             clientConfig,
             clusterId,
             version,
-            options
+            options,
         )
     }
 
@@ -361,7 +390,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListNodePools(
             clientConfig,
             clusterId,
-            options
+            options,
         )
     }
 
@@ -372,13 +401,13 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
     suspend fun addNodePool(
         clusterId: String,
         body: KubernetesNodePoolRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NodePoolCreate {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesAddNodePool(
             clientConfig,
             clusterId,
             body,
-            options
+            options,
         )
     }
 
@@ -386,18 +415,24 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
      * To show information about a specific node pool in a Kubernetes cluster, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
      */
-    suspend fun getNodePool(clusterId: String, nodePoolId: String, options: RequestOptions? = null): ExistingNodePool {
+    suspend fun getNodePool(
+        clusterId: String,
+        nodePoolId: String,
+        options: RequestOptions? = null,
+    ): ExistingNodePool {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetNodePool(
             clientConfig,
             clusterId,
             nodePoolId,
-            options
+            options,
         )
     }
 
     /**
-     * To update the name of a node pool, edit the tags applied to it, or adjust its number of nodes, send a PUT request
-     * to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following attributes.
+     * To update the name of a node pool, edit the tags applied to it, or adjust its number of
+     * nodes, send a PUT request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following
+     * attributes.
      */
     suspend fun updateNodePool(
         clusterId: String,
@@ -410,7 +445,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         autoScale: Boolean? = null,
         minNodes: Long? = null,
         maxNodes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NodePoolUpdate {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesUpdateNodePool(
             clientConfig,
@@ -424,30 +459,36 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             autoScale,
             minNodes,
             maxNodes,
-            options
+            options,
         )
     }
 
     /**
      * To delete a node pool, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no body will be
-     * returned in response to a successful request. Nodes in the pool will subsequently be drained and deleted.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no
+     * body will be returned in response to a successful request. Nodes in the pool will
+     * subsequently be drained and deleted.
      */
-    suspend fun deleteNodePool(clusterId: String, nodePoolId: String, options: RequestOptions? = null): Unit {
+    suspend fun deleteNodePool(
+        clusterId: String,
+        nodePoolId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDeleteNodePool(
             clientConfig,
             clusterId,
             nodePoolId,
-            options
+            options,
         )
     }
 
     /**
      * To delete a single node in a pool, send a DELETE request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the `skip_drain=1`
-     * query parameter to the request causes node draining to be skipped. Omitting the query parameter or setting its
-     * value to `0` carries out draining prior to deletion. Appending the `replace=1` query parameter to the request
-     * causes the node to be replaced by a new one after deletion. Omitting the query…
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending
+     * the `skip_drain=1` query parameter to the request causes node draining to be skipped.
+     * Omitting the query parameter or setting its value to `0` carries out draining prior to
+     * deletion. Appending the `replace=1` query parameter to the request causes the node to be
+     * replaced by a new one after deletion. Omitting the query…
      */
     suspend fun deleteNode(
         clusterId: String,
@@ -455,7 +496,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         nodeId: String,
         skipDrain: Long? = null,
         replace: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDeleteNode(
             clientConfig,
@@ -464,20 +505,21 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             nodeId,
             skipDrain,
             replace,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be removed
-     * on an unspecified date; use DELETE /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id}
-     * to remove an individual node instead.
+     * Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down
+     * and will be removed on an unspecified date; use DELETE
+     * /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to remove an
+     * individual node instead.
      *
      * The endpoint has been deprecated. Please use the DELETE
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method instead.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method
+     * instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -485,14 +527,14 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         clusterId: String,
         nodePoolId: String,
         nodes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRecycleNodePool(
             clientConfig,
             clusterId,
             nodePoolId,
             nodes,
-            options
+            options,
         )
     }
 
@@ -504,24 +546,28 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetClusterUser(
             clientConfig,
             clusterId,
-            options
+            options,
         )
     }
 
     /**
-     * To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available node
-     * sizes, send a GET request to `/v2/kubernetes/options`.
+     * To list the versions of Kubernetes available for use, the regions that support Kubernetes,
+     * and the available node sizes, send a GET request to `/v2/kubernetes/options`.
      */
     suspend fun listOptions(options: RequestOptions? = null): KubernetesOptions {
-        return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListOptions(clientConfig, options)
+        return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListOptions(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to
-     * avoid common problems while operating or upgrading the clusters. To request a clusterlint run on your cluster,
-     * send a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present in
-     * the `doks` group by default, if a request body is not specified. Optionally specify the below attributes. For
-     * information about the available…
+     * Clusterlint helps operators conform to Kubernetes best practices around resources, security
+     * and reliability to avoid common problems while operating or upgrading the clusters. To
+     * request a clusterlint run on your cluster, send a POST request to
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present in
+     * the `doks` group by default, if a request body is not specified. Optionally specify the below
+     * attributes. For information about the available…
      */
     suspend fun runClusterLint(
         clusterId: String,
@@ -529,7 +575,7 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         includeChecks: List<String>? = null,
         excludeGroups: List<String>? = null,
         excludeChecks: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClusterlintRun {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRunClusterLint(
             clientConfig,
@@ -538,48 +584,57 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             includeChecks,
             excludeGroups,
             excludeChecks,
-            options
+            options,
         )
     }
 
     /**
      * To request clusterlint diagnostics for your cluster, send a GET request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
-     * diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to address
-     * clusterlint feedback, please refer to the clusterlint check documentation.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is
+     * provided, then the diagnostics for the specific run is fetched. By default, the latest
+     * results are shown. To find out how to address clusterlint feedback, please refer to the
+     * clusterlint check documentation.
      */
     suspend fun getClusterLintResults(
         clusterId: String,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClusterlintResults {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetClusterLintResults(
             clientConfig,
             clusterId,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
+     * To integrate the container registry with Kubernetes clusters, send a POST request to
+     * `/v2/kubernetes/registry`.
      */
-    suspend fun addRegistry(clusterUuids: List<String>? = null, options: RequestOptions? = null): Unit {
+    suspend fun addRegistry(
+        clusterUuids: List<String>? = null,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesAddRegistry(
             clientConfig,
             clusterUuids,
-            options
+            options,
         )
     }
 
     /**
-     * To remove the container registry from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registry`.
+     * To remove the container registry from Kubernetes clusters, send a DELETE request to
+     * `/v2/kubernetes/registry`.
      */
-    suspend fun removeRegistry(clusterUuids: List<String>? = null, options: RequestOptions? = null): Unit {
+    suspend fun removeRegistry(
+        clusterUuids: List<String>? = null,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRemoveRegistry(
             clientConfig,
             clusterUuids,
-            options
+            options,
         )
     }
 
@@ -590,13 +645,13 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
     suspend fun addRegistries(
         clusterUuids: List<String>? = null,
         registries: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesAddRegistries(
             clientConfig,
             clusterUuids,
             registries,
-            options
+            options,
         )
     }
 
@@ -607,60 +662,69 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
     suspend fun removeRegistries(
         clusterUuids: List<String>? = null,
         registries: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRemoveRegistries(
             clientConfig,
             clusterUuids,
             registries,
-            options
+            options,
         )
     }
 
     /**
      * To retrieve status messages for a Kubernetes cluster, send a GET request to
-     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that come
-     * up during the cluster lifecycle.
+     * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of
+     * any issues that come up during the cluster lifecycle.
      */
     suspend fun getStatusMessages(
         clusterId: String,
         since: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StatusMessagesResponse {
         return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetStatusMessages(
             clientConfig,
             clusterId,
             since,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [KubernetesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [KubernetesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+         * To list all of the Kubernetes clusters on your account, send a GET request to
+         * `/v2/kubernetes/clusters`.
          */
         suspend fun listClusters(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllClusters> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListClustersWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesListClustersWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The request must
-         * contain at least one node pool with at least one worker. The request may contain a maintenance window policy
-         * describing a time period when disruptive maintenance tasks may be carried out. Omitting the policy implies
-         * that a window will be chosen automatically. See here for details.
+         * To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The
+         * request must contain at least one node pool with at least one worker. The request may
+         * contain a maintenance window policy describing a time period when disruptive maintenance
+         * tasks may be carried out. Omitting the policy implies that a window will be chosen
+         * automatically. See here for details.
          */
         suspend fun createCluster(
             name: String,
@@ -691,57 +755,63 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             amdGpuDraDriver: AmdGpuDraDriver? = null,
             rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
             corednsAutoscaler: CorednsAutoscaler? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ClusterCreate> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesCreateClusterWithRawResponse(
-                clientConfig,
-                name,
-                region,
-                version,
-                nodePools,
-                clusterSubnet,
-                serviceSubnet,
-                vpcUuid,
-                workerSubnetUuid,
-                tags,
-                maintenancePolicy,
-                autoUpgrade,
-                isolatedWorkers,
-                gpuOperatorReady,
-                surgeUpgrade,
-                ha,
-                controlPlaneFirewall,
-                clusterAutoscalerConfiguration,
-                sso,
-                routingAgent,
-                p2pOciRegistryPlugin,
-                nfsCsiPlugin,
-                amdGpuDevicePlugin,
-                amdGpuDeviceMetricsExporterPlugin,
-                nvidiaGpuDevicePlugin,
-                nvidiaGpuDraDriver,
-                amdGpuDraDriver,
-                rdmaSharedDevPlugin,
-                corednsAutoscaler,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesCreateClusterWithRawResponse(
+                    clientConfig,
+                    name,
+                    region,
+                    version,
+                    nodePools,
+                    clusterSubnet,
+                    serviceSubnet,
+                    vpcUuid,
+                    workerSubnetUuid,
+                    tags,
+                    maintenancePolicy,
+                    autoUpgrade,
+                    isolatedWorkers,
+                    gpuOperatorReady,
+                    surgeUpgrade,
+                    ha,
+                    controlPlaneFirewall,
+                    clusterAutoscalerConfiguration,
+                    sso,
+                    routingAgent,
+                    p2pOciRegistryPlugin,
+                    nfsCsiPlugin,
+                    amdGpuDevicePlugin,
+                    amdGpuDeviceMetricsExporterPlugin,
+                    nvidiaGpuDevicePlugin,
+                    nvidiaGpuDraDriver,
+                    amdGpuDraDriver,
+                    rdmaSharedDevPlugin,
+                    corednsAutoscaler,
+                    options,
+                )
         }
 
         /**
          * To show information about an existing Kubernetes cluster, send a GET request to
          * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
          */
-        suspend fun getCluster(clusterId: String, options: RequestOptions? = null): SdkResponse<ExistingCluster> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetClusterWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+        suspend fun getCluster(
+            clusterId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingCluster> {
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetClusterWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
-         * To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify
-         * one or more of the attributes below.
+         * To update a Kubernetes cluster, send a PUT request to
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or more of the attributes
+         * below.
          */
         suspend fun updateCluster(
             clusterId: String,
@@ -765,189 +835,211 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             amdGpuDraDriver: AmdGpuDraDriver? = null,
             rdmaSharedDevPlugin: RdmaSharedDevPlugin? = null,
             corednsAutoscaler: CorednsAutoscaler? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdatedCluster> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesUpdateClusterWithRawResponse(
-                clientConfig,
-                clusterId,
-                name,
-                tags,
-                maintenancePolicy,
-                autoUpgrade,
-                surgeUpgrade,
-                ha,
-                gpuOperatorReady,
-                controlPlaneFirewall,
-                clusterAutoscalerConfiguration,
-                sso,
-                routingAgent,
-                p2pOciRegistryPlugin,
-                nfsCsiPlugin,
-                amdGpuDevicePlugin,
-                amdGpuDeviceMetricsExporterPlugin,
-                nvidiaGpuDevicePlugin,
-                nvidiaGpuDraDriver,
-                amdGpuDraDriver,
-                rdmaSharedDevPlugin,
-                corednsAutoscaler,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesUpdateClusterWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    name,
+                    tags,
+                    maintenancePolicy,
+                    autoUpgrade,
+                    surgeUpgrade,
+                    ha,
+                    gpuOperatorReady,
+                    controlPlaneFirewall,
+                    clusterAutoscalerConfiguration,
+                    sso,
+                    routingAgent,
+                    p2pOciRegistryPlugin,
+                    nfsCsiPlugin,
+                    amdGpuDevicePlugin,
+                    amdGpuDeviceMetricsExporterPlugin,
+                    nvidiaGpuDevicePlugin,
+                    nvidiaGpuDraDriver,
+                    amdGpuDraDriver,
+                    rdmaSharedDevPlugin,
+                    corednsAutoscaler,
+                    options,
+                )
         }
 
         /**
          * To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
-         * successful request.
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be
+         * returned in response to a successful request.
          */
-        suspend fun deleteCluster(clusterId: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDeleteClusterWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+        suspend fun deleteCluster(
+            clusterId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesDeleteClusterWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
-         * To list the associated billable resources that can be destroyed along with a cluster, send a GET request to
-         * the `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
+         * To list the associated billable resources that can be destroyed along with a cluster,
+         * send a GET request to the
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
          */
         suspend fun listAssociatedResources(
             clusterId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AssociatedKubernetesResources> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListAssociatedResourcesWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesListAssociatedResourcesWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
-         * To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the
-         * request should include `load_balancers`, `volumes`, or `volume_snapshots` keys each set to an array of IDs
-         * for the associated resources to be destroyed. The IDs can be found by querying the cluster's associated
-         * resources endpoint. Any associated resource not…
+         * To delete a Kubernetes cluster along with a subset of its associated resources, send a
+         * DELETE request to
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`.
+         * The JSON body of the request should include `load_balancers`, `volumes`, or
+         * `volume_snapshots` keys each set to an array of IDs for the associated resources to be
+         * destroyed. The IDs can be found by querying the cluster's associated resources endpoint.
+         * Any associated resource not…
          */
         suspend fun destroyAssociatedResourcesSelective(
             clusterId: String,
             loadBalancers: List<String>? = null,
             volumes: List<String>? = null,
             volumeSnapshots: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDestroyAssociatedResourcesSelectiveWithRawResponse(
-                clientConfig,
-                clusterId,
-                loadBalancers,
-                volumes,
-                volumeSnapshots,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesDestroyAssociatedResourcesSelectiveWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    loadBalancers,
+                    volumes,
+                    volumeSnapshots,
+                    options,
+                )
         }
 
         /**
-         * To delete a Kubernetes cluster with all of its associated resources, send a DELETE request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204 status code with
-         * no body will be returned in response to a successful request.
+         * To delete a Kubernetes cluster with all of its associated resources, send a DELETE
+         * request to
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A
+         * 204 status code with no body will be returned in response to a successful request.
          */
         suspend fun destroyAssociatedResourcesDangerous(
             clusterId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDestroyAssociatedResourcesDangerousWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesDestroyAssociatedResourcesDangerousWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
-         * This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the
-         * cluster using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files
-         * (e.g., client libraries). The resulting kubeconfig file uses token-based authentication for clusters
-         * supporting it, and certificate-based authentication otherwise. For a list of supported versions and more
-         * information, see "How to Connect to a DigitalOcean Kubernetes…
+         * This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and
+         * administer the cluster using the Kubernetes command line tool, `kubectl`, or other
+         * programs supporting kubeconfig files (e.g., client libraries). The resulting kubeconfig
+         * file uses token-based authentication for clusters supporting it, and certificate-based
+         * authentication otherwise. For a list of supported versions and more information, see "How
+         * to Connect to a DigitalOcean Kubernetes…
          */
         suspend fun getKubeconfig(
             clusterId: String,
             expirySeconds: Long? = null,
             type: KubernetesGetKubeconfigType? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetKubeconfigWithRawResponse(
-                clientConfig,
-                clusterId,
-                expirySeconds,
-                type,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetKubeconfigWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    expirySeconds,
+                    type,
+                    options,
+                )
         }
 
         /**
-         * This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which
-         * cannot parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters
-         * supporting it, and certificate-based authentication otherwise. For a list of supported versions and more
-         * information, see "How to Connect to a DigitalOcean Kubernetes Cluster". To retrieve credentials for accessing
-         * a Kubernetes cluster, send a GET request to…
+         * This endpoint returns a JSON object . It can be used to programmatically construct
+         * Kubernetes clients which cannot parse kubeconfig files. The resulting JSON object
+         * contains token-based authentication for clusters supporting it, and certificate-based
+         * authentication otherwise. For a list of supported versions and more information, see "How
+         * to Connect to a DigitalOcean Kubernetes Cluster". To retrieve credentials for accessing a
+         * Kubernetes cluster, send a GET request to…
          */
         suspend fun getCredentials(
             clusterId: String,
             expirySeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Credentials> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetCredentialsWithRawResponse(
-                clientConfig,
-                clusterId,
-                expirySeconds,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetCredentialsWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    expirySeconds,
+                    options,
+                )
         }
 
         /**
-         * To determine whether a cluster can be upgraded, and the versions to which it can be upgraded, send a GET
-         * request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+         * To determine whether a cluster can be upgraded, and the versions to which it can be
+         * upgraded, send a GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
          */
         suspend fun getAvailableUpgrades(
             clusterId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AvailableUpgrades> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetAvailableUpgradesWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetAvailableUpgradesWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
-         * To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
-         * Available upgrade versions for a cluster can be fetched from
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+         * To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send
+         * a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the
+         * request must specify a version attribute. Available upgrade versions for a cluster can be
+         * fetched from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
          */
         suspend fun upgradeCluster(
             clusterId: String,
             version: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesUpgradeClusterWithRawResponse(
-                clientConfig,
-                clusterId,
-                version,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesUpgradeClusterWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    version,
+                    options,
+                )
         }
 
         /**
          * To list all of the node pools in a Kubernetes clusters, send a GET request to
          * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools`.
          */
-        suspend fun listNodePools(clusterId: String, options: RequestOptions? = null): SdkResponse<AllNodePools> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListNodePoolsWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+        suspend fun listNodePools(
+            clusterId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AllNodePools> {
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesListNodePoolsWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
@@ -957,36 +1049,40 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         suspend fun addNodePool(
             clusterId: String,
             body: KubernetesNodePoolRequest,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NodePoolCreate> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesAddNodePoolWithRawResponse(
-                clientConfig,
-                clusterId,
-                body,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesAddNodePoolWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * To show information about a specific node pool in a Kubernetes cluster, send a GET request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
+         * To show information about a specific node pool in a Kubernetes cluster, send a GET
+         * request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
          */
         suspend fun getNodePool(
             clusterId: String,
             nodePoolId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingNodePool> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetNodePoolWithRawResponse(
-                clientConfig,
-                clusterId,
-                nodePoolId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetNodePoolWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    nodePoolId,
+                    options,
+                )
         }
 
         /**
-         * To update the name of a node pool, edit the tags applied to it, or adjust its number of nodes, send a PUT
-         * request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following attributes.
+         * To update the name of a node pool, edit the tags applied to it, or adjust its number of
+         * nodes, send a PUT request to
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following
+         * attributes.
          */
         suspend fun updateNodePool(
             clusterId: String,
@@ -999,48 +1095,52 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             autoScale: Boolean? = null,
             minNodes: Long? = null,
             maxNodes: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NodePoolUpdate> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesUpdateNodePoolWithRawResponse(
-                clientConfig,
-                clusterId,
-                nodePoolId,
-                name,
-                count,
-                tags,
-                labels,
-                taints,
-                autoScale,
-                minNodes,
-                maxNodes,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesUpdateNodePoolWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    nodePoolId,
+                    name,
+                    count,
+                    tags,
+                    labels,
+                    taints,
+                    autoScale,
+                    minNodes,
+                    maxNodes,
+                    options,
+                )
         }
 
         /**
          * To delete a node pool, send a DELETE request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no body will be
-         * returned in response to a successful request. Nodes in the pool will subsequently be drained and deleted.
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code
+         * with no body will be returned in response to a successful request. Nodes in the pool will
+         * subsequently be drained and deleted.
          */
         suspend fun deleteNodePool(
             clusterId: String,
             nodePoolId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDeleteNodePoolWithRawResponse(
-                clientConfig,
-                clusterId,
-                nodePoolId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesDeleteNodePoolWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    nodePoolId,
+                    options,
+                )
         }
 
         /**
          * To delete a single node in a pool, send a DELETE request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the
-         * `skip_drain=1` query parameter to the request causes node draining to be skipped. Omitting the query
-         * parameter or setting its value to `0` carries out draining prior to deletion. Appending the `replace=1` query
-         * parameter to the request causes the node to be replaced by a new one after deletion. Omitting the query…
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`.
+         * Appending the `skip_drain=1` query parameter to the request causes node draining to be
+         * skipped. Omitting the query parameter or setting its value to `0` carries out draining
+         * prior to deletion. Appending the `replace=1` query parameter to the request causes the
+         * node to be replaced by a new one after deletion. Omitting the query…
          */
         suspend fun deleteNode(
             clusterId: String,
@@ -1048,30 +1148,31 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             nodeId: String,
             skipDrain: Long? = null,
             replace: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesDeleteNodeWithRawResponse(
-                clientConfig,
-                clusterId,
-                nodePoolId,
-                nodeId,
-                skipDrain,
-                replace,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesDeleteNodeWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    nodePoolId,
+                    nodeId,
+                    skipDrain,
+                    replace,
+                    options,
+                )
         }
 
         /**
-         * Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be
-         * removed on an unspecified date; use DELETE
-         * /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to remove an individual node
-         * instead.
+         * Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing
+         * down and will be removed on an unspecified date; use DELETE
+         * /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to remove
+         * an individual node instead.
          *
          * The endpoint has been deprecated. Please use the DELETE
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method instead.
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method
+         * instead.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -1079,46 +1180,53 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             clusterId: String,
             nodePoolId: String,
             nodes: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRecycleNodePoolWithRawResponse(
-                clientConfig,
-                clusterId,
-                nodePoolId,
-                nodes,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesRecycleNodePoolWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    nodePoolId,
+                    nodes,
+                    options,
+                )
         }
 
         /**
          * To show information the user associated with a Kubernetes cluster, send a GET request to
          * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/user`.
          */
-        suspend fun getClusterUser(clusterId: String, options: RequestOptions? = null): SdkResponse<User2> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetClusterUserWithRawResponse(
-                clientConfig,
-                clusterId,
-                options
-            )
+        suspend fun getClusterUser(
+            clusterId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<User2> {
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetClusterUserWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    options,
+                )
         }
 
         /**
-         * To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available
-         * node sizes, send a GET request to `/v2/kubernetes/options`.
+         * To list the versions of Kubernetes available for use, the regions that support
+         * Kubernetes, and the available node sizes, send a GET request to `/v2/kubernetes/options`.
          */
         suspend fun listOptions(options: RequestOptions? = null): SdkResponse<KubernetesOptions> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesListOptionsWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesListOptionsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability
-         * to avoid common problems while operating or upgrading the clusters. To request a clusterlint run on your
-         * cluster, send a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all
-         * checks present in the `doks` group by default, if a request body is not specified. Optionally specify the
-         * below attributes. For information about the available…
+         * Clusterlint helps operators conform to Kubernetes best practices around resources,
+         * security and reliability to avoid common problems while operating or upgrading the
+         * clusters. To request a clusterlint run on your cluster, send a POST request to
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present
+         * in the `doks` group by default, if a request body is not specified. Optionally specify
+         * the below attributes. For information about the available…
          */
         suspend fun runClusterLint(
             clusterId: String,
@@ -1126,36 +1234,39 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
             includeChecks: List<String>? = null,
             excludeGroups: List<String>? = null,
             excludeChecks: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ClusterlintRun> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRunClusterLintWithRawResponse(
-                clientConfig,
-                clusterId,
-                includeGroups,
-                includeChecks,
-                excludeGroups,
-                excludeChecks,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesRunClusterLintWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    includeGroups,
+                    includeChecks,
+                    excludeGroups,
+                    excludeChecks,
+                    options,
+                )
         }
 
         /**
          * To request clusterlint diagnostics for your cluster, send a GET request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
-         * diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to
-         * address clusterlint feedback, please refer to the clusterlint check documentation.
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is
+         * provided, then the diagnostics for the specific run is fetched. By default, the latest
+         * results are shown. To find out how to address clusterlint feedback, please refer to the
+         * clusterlint check documentation.
          */
         suspend fun getClusterLintResults(
             clusterId: String,
             runId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ClusterlintResults> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetClusterLintResultsWithRawResponse(
-                clientConfig,
-                clusterId,
-                runId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetClusterLintResultsWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    runId,
+                    options,
+                )
         }
 
         /**
@@ -1164,13 +1275,14 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun addRegistry(
             clusterUuids: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesAddRegistryWithRawResponse(
-                clientConfig,
-                clusterUuids,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesAddRegistryWithRawResponse(
+                    clientConfig,
+                    clusterUuids,
+                    options,
+                )
         }
 
         /**
@@ -1179,13 +1291,14 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun removeRegistry(
             clusterUuids: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRemoveRegistryWithRawResponse(
-                clientConfig,
-                clusterUuids,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesRemoveRegistryWithRawResponse(
+                    clientConfig,
+                    clusterUuids,
+                    options,
+                )
         }
 
         /**
@@ -1195,14 +1308,15 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         suspend fun addRegistries(
             clusterUuids: List<String>? = null,
             registries: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesAddRegistriesWithRawResponse(
-                clientConfig,
-                clusterUuids,
-                registries,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesAddRegistriesWithRawResponse(
+                    clientConfig,
+                    clusterUuids,
+                    registries,
+                    options,
+                )
         }
 
         /**
@@ -1212,33 +1326,34 @@ class KubernetesNamespace(private val clientConfig: ClientConfig) {
         suspend fun removeRegistries(
             clusterUuids: List<String>? = null,
             registries: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesRemoveRegistriesWithRawResponse(
-                clientConfig,
-                clusterUuids,
-                registries,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesRemoveRegistriesWithRawResponse(
+                    clientConfig,
+                    clusterUuids,
+                    registries,
+                    options,
+                )
         }
 
         /**
          * To retrieve status messages for a Kubernetes cluster, send a GET request to
-         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that
-         * come up during the cluster lifecycle.
+         * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users
+         * of any issues that come up during the cluster lifecycle.
          */
         suspend fun getStatusMessages(
             clusterId: String,
             since: OffsetDateTime? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<StatusMessagesResponse> {
-            return dev.octri.showcase.digitalocean.methods.Kubernetes.kubernetesGetStatusMessagesWithRawResponse(
-                clientConfig,
-                clusterId,
-                since,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Kubernetes
+                .kubernetesGetStatusMessagesWithRawResponse(
+                    clientConfig,
+                    clusterId,
+                    since,
+                    options,
+                )
         }
-
     }
 }

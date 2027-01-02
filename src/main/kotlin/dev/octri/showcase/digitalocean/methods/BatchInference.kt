@@ -25,29 +25,29 @@ import kotlinx.coroutines.flow.Flow
 object BatchInference {
 
     /**
-     * Creates a file record and returns a `file_id` plus a short-lived presigned `PUT` URL (typically valid for ~15
-     * minutes). Upload the raw JSONL bytes to `upload_url` (see `PUT /{upload_path}`) before calling `POST
-     * /v1/batches`.
+     * Creates a file record and returns a `file_id` plus a short-lived presigned `PUT` URL
+     * (typically valid for ~15 minutes). Upload the raw JSONL bytes to `upload_url` (see `PUT
+     * /{upload_path}`) before calling `POST /v1/batches`.
      *
-     * @param fileName The file you plan to upload. Must end with `.jsonl`
-     *   (case-insensitive) and contain one request per line in the schema expected by
-     *   the target `provider`.
+     * @param fileName The file you plan to upload. Must end with `.jsonl` (case-insensitive) and
+     *   contain one request per line in the schema expected by the target `provider`.
      */
     suspend fun inferenceCreateBatchFile(
         clientConfig: ClientConfig,
         fileName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BatchFileCreateResponse {
         return inferenceCreateBatchFileWithRawResponse(clientConfig, fileName, options).data
     }
 
     /**
-     * [inferenceCreateBatchFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [inferenceCreateBatchFile], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun inferenceCreateBatchFileWithRawResponse(
         clientConfig: ClientConfig,
         fileName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BatchFileCreateResponse> {
         Validation.validateLength("file_name", fileName, Validation.LengthOpts(min = 7))
         Validation.validatePattern("file_name", fileName, ".+\\.[Jj][Ss][Oo][Nn][Ll]$")
@@ -60,45 +60,49 @@ object BatchInference {
                 body = SdkClient.bodyMap("file_name" to fileName),
                 operationId = "inferenceCreateBatchFile",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Uploads raw JSONL bytes to the presigned URL returned by `POST /v1/batches/files`. Use the returned `upload_url`
-     * verbatim and send the bytes as `application/octet-stream` or omit `Content-Type` to avoid signature mismatches.
-     * The upload must complete before `POST /v1/batches` checks the object with a `HEAD` request.
+     * Uploads raw JSONL bytes to the presigned URL returned by `POST /v1/batches/files`. Use the
+     * returned `upload_url` verbatim and send the bytes as `application/octet-stream` or omit
+     * `Content-Type` to avoid signature mismatches. The upload must complete before `POST
+     * /v1/batches` checks the object with a `HEAD` request.
      *
-     * Uploads the raw JSONL bytes to the presigned `upload_url` returned by `POST /v1/batches/files`. **The URL is
-     * dynamic — do not construct it.** Use the `upload_url` value from the previous step verbatim. Its host, path, and
-     * query parameters are part of the short-lived (~15 minute) signature and change per request; the server and path
-     * shown here are illustrative. If the URL expires before the upload completes, create a new file intent and retry.
-     * `POST /v1/batches` performs a…
+     * Uploads the raw JSONL bytes to the presigned `upload_url` returned by `POST
+     * /v1/batches/files`. **The URL is dynamic — do not construct it.** Use the `upload_url` value
+     * from the previous step verbatim. Its host, path, and query parameters are part of the
+     * short-lived (~15 minute) signature and change per request; the server and path shown here are
+     * illustrative. If the URL expires before the upload completes, create a new file intent and
+     * retry. `POST /v1/batches` performs a…
      */
     suspend fun inferenceUploadBatchFile(
         clientConfig: ClientConfig,
         body: ByteArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return inferenceUploadBatchFileWithRawResponse(clientConfig, body, options).data
     }
 
     /**
-     * [inferenceUploadBatchFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [inferenceUploadBatchFile], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun inferenceUploadBatchFileWithRawResponse(
         clientConfig: ClientConfig,
         body: ByteArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -110,34 +114,34 @@ object BatchInference {
                 operationId = "inferenceUploadBatchFile",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Submits a batch job against a previously uploaded JSONL input file. The upload must have completed before this
-     * call; otherwise the request is rejected. Supply a unique `request_id` to make the submission idempotent — retries
-     * with the same value return the existing job. When `provider` is `openai`, the `url` on each JSONL line must match
-     * `endpoint`.
+     * Submits a batch job against a previously uploaded JSONL input file. The upload must have
+     * completed before this call; otherwise the request is rejected. Supply a unique `request_id`
+     * to make the submission idempotent — retries with the same value return the existing job. When
+     * `provider` is `openai`, the `url` on each JSONL line must match `endpoint`.
      *
      * @param fileId The `file_id` returned by `POST /v1/batches/files`.
-     * @param provider The inference provider whose JSONL schema the input file
-     *   conforms to. `openai` follows the OpenAI Batch API input schema (`custom_id`,
-     *   `method`, `url`, `body`); `anthropic` follows the Anthropic Message Batches
-     *   JSONL conventions.
-     * @param completionWindow Time window in which the job must complete. Jobs that
-     *   do not finish in time transition to `expired`.
-     * @param requestId Client-supplied idempotency key. Retries with the same value
-     *   return the existing job instead of creating a duplicate.
-     * @param endpoint Inference endpoint each request is dispatched to. **Required
-     *   when `provider` is `openai` and must match the `url` on every JSONL line. Must
-     *   be omitted when `provider` is `anthropic`.**
+     * @param provider The inference provider whose JSONL schema the input file conforms to.
+     *   `openai` follows the OpenAI Batch API input schema (`custom_id`, `method`, `url`, `body`);
+     *   `anthropic` follows the Anthropic Message Batches JSONL conventions.
+     * @param completionWindow Time window in which the job must complete. Jobs that do not finish
+     *   in time transition to `expired`.
+     * @param requestId Client-supplied idempotency key. Retries with the same value return the
+     *   existing job instead of creating a duplicate.
+     * @param endpoint Inference endpoint each request is dispatched to. **Required when `provider`
+     *   is `openai` and must match the `url` on every JSONL line. Must be omitted when `provider`
+     *   is `anthropic`.**
      * @param metadata Optional string-valued metadata to attach to the job.
      */
     suspend fun inferenceCreateBatch(
@@ -148,21 +152,25 @@ object BatchInference {
         requestId: String,
         endpoint: BatchCreateRequestEndpointEnum? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Batch {
         return inferenceCreateBatchWithRawResponse(
-            clientConfig,
-            fileId,
-            provider,
-            completionWindow,
-            requestId,
-            endpoint,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                fileId,
+                provider,
+                completionWindow,
+                requestId,
+                endpoint,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [inferenceCreateBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inferenceCreateBatch], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun inferenceCreateBatchWithRawResponse(
         clientConfig: ClientConfig,
         fileId: String,
@@ -171,7 +179,7 @@ object BatchInference {
         requestId: String,
         endpoint: BatchCreateRequestEndpointEnum? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Batch> {
         Validation.validateUuid("file_id", fileId)
 
@@ -180,58 +188,62 @@ object BatchInference {
                 "POST",
                 "/v1/batches",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "file_id" to fileId,
-                    "provider" to provider,
-                    "completion_window" to completionWindow,
-                    "request_id" to requestId,
-                    "endpoint" to SdkClient.omitIfNull(endpoint),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "file_id" to fileId,
+                        "provider" to provider,
+                        "completion_window" to completionWindow,
+                        "request_id" to requestId,
+                        "endpoint" to SdkClient.omitIfNull(endpoint),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "inferenceCreateBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and `after`
-     * to page forward using the `last_id` from the previous response.
+     * Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control
+     * page size and `after` to page forward using the `last_id` from the previous response.
      *
-     * @param after Cursor for pagination. Pass the `last_id` value from the previous
-     *   response to fetch the next page. Omit for the first page.
+     * @param after Cursor for pagination. Pass the `last_id` value from the previous response to
+     *   fetch the next page. Omit for the first page.
      * @param limit Maximum number of batches to return per page.
-     * @param status Optional filter restricting results to batches in the given
-     *   lifecycle state.
+     * @param status Optional filter restricting results to batches in the given lifecycle state.
      */
     suspend fun inferenceListBatches(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
         status: InferenceListBatchesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BatchListResponse {
         return inferenceListBatchesWithRawResponse(clientConfig, after, limit, status, options).data
     }
 
-    /** [inferenceListBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inferenceListBatches], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun inferenceListBatchesWithRawResponse(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
         status: InferenceListBatchesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BatchListResponse> {
         if (after != null) {
             Validation.validateUuid("after", after)
@@ -246,40 +258,41 @@ object BatchInference {
                 "GET",
                 "/v1/batches",
                 config = clientConfig,
-                query = mapOf(
-                    "after" to SdkClient.queryValue(after),
-                    "limit" to SdkClient.queryValue(limit),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "inferenceListBatches",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and `after`
-     * to page forward using the `last_id` from the previous response.
+     * Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control
+     * page size and `after` to page forward using the `last_id` from the previous response.
      *
-     * @param after Cursor for pagination. Pass the `last_id` value from the previous
-     *   response to fetch the next page. Omit for the first page.
+     * @param after Cursor for pagination. Pass the `last_id` value from the previous response to
+     *   fetch the next page. Omit for the first page.
      * @param limit Maximum number of batches to return per page.
-     * @param status Optional filter restricting results to batches in the given
-     *   lifecycle state.
+     * @param status Optional filter restricting results to batches in the given lifecycle state.
      */
     fun inferenceListBatchesPaginated(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
         status: InferenceListBatchesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Batch> =
         sdkItems(inferenceListBatchesPages(clientConfig, after, limit, status, options))
 
@@ -289,30 +302,38 @@ object BatchInference {
         after: String? = null,
         limit: Long? = null,
         status: InferenceListBatchesStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<BatchListResponse, Batch>> = sdkPages(after) { position ->
-        val answer = inferenceListBatches(clientConfig, position, limit, status, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<BatchListResponse, Batch>> =
+        sdkPages(after) { position ->
+            val answer = inferenceListBatches(clientConfig, position, limit, status, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Returns the current state of a batch job. Poll until `status` reaches a terminal value (`completed`, `failed`,
-     * `expired`, or `cancelled`).
+     * Returns the current state of a batch job. Poll until `status` reaches a terminal value
+     * (`completed`, `failed`, `expired`, or `cancelled`).
      *
      * @param batchId The batch job identifier.
      */
-    suspend fun inferenceGetBatch(clientConfig: ClientConfig, batchId: String, options: RequestOptions? = null): Batch {
+    suspend fun inferenceGetBatch(
+        clientConfig: ClientConfig,
+        batchId: String,
+        options: RequestOptions? = null,
+    ): Batch {
         return inferenceGetBatchWithRawResponse(clientConfig, batchId, options).data
     }
 
-    /** [inferenceGetBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inferenceGetBatch], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inferenceGetBatchWithRawResponse(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Batch> {
         Validation.validateUuid("batch_id", batchId)
 
@@ -323,23 +344,25 @@ object BatchInference {
                 config = clientConfig,
                 operationId = "inferenceGetBatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns short-lived presigned download URLs for the output (and optional error sidecar) of a completed batch job.
-     * If results are not yet ready, the response sets `result_available: false` or returns `412 Precondition Failed`;
-     * in both cases, keep polling batch status and retry. Download the artifacts soon after fetching — the URLs are
-     * short-lived. Result files themselves are retained for up to 30 days after the job completes, after which they are
+     * Returns short-lived presigned download URLs for the output (and optional error sidecar) of a
+     * completed batch job. If results are not yet ready, the response sets `result_available:
+     * false` or returns `412 Precondition Failed`; in both cases, keep polling batch status and
+     * retry. Download the artifacts soon after fetching — the URLs are short-lived. Result files
+     * themselves are retained for up to 30 days after the job completes, after which they are
      * deleted.
      *
      * @param batchId The batch job identifier.
@@ -347,18 +370,19 @@ object BatchInference {
     suspend fun inferenceGetBatchResults(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BatchResultsResponse {
         return inferenceGetBatchResultsWithRawResponse(clientConfig, batchId, options).data
     }
 
     /**
-     * [inferenceGetBatchResults], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [inferenceGetBatchResults], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun inferenceGetBatchResultsWithRawResponse(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BatchResultsResponse> {
         Validation.validateUuid("batch_id", batchId)
 
@@ -369,24 +393,26 @@ object BatchInference {
                 config = clientConfig,
                 operationId = "inferenceGetBatchResults",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "412" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "412" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Requests cancellation of a batch job. The job transitions to `cancelling` and, once in-flight requests drain, to
-     * `cancelled`. Jobs already in a terminal state (`completed`, `failed`, `expired`, `cancelled`) cannot be cancelled
-     * and return `409 Conflict`. Cancellation is also rejected with `409 Conflict` while the job has not yet been
-     * submitted to the upstream provider — there is nothing to cancel until the provider batch id is assigned. Partial
+     * Requests cancellation of a batch job. The job transitions to `cancelling` and, once in-flight
+     * requests drain, to `cancelled`. Jobs already in a terminal state (`completed`, `failed`,
+     * `expired`, `cancelled`) cannot be cancelled and return `409 Conflict`. Cancellation is also
+     * rejected with `409 Conflict` while the job has not yet been submitted to the upstream
+     * provider — there is nothing to cancel until the provider batch id is assigned. Partial
      * results produced before…
      *
      * @param batchId The batch job identifier.
@@ -394,16 +420,19 @@ object BatchInference {
     suspend fun inferenceCancelBatch(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Batch {
         return inferenceCancelBatchWithRawResponse(clientConfig, batchId, options).data
     }
 
-    /** [inferenceCancelBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inferenceCancelBatch], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun inferenceCancelBatchWithRawResponse(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Batch> {
         Validation.validateUuid("batch_id", batchId)
 
@@ -414,17 +443,17 @@ object BatchInference {
                 config = clientConfig,
                 operationId = "inferenceCancelBatch",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

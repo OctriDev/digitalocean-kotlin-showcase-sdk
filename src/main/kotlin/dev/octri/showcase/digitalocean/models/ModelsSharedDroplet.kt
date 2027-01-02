@@ -10,36 +10,25 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class DropletBackupPolicy(
-    /**
-     * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
-     */
+    /** The backup plan used for the Droplet. The plan can be either `daily` or `weekly`. */
     val plan: DropletBackupPolicyPlanEnum? = null,
-    /**
-     * The day of the week on which the backup will occur.
-     */
+    /** The day of the week on which the backup will occur. */
     val weekday: DropletBackupPolicyWeekdayEnum? = null,
-    /**
-     * The hour of the day that the backup window will start.
-     */
+    /** The hour of the day that the backup window will start. */
     val hour: Long? = null,
-    /**
-     * The length of the backup window starting from `hour`.
-     */
+    /** The length of the backup window starting from `hour`. */
     @JsonProperty("window_length_hours") val windowLengthHours: Long? = null,
-    /**
-     * The number of days the backup will be retained.
-     */
-    @JsonProperty("retention_period_days") val retentionPeriodDays: Long? = null
+    /** The number of days the backup will be retained. */
+    @JsonProperty("retention_period_days") val retentionPeriodDays: Long? = null,
 ) : SdkResource()
 
-/**
- * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
- */
-class DropletBackupPolicyPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DropletBackupPolicyPlanEnum && value == other.value
+/** The backup plan used for the Droplet. The plan can be either `daily` or `weekly`. */
+class DropletBackupPolicyPlanEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DropletBackupPolicyPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,18 +37,18 @@ class DropletBackupPolicyPlanEnum private constructor(
         @JvmField val WEEKLY = DropletBackupPolicyPlanEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DropletBackupPolicyPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DropletBackupPolicyPlanEnum(value)
     }
 }
 
-/**
- * The day of the week on which the backup will occur.
- */
-class DropletBackupPolicyWeekdayEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DropletBackupPolicyWeekdayEnum && value == other.value
+/** The day of the week on which the backup will occur. */
+class DropletBackupPolicyWeekdayEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DropletBackupPolicyWeekdayEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,37 +62,31 @@ class DropletBackupPolicyWeekdayEnum private constructor(
         @JvmField val SAT = DropletBackupPolicyWeekdayEnum("SAT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DropletBackupPolicyWeekdayEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DropletBackupPolicyWeekdayEnum(value)
     }
 }
 
 /**
- * An object specifying the backup policy for the Droplet. If omitted and `backups` is `true`, the backup plan will
- * default to daily.
+ * An object specifying the backup policy for the Droplet. If omitted and `backups` is `true`, the
+ * backup plan will default to daily.
  */
 data class DropletBackupPolicyRequest(
-    /**
-     * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
-     */
+    /** The backup plan used for the Droplet. The plan can be either `daily` or `weekly`. */
     val plan: DropletBackupPolicyRequestPlanEnum? = null,
-    /**
-     * The day of the week on which the backup will occur.
-     */
+    /** The day of the week on which the backup will occur. */
     val weekday: DropletBackupPolicyRequestWeekdayEnum? = null,
-    /**
-     * The hour of the day that the backup window will start.
-     */
-    val hour: Long? = null
+    /** The hour of the day that the backup window will start. */
+    val hour: Long? = null,
 ) : SdkResource()
 
-/**
- * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
- */
-class DropletBackupPolicyRequestPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DropletBackupPolicyRequestPlanEnum && value == other.value
+/** The backup plan used for the Droplet. The plan can be either `daily` or `weekly`. */
+class DropletBackupPolicyRequestPlanEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DropletBackupPolicyRequestPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,18 +95,18 @@ class DropletBackupPolicyRequestPlanEnum private constructor(
         @JvmField val WEEKLY = DropletBackupPolicyRequestPlanEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DropletBackupPolicyRequestPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DropletBackupPolicyRequestPlanEnum(value)
     }
 }
 
-/**
- * The day of the week on which the backup will occur.
- */
-class DropletBackupPolicyRequestWeekdayEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DropletBackupPolicyRequestWeekdayEnum && value == other.value
+/** The day of the week on which the backup will occur. */
+class DropletBackupPolicyRequestWeekdayEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DropletBackupPolicyRequestWeekdayEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -137,17 +120,20 @@ class DropletBackupPolicyRequestWeekdayEnum private constructor(
         @JvmField val SAT = DropletBackupPolicyRequestWeekdayEnum("SAT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DropletBackupPolicyRequestWeekdayEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DropletBackupPolicyRequestWeekdayEnum(value)
     }
 }
 
 data class DropletNextBackupWindow(
     /**
-     * A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+     * A time value given in ISO8601 combined date and time format specifying the start of the
+     * Droplet's backup window.
      */
     val start: OffsetDateTime? = null,
     /**
-     * A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+     * A time value given in ISO8601 combined date and time format specifying the end of the
+     * Droplet's backup window.
      */
-    val end: OffsetDateTime? = null
+    val end: OffsetDateTime? = null,
 ) : SdkResource()

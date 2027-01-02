@@ -12,20 +12,21 @@ import dev.octri.showcase.digitalocean.models.ApiError
 
 internal object DatabasesMethodsDatabasesUpdateClusterSizeOperation {
     /**
-     * To resize a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/resize`. The body of the request
-     * must specify both the size and num_nodes attributes. A successful request will receive a 202 Accepted status code
-     * with no body in response. Querying the database cluster will show that its status attribute will now be set to
-     * resizing. This will transition back to online when the resize operation has completed.
+     * To resize a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/resize`. The
+     * body of the request must specify both the size and num_nodes attributes. A successful request
+     * will receive a 202 Accepted status code with no body in response. Querying the database
+     * cluster will show that its status attribute will now be set to resizing. This will transition
+     * back to online when the resize operation has completed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
-     * @param size A slug identifier representing desired the size of the nodes in
-     *   the database cluster.
-     * @param numNodes The number of nodes in the database cluster. Valid values are
-     *   are 1-3. In addition to the primary node, up to two standby nodes may be added
-     *   for highly available configurations.
-     * @param storageSizeMib Additional storage added to the cluster, in MiB. If
-     *   null, no additional storage is added to the cluster, beyond what is provided
-     *   as a base amount from the 'size' and any previously added additional storage.
+     * @param size A slug identifier representing desired the size of the nodes in the database
+     *   cluster.
+     * @param numNodes The number of nodes in the database cluster. Valid values are are 1-3. In
+     *   addition to the primary node, up to two standby nodes may be added for highly available
+     *   configurations.
+     * @param storageSizeMib Additional storage added to the cluster, in MiB. If null, no additional
+     *   storage is added to the cluster, beyond what is provided as a base amount from the 'size'
+     *   and any previously added additional storage.
      */
     suspend fun databasesUpdateClusterSize(
         clientConfig: ClientConfig,
@@ -33,20 +34,22 @@ internal object DatabasesMethodsDatabasesUpdateClusterSizeOperation {
         size: String,
         numNodes: Int,
         storageSizeMib: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return databasesUpdateClusterSizeWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            size,
-            numNodes,
-            storageSizeMib,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                size,
+                numNodes,
+                storageSizeMib,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateClusterSize], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [databasesUpdateClusterSize], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateClusterSizeWithRawResponse(
         clientConfig: ClientConfig,
@@ -54,7 +57,7 @@ internal object DatabasesMethodsDatabasesUpdateClusterSizeOperation {
         size: String,
         numNodes: Int,
         storageSizeMib: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -65,21 +68,23 @@ internal object DatabasesMethodsDatabasesUpdateClusterSizeOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/resize",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "size" to size,
-                    "num_nodes" to numNodes,
-                    "storage_size_mib" to SdkClient.omitIfNull(storageSizeMib)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "size" to size,
+                        "num_nodes" to numNodes,
+                        "storage_size_mib" to SdkClient.omitIfNull(storageSizeMib),
+                    ),
                 operationId = "databasesUpdateClusterSize",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

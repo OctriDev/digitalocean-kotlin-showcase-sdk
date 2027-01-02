@@ -5,24 +5,14 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Request body to start an asynchronous video generation job.
- */
+/** Request body to start an asynchronous video generation job. */
 data class CreateVideoRequest(
-    /**
-     * The video generation model to use.
-     */
+    /** The video generation model to use. */
     val model: String,
-    /**
-     * A text description of the desired video.
-     */
+    /** A text description of the desired video. */
     val prompt: String,
-    /**
-     * The output resolution, for example `1280x720`.
-     */
+    /** The output resolution, for example `1280x720`. */
     val size: String? = null,
-    /**
-     * Frames per second for the generated video.
-     */
-    val fps: Long? = null
+    /** Frames per second for the generated video. */
+    val fps: Long? = null,
 ) : SdkResource()

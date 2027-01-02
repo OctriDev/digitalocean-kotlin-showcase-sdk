@@ -11,23 +11,27 @@ import dev.octri.showcase.digitalocean.models.ApiError
 
 internal object KubernetesAddRegistryOperation {
     /**
-     * To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
+     * To integrate the container registry with Kubernetes clusters, send a POST request to
+     * `/v2/kubernetes/registry`.
      *
      * @param clusterUuids An array containing the UUIDs of Kubernetes clusters.
      */
     suspend fun kubernetesAddRegistry(
         clientConfig: ClientConfig,
         clusterUuids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return kubernetesAddRegistryWithRawResponse(clientConfig, clusterUuids, options).data
     }
 
-    /** [kubernetesAddRegistry], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [kubernetesAddRegistry], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun kubernetesAddRegistryWithRawResponse(
         clientConfig: ClientConfig,
         clusterUuids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -38,12 +42,13 @@ internal object KubernetesAddRegistryOperation {
                 operationId = "kubernetesAddRegistry",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -51,25 +56,27 @@ internal object KubernetesAddRegistryOperation {
 
 internal object KubernetesRemoveRegistryOperation {
     /**
-     * To remove the container registry from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registry`.
+     * To remove the container registry from Kubernetes clusters, send a DELETE request to
+     * `/v2/kubernetes/registry`.
      *
      * @param clusterUuids An array containing the UUIDs of Kubernetes clusters.
      */
     suspend fun kubernetesRemoveRegistry(
         clientConfig: ClientConfig,
         clusterUuids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return kubernetesRemoveRegistryWithRawResponse(clientConfig, clusterUuids, options).data
     }
 
     /**
-     * [kubernetesRemoveRegistry], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [kubernetesRemoveRegistry], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun kubernetesRemoveRegistryWithRawResponse(
         clientConfig: ClientConfig,
         clusterUuids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -80,12 +87,13 @@ internal object KubernetesRemoveRegistryOperation {
                 operationId = "kubernetesRemoveRegistry",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

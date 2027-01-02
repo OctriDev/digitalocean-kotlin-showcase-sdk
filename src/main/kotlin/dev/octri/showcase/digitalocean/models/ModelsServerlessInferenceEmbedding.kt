@@ -17,32 +17,26 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * One row in the embeddings `data` array, aligned with a single `input` item.
- */
+/** One row in the embeddings `data` array, aligned with a single `input` item. */
 data class EmbeddingDataItem(
-    /**
-     * Zero-based index of the corresponding `input` item (0 when `input` is a string).
-     */
+    /** Zero-based index of the corresponding `input` item (0 when `input` is a string). */
     val index: Long,
-    /**
-     * The object type, which is always `embedding`.
-     */
+    /** The object type, which is always `embedding`. */
     @JsonProperty("object") val `object`: EmbeddingDataItemObjectEnum,
     /**
-     * The embedding vector, or a base64-encoded string when the request set encoding_format to base64.
+     * The embedding vector, or a base64-encoded string when the request set encoding_format to
+     * base64.
      */
-    val embedding: EmbeddingDataItemEmbedding
+    val embedding: EmbeddingDataItemEmbedding,
 ) : SdkResource()
 
-/**
- * The object type, which is always `embedding`.
- */
-class EmbeddingDataItemObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EmbeddingDataItemObjectEnum && value == other.value
+/** The object type, which is always `embedding`. */
+class EmbeddingDataItemObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EmbeddingDataItemObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -50,7 +44,8 @@ class EmbeddingDataItemObjectEnum private constructor(
         @JvmField val EMBEDDING = EmbeddingDataItemObjectEnum("embedding")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EmbeddingDataItemObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EmbeddingDataItemObjectEnum(value)
     }
 }
 
@@ -68,24 +63,31 @@ sealed interface EmbeddingDataItemEmbedding {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Double>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    EmbeddingDataItemEmbedding::class.java,
-                    "no EmbeddingDataItemEmbedding branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<Double>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        EmbeddingDataItemEmbedding::class.java,
+                        "no EmbeddingDataItemEmbedding branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Double>) : EmbeddingDataItemEmbedding
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : EmbeddingDataItemEmbedding
 
     companion object {
         fun of(value: List<Double>): EmbeddingDataItemEmbedding = ListValue(value)
+
         fun of(value: String): EmbeddingDataItemEmbedding = StringValue(value)
     }
 }

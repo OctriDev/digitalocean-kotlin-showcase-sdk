@@ -9,13 +9,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * An application's configuration and status.
- */
+/** An application's configuration and status. */
 data class App(
-    /**
-     * The desired configuration of an application.
-     */
+    /** The desired configuration of an application. */
     val spec: AppSpec,
     @JsonProperty("active_deployment") val activeDeployment: AppsDeployment? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
@@ -29,68 +25,57 @@ data class App(
     @JsonProperty("live_url_base") val liveUrlBase: String? = null,
     @JsonProperty("owner_uuid") val ownerUuid: String? = null,
     /**
-     * The most recent pending deployment. For CreateApp and UpdateApp transactions this is guaranteed to reflect the
-     * associated deployment.
+     * The most recent pending deployment. For CreateApp and UpdateApp transactions this is
+     * guaranteed to reflect the associated deployment.
      */
     @JsonProperty("pending_deployment") val pendingDeployment: AppsDeployment? = null,
-    /**
-     * Requires `project:read` scope.
-     */
+    /** Requires `project:read` scope. */
     @JsonProperty("project_id") val projectId: String? = null,
     val region: AppsRegion? = null,
     @JsonProperty("tier_slug") val tierSlug: String? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The deployment that the app is pinned to.
-     */
+    /** The deployment that the app is pinned to. */
     @JsonProperty("pinned_deployment") val pinnedDeployment: AppsDeployment? = null,
     @JsonProperty("dedicated_ips") val dedicatedIps: List<AppsDedicatedEgressIp>? = null,
-    val vpc: AppsVpc? = null
+    val vpc: AppsVpc? = null,
 ) : SdkResource()
 
 data class AppDatabaseSpec(
     /**
-     * The database's name. The name must be unique across all components within the same app and cannot use capital
-     * letters.
+     * The database's name. The name must be unique across all components within the same app and
+     * cannot use capital letters.
      */
     val name: String,
     /**
-     * The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev
-     * databases, if cluster_name is not set, a new cluster will be provisioned.
+     * The name of the underlying DigitalOcean DBaaS cluster. This is required for production
+     * databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
      */
     @JsonProperty("cluster_name") val clusterName: String? = null,
-    /**
-     * The name of the MySQL or PostgreSQL database to configure.
-     */
+    /** The name of the MySQL or PostgreSQL database to configure. */
     @JsonProperty("db_name") val dbName: String? = null,
-    /**
-     * The name of the MySQL or PostgreSQL user to configure.
-     */
+    /** The name of the MySQL or PostgreSQL user to configure. */
     @JsonProperty("db_user") val dbUser: String? = null,
     /**
-     * - MYSQL: MySQL - PG: PostgreSQL - REDIS: Caching - MONGODB: MongoDB - KAFKA: Kafka - OPENSEARCH: OpenSearch -
-     *   VALKEY: ValKey
+     * - MYSQL: MySQL - PG: PostgreSQL - REDIS: Caching - MONGODB: MongoDB - KAFKA: Kafka -
+     *   OPENSEARCH: OpenSearch - VALKEY: ValKey
      */
     val engine: AppDatabaseSpecEngineEnum? = null,
-    /**
-     * Whether this is a production or dev database.
-     */
+    /** Whether this is a production or dev database. */
     val production: Boolean? = null,
-    /**
-     * The version of the database engine
-     */
-    val version: String? = null
+    /** The version of the database engine */
+    val version: String? = null,
 ) : SdkResource()
 
 /**
- * - MYSQL: MySQL - PG: PostgreSQL - REDIS: Caching - MONGODB: MongoDB - KAFKA: Kafka - OPENSEARCH: OpenSearch -
- *   VALKEY: ValKey
+ * - MYSQL: MySQL - PG: PostgreSQL - REDIS: Caching - MONGODB: MongoDB - KAFKA: Kafka - OPENSEARCH:
+ *   OpenSearch - VALKEY: ValKey
  */
-class AppDatabaseSpecEngineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppDatabaseSpecEngineEnum && value == other.value
+class AppDatabaseSpecEngineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppDatabaseSpecEngineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,48 +90,38 @@ class AppDatabaseSpecEngineEnum private constructor(
         @JvmField val VALKEY = AppDatabaseSpecEngineEnum("VALKEY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppDatabaseSpecEngineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppDatabaseSpecEngineEnum(value)
     }
 }
 
 data class AppEventAutoscalingComponentsValue(
-    /**
-     * The number of replicas before scaling
-     */
+    /** The number of replicas before scaling */
     val from: Long? = null,
-    /**
-     * The number of replicas after scaling
-     */
+    /** The number of replicas after scaling */
     val to: Long? = null,
     /**
-     * The metric that triggered the scale change. Known values are "cpu", "requests_per_second", "request_duration".
-     * For inactivity sleep, "scale_from_zero" and "scale_to_zero" are used.
+     * The metric that triggered the scale change. Known values are "cpu", "requests_per_second",
+     * "request_duration". For inactivity sleep, "scale_from_zero" and "scale_to_zero" are used.
      */
-    @JsonProperty("triggering_metric") val triggeringMetric: String? = null
+    @JsonProperty("triggering_metric") val triggeringMetric: String? = null,
 ) : SdkResource()
 
-/**
- * Autoscaling event details. Only present for autoscaling events.
- */
+/** Autoscaling event details. Only present for autoscaling events. */
 data class AppEventAutoscaling(
-    /**
-     * The current phase of the autoscaling event
-     */
+    /** The current phase of the autoscaling event */
     val phase: AppEventAutoscalingPhaseEnum? = null,
-    /**
-     * Map of component names to their scale changes
-     */
-    val components: Map<String, AppEventAutoscalingComponentsValue>? = null
+    /** Map of component names to their scale changes */
+    val components: Map<String, AppEventAutoscalingComponentsValue>? = null,
 ) : SdkResource()
 
-/**
- * The current phase of the autoscaling event
- */
-class AppEventAutoscalingPhaseEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppEventAutoscalingPhaseEnum && value == other.value
+/** The current phase of the autoscaling event */
+class AppEventAutoscalingPhaseEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppEventAutoscalingPhaseEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -159,37 +134,32 @@ class AppEventAutoscalingPhaseEnum private constructor(
         @JvmField val CANCELED = AppEventAutoscalingPhaseEnum("CANCELED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppEventAutoscalingPhaseEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppEventAutoscalingPhaseEnum(value)
     }
 }
 
 data class AppEvent(
     val id: String? = null,
-    /**
-     * The type of event
-     */
+    /** The type of event */
     val type: AppEventTypeEnum? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the deployment
-     * that was autoscaled.
+     * For deployment events, this is the same as the deployment's ID. For autoscaling events, this
+     * is the deployment that was autoscaled.
      */
     @JsonProperty("deployment_id") val deploymentId: String? = null,
     val deployment: AppsDeployment? = null,
-    /**
-     * Autoscaling event details. Only present for autoscaling events.
-     */
-    val autoscaling: AppEventAutoscaling? = null
+    /** Autoscaling event details. Only present for autoscaling events. */
+    val autoscaling: AppEventAutoscaling? = null,
 ) : SdkResource()
 
-/**
- * The type of event
- */
-class AppEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of event */
+class AppEventTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AppEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -199,42 +169,37 @@ class AppEventTypeEnum private constructor(
         @JvmField val AUTOSCALING = AppEventTypeEnum("AUTOSCALING")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppEventTypeEnum(value)
     }
 }
 
 data class AppEvents(
     val events: List<AppEvent>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class AppInstance(
-    /**
-     * Name of the component, from the app spec.
-     */
+    /** Name of the component, from the app spec. */
     @JsonProperty("component_name") val componentName: String? = null,
-    /**
-     * Supported compute component by DigitalOcean App Platform.
-     */
+    /** Supported compute component by DigitalOcean App Platform. */
     @JsonProperty("component_type") val componentType: AppInstanceComponentTypeEnum? = null,
-    /**
-     * Name of the instance, which is a unique identifier for the instance.
-     */
+    /** Name of the instance, which is a unique identifier for the instance. */
     @JsonProperty("instance_name") val instanceName: String? = null,
     /**
-     * Readable identifier, an alias of the instance name, reference for mapping insights to instance names.
+     * Readable identifier, an alias of the instance name, reference for mapping insights to
+     * instance names.
      */
-    @JsonProperty("instance_alias") val instanceAlias: String? = null
+    @JsonProperty("instance_alias") val instanceAlias: String? = null,
 ) : SdkResource()
 
-/**
- * Supported compute component by DigitalOcean App Platform.
- */
-class AppInstanceComponentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppInstanceComponentTypeEnum && value == other.value
+/** Supported compute component by DigitalOcean App Platform. */
+class AppInstanceComponentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppInstanceComponentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -244,112 +209,117 @@ class AppInstanceComponentTypeEnum private constructor(
         @JvmField val JOB = AppInstanceComponentTypeEnum("JOB")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppInstanceComponentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppInstanceComponentTypeEnum(value)
     }
 }
 
-data class AppInstances(
-    val instances: List<AppInstance>? = null
-) : SdkResource()
+data class AppInstances(val instances: List<AppInstance>? = null) : SdkResource()
 
 /**
- * Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+ * Specification to configure maintenance settings for the app, such as maintenance mode and
+ * archiving the app.
  */
 data class AppMaintenanceSpec(
-    /**
-     * Indicates whether maintenance mode should be enabled for the app.
-     */
+    /** Indicates whether maintenance mode should be enabled for the app. */
     val enabled: Boolean? = null,
     /**
-     * Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+     * Indicates whether the app should be archived. Setting this to true implies that enabled is
+     * set to true.
      */
     val archive: Boolean? = null,
-    /**
-     * A custom offline page to display when maintenance mode is enabled or the app is archived.
-     */
-    @JsonProperty("offline_page_url") val offlinePageUrl: String? = null
+    /** A custom offline page to display when maintenance mode is enabled or the app is archived. */
+    @JsonProperty("offline_page_url") val offlinePageUrl: String? = null,
 ) : SdkResource()
 
 data class AppResponse(
-    /**
-     * An application's configuration and status.
-     */
+    /** An application's configuration and status. */
     val app: App? = null
 ) : SdkResource()
 
 data class AppRollbackValidationCondition(
     /**
-     * A code identifier that represents the failing condition. Failing conditions: - `incompatible_phase` - indicates
-     * that the deployment's phase is not suitable for rollback. - `incompatible_result` - indicates that the
-     * deployment's result is not suitable for rollback. - `exceeded_revision_limit` - indicates that the app has
-     * exceeded the rollback revision limits for its tier. - `app_pinned` - indicates that there is already a rollback
-     * in progress and the app is pinned. -…
+     * A code identifier that represents the failing condition. Failing conditions: -
+     * `incompatible_phase` - indicates that the deployment's phase is not suitable for rollback. -
+     * `incompatible_result` - indicates that the deployment's result is not suitable for
+     * rollback. - `exceeded_revision_limit` - indicates that the app has exceeded the rollback
+     * revision limits for its tier. - `app_pinned` - indicates that there is already a rollback in
+     * progress and the app is pinned. -…
      */
     val code: AppRollbackValidationConditionCodeEnum? = null,
-    /**
-     * A human-readable message describing the failing condition.
-     */
+    /** A human-readable message describing the failing condition. */
     val message: String? = null,
-    val components: List<String>? = null
+    val components: List<String>? = null,
 ) : SdkResource()
 
 /**
- * A code identifier that represents the failing condition. Failing conditions: - `incompatible_phase` - indicates that
- * the deployment's phase is not suitable for rollback. - `incompatible_result` - indicates that the deployment's result
- * is not suitable for rollback. - `exceeded_revision_limit` - indicates that the app has exceeded the rollback revision
- * limits for its tier. - `app_pinned` - indicates that there is already a rollback in progress and the app is pinned.
- * -…
+ * A code identifier that represents the failing condition. Failing conditions: -
+ * `incompatible_phase` - indicates that the deployment's phase is not suitable for rollback. -
+ * `incompatible_result` - indicates that the deployment's result is not suitable for rollback. -
+ * `exceeded_revision_limit` - indicates that the app has exceeded the rollback revision limits for
+ * its tier. - `app_pinned` - indicates that there is already a rollback in progress and the app is
+ * pinned. -…
  */
-class AppRollbackValidationConditionCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppRollbackValidationConditionCodeEnum && value == other.value
+class AppRollbackValidationConditionCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppRollbackValidationConditionCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INCOMPATIBLE_PHASE = AppRollbackValidationConditionCodeEnum("incompatible_phase")
-        @JvmField val INCOMPATIBLE_RESULT = AppRollbackValidationConditionCodeEnum("incompatible_result")
-        @JvmField val EXCEEDED_REVISION_LIMIT = AppRollbackValidationConditionCodeEnum("exceeded_revision_limit")
+        @JvmField
+        val INCOMPATIBLE_PHASE = AppRollbackValidationConditionCodeEnum("incompatible_phase")
+        @JvmField
+        val INCOMPATIBLE_RESULT = AppRollbackValidationConditionCodeEnum("incompatible_result")
+        @JvmField
+        val EXCEEDED_REVISION_LIMIT =
+            AppRollbackValidationConditionCodeEnum("exceeded_revision_limit")
         @JvmField val APP_PINNED = AppRollbackValidationConditionCodeEnum("app_pinned")
-        @JvmField val DATABASE_CONFIG_CONFLICT = AppRollbackValidationConditionCodeEnum("database_config_conflict")
+        @JvmField
+        val DATABASE_CONFIG_CONFLICT =
+            AppRollbackValidationConditionCodeEnum("database_config_conflict")
         @JvmField val REGION_CONFLICT = AppRollbackValidationConditionCodeEnum("region_conflict")
         @JvmField
-        val STATIC_SITE_REQUIRES_REBUILD = AppRollbackValidationConditionCodeEnum("static_site_requires_rebuild")
+        val STATIC_SITE_REQUIRES_REBUILD =
+            AppRollbackValidationConditionCodeEnum("static_site_requires_rebuild")
         @JvmField
-        val IMAGE_SOURCE_MISSING_DIGEST = AppRollbackValidationConditionCodeEnum("image_source_missing_digest")
+        val IMAGE_SOURCE_MISSING_DIGEST =
+            AppRollbackValidationConditionCodeEnum("image_source_missing_digest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppRollbackValidationConditionCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppRollbackValidationConditionCodeEnum(value)
     }
 }
 
 data class AppRouteSpec(
     /**
-     * (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across
-     * all components within an app.
+     * (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and
+     * must be unique across all components within an app.
      */
     val path: String? = null,
     /**
-     * An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path
-     * will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will
-     * have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
+     * An optional flag to preserve the path that is forwarded to the backend service. By default,
+     * the HTTP request path will be trimmed from the left when forwarded to the component. For
+     * example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`.
+     * If this value is `true`, the path will remain `/api/list`.
      */
-    @JsonProperty("preserve_path_prefix") val preservePathPrefix: Boolean? = null
+    @JsonProperty("preserve_path_prefix") val preservePathPrefix: Boolean? = null,
 ) : SdkResource()
 
 data class AppStaticSiteSpecCors(
-    /**
-     * The set of allowed CORS origins.
-     */
+    /** The set of allowed CORS origins. */
     @JsonProperty("allow_origins") val allowOrigins: List<AppsStringMatch>? = null,
     /**
      * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
      */
     @JsonProperty("allow_methods") val allowMethods: List<String>? = null,
     /**
-     * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+     * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers`
+     * header.
      */
     @JsonProperty("allow_headers") val allowHeaders: List<String>? = null,
     /**
@@ -358,21 +328,20 @@ data class AppStaticSiteSpecCors(
      */
     @JsonProperty("expose_headers") val exposeHeaders: List<String>? = null,
     /**
-     * An optional duration specifying how long browsers can cache the results of a preflight request. This configures
-     * the `Access-Control-Max-Age` header.
+     * An optional duration specifying how long browsers can cache the results of a preflight
+     * request. This configures the `Access-Control-Max-Age` header.
      */
     @JsonProperty("max_age") val maxAge: String? = null,
     /**
-     * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials
-     * mode is include. This configures the `Access-Control-Allow-Credentials` header.
+     * Whether browsers should expose the response to the client-side JavaScript code when the
+     * request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials`
+     * header.
      */
-    @JsonProperty("allow_credentials") val allowCredentials: Boolean? = null
+    @JsonProperty("allow_credentials") val allowCredentials: Boolean? = null,
 ) : SdkResource()
 
 data class AppStaticSiteSpec(
-    /**
-     * The name. Must be unique across all components within the same app.
-     */
+    /** The name. Must be unique across all components within the same app. */
     val name: String,
     val git: AppsGitSourceSpec? = null,
     val github: AppsGithubSourceSpec? = null,
@@ -380,65 +349,58 @@ data class AppStaticSiteSpec(
     val bitbucket: AppsBitbucketSourceSpec? = null,
     val image: AppsImageSourceSpec? = null,
     /**
-     * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
-     * Otherwise, App Platform will attempt to build it using buildpacks.
+     * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build
+     * this component. Otherwise, App Platform will attempt to build it using buildpacks.
      */
     @JsonProperty("dockerfile_path") val dockerfilePath: String? = null,
-    /**
-     * An optional build command to run while building this component from source.
-     */
+    /** An optional build command to run while building this component from source. */
     @JsonProperty("build_command") val buildCommand: String? = null,
-    /**
-     * An optional run command to override the component's default.
-     */
+    /** An optional run command to override the component's default. */
     @JsonProperty("run_command") val runCommand: String? = null,
     /**
-     * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
-     * build context. Must be relative to the root of the repo.
+     * An optional path to the working directory to use for the build. For Dockerfile builds, this
+     * will be used as the build context. Must be relative to the root of the repo.
      */
     @JsonProperty("source_dir") val sourceDir: String? = null,
-    /**
-     * A list of environment variables made available to the component.
-     */
+    /** A list of environment variables made available to the component. */
     val envs: List<AppVariableDefinition>? = null,
     /**
-     * An environment slug describing the type of this app. For a full list, please refer to the product documentation.
+     * An environment slug describing the type of this app. For a full list, please refer to the
+     * product documentation.
      */
     @JsonProperty("environment_slug") val environmentSlug: String? = null,
-    /**
-     * A list of configured log forwarding destinations.
-     */
-    @JsonProperty("log_destinations") val logDestinations: List<AppLogDestinationDefinition>? = null,
-    /**
-     * The name of the index document to use when serving this static site. Default: index.html
-     */
+    /** A list of configured log forwarding destinations. */
+    @JsonProperty("log_destinations")
+    val logDestinations: List<AppLogDestinationDefinition>? = null,
+    /** The name of the index document to use when serving this static site. Default: index.html */
     @JsonProperty("index_document") val indexDocument: String? = null,
     /**
-     * The name of the error document to use when serving this static site. Default: 404.html. If no such file exists
-     * within the built assets, App Platform will supply one.
+     * The name of the error document to use when serving this static site. Default: 404.html. If no
+     * such file exists within the built assets, App Platform will supply one.
      */
     @JsonProperty("error_document") val errorDocument: String? = null,
     /**
-     * The name of the document to use as the fallback for any requests to documents that are not found when serving
-     * this static site. Only 1 of `catchall_document` or `error_document` can be set.
+     * The name of the document to use as the fallback for any requests to documents that are not
+     * found when serving this static site. Only 1 of `catchall_document` or `error_document` can be
+     * set.
      */
     @JsonProperty("catchall_document") val catchallDocument: String? = null,
     /**
-     * An optional path to where the built assets will be located, relative to the build context. If not set, App
-     * Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
+     * An optional path to where the built assets will be located, relative to the build context. If
+     * not set, App Platform will automatically scan for these directory names: `_static`, `dist`,
+     * `public`, `build`.
      */
     @JsonProperty("output_dir") val outputDir: String? = null,
     val cors: AppStaticSiteSpecCors? = null,
     /**
-     * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+     * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this
+     * component.
      */
-    val routes: List<AppRouteSpec>? = null
+    val routes: List<AppRouteSpec>? = null,
 ) : SdkResource()
 
 data class AppVariableDefinition(
-    /**
-     * The variable name
-     */
+    /** The variable name */
     val key: String,
     /**
      * - RUN_TIME: Made available only at run-time - BUILD_TIME: Made available only at build-time -
@@ -446,25 +408,27 @@ data class AppVariableDefinition(
      */
     val scope: AppVariableDefinitionScopeEnum? = null,
     /**
-     * - GENERAL: A plain-text environment variable - SECRET: A secret encrypted environment variable
+     * - GENERAL: A plain-text environment variable - SECRET: A secret encrypted environment
+     *   variable
      */
     val type: AppVariableDefinitionTypeEnum? = null,
     /**
-     * The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions,
-     * the encrypted value should be used.
+     * The value. If the type is `SECRET`, the value will be encrypted on first submission. On
+     * following submissions, the encrypted value should be used.
      */
-    val value: String? = null
+    val value: String? = null,
 ) : SdkResource()
 
 /**
- * - RUN_TIME: Made available only at run-time - BUILD_TIME: Made available only at build-time - RUN_AND_BUILD_TIME:
- *   Made available at both build and run-time
+ * - RUN_TIME: Made available only at run-time - BUILD_TIME: Made available only at build-time -
+ *   RUN_AND_BUILD_TIME: Made available at both build and run-time
  */
-class AppVariableDefinitionScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppVariableDefinitionScopeEnum && value == other.value
+class AppVariableDefinitionScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppVariableDefinitionScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -475,18 +439,20 @@ class AppVariableDefinitionScopeEnum private constructor(
         @JvmField val RUN_AND_BUILD_TIME = AppVariableDefinitionScopeEnum("RUN_AND_BUILD_TIME")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppVariableDefinitionScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppVariableDefinitionScopeEnum(value)
     }
 }
 
 /**
  * - GENERAL: A plain-text environment variable - SECRET: A secret encrypted environment variable
  */
-class AppVariableDefinitionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppVariableDefinitionTypeEnum && value == other.value
+class AppVariableDefinitionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppVariableDefinitionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -495,6 +461,7 @@ class AppVariableDefinitionTypeEnum private constructor(
         @JvmField val SECRET = AppVariableDefinitionTypeEnum("SECRET")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppVariableDefinitionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppVariableDefinitionTypeEnum(value)
     }
 }

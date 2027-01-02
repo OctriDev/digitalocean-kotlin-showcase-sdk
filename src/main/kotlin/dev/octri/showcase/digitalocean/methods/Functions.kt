@@ -20,19 +20,23 @@ import dev.octri.showcase.digitalocean.models.TriggerResponse
 object Functions {
 
     /**
-     * Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
-     * `/v2/functions/namespaces`.
+     * Returns a list of namespaces associated with the current user. To get all namespaces, send a
+     * GET request to `/v2/functions/namespaces`.
      */
-    suspend fun functionsListNamespaces(clientConfig: ClientConfig, options: RequestOptions? = null): ListNamespaces {
+    suspend fun functionsListNamespaces(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ListNamespaces {
         return functionsListNamespacesWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [functionsListNamespaces], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [functionsListNamespaces], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun functionsListNamespacesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNamespaces> {
         return SdkClient.request<ListNamespaces>(
             SdkClient.RequestSpec(
@@ -41,20 +45,22 @@ object Functions {
                 config = clientConfig,
                 operationId = "functionsListNamespaces",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
-     * namespace is a collection of functions and their associated packages, triggers, and project specifications. To
-     * create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label` properties.
+     * Creates a new serverless functions namespace in the desired region and associates it with the
+     * provided label. A namespace is a collection of functions and their associated packages,
+     * triggers, and project specifications. To create a namespace, send a POST request to
+     * `/v2/functions/namespaces` with the `region` and `label` properties.
      *
      * @param region The datacenter region in which to create the namespace.
      * @param label The namespace's unique name.
@@ -63,19 +69,20 @@ object Functions {
         clientConfig: ClientConfig,
         region: String,
         label: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NamespaceCreated {
         return functionsCreateNamespaceWithRawResponse(clientConfig, region, label, options).data
     }
 
     /**
-     * [functionsCreateNamespace], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [functionsCreateNamespace], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun functionsCreateNamespaceWithRawResponse(
         clientConfig: ClientConfig,
         region: String,
         label: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NamespaceCreated> {
         return SdkClient.request<NamespaceCreated>(
             SdkClient.RequestSpec(
@@ -85,37 +92,41 @@ object Functions {
                 body = SdkClient.bodyMap("region" to region, "label" to label),
                 operationId = "functionsCreateNamespace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
+     * Gets the namespace details for the given namespace UUID. To get namespace details, send a GET
+     * request to `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
      *
      * @param namespaceId The ID of the namespace to be managed.
      */
     suspend fun functionsGetNamespace(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NamespaceCreated {
         return functionsGetNamespaceWithRawResponse(clientConfig, namespaceId, options).data
     }
 
-    /** [functionsGetNamespace], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsGetNamespace], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun functionsGetNamespaceWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NamespaceCreated> {
         return SdkClient.request<NamespaceCreated>(
             SdkClient.RequestSpec(
@@ -125,23 +136,25 @@ object Functions {
                 config = clientConfig,
                 operationId = "functionsGetNamespace",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
-     * packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the namespace are
-     * not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted for reporting
-     * purposes. To delete namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A successful
+     * Deletes the given namespace. When a namespace is deleted all assets, in the namespace are
+     * deleted, this includes packages, functions and triggers. Deleting a namespace is a
+     * destructive operation and assets in the namespace are not recoverable after deletion. Some
+     * metadata is retained, such as activations, or soft deleted for reporting purposes. To delete
+     * namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A successful
      * deletion returns a 204 response.
      *
      * @param namespaceId The ID of the namespace to be managed.
@@ -149,18 +162,19 @@ object Functions {
     suspend fun functionsDeleteNamespace(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return functionsDeleteNamespaceWithRawResponse(clientConfig, namespaceId, options).data
     }
 
     /**
-     * [functionsDeleteNamespace], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [functionsDeleteNamespace], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun functionsDeleteNamespaceWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -171,36 +185,40 @@ object Functions {
                 operationId = "functionsDeleteNamespace",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET
-     * request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
+     * Returns a list of triggers associated with the current user and namespace. To get all
+     * triggers, send a GET request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
      *
      * @param namespaceId The ID of the namespace to be managed.
      */
     suspend fun functionsListTriggers(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTriggers {
         return functionsListTriggersWithRawResponse(clientConfig, namespaceId, options).data
     }
 
-    /** [functionsListTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsListTriggers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun functionsListTriggersWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTriggers> {
         return SdkClient.request<ListTriggers>(
             SdkClient.RequestSpec(
@@ -210,30 +228,29 @@ object Functions {
                 config = clientConfig,
                 operationId = "functionsListTriggers",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
-     * `scheduled_details` properties.
+     * Creates a new trigger for a given function in a namespace. To create a trigger, send a POST
+     * request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`,
+     * `type`, `is_enabled` and `scheduled_details` properties.
      *
      * @param namespaceId The ID of the namespace to be managed.
      * @param name The trigger's unique name within the namespace.
      * @param function Name of function(action) that exists in the given namespace.
-     * @param type One of different type of triggers. Currently only SCHEDULED is
-     *   supported.
+     * @param type One of different type of triggers. Currently only SCHEDULED is supported.
      * @param isEnabled Indicates weather the trigger is paused or unpaused.
-     * @param scheduledDetails Trigger details for SCHEDULED type, where body is
-     *   optional.
+     * @param scheduledDetails Trigger details for SCHEDULED type, where body is optional.
      */
     suspend fun functionsCreateTrigger(
         clientConfig: ClientConfig,
@@ -243,21 +260,25 @@ object Functions {
         type: String,
         isEnabled: Boolean,
         scheduledDetails: ScheduledDetails,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
         return functionsCreateTriggerWithRawResponse(
-            clientConfig,
-            namespaceId,
-            name,
-            function,
-            type,
-            isEnabled,
-            scheduledDetails,
-            options
-        ).data
+                clientConfig,
+                namespaceId,
+                name,
+                function,
+                type,
+                isEnabled,
+                scheduledDetails,
+                options,
+            )
+            .data
     }
 
-    /** [functionsCreateTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsCreateTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun functionsCreateTriggerWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
@@ -266,7 +287,7 @@ object Functions {
         type: String,
         isEnabled: Boolean,
         scheduledDetails: ScheduledDetails,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggerResponse> {
         return SdkClient.request<TriggerResponse>(
             SdkClient.RequestSpec(
@@ -274,24 +295,26 @@ object Functions {
                 "/v2/functions/namespaces" +
                     "/${SdkClient.encodePathSegment(namespaceId, name = "namespace_id")}/triggers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "function" to function,
-                    "type" to type,
-                    "is_enabled" to isEnabled,
-                    "scheduled_details" to scheduledDetails
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "function" to function,
+                        "type" to type,
+                        "is_enabled" to isEnabled,
+                        "scheduled_details" to scheduledDetails,
+                    ),
                 operationId = "functionsCreateTrigger",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -307,17 +330,21 @@ object Functions {
         clientConfig: ClientConfig,
         namespaceId: String,
         triggerName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
-        return functionsGetTriggerWithRawResponse(clientConfig, namespaceId, triggerName, options).data
+        return functionsGetTriggerWithRawResponse(clientConfig, namespaceId, triggerName, options)
+            .data
     }
 
-    /** [functionsGetTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsGetTrigger], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun functionsGetTriggerWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
         triggerName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggerResponse> {
         return SdkClient.request<TriggerResponse>(
             SdkClient.RequestSpec(
@@ -328,27 +355,27 @@ object Functions {
                 config = clientConfig,
                 operationId = "functionsGetTrigger",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * Updates the details of the given trigger. To update a trigger, send a PUT request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
-     * `scheduled_details` properties.
+     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the
+     * `is_enabled ` or `scheduled_details` properties.
      *
      * @param namespaceId The ID of the namespace to be managed.
      * @param triggerName The name of the trigger to be managed.
      * @param isEnabled Indicates weather the trigger is paused or unpaused.
-     * @param scheduledDetails Trigger details for SCHEDULED type, where body is
-     *   optional.
+     * @param scheduledDetails Trigger details for SCHEDULED type, where body is optional.
      */
     suspend fun functionsUpdateTrigger(
         clientConfig: ClientConfig,
@@ -356,26 +383,30 @@ object Functions {
         triggerName: String,
         isEnabled: Boolean? = null,
         scheduledDetails: ScheduledDetails? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
         return functionsUpdateTriggerWithRawResponse(
-            clientConfig,
-            namespaceId,
-            triggerName,
-            isEnabled,
-            scheduledDetails,
-            options
-        ).data
+                clientConfig,
+                namespaceId,
+                triggerName,
+                isEnabled,
+                scheduledDetails,
+                options,
+            )
+            .data
     }
 
-    /** [functionsUpdateTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsUpdateTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun functionsUpdateTriggerWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
         triggerName: String,
         isEnabled: Boolean? = null,
         scheduledDetails: ScheduledDetails? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggerResponse> {
         return SdkClient.request<TriggerResponse>(
             SdkClient.RequestSpec(
@@ -384,25 +415,30 @@ object Functions {
                     "/${SdkClient.encodePathSegment(namespaceId, name = "namespace_id")}/triggers" +
                     "/${SdkClient.encodePathSegment(triggerName, name = "trigger_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("is_enabled" to SdkClient.omitIfNull(isEnabled), "scheduled_details" to
-                        SdkClient.omitIfNull(scheduledDetails)),
+                body =
+                    SdkClient.bodyMap(
+                        "is_enabled" to SdkClient.omitIfNull(isEnabled),
+                        "scheduled_details" to SdkClient.omitIfNull(scheduledDetails),
+                    ),
                 operationId = "functionsUpdateTrigger",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
      * Deletes the given trigger. To delete trigger, send a DELETE request to
-     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204 response.
+     * `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion
+     * returns a 204 response.
      *
      * @param namespaceId The ID of the namespace to be managed.
      * @param triggerName The name of the trigger to be managed.
@@ -411,17 +447,26 @@ object Functions {
         clientConfig: ClientConfig,
         namespaceId: String,
         triggerName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return functionsDeleteTriggerWithRawResponse(clientConfig, namespaceId, triggerName, options).data
+        return functionsDeleteTriggerWithRawResponse(
+                clientConfig,
+                namespaceId,
+                triggerName,
+                options,
+            )
+            .data
     }
 
-    /** [functionsDeleteTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsDeleteTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun functionsDeleteTriggerWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
         triggerName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -433,36 +478,40 @@ object Functions {
                 operationId = "functionsDeleteTrigger",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
-     * `/v2/functions/namespaces/{namespace_id}/keys`.
+     * Lists all access keys for a serverless functions namespace. To list access keys, send a GET
+     * request to `/v2/functions/namespaces/{namespace_id}/keys`.
      *
      * @param namespaceId The ID of the namespace to be managed.
      */
     suspend fun functionsAccessKeyList(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessKeyList {
         return functionsAccessKeyListWithRawResponse(clientConfig, namespaceId, options).data
     }
 
-    /** [functionsAccessKeyList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [functionsAccessKeyList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun functionsAccessKeyListWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessKeyList> {
         return SdkClient.request<AccessKeyList>(
             SdkClient.RequestSpec(
@@ -472,47 +521,57 @@ object Functions {
                 config = clientConfig,
                 operationId = "functionsAccessKeyList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a new access key for a serverless functions namespace. The access key can be used to authenticate
-     * requests to the namespace's functions. The secret key is only returned once upon creation. To create an access
-     * key, send a POST request to `/v2/functions/namespaces/{namespace_id}/keys`.
+     * Creates a new access key for a serverless functions namespace. The access key can be used to
+     * authenticate requests to the namespace's functions. The secret key is only returned once upon
+     * creation. To create an access key, send a POST request to
+     * `/v2/functions/namespaces/{namespace_id}/keys`.
      *
      * @param namespaceId The ID of the namespace to be managed.
      * @param name The access key's name.
-     * @param expiresIn The duration after which the access key expires, specified as
-     *   a human-readable duration string in the format `<int>h` (hours) or `<int>d`
-     *   (days). Minimum value is `1h`. If omitted, the key will never expire.
+     * @param expiresIn The duration after which the access key expires, specified as a
+     *   human-readable duration string in the format `<int>h` (hours) or `<int>d` (days). Minimum
+     *   value is `1h`. If omitted, the key will never expire.
      */
     suspend fun functionsAccessKeyCreate(
         clientConfig: ClientConfig,
         namespaceId: String,
         name: String,
         expiresIn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessKeyCreate {
-        return functionsAccessKeyCreateWithRawResponse(clientConfig, namespaceId, name, expiresIn, options).data
+        return functionsAccessKeyCreateWithRawResponse(
+                clientConfig,
+                namespaceId,
+                name,
+                expiresIn,
+                options,
+            )
+            .data
     }
 
     /**
-     * [functionsAccessKeyCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [functionsAccessKeyCreate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun functionsAccessKeyCreateWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
         name: String,
         expiresIn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessKeyCreate> {
         return SdkClient.request<AccessKeyCreate>(
             SdkClient.RequestSpec(
@@ -520,25 +579,30 @@ object Functions {
                 "/v2/functions/namespaces" +
                     "/${SdkClient.encodePathSegment(namespaceId, name = "namespace_id")}/keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "expires_in" to SdkClient.omitIfNull(expiresIn)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "expires_in" to SdkClient.omitIfNull(expiresIn),
+                    ),
                 operationId = "functionsAccessKeyCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT
-     * request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+     * Updates the name of an access key for a serverless functions namespace. To update an access
+     * key, send a PUT request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
      *
      * @param namespaceId The ID of the namespace to be managed.
      * @param keyId The ID of the access key to be managed.
@@ -549,20 +613,28 @@ object Functions {
         namespaceId: String,
         keyId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessKeyUpdate {
-        return functionsAccessKeyUpdateWithRawResponse(clientConfig, namespaceId, keyId, name, options).data
+        return functionsAccessKeyUpdateWithRawResponse(
+                clientConfig,
+                namespaceId,
+                keyId,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [functionsAccessKeyUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [functionsAccessKeyUpdate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun functionsAccessKeyUpdateWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
         keyId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccessKeyUpdate> {
         return SdkClient.request<AccessKeyUpdate>(
             SdkClient.RequestSpec(
@@ -574,22 +646,23 @@ object Functions {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "functionsAccessKeyUpdate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
-     * `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+     * Deletes an access key for a serverless functions namespace. To delete an access key, send a
+     * DELETE request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
      *
      * @param namespaceId The ID of the namespace to be managed.
      * @param keyId The ID of the access key to be managed.
@@ -598,19 +671,21 @@ object Functions {
         clientConfig: ClientConfig,
         namespaceId: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return functionsAccessKeyDeleteWithRawResponse(clientConfig, namespaceId, keyId, options).data
+        return functionsAccessKeyDeleteWithRawResponse(clientConfig, namespaceId, keyId, options)
+            .data
     }
 
     /**
-     * [functionsAccessKeyDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [functionsAccessKeyDelete], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun functionsAccessKeyDeleteWithRawResponse(
         clientConfig: ClientConfig,
         namespaceId: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -621,15 +696,15 @@ object Functions {
                 config = clientConfig,
                 operationId = "functionsAccessKeyDelete",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

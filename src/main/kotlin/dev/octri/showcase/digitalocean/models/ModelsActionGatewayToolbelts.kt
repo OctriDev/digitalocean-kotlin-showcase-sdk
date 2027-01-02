@@ -5,16 +5,10 @@ package dev.octri.showcase.digitalocean.models
 
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * One page of your team's toolbelts.
- */
+/** One page of your team's toolbelts. */
 data class ToolbeltsResponse(
-    /**
-     * Toolbelts sorted by name.
-     */
+    /** Toolbelts sorted by name. */
     val toolbelts: List<ToolbeltSummary>? = null,
-    /**
-     * Paging applied to this response and the total number of toolbelts.
-     */
-    val pagination: Pagination? = null
+    /** Paging applied to this response and the total number of toolbelts. */
+    val pagination: Pagination? = null,
 ) : SdkResource()

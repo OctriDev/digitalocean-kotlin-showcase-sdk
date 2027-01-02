@@ -8,5 +8,5 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class TokensList(
     val meta: MetaMeta,
     val tokens: List<DedicatedInferenceAccessToken>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

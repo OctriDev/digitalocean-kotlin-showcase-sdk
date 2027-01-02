@@ -18,36 +18,38 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A reference to a span field, used in filters and `orderBy`.
- */
+/** A reference to a span field, used in filters and `orderBy`. */
 data class TracesFieldRef(
     /**
-     * The field name. Without `scope`, these names (case-insensitive) resolve to built-in span columns: `traceId`
-     * (`trace.id`, `trace_id`), `spanId` (`span.id`, `span_id`), `parentSpanId` (`parent.span.id`, `parent_span_id`),
-     * `startTime` (`start_time`, `timestamp`), `endTime` (`end_time`), `durationNs` (`duration`, in nanoseconds),
-     * `name` (`span.name`), `kind` (`span.kind`), `statusCode` (`status.code`, `status_code`), `statusMessage`
+     * The field name. Without `scope`, these names (case-insensitive) resolve to built-in span
+     * columns: `traceId` (`trace.id`, `trace_id`), `spanId` (`span.id`, `span_id`), `parentSpanId`
+     * (`parent.span.id`, `parent_span_id`), `startTime` (`start_time`, `timestamp`), `endTime`
+     * (`end_time`), `durationNs` (`duration`, in nanoseconds), `name` (`span.name`), `kind`
+     * (`span.kind`), `statusCode` (`status.code`, `status_code`), `statusMessage`
      * (`status.message`, `status_message`), and…
      */
     val name: String,
     /**
-     * Restricts the lookup to one attribute map (case-insensitive). `resource` (or `resource.attributes`) reads
-     * resource attributes; `attribute` (or `attributes`, `span.attributes`) reads span attributes. Omit to use the
-     * built-in column mapping described for `name`. Ignored in traces `orderBy`.
+     * Restricts the lookup to one attribute map (case-insensitive). `resource` (or
+     * `resource.attributes`) reads resource attributes; `attribute` (or `attributes`,
+     * `span.attributes`) reads span attributes. Omit to use the built-in column mapping described
+     * for `name`. Ignored in traces `orderBy`.
      */
-    val scope: TracesFieldRefScopeEnum? = null
+    val scope: TracesFieldRefScopeEnum? = null,
 ) : SdkResource()
 
 /**
- * Restricts the lookup to one attribute map (case-insensitive). `resource` (or `resource.attributes`) reads resource
- * attributes; `attribute` (or `attributes`, `span.attributes`) reads span attributes. Omit to use the built-in column
- * mapping described for `name`. Ignored in traces `orderBy`.
+ * Restricts the lookup to one attribute map (case-insensitive). `resource` (or
+ * `resource.attributes`) reads resource attributes; `attribute` (or `attributes`,
+ * `span.attributes`) reads span attributes. Omit to use the built-in column mapping described for
+ * `name`. Ignored in traces `orderBy`.
  */
-class TracesFieldRefScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesFieldRefScopeEnum && value == other.value
+class TracesFieldRefScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesFieldRefScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,59 +61,59 @@ class TracesFieldRefScopeEnum private constructor(
         @JvmField val SPAN_ATTRIBUTES = TracesFieldRefScopeEnum("span.attributes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesFieldRefScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesFieldRefScopeEnum(value)
     }
 }
 
 /**
- * A node in a traces filter tree. Every node is the same flat object; `type` selects which other properties apply: -
- * `condition` (default when `type` is omitted): compares `field` to `value` using `operator`. - `and` / `or`: combines
- * the nodes in `expressions` (1 to 32 children). - `not`: negates the single node in `expressions` (exactly one child). -
- * `text_search`: case-insensitive substring match of `query` against the span name, service name, and span status
+ * A node in a traces filter tree. Every node is the same flat object; `type` selects which other
+ * properties apply: - `condition` (default when `type` is omitted): compares `field` to `value`
+ * using `operator`. - `and` / `or`: combines the nodes in `expressions` (1 to 32 children). -
+ * `not`: negates the single node in `expressions` (exactly one child). - `text_search`:
+ * case-insensitive substring match of `query` against the span name, service name, and span status
  * message. A…
  */
 data class TracesFilterExpression(
-    /**
-     * The node type. Matching is case-insensitive.
-     */
+    /** The node type. Matching is case-insensitive. */
     val type: TracesFilterExpressionTypeEnum? = null,
     /**
-     * Child nodes for `and`, `or`, and `not`. `and` and `or` accept 1 to 32 children; `not` requires exactly one.
+     * Child nodes for `and`, `or`, and `not`. `and` and `or` accept 1 to 32 children; `not`
+     * requires exactly one.
      */
     val expressions: List<TracesFilterExpression>? = null,
-    /**
-     * A reference to a span field, used in filters and `orderBy`.
-     */
+    /** A reference to a span field, used in filters and `orderBy`. */
     @JsonProperty("field") val `field`: TracesFieldRef? = null,
     /**
-     * The comparison operator for a `condition` node. Matching is case-insensitive, and the symbol forms `=`, `!=`,
-     * `>`, `>=`, `<`, and `<=` are accepted as aliases for `eq`, `neq`, `gt`, `gte`, `lt`, and `lte`. `exists` matches
-     * spans where the field is present and non-empty and ignores `value`. `in` requires an array `value` with 1 to 100
-     * entries. `neq` on string fields also matches spans where the field is absent.
+     * The comparison operator for a `condition` node. Matching is case-insensitive, and the symbol
+     * forms `=`, `!=`, `>`, `>=`, `<`, and `<=` are accepted as aliases for `eq`, `neq`, `gt`,
+     * `gte`, `lt`, and `lte`. `exists` matches spans where the field is present and non-empty and
+     * ignores `value`. `in` requires an array `value` with 1 to 100 entries. `neq` on string fields
+     * also matches spans where the field is absent.
      */
     val operator: TracesFilterExpressionOperatorEnum? = null,
     /**
-     * The comparison value for a filter `condition`. Pass either a bare JSON literal (string, number, boolean, or array
-     * for `in`) or a typed object `{"type": "...", "value": ...}`. String values are coerced to the field's type:
-     * numeric fields such as `durationNs` parse the string as a number, and time fields such as `startTime` accept the
-     * same absolute formats as `timeRange` (RFC3339 or Unix seconds/milliseconds/microseconds/nanoseconds).
+     * The comparison value for a filter `condition`. Pass either a bare JSON literal (string,
+     * number, boolean, or array for `in`) or a typed object `{"type": "...", "value": ...}`. String
+     * values are coerced to the field's type: numeric fields such as `durationNs` parse the string
+     * as a number, and time fields such as `startTime` accept the same absolute formats as
+     * `timeRange` (RFC3339 or Unix seconds/milliseconds/microseconds/nanoseconds).
      */
     val value: TracesFilterValue? = null,
     /**
-     * The search string for a `text_search` node. Leading and trailing whitespace is trimmed; the trimmed string must
-     * be non-empty.
+     * The search string for a `text_search` node. Leading and trailing whitespace is trimmed; the
+     * trimmed string must be non-empty.
      */
-    val query: String? = null
+    val query: String? = null,
 ) : SdkResource()
 
-/**
- * The node type. Matching is case-insensitive.
- */
-class TracesFilterExpressionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesFilterExpressionTypeEnum && value == other.value
+/** The node type. Matching is case-insensitive. */
+class TracesFilterExpressionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesFilterExpressionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -123,21 +125,24 @@ class TracesFilterExpressionTypeEnum private constructor(
         @JvmField val TEXT_SEARCH = TracesFilterExpressionTypeEnum("text_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesFilterExpressionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesFilterExpressionTypeEnum(value)
     }
 }
 
 /**
- * The comparison operator for a `condition` node. Matching is case-insensitive, and the symbol forms `=`, `!=`, `>`,
- * `>=`, `<`, and `<=` are accepted as aliases for `eq`, `neq`, `gt`, `gte`, `lt`, and `lte`. `exists` matches spans
- * where the field is present and non-empty and ignores `value`. `in` requires an array `value` with 1 to 100 entries.
- * `neq` on string fields also matches spans where the field is absent.
+ * The comparison operator for a `condition` node. Matching is case-insensitive, and the symbol
+ * forms `=`, `!=`, `>`, `>=`, `<`, and `<=` are accepted as aliases for `eq`, `neq`, `gt`, `gte`,
+ * `lt`, and `lte`. `exists` matches spans where the field is present and non-empty and ignores
+ * `value`. `in` requires an array `value` with 1 to 100 entries. `neq` on string fields also
+ * matches spans where the field is absent.
  */
-class TracesFilterExpressionOperatorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesFilterExpressionOperatorEnum && value == other.value
+class TracesFilterExpressionOperatorEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesFilterExpressionOperatorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -152,21 +157,25 @@ class TracesFilterExpressionOperatorEnum private constructor(
         @JvmField val LTE = TracesFilterExpressionOperatorEnum("lte")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesFilterExpressionOperatorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesFilterExpressionOperatorEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TracesFilterValueWithTypeString(
     val type: TracesFilterValueWithTypeStringTypeEnum,
-    val value: TracesFilterValueWithTypeStringValue
+    val value: TracesFilterValueWithTypeStringValue,
 ) : SdkResource(), TracesFilterValue
 
-class TracesFilterValueWithTypeStringTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesFilterValueWithTypeStringTypeEnum && value == other.value
+class TracesFilterValueWithTypeStringTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesFilterValueWithTypeStringTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,21 +185,24 @@ class TracesFilterValueWithTypeStringTypeEnum private constructor(
         @JvmField val BOOL = TracesFilterValueWithTypeStringTypeEnum("bool")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesFilterValueWithTypeStringTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesFilterValueWithTypeStringTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TracesFilterValueStringArray(
     val type: TracesFilterValueStringArrayTypeEnum,
-    val value: List<String>
+    val value: List<String>,
 ) : SdkResource(), TracesFilterValue
 
-class TracesFilterValueStringArrayTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesFilterValueStringArrayTypeEnum && value == other.value
+class TracesFilterValueStringArrayTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesFilterValueStringArrayTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -198,15 +210,17 @@ class TracesFilterValueStringArrayTypeEnum private constructor(
         @JvmField val STRING_ARRAY = TracesFilterValueStringArrayTypeEnum("string_array")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesFilterValueStringArrayTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesFilterValueStringArrayTypeEnum(value)
     }
 }
 
 /**
- * The comparison value for a filter `condition`. Pass either a bare JSON literal (string, number, boolean, or array for
- * `in`) or a typed object `{"type": "...", "value": ...}`. String values are coerced to the field's type: numeric
- * fields such as `durationNs` parse the string as a number, and time fields such as `startTime` accept the same
- * absolute formats as `timeRange` (RFC3339 or Unix seconds/milliseconds/microseconds/nanoseconds).
+ * The comparison value for a filter `condition`. Pass either a bare JSON literal (string, number,
+ * boolean, or array for `in`) or a typed object `{"type": "...", "value": ...}`. String values are
+ * coerced to the field's type: numeric fields such as `durationNs` parse the string as a number,
+ * and time fields such as `startTime` accept the same absolute formats as `timeRange` (RFC3339 or
+ * Unix seconds/milliseconds/microseconds/nanoseconds).
  */
 @JsonDeserialize(using = TracesFilterValue.Deserializer::class)
 sealed interface TracesFilterValue {
@@ -218,40 +232,61 @@ sealed interface TracesFilterValue {
         ): TracesFilterValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out TracesFilterValue>> = listOf(
-                TracesFilterValueWithTypeString::class.java,
-                TracesFilterValueStringArray::class.java
-            )
-            dev.octri.showcase.digitalocean.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<TracesFilterValueItem>>() {})
+            val objectTypes: List<Class<out TracesFilterValue>> =
+                listOf(
+                    TracesFilterValueWithTypeString::class.java,
+                    TracesFilterValueStringArray::class.java,
                 )
-                else -> throw MismatchedInputException.from(
-                    parser, TracesFilterValue::class.java, "no TracesFilterValue branch accepts this payload")
+            dev.octri.showcase.digitalocean.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<TracesFilterValueItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TracesFilterValue::class.java,
+                        "no TracesFilterValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : TracesFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : TracesFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : TracesFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<TracesFilterValueItem>) : TracesFilterValue
 
     companion object {
         fun of(value: String): TracesFilterValue = StringValue(value)
+
         fun of(value: Double): TracesFilterValue = DoubleValue(value)
+
         fun of(value: Boolean): TracesFilterValue = BooleanValue(value)
+
         fun of(value: List<TracesFilterValueItem>): TracesFilterValue = ListValue(value)
     }
 }
@@ -267,27 +302,39 @@ sealed interface TracesFilterValueItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, TracesFilterValueItem::class.java, "no TracesFilterValueItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TracesFilterValueItem::class.java,
+                        "no TracesFilterValueItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : TracesFilterValueItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : TracesFilterValueItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : TracesFilterValueItem
 
     companion object {
         fun of(value: String): TracesFilterValueItem = StringValue(value)
+
         fun of(value: Double): TracesFilterValueItem = DoubleValue(value)
+
         fun of(value: Boolean): TracesFilterValueItem = BooleanValue(value)
     }
 }
@@ -303,59 +350,66 @@ sealed interface TracesFilterValueWithTypeStringValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    TracesFilterValueWithTypeStringValue::class.java,
-                    "no TracesFilterValueWithTypeStringValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TracesFilterValueWithTypeStringValue::class.java,
+                        "no TracesFilterValueWithTypeStringValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : TracesFilterValueWithTypeStringValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : TracesFilterValueWithTypeStringValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : TracesFilterValueWithTypeStringValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        TracesFilterValueWithTypeStringValue
 
     companion object {
         fun of(value: String): TracesFilterValueWithTypeStringValue = StringValue(value)
+
         fun of(value: Double): TracesFilterValueWithTypeStringValue = DoubleValue(value)
+
         fun of(value: Boolean): TracesFilterValueWithTypeStringValue = BooleanValue(value)
     }
 }
 
 /**
- * A sort clause for traces search results. Supported `field.name` values (case-insensitive) are `started` (aliases
- * `startTime`, `start_time`, `timestamp`), `durationNs` (`duration`), `serviceName` (`service.name`, `service_name`),
- * `traceId` (`trace.id`, `trace_id`), `errorCount` (`error_count`), `spanCount` (`span_count`), and `status`. Any other
- * name returns `400`. Sorting by `started` is exact. For every other field, the server first selects the most recent
- * matching traces…
+ * A sort clause for traces search results. Supported `field.name` values (case-insensitive) are
+ * `started` (aliases `startTime`, `start_time`, `timestamp`), `durationNs` (`duration`),
+ * `serviceName` (`service.name`, `service_name`), `traceId` (`trace.id`, `trace_id`), `errorCount`
+ * (`error_count`), `spanCount` (`span_count`), and `status`. Any other name returns `400`. Sorting
+ * by `started` is exact. For every other field, the server first selects the most recent matching
+ * traces…
  */
 data class TracesOrderBy(
-    /**
-     * A reference to a span field, used in filters and `orderBy`.
-     */
+    /** A reference to a span field, used in filters and `orderBy`. */
     @JsonProperty("field") val `field`: TracesFieldRef,
-    /**
-     * The sort direction (case-insensitive). Defaults to `desc`.
-     */
-    val direction: TracesOrderByDirectionEnum? = null
+    /** The sort direction (case-insensitive). Defaults to `desc`. */
+    val direction: TracesOrderByDirectionEnum? = null,
 ) : SdkResource()
 
-/**
- * The sort direction (case-insensitive). Defaults to `desc`.
- */
-class TracesOrderByDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesOrderByDirectionEnum && value == other.value
+/** The sort direction (case-insensitive). Defaults to `desc`. */
+class TracesOrderByDirectionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesOrderByDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -364,152 +418,116 @@ class TracesOrderByDirectionEnum private constructor(
         @JvmField val DESC = TracesOrderByDirectionEnum("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesOrderByDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesOrderByDirectionEnum(value)
     }
 }
 
 /**
- * Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore` in the response to tell
- * whether more traces matched, and narrow the time range or filter to see them.
+ * Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore` in
+ * the response to tell whether more traces matched, and narrow the time range or filter to see
+ * them.
  */
 data class TracesPaginationRequest(
     /**
-     * Maximum number of traces to return. Omitted or `0` uses the default of 100. Negative values or values above 1000
-     * return `400`; they are not clamped.
+     * Maximum number of traces to return. Omitted or `0` uses the default of 100. Negative values
+     * or values above 1000 return `400`; they are not clamped.
      */
     val limit: Int? = null
 ) : SdkResource()
 
-/**
- * Pagination response.
- */
+/** Pagination response. */
 data class TracesPaginationResponse(
-    /**
-     * Whether more results matched the query than were returned.
-     */
+    /** Whether more results matched the query than were returned. */
     val hasMore: Boolean
 ) : SdkResource()
 
-/**
- * Request body for searching traces. Unknown properties are rejected.
- */
+/** Request body for searching traces. Unknown properties are rejected. */
 data class TracesSearchRequest(
     /**
-     * An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must not
-     * exceed 7 days (`168h`).
+     * An inclusive query time window. Both bounds are required, `from` must not be after `to`, and
+     * the window must not exceed 7 days (`168h`).
      */
     val timeRange: TracesTimeRange,
     /**
-     * A node in a traces filter tree. Every node is the same flat object; `type` selects which other properties apply: -
-     * `condition` (default when `type` is omitted): compares `field` to `value` using `operator`. - `and` / `or`:
-     * combines the nodes in `expressions` (1 to 32 children). - `not`: negates the single node in `expressions`
-     * (exactly one child). - `text_search`: case-insensitive substring match of `query` against the span name, service
+     * A node in a traces filter tree. Every node is the same flat object; `type` selects which
+     * other properties apply: - `condition` (default when `type` is omitted): compares `field` to
+     * `value` using `operator`. - `and` / `or`: combines the nodes in `expressions` (1 to 32
+     * children). - `not`: negates the single node in `expressions` (exactly one child). -
+     * `text_search`: case-insensitive substring match of `query` against the span name, service
      * name, and span status message. A…
      */
     val filter: TracesFilterExpression? = null,
-    /**
-     * Sort clauses applied in order. Defaults to `started` descending.
-     */
+    /** Sort clauses applied in order. Defaults to `started` descending. */
     val orderBy: List<TracesOrderBy>? = null,
     /**
-     * Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore` in the response to
-     * tell whether more traces matched, and narrow the time range or filter to see them.
+     * Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore`
+     * in the response to tell whether more traces matched, and narrow the time range or filter to
+     * see them.
      */
-    val pagination: TracesPaginationRequest? = null
+    val pagination: TracesPaginationRequest? = null,
 ) : SdkResource()
 
-/**
- * Response body for a traces search.
- */
+/** Response body for a traces search. */
 data class TracesSearchResponse(
-    /**
-     * Matching traces. Empty when no traces match.
-     */
+    /** Matching traces. Empty when no traces match. */
     val data: List<TracesTraceSummary>,
-    /**
-     * Pagination response.
-     */
-    val pagination: TracesPaginationResponse
+    /** Pagination response. */
+    val pagination: TracesPaginationResponse,
 ) : SdkResource()
 
-/**
- * A single span belonging to a trace.
- */
+/** A single span belonging to a trace. */
 data class TracesSpanRecord(
-    /**
-     * The trace this span belongs to.
-     */
+    /** The trace this span belongs to. */
     val traceId: String,
-    /**
-     * The span identifier.
-     */
+    /** The span identifier. */
     val spanId: String,
-    /**
-     * The parent span identifier. Omitted for the root span.
-     */
+    /** The parent span identifier. Omitted for the root span. */
     val parentSpanId: String? = null,
-    /**
-     * The span start time.
-     */
+    /** The span start time. */
     val startTime: OffsetDateTime? = null,
-    /**
-     * The span end time.
-     */
+    /** The span end time. */
     val endTime: OffsetDateTime? = null,
-    /**
-     * Span duration in nanoseconds.
-     */
+    /** Span duration in nanoseconds. */
     val durationNs: Long? = null,
-    /**
-     * The span name, typically the operation being performed.
-     */
+    /** The span name, typically the operation being performed. */
     val name: String? = null,
-    /**
-     * The OpenTelemetry span kind as a string, for example `Server`, `Client`, or `Internal`.
-     */
+    /** The OpenTelemetry span kind as a string, for example `Server`, `Client`, or `Internal`. */
     val kind: String? = null,
-    /**
-     * The OpenTelemetry span status code as a string: `Unset`, `Ok`, or `Error`.
-     */
+    /** The OpenTelemetry span status code as a string: `Unset`, `Ok`, or `Error`. */
     val statusCode: String? = null,
-    /**
-     * The status description. Omitted when empty.
-     */
+    /** The status description. Omitted when empty. */
     val statusMessage: String? = null,
     /**
-     * The service that emitted the span. Omitted when the span has no service.name resource attribute.
+     * The service that emitted the span. Omitted when the span has no service.name resource
+     * attribute.
      */
     val serviceName: String? = null,
-    /**
-     * Resource attributes associated with the span.
-     */
+    /** Resource attributes associated with the span. */
     val resource: Map<String, String>? = null,
-    /**
-     * Span attributes. Omitted when empty.
-     */
-    val attributes: Map<String, String>? = null
+    /** Span attributes. Omitted when empty. */
+    val attributes: Map<String, String>? = null,
 ) : SdkResource()
 
-/**
- * A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used.
- */
+/** A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used. */
 data class TracesTimeInstant(
     /**
-     * An absolute timestamp, either RFC3339 (with optional fractional seconds) or a Unix epoch integer as a decimal
-     * string. Epoch precision is inferred from magnitude: seconds, milliseconds, microseconds, or nanoseconds.
+     * An absolute timestamp, either RFC3339 (with optional fractional seconds) or a Unix epoch
+     * integer as a decimal string. Epoch precision is inferred from magnitude: seconds,
+     * milliseconds, microseconds, or nanoseconds.
      */
     val absolute: String? = null,
     /**
-     * A time relative to now. Use `now` for the current time, a bare duration such as `15m` or `24h` to look back from
-     * now, or an offset such as `now-2h` or `now+30m`. Supported units are `s`, `m`, `h`, `d`, and `w`; decimal amounts
-     * such as `1.5h` are allowed.
+     * A time relative to now. Use `now` for the current time, a bare duration such as `15m` or
+     * `24h` to look back from now, or an offset such as `now-2h` or `now+30m`. Supported units are
+     * `s`, `m`, `h`, `d`, and `w`; decimal amounts such as `1.5h` are allowed.
      */
-    val relative: String? = null
+    val relative: String? = null,
 ) : SdkResource()
 
 /**
- * An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must not
- * exceed 7 days (`168h`).
+ * An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the
+ * window must not exceed 7 days (`168h`).
  */
 data class TracesTimeRange(
     /**
@@ -519,74 +537,61 @@ data class TracesTimeRange(
     /**
      * A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used.
      */
-    val to: TracesTimeInstant
+    val to: TracesTimeInstant,
 ) : SdkResource()
 
-/**
- * A single trace and all of its spans.
- */
+/** A single trace and all of its spans. */
 data class TracesTraceResponse(
-    /**
-     * The trace identifier.
-     */
+    /** The trace identifier. */
     val traceId: String? = null,
-    /**
-     * Every span in the trace, ordered by start time.
-     */
+    /** Every span in the trace, ordered by start time. */
     val spans: List<TracesSpanRecord>? = null,
     /**
      * True when the trace has more spans than were returned in this response. Omitted when false.
      */
-    val truncated: Boolean? = null
+    val truncated: Boolean? = null,
 ) : SdkResource()
 
 /**
- * A single trace returned by a traces search. One row per trace, aggregated from its spans. Every field except
- * `traceId` is omitted when it holds its zero value (for example, `errorCount` is absent when no spans errored).
+ * A single trace returned by a traces search. One row per trace, aggregated from its spans. Every
+ * field except `traceId` is omitted when it holds its zero value (for example, `errorCount` is
+ * absent when no spans errored).
  */
 data class TracesTraceSummary(
-    /**
-     * The trace identifier.
-     */
+    /** The trace identifier. */
     val traceId: String,
-    /**
-     * The start time of the earliest span in the trace, in RFC 3339 format.
-     */
+    /** The start time of the earliest span in the trace, in RFC 3339 format. */
     val started: OffsetDateTime? = null,
     /**
-     * The service that emitted the root span. Omitted when the root span has no service.name resource attribute.
+     * The service that emitted the root span. Omitted when the root span has no service.name
+     * resource attribute.
      */
     val serviceName: String? = null,
-    /**
-     * Wall-clock duration of the trace in nanoseconds.
-     */
+    /** Wall-clock duration of the trace in nanoseconds. */
     val durationNs: Long? = null,
-    /**
-     * The number of spans in the trace.
-     */
+    /** The number of spans in the trace. */
     val spanCount: Int? = null,
-    /**
-     * The number of spans in the trace with an `Error` status code. Omitted when zero.
-     */
+    /** The number of spans in the trace with an `Error` status code. Omitted when zero. */
     val errorCount: Int? = null,
     /**
-     * The rolled-up status of the trace. `Error` if any span has an `Error` status code, otherwise `Ok`.
+     * The rolled-up status of the trace. `Error` if any span has an `Error` status code, otherwise
+     * `Ok`.
      */
     val status: TracesTraceSummaryStatusEnum? = null,
-    /**
-     * The distinct span names present in the trace.
-     */
-    val spanNames: List<String>? = null
+    /** The distinct span names present in the trace. */
+    val spanNames: List<String>? = null,
 ) : SdkResource()
 
 /**
- * The rolled-up status of the trace. `Error` if any span has an `Error` status code, otherwise `Ok`.
+ * The rolled-up status of the trace. `Error` if any span has an `Error` status code, otherwise
+ * `Ok`.
  */
-class TracesTraceSummaryStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TracesTraceSummaryStatusEnum && value == other.value
+class TracesTraceSummaryStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TracesTraceSummaryStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -595,6 +600,7 @@ class TracesTraceSummaryStatusEnum private constructor(
         @JvmField val ERROR = TracesTraceSummaryStatusEnum("Error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TracesTraceSummaryStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TracesTraceSummaryStatusEnum(value)
     }
 }

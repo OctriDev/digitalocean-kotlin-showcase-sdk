@@ -12,160 +12,196 @@ import kotlinx.coroutines.flow.Flow
 
 class CertificatesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+     * To list all of the certificates available on your account, send a GET request to
+     * `/v2/certificates`.
      */
     suspend fun list(
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllCertificates {
         return dev.octri.showcase.digitalocean.methods.Certificates.certificatesList(
             clientConfig,
             perPage,
             page,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+     * To list all of the certificates available on your account, send a GET request to
+     * `/v2/certificates`.
      */
     fun listPaginated(
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Certificate> {
         return dev.octri.showcase.digitalocean.methods.Certificates.certificatesListPaginated(
             clientConfig,
             perPage,
             page,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+     * To list all of the certificates available on your account, send a GET request to
+     * `/v2/certificates`.
      */
     fun listPages(
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllCertificates, Certificate>> {
         return dev.octri.showcase.digitalocean.methods.Certificates.certificatesListPages(
             clientConfig,
             perPage,
             page,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt. Set
-     * `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and provide
-     * `dns_names`; both request types require `name`. A Let's Encrypt certificate starts in the `pending` state and
-     * transitions to `verified` when it is ready to use.
+     * Creates a certificate from a user-generated certificate and private key or requests one from
+     * Let's Encrypt. Set `type` to `custom` and provide `private_key` and `leaf_certificate`, or
+     * set it to `lets_encrypt` and provide `dns_names`; both request types require `name`. A Let's
+     * Encrypt certificate starts in the `pending` state and transitions to `verified` when it is
+     * ready to use.
      *
-     * To upload new SSL certificate which you have previously generated, send a POST request to `/v2/certificates`.
-     * When uploading a user-generated certificate, the `private_key`, `leaf_certificate`, and optionally the
-     * `certificate_chain` attributes should be provided. The type must be set to `custom`. When using Let's Encrypt to
-     * create a certificate, the `dns_names` attribute must be provided, and the type must be set to `lets_encrypt`.
+     * To upload new SSL certificate which you have previously generated, send a POST request to
+     * `/v2/certificates`. When uploading a user-generated certificate, the `private_key`,
+     * `leaf_certificate`, and optionally the `certificate_chain` attributes should be provided. The
+     * type must be set to `custom`. When using Let's Encrypt to create a certificate, the
+     * `dns_names` attribute must be provided, and the type must be set to `lets_encrypt`.
      */
-    suspend fun create(body: CertificatesCreateBody, options: RequestOptions? = null): NewCertificate {
-        return dev.octri.showcase.digitalocean.methods.Certificates.certificatesCreate(clientConfig, body, options)
+    suspend fun create(
+        body: CertificatesCreateBody,
+        options: RequestOptions? = null,
+    ): NewCertificate {
+        return dev.octri.showcase.digitalocean.methods.Certificates.certificatesCreate(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
+     * To show information about an existing certificate, send a GET request to
+     * `/v2/certificates/$CERTIFICATE_ID`.
      */
     suspend fun get(certificateId: String, options: RequestOptions? = null): ExistingCertificate {
         return dev.octri.showcase.digitalocean.methods.Certificates.certificatesGet(
             clientConfig,
             certificateId,
-            options
+            options,
         )
     }
 
     /**
-     * To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
+     * To delete a specific certificate, send a DELETE request to
+     * `/v2/certificates/$CERTIFICATE_ID`.
      */
     suspend fun delete(certificateId: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.digitalocean.methods.Certificates.certificatesDelete(
             clientConfig,
             certificateId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CertificatesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CertificatesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+         * To list all of the certificates available on your account, send a GET request to
+         * `/v2/certificates`.
          */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllCertificates> {
-            return dev.octri.showcase.digitalocean.methods.Certificates.certificatesListWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                name,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Certificates
+                .certificatesListWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt.
-         * Set `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and
-         * provide `dns_names`; both request types require `name`. A Let's Encrypt certificate starts in the `pending`
-         * state and transitions to `verified` when it is ready to use.
+         * Creates a certificate from a user-generated certificate and private key or requests one
+         * from Let's Encrypt. Set `type` to `custom` and provide `private_key` and
+         * `leaf_certificate`, or set it to `lets_encrypt` and provide `dns_names`; both request
+         * types require `name`. A Let's Encrypt certificate starts in the `pending` state and
+         * transitions to `verified` when it is ready to use.
          *
-         * To upload new SSL certificate which you have previously generated, send a POST request to `/v2/certificates`.
-         * When uploading a user-generated certificate, the `private_key`, `leaf_certificate`, and optionally the
-         * `certificate_chain` attributes should be provided. The type must be set to `custom`. When using Let's Encrypt
-         * to create a certificate, the `dns_names` attribute must be provided, and the type must be set to
-         * `lets_encrypt`.
+         * To upload new SSL certificate which you have previously generated, send a POST request to
+         * `/v2/certificates`. When uploading a user-generated certificate, the `private_key`,
+         * `leaf_certificate`, and optionally the `certificate_chain` attributes should be provided.
+         * The type must be set to `custom`. When using Let's Encrypt to create a certificate, the
+         * `dns_names` attribute must be provided, and the type must be set to `lets_encrypt`.
          */
-        suspend fun create(body: CertificatesCreateBody, options: RequestOptions? = null): SdkResponse<NewCertificate> {
-            return dev.octri.showcase.digitalocean.methods.Certificates.certificatesCreateWithRawResponse(
-                clientConfig,
-                body,
-                options
-            )
+        suspend fun create(
+            body: CertificatesCreateBody,
+            options: RequestOptions? = null,
+        ): SdkResponse<NewCertificate> {
+            return dev.octri.showcase.digitalocean.methods.Certificates
+                .certificatesCreateWithRawResponse(
+                    clientConfig,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
+         * To show information about an existing certificate, send a GET request to
+         * `/v2/certificates/$CERTIFICATE_ID`.
          */
-        suspend fun get(certificateId: String, options: RequestOptions? = null): SdkResponse<ExistingCertificate> {
-            return dev.octri.showcase.digitalocean.methods.Certificates.certificatesGetWithRawResponse(
-                clientConfig,
-                certificateId,
-                options
-            )
+        suspend fun get(
+            certificateId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingCertificate> {
+            return dev.octri.showcase.digitalocean.methods.Certificates
+                .certificatesGetWithRawResponse(
+                    clientConfig,
+                    certificateId,
+                    options,
+                )
         }
 
         /**
-         * To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
+         * To delete a specific certificate, send a DELETE request to
+         * `/v2/certificates/$CERTIFICATE_ID`.
          */
-        suspend fun delete(certificateId: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.digitalocean.methods.Certificates.certificatesDeleteWithRawResponse(
-                clientConfig,
-                certificateId,
-                options
-            )
+        suspend fun delete(
+            certificateId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.digitalocean.methods.Certificates
+                .certificatesDeleteWithRawResponse(
+                    clientConfig,
+                    certificateId,
+                    options,
+                )
         }
-
     }
 }

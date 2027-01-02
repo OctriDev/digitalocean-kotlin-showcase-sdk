@@ -10,129 +10,102 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.math.BigInteger
 import java.time.OffsetDateTime
 
-/**
- * Response returned after starting an access point mutation.
- */
+/** Response returned after starting an access point mutation. */
 data class AccessPointActionResponse(
-    /**
-     * Represents an NFS access point resource.
-     */
+    /** Represents an NFS access point resource. */
     @JsonProperty("access_point") val accessPoint: AccessPointResponse,
-    /**
-     * The action that was submitted.
-     */
-    val action: NfsAction2
+    /** The action that was submitted. */
+    val action: NfsAction2,
 ) : SdkResource()
 
-/**
- * Response containing a single access point.
- */
+/** Response containing a single access point. */
 data class AccessPointGetResponse(
-    /**
-     * Represents an NFS access point resource.
-     */
+    /** Represents an NFS access point resource. */
     @JsonProperty("access_point") val accessPoint: AccessPointResponse
 ) : SdkResource()
 
-/**
- * Response containing a list of access points.
- */
+/** Response containing a list of access points. */
 data class AccessPointListResponse(
-    /**
-     * Array of access point objects.
-     */
+    /** Array of access point objects. */
     @JsonProperty("access_points") val accessPoints: List<AccessPointResponse>
 ) : SdkResource()
 
-/**
- * Payload for creating a new access point on a share.
- */
+/** Payload for creating a new access point on a share. */
 data class AccessPointRequest(
     /**
      * The name for the access point. Must be unique per share. Must be 2–63 characters and match
-     * `^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$`. The name `default` is reserved (case-insensitive) for the implicit
-     * default access point created with each share.
+     * `^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$`. The name `default` is reserved
+     * (case-insensitive) for the implicit default access point created with each share.
      */
     val name: String,
     /**
-     * The export sub-path. Must start with `/`, must not be exactly `/` (reserved for the default access point), must
-     * be at most 1024 characters, may contain only alphanumerics, `-`, `_`, `.`, and `/`, and must not contain `..`
-     * path segments.
+     * The export sub-path. Must start with `/`, must not be exactly `/` (reserved for the default
+     * access point), must be at most 1024 characters, may contain only alphanumerics, `-`, `_`,
+     * `.`, and `/`, and must not contain `..` path segments.
      */
     val path: String,
     /**
-     * Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach, detach, and
-     * managed-access workflows and are not part of this policy.
+     * Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach,
+     * detach, and managed-access workflows and are not part of this policy.
      */
     @JsonProperty("access_policy") val accessPolicy: AccessPolicy,
     /**
-     * Required. The VPC this access point will be pinned to. A storage gateway is provisioned (or reused) in this VPC,
-     * and the access point becomes mountable from this VPC regardless of whether the parent share is currently attached
-     * to it.
+     * Required. The VPC this access point will be pinned to. A storage gateway is provisioned (or
+     * reused) in this VPC, and the access point becomes mountable from this VPC regardless of
+     * whether the parent share is currently attached to it.
      */
-    @JsonProperty("vpc_id") val vpcId: String
+    @JsonProperty("vpc_id") val vpcId: String,
 ) : SdkResource()
 
-/**
- * Represents an NFS access point resource.
- */
+/** Represents an NFS access point resource. */
 data class AccessPointResponse(
-    /**
-     * The unique identifier of the access point.
-     */
+    /** The unique identifier of the access point. */
     val id: String,
-    /**
-     * The human-readable name of the access point. Must be unique per share.
-     */
+    /** The human-readable name of the access point. Must be unique per share. */
     val name: String,
-    /**
-     * The unique identifier of the share this access point belongs to.
-     */
+    /** The unique identifier of the share this access point belongs to. */
     @JsonProperty("share_id") val shareId: String,
-    /**
-     * The export sub-path for this access point (always starts with `/`).
-     */
+    /** The export sub-path for this access point (always starts with `/`). */
     val path: String,
     /**
-     * The current lifecycle status of an access point. There is no ACCESS_POINT_DELETING state: DELETE soft-deletes the
-     * access point synchronously (mirroring share deletion); the response of a delete request returns the access point
-     * already in ACCESS_POINT_DELETED.
+     * The current lifecycle status of an access point. There is no ACCESS_POINT_DELETING state:
+     * DELETE soft-deletes the access point synchronously (mirroring share deletion); the response
+     * of a delete request returns the access point already in ACCESS_POINT_DELETED.
      */
     val status: AccessPointResponseStatusEnum,
     /**
-     * Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach, detach, and
-     * managed-access workflows and are not part of this policy.
+     * Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach,
+     * detach, and managed-access workflows and are not part of this policy.
      */
     @JsonProperty("access_policy") val accessPolicy: AccessPolicy,
-    /**
-     * The timestamp when the access point was created.
-     */
+    /** The timestamp when the access point was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The timestamp when the access point was last updated. May be empty while the access point is still being created.
+     * The timestamp when the access point was last updated. May be empty while the access point is
+     * still being created.
      */
     @JsonProperty("updated_at") val updatedAt: String,
-    /**
-     * Whether this is the share's default access point.
-     */
+    /** Whether this is the share's default access point. */
     @JsonProperty("is_default") val isDefault: Boolean,
     /**
-     * The VPC this access point is pinned to. Omitted on the default access point. Every non-default access point owns
-     * its own storage gateway in this VPC and is independent of the parent share's VPC lifecycle.
+     * The VPC this access point is pinned to. Omitted on the default access point. Every
+     * non-default access point owns its own storage gateway in this VPC and is independent of the
+     * parent share's VPC lifecycle.
      */
-    @JsonProperty("vpc_id") val vpcId: String? = null
+    @JsonProperty("vpc_id") val vpcId: String? = null,
 ) : SdkResource()
 
 /**
- * The current lifecycle status of an access point. There is no ACCESS_POINT_DELETING state: DELETE soft-deletes the
- * access point synchronously (mirroring share deletion); the response of a delete request returns the access point
- * already in ACCESS_POINT_DELETED.
+ * The current lifecycle status of an access point. There is no ACCESS_POINT_DELETING state: DELETE
+ * soft-deletes the access point synchronously (mirroring share deletion); the response of a delete
+ * request returns the access point already in ACCESS_POINT_DELETED.
  */
-class AccessPointResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AccessPointResponseStatusEnum && value == other.value
+class AccessPointResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AccessPointResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -143,42 +116,34 @@ class AccessPointResponseStatusEnum private constructor(
         @JvmField val ACCESS_POINT_DELETED = AccessPointResponseStatusEnum("ACCESS_POINT_DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AccessPointResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AccessPointResponseStatusEnum(value)
     }
 }
 
 /**
- * Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach, detach, and
- * managed-access workflows and are not part of this policy.
+ * Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach,
+ * detach, and managed-access workflows and are not part of this policy.
  */
 data class AccessPolicy(
-    /**
-     * UID used for squashed users. Currently only 65534 is supported.
-     */
+    /** UID used for squashed users. Currently only 65534 is supported. */
     val anonuid: Long,
-    /**
-     * GID used for squashed users. Currently only 65534 is supported.
-     */
+    /** GID used for squashed users. Currently only 65534 is supported. */
     val anongid: Long,
-    /**
-     * Allowed NFS protocols for this export.
-     */
+    /** Allowed NFS protocols for this export. */
     val protocols: List<AccessPolicyProtocolsItemEnum>,
-    /**
-     * The squash mode applied to the access point export.
-     */
+    /** The squash mode applied to the access point export. */
     @JsonProperty("squash_config") val squashConfig: AccessPolicySquashConfigEnum,
-    /**
-     * Whether identity enforcement is enabled for this export.
-     */
-    @JsonProperty("identity_enforcement_enabled") val identityEnforcementEnabled: Boolean
+    /** Whether identity enforcement is enabled for this export. */
+    @JsonProperty("identity_enforcement_enabled") val identityEnforcementEnabled: Boolean,
 ) : SdkResource()
 
-class AccessPolicyProtocolsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AccessPolicyProtocolsItemEnum && value == other.value
+class AccessPolicyProtocolsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AccessPolicyProtocolsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -187,18 +152,18 @@ class AccessPolicyProtocolsItemEnum private constructor(
         @JvmField val NFS = AccessPolicyProtocolsItemEnum("NFS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AccessPolicyProtocolsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AccessPolicyProtocolsItemEnum(value)
     }
 }
 
-/**
- * The squash mode applied to the access point export.
- */
-class AccessPolicySquashConfigEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AccessPolicySquashConfigEnum && value == other.value
+/** The squash mode applied to the access point export. */
+class AccessPolicySquashConfigEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AccessPolicySquashConfigEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -208,114 +173,79 @@ class AccessPolicySquashConfigEnum private constructor(
         @JvmField val ALL_SQUASH = AccessPolicySquashConfigEnum("ALL_SQUASH")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AccessPolicySquashConfigEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AccessPolicySquashConfigEnum(value)
     }
 }
 
-/**
- * A standard NFS API error response object.
- */
+/** A standard NFS API error response object. */
 data class NfsApiError(
-    /**
-     * A service-defined error code.
-     */
+    /** A service-defined error code. */
     val code: String,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String
+    /** A human-readable description of the error. */
+    val message: String,
 ) : SdkResource(), dev.octri.showcase.digitalocean.ErrorBody
 
-data class NfsCreateResponse(
-    val share: NfsResponse? = null
-) : SdkResource()
+data class NfsCreateResponse(val share: NfsResponse? = null) : SdkResource()
 
-data class NfsGetResponse(
-    val share: NfsResponse? = null
-) : SdkResource()
+data class NfsGetResponse(val share: NfsResponse? = null) : SdkResource()
 
-data class NfsListResponse(
-    val shares: List<NfsResponse>? = null
-) : SdkResource()
+data class NfsListResponse(val shares: List<NfsResponse>? = null) : SdkResource()
 
 data class NfsRequest(
-    /**
-     * The human-readable name of the share.
-     */
+    /** The human-readable name of the share. */
     val name: String,
-    /**
-     * The desired/provisioned size of the share in GiB (Gibibytes). Must be >= 50.
-     */
+    /** The desired/provisioned size of the share in GiB (Gibibytes). Must be >= 50. */
     @JsonProperty("size_gib") val sizeGib: Long,
-    /**
-     * The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
-     */
+    /** The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides. */
     val region: String,
-    /**
-     * List of VPC IDs that should be able to access the share.
-     */
+    /** List of VPC IDs that should be able to access the share. */
     @JsonProperty("vpc_ids") val vpcIds: List<String>,
-    /**
-     * The performance tier of the share.
-     */
-    @JsonProperty("performance_tier") val performanceTier: String? = null
+    /** The performance tier of the share. */
+    @JsonProperty("performance_tier") val performanceTier: String? = null,
 ) : SdkResource()
 
 data class NfsResponse(
-    /**
-     * The unique identifier of the NFS share.
-     */
+    /** The unique identifier of the NFS share. */
     val id: String,
-    /**
-     * The human-readable name of the share.
-     */
+    /** The human-readable name of the share. */
     val name: String,
-    /**
-     * The desired/provisioned size of the share in GiB (Gibibytes). Must be >= 50.
-     */
+    /** The desired/provisioned size of the share in GiB (Gibibytes). Must be >= 50. */
     @JsonProperty("size_gib") val sizeGib: Long,
-    /**
-     * The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
-     */
+    /** The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides. */
     val region: String,
     /**
-     * The current status of the share. `INACTIVE` means the share exists but is not attached to any VPC.
+     * The current status of the share. `INACTIVE` means the share exists but is not attached to any
+     * VPC.
      */
     val status: NfsResponseStatusEnum,
-    /**
-     * Timestamp for when the NFS share was created.
-     */
+    /** Timestamp for when the NFS share was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * List of VPC IDs that should be able to access the share.
-     */
+    /** List of VPC IDs that should be able to access the share. */
     @JsonProperty("vpc_ids") val vpcIds: List<String>? = null,
-    /**
-     * The performance tier of the share.
-     */
+    /** The performance tier of the share. */
     @JsonProperty("performance_tier") val performanceTier: String? = null,
     /**
-     * Path at which the share will be available, to be mounted at a target of the user's choice within the client
+     * Path at which the share will be available, to be mounted at a target of the user's choice
+     * within the client
      */
     @JsonProperty("mount_path") val mountPath: String? = null,
-    /**
-     * The host IP of the NFS server that will be accessible from the associated VPC
-     */
+    /** The host IP of the NFS server that will be accessible from the associated VPC */
     val host: String? = null,
-    /**
-     * Access points configured on this share. The default access point is returned first.
-     */
-    @JsonProperty("access_points") val accessPoints: List<AccessPointResponse>? = null
+    /** Access points configured on this share. The default access point is returned first. */
+    @JsonProperty("access_points") val accessPoints: List<AccessPointResponse>? = null,
 ) : SdkResource()
 
 /**
- * The current status of the share. `INACTIVE` means the share exists but is not attached to any VPC.
+ * The current status of the share. `INACTIVE` means the share exists but is not attached to any
+ * VPC.
  */
-class NfsResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NfsResponseStatusEnum && value == other.value
+class NfsResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NfsResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -327,63 +257,43 @@ class NfsResponseStatusEnum private constructor(
         @JvmField val DELETED = NfsResponseStatusEnum("DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NfsResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NfsResponseStatusEnum(value)
     }
 }
 
 data class NfsSnapshotGetResponse(
-    /**
-     * Represents an NFS snapshot.
-     */
+    /** Represents an NFS snapshot. */
     val snapshot: NfsSnapshotResponse? = null
 ) : SdkResource()
 
-data class NfsSnapshotListResponse(
-    val snapshots: List<NfsSnapshotResponse>? = null
-) : SdkResource()
+data class NfsSnapshotListResponse(val snapshots: List<NfsSnapshotResponse>? = null) : SdkResource()
 
-/**
- * Represents an NFS snapshot.
- */
+/** Represents an NFS snapshot. */
 data class NfsSnapshotResponse(
-    /**
-     * The unique identifier of the snapshot.
-     */
+    /** The unique identifier of the snapshot. */
     val id: String,
-    /**
-     * The human-readable name of the snapshot.
-     */
+    /** The human-readable name of the snapshot. */
     val name: String,
-    /**
-     * The size of the snapshot in GiB.
-     */
+    /** The size of the snapshot in GiB. */
     @JsonProperty("size_gib") val sizeGib: BigInteger,
-    /**
-     * The DigitalOcean region slug where the snapshot is located.
-     */
+    /** The DigitalOcean region slug where the snapshot is located. */
     val region: String,
-    /**
-     * The current status of the snapshot.
-     */
+    /** The current status of the snapshot. */
     val status: NfsSnapshotResponseStatusEnum,
-    /**
-     * The timestamp when the snapshot was created.
-     */
+    /** The timestamp when the snapshot was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The unique identifier of the share from which this snapshot was created.
-     */
-    @JsonProperty("share_id") val shareId: String
+    /** The unique identifier of the share from which this snapshot was created. */
+    @JsonProperty("share_id") val shareId: String,
 ) : SdkResource()
 
-/**
- * The current status of the snapshot.
- */
-class NfsSnapshotResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NfsSnapshotResponseStatusEnum && value == other.value
+/** The current status of the snapshot. */
+class NfsSnapshotResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NfsSnapshotResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -395,6 +305,7 @@ class NfsSnapshotResponseStatusEnum private constructor(
         @JvmField val DELETED = NfsSnapshotResponseStatusEnum("DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NfsSnapshotResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NfsSnapshotResponseStatusEnum(value)
     }
 }

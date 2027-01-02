@@ -11,256 +11,179 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Removes an actor's overrides.
- */
+/** Removes an actor's overrides. */
 data class ClearActorLimits(
-    /**
-     * Required. Categories to clear, each at most once.
-     */
+    /** Required. Categories to clear, each at most once. */
     val categories: List<LimitCategory>
 ) : SdkResource()
 
-class LimitCategory private constructor(
-    @get:JsonValue val value: String,
-) {
+class LimitCategory private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LimitCategory && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE = LimitCategory(
-            "LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE"
-        )
+        val LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE =
+            LimitCategory("LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE")
         @JvmField
-        val LIMIT_CATEGORY_WEB_FETCH_REQUESTS_PER_MINUTE = LimitCategory("LIMIT_CATEGORY_WEB_FETCH_REQUESTS_PER_MINUTE")
+        val LIMIT_CATEGORY_WEB_FETCH_REQUESTS_PER_MINUTE =
+            LimitCategory("LIMIT_CATEGORY_WEB_FETCH_REQUESTS_PER_MINUTE")
         @JvmField
-        val LIMIT_CATEGORY_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE = LimitCategory(
-            "LIMIT_CATEGORY_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE"
-        )
+        val LIMIT_CATEGORY_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE =
+            LimitCategory("LIMIT_CATEGORY_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE")
         @JvmField
-        val LIMIT_CATEGORY_NON_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE = LimitCategory(
-            "LIMIT_CATEGORY_NON_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE"
-        )
+        val LIMIT_CATEGORY_NON_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE =
+            LimitCategory("LIMIT_CATEGORY_NON_NATIVE_TOOL_CALLS_REQUESTS_PER_MINUTE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LimitCategory(value)
+        @JvmStatic
+        fun fromValue(value: String) = LimitCategory(value)
     }
 }
 
-/**
- * Returns the created session.
- */
+/** Returns the created session. */
 data class CreateSessionResponse(
-    /**
-     * The created session.
-     */
+    /** The created session. */
     val session: Session? = null,
-    /**
-     * URL of the session's MCP endpoint, for the agent to connect to.
-     */
+    /** URL of the session's MCP endpoint, for the agent to connect to. */
     val mcpUrl: String? = null,
     /**
-     * Canonical, version-pinned selected tool references. Empty when the session exposes every tool.
+     * Canonical, version-pinned selected tool references. Empty when the session exposes every
+     * tool.
      */
-    val tools: List<String>? = null
+    val tools: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Returns the revoked connection.
- */
+/** Returns the revoked connection. */
 data class DeleteConnectionResponse(
-    /**
-     * The resulting revoked connection.
-     */
+    /** The resulting revoked connection. */
     val connection: Connection? = null
 ) : SdkResource()
 
-/**
- * Empty.
- */
+/** Empty. */
 class EmptyResponse : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * Describes one page of an offset-paged list.
- */
+/** Describes one page of an offset-paged list. */
 data class Pagination(
-    /**
-     * 1-based page number of this response.
-     */
+    /** 1-based page number of this response. */
     val page: Int? = null,
-    /**
-     * Page size applied to this response, after defaults and caps.
-     */
+    /** Page size applied to this response, after defaults and caps. */
     @JsonProperty("per_page") val perPage: Int? = null,
-    /**
-     * Number of matching items across all pages.
-     */
-    val total: Int? = null
+    /** Number of matching items across all pages. */
+    val total: Int? = null,
 ) : SdkResource()
 
-/**
- * Reports the result of a discovery.
- */
+/** Reports the result of a discovery. */
 data class ResyncMcpServerResponse(
-    /**
-     * The server, including `syncStatus` and `syncError`.
-     */
+    /** The server, including `syncStatus` and `syncError`. */
     val mcpServer: McpServer? = null,
     /**
-     * Every tool discovered on the server when discovery finished in time; empty when pending is true.
+     * Every tool discovered on the server when discovery finished in time; empty when pending is
+     * true.
      */
     val tools: List<McpServerTool>? = null,
-    /**
-     * True when discovery is still running (HTTP 202). Poll the server to see the outcome.
-     */
+    /** True when discovery is still running (HTTP 202). Poll the server to see the outcome. */
     val pending: Boolean? = null,
     /**
-     * Set when discovery could not run because `user_id` has no authorized connection to this server yet. It carries
-     * the remedy — send the user to `connect_url` — so the caller acts on this response rather than parsing the
-     * server's `syncError`.
+     * Set when discovery could not run because `user_id` has no authorized connection to this
+     * server yet. It carries the remedy — send the user to `connect_url` — so the caller acts on
+     * this response rather than parsing the server's `syncError`.
      */
-    val authorization: ConnectionAuthorization? = null
+    val authorization: ConnectionAuthorization? = null,
 ) : SdkResource()
 
-/**
- * Sets an actor's overrides.
- */
+/** Sets an actor's overrides. */
 data class SetActorLimits(
-    /**
-     * Required. Limits to set, at most one per category.
-     */
+    /** Required. Limits to set, at most one per category. */
     val overrides: List<LimitOverride>
 ) : SdkResource()
 
-/**
- * Provider of tools.
- */
+/** Provider of tools. */
 data class Toolkit(
     /**
-     * Provider ID. For one of your team's MCP servers it is normally the server's `serverRef`; `provider_kind` tells
-     * the two kinds apart.
+     * Provider ID. For one of your team's MCP servers it is normally the server's `serverRef`;
+     * `provider_kind` tells the two kinds apart.
      */
     val id: String? = null,
-    /**
-     * Human-readable provider name.
-     */
+    /** Human-readable provider name. */
     val name: String? = null,
-    /**
-     * Provider description.
-     */
+    /** Provider description. */
     val description: String? = null,
-    /**
-     * Distinct categories of the provider's released tools, sorted.
-     */
+    /** Distinct categories of the provider's released tools, sorted. */
     val categories: List<String>? = null,
-    /**
-     * When the provider was added.
-     */
+    /** When the provider was added. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * Classifies the provider, for example `managed_api` or `byo_mcp` (one of your team's MCP servers). It is the same
-     * value as PublicToolDefinition.provider_kind for the provider's tools.
+     * Classifies the provider, for example `managed_api` or `byo_mcp` (one of your team's MCP
+     * servers). It is the same value as PublicToolDefinition.provider_kind for the provider's
+     * tools.
      */
-    @JsonProperty("provider_kind") val providerKind: String? = null
+    @JsonProperty("provider_kind") val providerKind: String? = null,
 ) : SdkResource()
 
 data class UserSessionsItem(
-    /**
-     * Session URN.
-     */
+    /** Session URN. */
     @JsonProperty("session_urn") val sessionUrn: String? = null,
-    /**
-     * Session name.
-     */
+    /** Session name. */
     val name: String? = null,
-    /**
-     * When the session was created.
-     */
+    /** When the session was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * When the session was last modified.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** When the session was last modified. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class UserConnectionsItem(
-    /**
-     * Opaque connection ID.
-     */
+    /** Opaque connection ID. */
     val id: String? = null,
-    /**
-     * Provider slug, for example `jira`.
-     */
+    /** Provider slug, for example `jira`. */
     val provider: String? = null,
-    /**
-     * Human-readable provider name, for example `Jira`.
-     */
+    /** Human-readable provider name, for example `Jira`. */
     @JsonProperty("provider_display_name") val providerDisplayName: String? = null,
-    /**
-     * Your identifier for the user the connection acts for.
-     */
+    /** Your identifier for the user the connection acts for. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * Provider scopes granted, or requested while pending.
-     */
+    /** Provider scopes granted, or requested while pending. */
     val scopes: List<String>? = null,
-    /**
-     * pending, active, revoked, or expired.
-     */
+    /** pending, active, revoked, or expired. */
     val status: UserConnectionsItemStatusEnum? = null,
-    /**
-     * When the user completed authorization.
-     */
+    /** When the user completed authorization. */
     @JsonProperty("granted_at") val grantedAt: OffsetDateTime? = null,
-    /**
-     * When the connection was revoked.
-     */
+    /** When the connection was revoked. */
     @JsonProperty("revoked_at") val revokedAt: OffsetDateTime? = null,
-    /**
-     * When the connection was created.
-     */
+    /** When the connection was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * When the connection was last modified.
-     */
+    /** When the connection was last modified. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Non-sensitive provider configuration.
-     */
+    /** Non-sensitive provider configuration. */
     @JsonProperty("connection_parameters") val connectionParameters: Map<String, Any>? = null,
+    /** `digitalocean_oauth`, `private_oauth`, or `team_api_key`. */
+    @JsonProperty("credential_kind")
+    val credentialKind: UserConnectionsItemCredentialKindEnum? = null,
     /**
-     * `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
-     */
-    @JsonProperty("credential_kind") val credentialKind: UserConnectionsItemCredentialKindEnum? = null,
-    /**
-     * ID of the team provider credential the connection uses; empty for DigitalOcean's shared application.
+     * ID of the team provider credential the connection uses; empty for DigitalOcean's shared
+     * application.
      */
     @JsonProperty("credential_id") val credentialId: String? = null,
-    /**
-     * Private network the connection's calls use, when configured.
-     */
+    /** Private network the connection's calls use, when configured. */
     val network: ConnectionNetwork? = null,
-    /**
-     * DigitalOcean user ID of the user who created the connection, when recorded.
-     */
-    @JsonProperty("owning_user_id") val owningUserId: String? = null
+    /** DigitalOcean user ID of the user who created the connection, when recorded. */
+    @JsonProperty("owning_user_id") val owningUserId: String? = null,
 ) : SdkResource()
 
-/**
- * pending, active, revoked, or expired.
- */
-class UserConnectionsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserConnectionsItemStatusEnum && value == other.value
+/** pending, active, revoked, or expired. */
+class UserConnectionsItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserConnectionsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -271,45 +194,39 @@ class UserConnectionsItemStatusEnum private constructor(
         @JvmField val EXPIRED = UserConnectionsItemStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserConnectionsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserConnectionsItemStatusEnum(value)
     }
 }
 
-/**
- * `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
- */
-class UserConnectionsItemCredentialKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserConnectionsItemCredentialKindEnum && value == other.value
+/** `digitalocean_oauth`, `private_oauth`, or `team_api_key`. */
+class UserConnectionsItemCredentialKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserConnectionsItemCredentialKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DIGITALOCEAN_OAUTH = UserConnectionsItemCredentialKindEnum("digitalocean_oauth")
+        @JvmField
+        val DIGITALOCEAN_OAUTH = UserConnectionsItemCredentialKindEnum("digitalocean_oauth")
         @JvmField val PRIVATE_OAUTH = UserConnectionsItemCredentialKindEnum("private_oauth")
         @JvmField val TEAM_API_KEY = UserConnectionsItemCredentialKindEnum("team_api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserConnectionsItemCredentialKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserConnectionsItemCredentialKindEnum(value)
     }
 }
 
-/**
- * One of your team's users, as seen across its sessions and connections.
- */
+/** One of your team's users, as seen across its sessions and connections. */
 data class User(
-    /**
-     * The user ID: a session `actor_id` or a connection `user_id`.
-     */
+    /** The user ID: a session `actor_id` or a connection `user_id`. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * Sessions bound to the user, oldest first.
-     */
+    /** Sessions bound to the user, oldest first. */
     val sessions: List<UserSessionsItem>? = null,
-    /**
-     * The user's connections that are not revoked, sorted by provider.
-     */
-    val connections: List<UserConnectionsItem>? = null
+    /** The user's connections that are not revoked, sorted by provider. */
+    val connections: List<UserConnectionsItem>? = null,
 ) : SdkResource()

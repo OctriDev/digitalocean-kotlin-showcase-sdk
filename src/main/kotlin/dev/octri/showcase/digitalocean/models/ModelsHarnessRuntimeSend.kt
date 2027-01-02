@@ -7,16 +7,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class SendInputRequest(
-    /**
-     * The user message to deliver into the session. Required and non-empty.
-     */
+    /** The user message to deliver into the session. Required and non-empty. */
     val text: String
 ) : SdkResource()
 
 data class SendInputResponse(
     /**
-     * The run id the input was attributed to. Clients can correlate against the run.started event on the stream. May be
-     * empty if OHR returned no run id.
+     * The run id the input was attributed to. Clients can correlate against the run.started event
+     * on the stream. May be empty if OHR returned no run id.
      */
     @JsonProperty("run_id") val runId: String? = null
 ) : SdkResource()

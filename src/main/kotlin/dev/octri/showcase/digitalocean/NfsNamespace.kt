@@ -15,16 +15,14 @@ import dev.octri.showcase.digitalocean.models.NfsSnapshotGetResponse
 import dev.octri.showcase.digitalocean.models.NfsSnapshotListResponse
 
 class NfsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * To create a new NFS share, send a POST request to `/v2/nfs`.
-     */
+    /** To create a new NFS share, send a POST request to `/v2/nfs`. */
     suspend fun create(
         name: String,
         sizeGib: Long,
         region: String,
         vpcIds: List<String>,
         performanceTier: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NfsCreateResponse {
         return dev.octri.showcase.digitalocean.methods.Nfs.nfsCreate(
             clientConfig,
@@ -33,77 +31,113 @@ class NfsNamespace(private val clientConfig: ClientConfig) {
             region,
             vpcIds,
             performanceTier,
-            options
+            options,
         )
     }
 
     /**
-     * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all NFS
-     * shares belonging to the authenticated user.
+     * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request
+     * will return all NFS shares belonging to the authenticated user.
      */
     suspend fun list(region: String? = null, options: RequestOptions? = null): NfsListResponse {
         return dev.octri.showcase.digitalocean.methods.Nfs.nfsList(clientConfig, region, options)
     }
 
     /**
-     * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return
-     * the NFS share.
+     * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful
+     * request will return the NFS share.
      */
-    suspend fun get(nfsId: String, region: String? = null, options: RequestOptions? = null): NfsGetResponse {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsGet(clientConfig, nfsId, region, options)
-    }
-
-    /**
-     * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
-     * return a `204 No Content` status code.
-     */
-    suspend fun delete(nfsId: String, region: String? = null, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsDelete(clientConfig, nfsId, region, options)
-    }
-
-    /**
-     * To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
-     * successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
-     * Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
-     */
-    suspend fun listSnapshot(
+    suspend fun get(
+        nfsId: String,
         region: String? = null,
-        shareId: String? = null,
-        options: RequestOptions? = null
-    ): NfsSnapshotListResponse {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsListSnapshot(clientConfig, region, shareId, options)
-    }
-
-    /**
-     * To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-     * successful request will return the NFS snapshot.
-     */
-    suspend fun getSnapshot(
-        nfsSnapshotId: String,
-        region: String? = null,
-        options: RequestOptions? = null
-    ): NfsSnapshotGetResponse {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetSnapshot(clientConfig, nfsSnapshotId, region, options)
-    }
-
-    /**
-     * To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-     * successful request will return a `204 No Content` status code.
-     */
-    suspend fun deleteSnapshot(nfsSnapshotId: String, region: String? = null, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteSnapshot(
+        options: RequestOptions? = null,
+    ): NfsGetResponse {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsGet(
             clientConfig,
-            nfsSnapshotId,
+            nfsId,
             region,
-            options
+            options,
         )
     }
 
     /**
-     * To create a new access point on an NFS share, send a POST request to `/v2/nfs/shares/{share_id}/access_points`. A
-     * successful request will return the newly created access point and an action object. The parent share must be in
-     * `ACTIVE` or `INACTIVE` status. Validation failures and precondition errors (such as an ineligible share state)
-     * return `400 Bad Request`. Duplicate name or path conflicts return `409 Conflict`.
+     * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A
+     * successful request will return a `204 No Content` status code.
+     */
+    suspend fun delete(
+        nfsId: String,
+        region: String? = null,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsDelete(
+            clientConfig,
+            nfsId,
+            region,
+            options,
+        )
+    }
+
+    /**
+     * To list all NFS snapshots, send a GET request to
+     * `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A successful request will return
+     * all NFS snapshots belonging to the authenticated user in the specified region. Optionally,
+     * you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
+     */
+    suspend fun listSnapshot(
+        region: String? = null,
+        shareId: String? = null,
+        options: RequestOptions? = null,
+    ): NfsSnapshotListResponse {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsListSnapshot(
+            clientConfig,
+            region,
+            shareId,
+            options,
+        )
+    }
+
+    /**
+     * To get an NFS snapshot, send a GET request to
+     * `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful request will return the
+     * NFS snapshot.
+     */
+    suspend fun getSnapshot(
+        nfsSnapshotId: String,
+        region: String? = null,
+        options: RequestOptions? = null,
+    ): NfsSnapshotGetResponse {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetSnapshot(
+            clientConfig,
+            nfsSnapshotId,
+            region,
+            options,
+        )
+    }
+
+    /**
+     * To delete an NFS snapshot, send a DELETE request to
+     * `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful request will return a
+     * `204 No Content` status code.
+     */
+    suspend fun deleteSnapshot(
+        nfsSnapshotId: String,
+        region: String? = null,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteSnapshot(
+            clientConfig,
+            nfsSnapshotId,
+            region,
+            options,
+        )
+    }
+
+    /**
+     * To create a new access point on an NFS share, send a POST request to
+     * `/v2/nfs/shares/{share_id}/access_points`. A successful request will return the newly created
+     * access point and an action object. The parent share must be in `ACTIVE` or `INACTIVE` status.
+     * Validation failures and precondition errors (such as an ineligible share state) return `400
+     * Bad Request`. Duplicate name or path conflicts return `409 Conflict`.
      */
     suspend fun createAccessPoint(
         shareId: String,
@@ -111,7 +145,7 @@ class NfsNamespace(private val clientConfig: ClientConfig) {
         path: String,
         accessPolicy: AccessPolicy,
         vpcId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessPointActionResponse {
         return dev.octri.showcase.digitalocean.methods.Nfs.nfsCreateAccessPoint(
             clientConfig,
@@ -120,57 +154,81 @@ class NfsNamespace(private val clientConfig: ClientConfig) {
             path,
             accessPolicy,
             vpcId,
-            options
+            options,
         )
     }
 
     /**
-     * To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may
-     * use query parameters to filter by status. A successful request will return a list of NFS access points ordered
-     * with the default access point first, then by `created_at` ascending.
+     * To list access points for an NFS share, send a GET request to
+     * `/v2/nfs/shares/{share_id}/access_points`. You may use query parameters to filter by status.
+     * A successful request will return a list of NFS access points ordered with the default access
+     * point first, then by `created_at` ascending.
      */
     suspend fun listAccessPoints(
         shareId: String,
         status: NfsListAccessPointsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AccessPointListResponse {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsListAccessPoints(clientConfig, shareId, status, options)
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsListAccessPoints(
+            clientConfig,
+            shareId,
+            status,
+            options,
+        )
     }
 
     /**
-     * To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful request
-     * will return the NFS access point.
+     * To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`.
+     * A successful request will return the NFS access point.
      */
-    suspend fun getAccessPoint(accessPointId: String, options: RequestOptions? = null): AccessPointGetResponse {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetAccessPoint(clientConfig, accessPointId, options)
+    suspend fun getAccessPoint(
+        accessPointId: String,
+        options: RequestOptions? = null,
+    ): AccessPointGetResponse {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetAccessPoint(
+            clientConfig,
+            accessPointId,
+            options,
+        )
     }
 
     /**
-     * To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A successful
-     * request will soft-delete the access point and return the deleted access point with status `ACCESS_POINT_DELETED`
-     * and an action object indicating the delete operation. The default access point (`is_default: true`) cannot be
-     * deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status return `400 Bad
-     * Request`.
+     * To delete an NFS access point, send a DELETE request to
+     * `/v2/nfs/access_points/{access_point_id}`. A successful request will soft-delete the access
+     * point and return the deleted access point with status `ACCESS_POINT_DELETED` and an action
+     * object indicating the delete operation. The default access point (`is_default: true`) cannot
+     * be deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status
+     * return `400 Bad Request`.
      */
-    suspend fun deleteAccessPoint(accessPointId: String, options: RequestOptions? = null): AccessPointActionResponse {
-        return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteAccessPoint(clientConfig, accessPointId, options)
+    suspend fun deleteAccessPoint(
+        accessPointId: String,
+        options: RequestOptions? = null,
+    ): AccessPointActionResponse {
+        return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteAccessPoint(
+            clientConfig,
+            accessPointId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [NfsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [NfsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * To create a new NFS share, send a POST request to `/v2/nfs`.
-         */
+        /** To create a new NFS share, send a POST request to `/v2/nfs`. */
         suspend fun create(
             name: String,
             sizeGib: Long,
             region: String,
             vpcIds: List<String>,
             performanceTier: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NfsCreateResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsCreateWithRawResponse(
                 clientConfig,
@@ -179,106 +237,122 @@ class NfsNamespace(private val clientConfig: ClientConfig) {
                 region,
                 vpcIds,
                 performanceTier,
-                options
+                options,
             )
         }
 
         /**
-         * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all
-         * NFS shares belonging to the authenticated user.
+         * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful
+         * request will return all NFS shares belonging to the authenticated user.
          */
-        suspend fun list(region: String? = null, options: RequestOptions? = null): SdkResponse<NfsListResponse> {
-            return dev.octri.showcase.digitalocean.methods.Nfs.nfsListWithRawResponse(clientConfig, region, options)
+        suspend fun list(
+            region: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<NfsListResponse> {
+            return dev.octri.showcase.digitalocean.methods.Nfs.nfsListWithRawResponse(
+                clientConfig,
+                region,
+                options,
+            )
         }
 
         /**
-         * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
-         * return the NFS share.
+         * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A
+         * successful request will return the NFS share.
          */
         suspend fun get(
             nfsId: String,
             region: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NfsGetResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetWithRawResponse(
                 clientConfig,
                 nfsId,
                 region,
-                options
+                options,
             )
         }
 
         /**
-         * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request
-         * will return a `204 No Content` status code.
+         * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A
+         * successful request will return a `204 No Content` status code.
          */
-        suspend fun delete(nfsId: String, region: String? = null, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            nfsId: String,
+            region: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteWithRawResponse(
                 clientConfig,
                 nfsId,
                 region,
-                options
+                options,
             )
         }
 
         /**
-         * To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
-         * successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
-         * Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
+         * To list all NFS snapshots, send a GET request to
+         * `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A successful request will
+         * return all NFS snapshots belonging to the authenticated user in the specified region.
+         * Optionally, you can filter snapshots by a specific NFS share by including the `share_id`
+         * query parameter.
          */
         suspend fun listSnapshot(
             region: String? = null,
             shareId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NfsSnapshotListResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsListSnapshotWithRawResponse(
                 clientConfig,
                 region,
                 shareId,
-                options
+                options,
             )
         }
 
         /**
-         * To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-         * successful request will return the NFS snapshot.
+         * To get an NFS snapshot, send a GET request to
+         * `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful request will return
+         * the NFS snapshot.
          */
         suspend fun getSnapshot(
             nfsSnapshotId: String,
             region: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NfsSnapshotGetResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetSnapshotWithRawResponse(
                 clientConfig,
                 nfsSnapshotId,
                 region,
-                options
+                options,
             )
         }
 
         /**
-         * To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-         * successful request will return a `204 No Content` status code.
+         * To delete an NFS snapshot, send a DELETE request to
+         * `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful request will return
+         * a `204 No Content` status code.
          */
         suspend fun deleteSnapshot(
             nfsSnapshotId: String,
             region: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteSnapshotWithRawResponse(
                 clientConfig,
                 nfsSnapshotId,
                 region,
-                options
+                options,
             )
         }
 
         /**
          * To create a new access point on an NFS share, send a POST request to
-         * `/v2/nfs/shares/{share_id}/access_points`. A successful request will return the newly created access point
-         * and an action object. The parent share must be in `ACTIVE` or `INACTIVE` status. Validation failures and
-         * precondition errors (such as an ineligible share state) return `400 Bad Request`. Duplicate name or path
-         * conflicts return `409 Conflict`.
+         * `/v2/nfs/shares/{share_id}/access_points`. A successful request will return the newly
+         * created access point and an action object. The parent share must be in `ACTIVE` or
+         * `INACTIVE` status. Validation failures and precondition errors (such as an ineligible
+         * share state) return `400 Bad Request`. Duplicate name or path conflicts return `409
+         * Conflict`.
          */
         suspend fun createAccessPoint(
             shareId: String,
@@ -286,7 +360,7 @@ class NfsNamespace(private val clientConfig: ClientConfig) {
             path: String,
             accessPolicy: AccessPolicy,
             vpcId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AccessPointActionResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsCreateAccessPointWithRawResponse(
                 clientConfig,
@@ -295,60 +369,62 @@ class NfsNamespace(private val clientConfig: ClientConfig) {
                 path,
                 accessPolicy,
                 vpcId,
-                options
+                options,
             )
         }
 
         /**
-         * To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You
-         * may use query parameters to filter by status. A successful request will return a list of NFS access points
-         * ordered with the default access point first, then by `created_at` ascending.
+         * To list access points for an NFS share, send a GET request to
+         * `/v2/nfs/shares/{share_id}/access_points`. You may use query parameters to filter by
+         * status. A successful request will return a list of NFS access points ordered with the
+         * default access point first, then by `created_at` ascending.
          */
         suspend fun listAccessPoints(
             shareId: String,
             status: NfsListAccessPointsStatus? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AccessPointListResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsListAccessPointsWithRawResponse(
                 clientConfig,
                 shareId,
                 status,
-                options
+                options,
             )
         }
 
         /**
-         * To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful
-         * request will return the NFS access point.
+         * To get an NFS access point, send a GET request to
+         * `/v2/nfs/access_points/{access_point_id}`. A successful request will return the NFS
+         * access point.
          */
         suspend fun getAccessPoint(
             accessPointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AccessPointGetResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsGetAccessPointWithRawResponse(
                 clientConfig,
                 accessPointId,
-                options
+                options,
             )
         }
 
         /**
-         * To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A
-         * successful request will soft-delete the access point and return the deleted access point with status
-         * `ACCESS_POINT_DELETED` and an action object indicating the delete operation. The default access point
-         * (`is_default: true`) cannot be deleted. Access points already in `ACCESS_POINT_DELETED` or
+         * To delete an NFS access point, send a DELETE request to
+         * `/v2/nfs/access_points/{access_point_id}`. A successful request will soft-delete the
+         * access point and return the deleted access point with status `ACCESS_POINT_DELETED` and
+         * an action object indicating the delete operation. The default access point (`is_default:
+         * true`) cannot be deleted. Access points already in `ACCESS_POINT_DELETED` or
          * `ACCESS_POINT_FAILED` status return `400 Bad Request`.
          */
         suspend fun deleteAccessPoint(
             accessPointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AccessPointActionResponse> {
             return dev.octri.showcase.digitalocean.methods.Nfs.nfsDeleteAccessPointWithRawResponse(
                 clientConfig,
                 accessPointId,
-                options
+                options,
             )
         }
-
     }
 }

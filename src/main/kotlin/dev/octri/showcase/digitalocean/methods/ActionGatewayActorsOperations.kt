@@ -16,25 +16,29 @@ import dev.octri.showcase.digitalocean.models.LimitOverride
 
 internal object ActionGatewayActorLimitsGetOperation {
     /**
-     * Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit and
-     * the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
+     * Returns the per-minute limits set for the actor and the limits in effect, each the lower of
+     * your team's limit and the actor's override. Returns 404 when the actor has no sessions,
+     * connections, or limit overrides.
      *
-     * @param actorId Actor ID: a session `actor_id` or a connection `user_id`, 1 to
-     *   64 characters from `[A-Za-z0-9._-]`.
+     * @param actorId Actor ID: a session `actor_id` or a connection `user_id`, 1 to 64 characters
+     *   from `[A-Za-z0-9._-]`.
      */
     suspend fun actorLimitsGet(
         clientConfig: ClientConfig,
         actorId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetActorLimitsResponse {
         return actorLimitsGetWithRawResponse(clientConfig, actorId, options).data
     }
 
-    /** [actorLimitsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actorLimitsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun actorLimitsGetWithRawResponse(
         clientConfig: ClientConfig,
         actorId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetActorLimitsResponse> {
         Validation.validatePattern("actor_id", actorId, "^[A-Za-z0-9._-]{1,64}$")
 
@@ -46,14 +50,15 @@ internal object ActionGatewayActorLimitsGetOperation {
                 config = clientConfig,
                 operationId = "actorLimitsGet",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -61,28 +66,31 @@ internal object ActionGatewayActorLimitsGetOperation {
 
 internal object ActionGatewayActorLimitsDeleteOperation {
     /**
-     * Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
-     * category without an override succeeds.
+     * Removes the actor's overrides for the listed categories, which then follow your team's limits
+     * again. Clearing a category without an override succeeds.
      *
-     * @param actorId Actor ID: a session `actor_id` or a connection `user_id`, 1 to
-     *   64 characters from `[A-Za-z0-9._-]`.
+     * @param actorId Actor ID: a session `actor_id` or a connection `user_id`, 1 to 64 characters
+     *   from `[A-Za-z0-9._-]`.
      * @param categories Required. Categories to clear, each at most once.
      */
     suspend fun actorLimitsDelete(
         clientConfig: ClientConfig,
         actorId: String,
         categories: List<LimitCategory>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return actorLimitsDeleteWithRawResponse(clientConfig, actorId, categories, options).data
     }
 
-    /** [actorLimitsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actorLimitsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun actorLimitsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         actorId: String,
         categories: List<LimitCategory>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyResponse> {
         Validation.validatePattern("actor_id", actorId, "^[A-Za-z0-9._-]{1,64}$")
 
@@ -97,14 +105,15 @@ internal object ActionGatewayActorLimitsDeleteOperation {
                 body = SdkClient.bodyMap("categories" to categories),
                 operationId = "actorLimitsDelete",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -112,29 +121,32 @@ internal object ActionGatewayActorLimitsDeleteOperation {
 
 internal object ActionGatewayActorLimitsUpdateOperation {
     /**
-     * Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your
-     * team's current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does
-     * not need to exist yet.
+     * Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may
+     * not exceed your team's current limit for the category (400 otherwise), and 0 blocks every
+     * call in the category. The actor does not need to exist yet.
      *
-     * @param actorId Actor ID: a session `actor_id` or a connection `user_id`, 1 to
-     *   64 characters from `[A-Za-z0-9._-]`.
+     * @param actorId Actor ID: a session `actor_id` or a connection `user_id`, 1 to 64 characters
+     *   from `[A-Za-z0-9._-]`.
      * @param overrides Required. Limits to set, at most one per category.
      */
     suspend fun actorLimitsUpdate(
         clientConfig: ClientConfig,
         actorId: String,
         overrides: List<LimitOverride>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return actorLimitsUpdateWithRawResponse(clientConfig, actorId, overrides, options).data
     }
 
-    /** [actorLimitsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actorLimitsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun actorLimitsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         actorId: String,
         overrides: List<LimitOverride>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyResponse> {
         Validation.validatePattern("actor_id", actorId, "^[A-Za-z0-9._-]{1,64}$")
 
@@ -149,14 +161,15 @@ internal object ActionGatewayActorLimitsUpdateOperation {
                 body = SdkClient.bodyMap("overrides" to overrides),
                 operationId = "actorLimitsUpdate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

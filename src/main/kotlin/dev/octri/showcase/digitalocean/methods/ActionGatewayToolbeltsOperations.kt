@@ -27,23 +27,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionGatewayToolbeltsCreateOperation {
     /**
-     * A toolbelt is a named set of tools, each pinned to a version, that your team can attach to sessions as
-     * `toolbelt:<name>@<version>`. The first version is 1 unless version is set. Returns 409 if an active toolbelt with
-     * the same name exists. The name of a deleted toolbelt can be reused; its versions start again from the initial
-     * version.
+     * A toolbelt is a named set of tools, each pinned to a version, that your team can attach to
+     * sessions as `toolbelt:<name>@<version>`. The first version is 1 unless version is set.
+     * Returns 409 if an active toolbelt with the same name exists. The name of a deleted toolbelt
+     * can be reused; its versions start again from the initial version.
      *
-     * @param name Toolbelt name, unique among your team's active toolbelts. Must
-     *   match `^`\[a-z\]``\[a-z0-9_-\]`{0,63}$`; `search` is reserved.
-     * @param version Optional initial version number, a positive integer such as
-     *   `1`. Defaults to 1.
-     * @param displayName Optional human-readable label, separate from name. At most
-     *   128 bytes.
+     * @param name Toolbelt name, unique among your team's active toolbelts. Must match
+     *   `^`\[a-z\]``\[a-z0-9_-\]`{0,63}$`; `search` is reserved.
+     * @param version Optional initial version number, a positive integer such as `1`. Defaults
+     *   to 1.
+     * @param displayName Optional human-readable label, separate from name. At most 128 bytes.
      * @param description Optional description. At most 255 bytes.
-     * @param tools Optional initial members, as catalog tool slugs
-     *   (`<provider>_<name>`). Each may be pinned as `<tool_slug>@<version>`; a pin
-     *   must equal the tool's current released version, and an unpinned tool is pinned
-     *   to that version. Every tool must be an active catalog tool. Duplicates are
-     *   merged; at most 500 tools. Empty creates a toolbelt with no tools.
+     * @param tools Optional initial members, as catalog tool slugs (`<provider>_<name>`). Each may
+     *   be pinned as `<tool_slug>@<version>`; a pin must equal the tool's current released version,
+     *   and an unpinned tool is pinned to that version. Every tool must be an active catalog tool.
+     *   Duplicates are merged; at most 500 tools. Empty creates a toolbelt with no tools.
      */
     suspend fun toolbeltsCreate(
         clientConfig: ClientConfig,
@@ -52,20 +50,24 @@ internal object ActionGatewayToolbeltsCreateOperation {
         displayName: String? = null,
         description: String? = null,
         tools: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ToolbeltResponse {
         return toolbeltsCreateWithRawResponse(
-            clientConfig,
-            name,
-            version,
-            displayName,
-            description,
-            tools,
-            options
-        ).data
+                clientConfig,
+                name,
+                version,
+                displayName,
+                description,
+                tools,
+                options,
+            )
+            .data
     }
 
-    /** [toolbeltsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolbeltsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -73,7 +75,7 @@ internal object ActionGatewayToolbeltsCreateOperation {
         displayName: String? = null,
         description: String? = null,
         tools: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ToolbeltResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -98,23 +100,25 @@ internal object ActionGatewayToolbeltsCreateOperation {
                 "POST",
                 "/v2/action-gateway/toolbelts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "version" to SdkClient.omitIfNull(version),
-                    "display_name" to SdkClient.omitIfNull(displayName),
-                    "description" to SdkClient.omitIfNull(description),
-                    "tools" to SdkClient.omitIfNull(tools)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "version" to SdkClient.omitIfNull(version),
+                        "display_name" to SdkClient.omitIfNull(displayName),
+                        "description" to SdkClient.omitIfNull(description),
+                        "tools" to SdkClient.omitIfNull(tools),
+                    ),
                 operationId = "toolbeltsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -122,8 +126,8 @@ internal object ActionGatewayToolbeltsCreateOperation {
 
 internal object ActionGatewayToolbeltsListOperation {
     /**
-     * Returns your team's toolbelts, one entry per name describing its latest version, sorted by name. Offset-paged
-     * with page and `per_page`; pagination reports the total.
+     * Returns your team's toolbelts, one entry per name describing its latest version, sorted by
+     * name. Offset-paged with page and `per_page`; pagination reports the total.
      *
      * @param status active (default), deprecated, or all. Case-insensitive.
      * @param page 1-based page number. Values below 1 are treated as 1.
@@ -134,25 +138,32 @@ internal object ActionGatewayToolbeltsListOperation {
         status: ToolbeltsListStatus? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ToolbeltsResponse {
         return toolbeltsListWithRawResponse(clientConfig, status, page, perPage, options).data
     }
 
-    /** [toolbeltsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolbeltsListWithRawResponse(
         clientConfig: ClientConfig,
         status: ToolbeltsListStatus? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ToolbeltsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ToolbeltsResponse>(
@@ -160,27 +171,29 @@ internal object ActionGatewayToolbeltsListOperation {
                 "GET",
                 "/v2/action-gateway/toolbelts",
                 config = clientConfig,
-                query = mapOf(
-                    "status" to SdkClient.queryValue(status),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "status" to SdkClient.queryValue(status),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "toolbeltsList",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns your team's toolbelts, one entry per name describing its latest version, sorted by name. Offset-paged
-     * with page and `per_page`; pagination reports the total.
+     * Returns your team's toolbelts, one entry per name describing its latest version, sorted by
+     * name. Offset-paged with page and `per_page`; pagination reports the total.
      *
      * @param status active (default), deprecated, or all. Case-insensitive.
      * @param page 1-based page number. Values below 1 are treated as 1.
@@ -191,7 +204,7 @@ internal object ActionGatewayToolbeltsListOperation {
         status: ToolbeltsListStatus? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolbeltSummary> =
         sdkItems(toolbeltsListPages(clientConfig, status, page, perPage, options))
 
@@ -201,29 +214,31 @@ internal object ActionGatewayToolbeltsListOperation {
         status: ToolbeltsListStatus? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ToolbeltsResponse, ToolbeltSummary>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = toolbeltsList(clientConfig, status, count, perPage, options)
-        val found = answer.toolbelts.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ToolbeltsResponse, ToolbeltSummary>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = toolbeltsList(clientConfig, status, count, perPage, options)
+            val found = answer.toolbelts.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolbeltsListSearchOperation {
     /**
-     * Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively, sorted
-     * by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
+     * Returns your team's toolbelts whose name, display name, or description contains query,
+     * case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total
+     * is reported.
      *
-     * @param query Matched case-insensitively as a substring of name,
-     *   `display_name`, or description. Empty matches every toolbelt of your team.
+     * @param query Matched case-insensitively as a substring of name, `display_name`, or
+     *   description. Empty matches every toolbelt of your team.
      * @param status active (default), deprecated, or all. Case-insensitive.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same query and status; otherwise the request is rejected with 400.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same query
+     *   and status; otherwise the request is rejected with 400.
      */
     suspend fun toolbeltsListSearch(
         clientConfig: ClientConfig,
@@ -231,22 +246,37 @@ internal object ActionGatewayToolbeltsListSearchOperation {
         status: ToolbeltsListStatus? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchToolbeltsResponse {
-        return toolbeltsListSearchWithRawResponse(clientConfig, query, status, pageSize, pageToken, options).data
+        return toolbeltsListSearchWithRawResponse(
+                clientConfig,
+                query,
+                status,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [toolbeltsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsListSearch], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun toolbeltsListSearchWithRawResponse(
         clientConfig: ClientConfig,
         query: String? = null,
         status: ToolbeltsListStatus? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchToolbeltsResponse> {
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<SearchToolbeltsResponse>(
@@ -254,36 +284,39 @@ internal object ActionGatewayToolbeltsListSearchOperation {
                 "GET",
                 "/v2/action-gateway/toolbelts/search",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "status" to SdkClient.queryValue(status),
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "status" to SdkClient.queryValue(status),
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "toolbeltsListSearch",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively, sorted
-     * by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
+     * Returns your team's toolbelts whose name, display name, or description contains query,
+     * case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total
+     * is reported.
      *
-     * @param query Matched case-insensitively as a substring of name,
-     *   `display_name`, or description. Empty matches every toolbelt of your team.
+     * @param query Matched case-insensitively as a substring of name, `display_name`, or
+     *   description. Empty matches every toolbelt of your team.
      * @param status active (default), deprecated, or all. Case-insensitive.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same query and status; otherwise the request is rejected with 400.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same query
+     *   and status; otherwise the request is rejected with 400.
      */
     fun toolbeltsListSearchPaginated(
         clientConfig: ClientConfig,
@@ -291,9 +324,11 @@ internal object ActionGatewayToolbeltsListSearchOperation {
         status: ToolbeltsListStatus? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolbeltSummary> =
-        sdkItems(toolbeltsListSearchPages(clientConfig, query, status, pageSize, pageToken, options))
+        sdkItems(
+            toolbeltsListSearchPages(clientConfig, query, status, pageSize, pageToken, options)
+        )
 
     /** The pages of [toolbeltsListSearchPaginated], each with the answer it came in. */
     fun toolbeltsListSearchPages(
@@ -302,32 +337,33 @@ internal object ActionGatewayToolbeltsListSearchOperation {
         status: ToolbeltsListStatus? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchToolbeltsResponse, ToolbeltSummary>> = sdkPages(pageToken) { position ->
-        val answer = toolbeltsListSearch(clientConfig, query, status, pageSize, position, options)
-        val found = answer.toolbelts.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchToolbeltsResponse, ToolbeltSummary>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                toolbeltsListSearch(clientConfig, query, status, pageSize, position, options)
+            val found = answer.toolbelts.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolbeltsGetOperation {
     /**
-     * Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page of
-     * its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
+     * Returns the latest version of the named toolbelt, or the version requested, with catalog
+     * metadata for one page of its members in `tool_details`. A deleted toolbelt returns 404 unless
+     * a version is requested.
      *
      * @param name Toolbelt name.
      * @param version Version number to read. Empty returns the latest version.
-     * @param pageSize Page size for `tool_details` only; toolbelt.tools always lists
-     *   every member. Defaults to 20; values above 100 are capped at 100.
-     * @param pageToken `next_page_token` from the previous response, to continue
-     *   `tool_details`. Treat it as opaque, and send it only with the same toolbelt,
-     *   version, and search.
-     * @param search Restricts `tool_details` to members whose tool slug, name,
-     *   title, description, provider, or category contains this value,
-     *   case-insensitively. It does not filter toolbelt.tools. This is a substring
-     *   match, not a filter expression.
+     * @param pageSize Page size for `tool_details` only; toolbelt.tools always lists every member.
+     *   Defaults to 20; values above 100 are capped at 100.
+     * @param pageToken `next_page_token` from the previous response, to continue `tool_details`.
+     *   Treat it as opaque, and send it only with the same toolbelt, version, and search.
+     * @param search Restricts `tool_details` to members whose tool slug, name, title, description,
+     *   provider, or category contains this value, case-insensitively. It does not filter
+     *   toolbelt.tools. This is a substring match, not a filter expression.
      */
     suspend fun toolbeltsGet(
         clientConfig: ClientConfig,
@@ -336,12 +372,24 @@ internal object ActionGatewayToolbeltsGetOperation {
         pageSize: Long? = null,
         pageToken: String? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetToolbeltResponse {
-        return toolbeltsGetWithRawResponse(clientConfig, name, version, pageSize, pageToken, search, options).data
+        return toolbeltsGetWithRawResponse(
+                clientConfig,
+                name,
+                version,
+                pageSize,
+                pageToken,
+                search,
+                options,
+            )
+            .data
     }
 
-    /** [toolbeltsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolbeltsGetWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -349,7 +397,7 @@ internal object ActionGatewayToolbeltsGetOperation {
         pageSize: Long? = null,
         pageToken: String? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetToolbeltResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -358,7 +406,11 @@ internal object ActionGatewayToolbeltsGetOperation {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<GetToolbeltResponse>(
@@ -366,41 +418,42 @@ internal object ActionGatewayToolbeltsGetOperation {
                 "GET",
                 "/v2/action-gateway/toolbelts/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                query = mapOf(
-                    "version" to SdkClient.queryValue(version),
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken),
-                    "search" to SdkClient.queryValue(search)
-                ),
+                query =
+                    mapOf(
+                        "version" to SdkClient.queryValue(version),
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                        "search" to SdkClient.queryValue(search),
+                    ),
                 operationId = "toolbeltsGet",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page of
-     * its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
+     * Returns the latest version of the named toolbelt, or the version requested, with catalog
+     * metadata for one page of its members in `tool_details`. A deleted toolbelt returns 404 unless
+     * a version is requested.
      *
      * @param name Toolbelt name.
      * @param version Version number to read. Empty returns the latest version.
-     * @param pageSize Page size for `tool_details` only; toolbelt.tools always lists
-     *   every member. Defaults to 20; values above 100 are capped at 100.
-     * @param pageToken `next_page_token` from the previous response, to continue
-     *   `tool_details`. Treat it as opaque, and send it only with the same toolbelt,
-     *   version, and search.
-     * @param search Restricts `tool_details` to members whose tool slug, name,
-     *   title, description, provider, or category contains this value,
-     *   case-insensitively. It does not filter toolbelt.tools. This is a substring
-     *   match, not a filter expression.
+     * @param pageSize Page size for `tool_details` only; toolbelt.tools always lists every member.
+     *   Defaults to 20; values above 100 are capped at 100.
+     * @param pageToken `next_page_token` from the previous response, to continue `tool_details`.
+     *   Treat it as opaque, and send it only with the same toolbelt, version, and search.
+     * @param search Restricts `tool_details` to members whose tool slug, name, title, description,
+     *   provider, or category contains this value, case-insensitively. It does not filter
+     *   toolbelt.tools. This is a substring match, not a filter expression.
      */
     fun toolbeltsGetPaginated(
         clientConfig: ClientConfig,
@@ -409,9 +462,11 @@ internal object ActionGatewayToolbeltsGetOperation {
         pageSize: Long? = null,
         pageToken: String? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolbeltToolDetail> =
-        sdkItems(toolbeltsGetPages(clientConfig, name, version, pageSize, pageToken, search, options))
+        sdkItems(
+            toolbeltsGetPages(clientConfig, name, version, pageSize, pageToken, search, options)
+        )
 
     /** The pages of [toolbeltsGetPaginated], each with the answer it came in. */
     fun toolbeltsGetPages(
@@ -421,37 +476,43 @@ internal object ActionGatewayToolbeltsGetOperation {
         pageSize: Long? = null,
         pageToken: String? = null,
         search: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GetToolbeltResponse, ToolbeltToolDetail>> = sdkPages(pageToken) { position ->
-        val answer = toolbeltsGet(clientConfig, name, version, pageSize, position, search, options)
-        val found = answer.toolDetails.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<GetToolbeltResponse, ToolbeltToolDetail>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                toolbeltsGet(clientConfig, name, version, pageSize, position, search, options)
+            val found = answer.toolDetails.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolbeltsDeleteOperation {
     /**
-     * Marks the toolbelt deleted and returns its latest version with status deprecated. Its versions stay readable by
-     * explicit version until the name is reused. The name is free to reuse immediately; a new toolbelt with it starts a
-     * fresh version history. Returns 404 when the toolbelt does not exist or is already deleted.
+     * Marks the toolbelt deleted and returns its latest version with status deprecated. Its
+     * versions stay readable by explicit version until the name is reused. The name is free to
+     * reuse immediately; a new toolbelt with it starts a fresh version history. Returns 404 when
+     * the toolbelt does not exist or is already deleted.
      *
      * @param name Toolbelt name.
      */
     suspend fun toolbeltsDelete(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ToolbeltUpdateResponse {
         return toolbeltsDeleteWithRawResponse(clientConfig, name, options).data
     }
 
-    /** [toolbeltsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun toolbeltsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ToolbeltUpdateResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -462,13 +523,14 @@ internal object ActionGatewayToolbeltsDeleteOperation {
                 config = clientConfig,
                 operationId = "toolbeltsDelete",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -476,15 +538,16 @@ internal object ActionGatewayToolbeltsDeleteOperation {
 
 internal object ActionGatewayToolbeltsListProvidersOperation {
     /**
-     * Returns the distinct providers of the toolbelt's members, each with its member count, sorted by provider ID. List
-     * one provider's members with `GET .../toolbelts/{name}/providers/{provider}/tools`.
+     * Returns the distinct providers of the toolbelt's members, each with its member count, sorted
+     * by provider ID. List one provider's members with `GET
+     * .../toolbelts/{name}/providers/{provider}/tools`.
      *
      * @param name Toolbelt name.
      * @param version Version number to read. Empty reads the latest version.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
-     * @param search Restricts providers whose ID, name, or description contains this
-     *   value, case-insensitively.
+     * @param search Restricts providers whose ID, name, or description contains this value,
+     *   case-insensitively.
      */
     suspend fun toolbeltsListProviders(
         clientConfig: ClientConfig,
@@ -493,12 +556,24 @@ internal object ActionGatewayToolbeltsListProvidersOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListToolbeltProvidersResponse {
-        return toolbeltsListProvidersWithRawResponse(clientConfig, name, version, page, perPage, search, options).data
+        return toolbeltsListProvidersWithRawResponse(
+                clientConfig,
+                name,
+                version,
+                page,
+                perPage,
+                search,
+                options,
+            )
+            .data
     }
 
-    /** [toolbeltsListProviders], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsListProviders], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun toolbeltsListProvidersWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -506,7 +581,7 @@ internal object ActionGatewayToolbeltsListProvidersOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListToolbeltProvidersResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -519,7 +594,11 @@ internal object ActionGatewayToolbeltsListProvidersOperation {
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListToolbeltProvidersResponse>(
@@ -528,36 +607,39 @@ internal object ActionGatewayToolbeltsListProvidersOperation {
                 "/v2/action-gateway/toolbelts/${SdkClient.encodePathSegment(name, name = "name")}" +
                     "/providers",
                 config = clientConfig,
-                query = mapOf(
-                    "version" to SdkClient.queryValue(version),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "search" to SdkClient.queryValue(search)
-                ),
+                query =
+                    mapOf(
+                        "version" to SdkClient.queryValue(version),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "search" to SdkClient.queryValue(search),
+                    ),
                 operationId = "toolbeltsListProviders",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the distinct providers of the toolbelt's members, each with its member count, sorted by provider ID. List
-     * one provider's members with `GET .../toolbelts/{name}/providers/{provider}/tools`.
+     * Returns the distinct providers of the toolbelt's members, each with its member count, sorted
+     * by provider ID. List one provider's members with `GET
+     * .../toolbelts/{name}/providers/{provider}/tools`.
      *
      * @param name Toolbelt name.
      * @param version Version number to read. Empty reads the latest version.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
-     * @param search Restricts providers whose ID, name, or description contains this
-     *   value, case-insensitively.
+     * @param search Restricts providers whose ID, name, or description contains this value,
+     *   case-insensitively.
      */
     fun toolbeltsListProvidersPaginated(
         clientConfig: ClientConfig,
@@ -566,9 +648,11 @@ internal object ActionGatewayToolbeltsListProvidersOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolbeltProviderSummary> =
-        sdkItems(toolbeltsListProvidersPages(clientConfig, name, version, page, perPage, search, options))
+        sdkItems(
+            toolbeltsListProvidersPages(clientConfig, name, version, page, perPage, search, options)
+        )
 
     /** The pages of [toolbeltsListProvidersPaginated], each with the answer it came in. */
     fun toolbeltsListProvidersPages(
@@ -578,30 +662,32 @@ internal object ActionGatewayToolbeltsListProvidersOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListToolbeltProvidersResponse, ToolbeltProviderSummary>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = toolbeltsListProviders(clientConfig, name, version, count, perPage, search, options)
-        val found = answer.providers.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListToolbeltProvidersResponse, ToolbeltProviderSummary>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                toolbeltsListProviders(clientConfig, name, version, count, perPage, search, options)
+            val found = answer.providers.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolbeltsListProviderToolsOperation {
     /**
-     * Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted by tool slug. An
-     * unknown provider returns an empty page.
+     * Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted
+     * by tool slug. An unknown provider returns an empty page.
      *
      * @param name Toolbelt name.
-     * @param provider A provider ID from the toolbelt's provider list, or `_legacy`
-     *   for members recorded without a provider. Matched exactly.
+     * @param provider A provider ID from the toolbelt's provider list, or `_legacy` for members
+     *   recorded without a provider. Matched exactly.
      * @param version Version number to read. Empty reads the latest version.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
-     * @param search Restricts tools whose slug, name, title, description, provider,
-     *   or category contains this value, case-insensitively, within the provider only.
+     * @param search Restricts tools whose slug, name, title, description, provider, or category
+     *   contains this value, case-insensitively, within the provider only.
      */
     suspend fun toolbeltsListProviderTools(
         clientConfig: ClientConfig,
@@ -611,22 +697,24 @@ internal object ActionGatewayToolbeltsListProviderToolsOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListToolbeltProviderToolsResponse {
         return toolbeltsListProviderToolsWithRawResponse(
-            clientConfig,
-            name,
-            provider,
-            version,
-            page,
-            perPage,
-            search,
-            options
-        ).data
+                clientConfig,
+                name,
+                provider,
+                version,
+                page,
+                perPage,
+                search,
+                options,
+            )
+            .data
     }
 
     /**
-     * [toolbeltsListProviderTools], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [toolbeltsListProviderTools], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun toolbeltsListProviderToolsWithRawResponse(
         clientConfig: ClientConfig,
@@ -636,7 +724,7 @@ internal object ActionGatewayToolbeltsListProviderToolsOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListToolbeltProviderToolsResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -649,7 +737,11 @@ internal object ActionGatewayToolbeltsListProviderToolsOperation {
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListToolbeltProviderToolsResponse>(
@@ -658,38 +750,40 @@ internal object ActionGatewayToolbeltsListProviderToolsOperation {
                 "/v2/action-gateway/toolbelts/${SdkClient.encodePathSegment(name, name = "name")}" +
                     "/providers/${SdkClient.encodePathSegment(provider, name = "provider")}/tools",
                 config = clientConfig,
-                query = mapOf(
-                    "version" to SdkClient.queryValue(version),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "search" to SdkClient.queryValue(search)
-                ),
+                query =
+                    mapOf(
+                        "version" to SdkClient.queryValue(version),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "search" to SdkClient.queryValue(search),
+                    ),
                 operationId = "toolbeltsListProviderTools",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted by tool slug. An
-     * unknown provider returns an empty page.
+     * Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted
+     * by tool slug. An unknown provider returns an empty page.
      *
      * @param name Toolbelt name.
-     * @param provider A provider ID from the toolbelt's provider list, or `_legacy`
-     *   for members recorded without a provider. Matched exactly.
+     * @param provider A provider ID from the toolbelt's provider list, or `_legacy` for members
+     *   recorded without a provider. Matched exactly.
      * @param version Version number to read. Empty reads the latest version.
      * @param page 1-based page number. Values below 1 are treated as 1.
      * @param perPage Page size. Defaults to 20; values above 100 are capped at 100.
-     * @param search Restricts tools whose slug, name, title, description, provider,
-     *   or category contains this value, case-insensitively, within the provider only.
+     * @param search Restricts tools whose slug, name, title, description, provider, or category
+     *   contains this value, case-insensitively, within the provider only.
      */
     fun toolbeltsListProviderToolsPaginated(
         clientConfig: ClientConfig,
@@ -699,9 +793,20 @@ internal object ActionGatewayToolbeltsListProviderToolsOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ToolbeltToolDetail> =
-        sdkItems(toolbeltsListProviderToolsPages(clientConfig, name, provider, version, page, perPage, search, options))
+        sdkItems(
+            toolbeltsListProviderToolsPages(
+                clientConfig,
+                name,
+                provider,
+                version,
+                page,
+                perPage,
+                search,
+                options,
+            )
+        )
 
     /** The pages of [toolbeltsListProviderToolsPaginated], each with the answer it came in. */
     fun toolbeltsListProviderToolsPages(
@@ -712,45 +817,60 @@ internal object ActionGatewayToolbeltsListProviderToolsOperation {
         page: Long? = null,
         perPage: Long? = null,
         search: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListToolbeltProviderToolsResponse, ToolbeltToolDetail>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = toolbeltsListProviderTools(clientConfig, name, provider, version, count, perPage, search, options)
-        val found = answer.tools.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListToolbeltProviderToolsResponse, ToolbeltToolDetail>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                toolbeltsListProviderTools(
+                    clientConfig,
+                    name,
+                    provider,
+                    version,
+                    count,
+                    perPage,
+                    search,
+                    options,
+                )
+            val found = answer.tools.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayToolbeltsAddToolsOperation {
     /**
-     * Adds the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
-     * the display name and description. Tools already in the toolbelt are left as they are, so a request that adds
-     * nothing new returns the current version unchanged. Returns 400 when a tool is not an active catalog tool, when a
-     * pin differs from the tool's current released version or from the version the toolbelt already holds, or when the
-     * toolbelt would exceed 500 tools.…
+     * Adds the listed tools and returns the toolbelt. When membership changes, this creates a new
+     * version that keeps the display name and description. Tools already in the toolbelt are left
+     * as they are, so a request that adds nothing new returns the current version unchanged.
+     * Returns 400 when a tool is not an active catalog tool, when a pin differs from the tool's
+     * current released version or from the version the toolbelt already holds, or when the toolbelt
+     * would exceed 500 tools.…
      *
      * @param name Toolbelt name, from the path.
-     * @param tools Tool slugs (`<provider>_<name>`) to add or remove, each
-     *   optionally pinned as `<tool_slug>@<version>`. At least one is required. When
-     *   adding, a pin must equal the tool's current released version.
+     * @param tools Tool slugs (`<provider>_<name>`) to add or remove, each optionally pinned as
+     *   `<tool_slug>@<version>`. At least one is required. When adding, a pin must equal the tool's
+     *   current released version.
      */
     suspend fun toolbeltsAddTools(
         clientConfig: ClientConfig,
         name: String,
         tools: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ToolbeltUpdateResponse {
         return toolbeltsAddToolsWithRawResponse(clientConfig, name, tools, options).data
     }
 
-    /** [toolbeltsAddTools], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsAddTools], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun toolbeltsAddToolsWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         tools: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ToolbeltUpdateResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -765,14 +885,15 @@ internal object ActionGatewayToolbeltsAddToolsOperation {
                 body = SdkClient.bodyMap("tools" to tools),
                 operationId = "toolbeltsAddTools",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -780,31 +901,35 @@ internal object ActionGatewayToolbeltsAddToolsOperation {
 
 internal object ActionGatewayToolbeltsDeleteToolsOperation {
     /**
-     * Removes the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
-     * the display name and description. Tools that are not members are ignored, and removing every tool is allowed;
-     * deleting the toolbelt itself is a separate DELETE. Returns 400 when a pin differs from the version the toolbelt
-     * holds, and 404 for an unknown or deleted toolbelt.
+     * Removes the listed tools and returns the toolbelt. When membership changes, this creates a
+     * new version that keeps the display name and description. Tools that are not members are
+     * ignored, and removing every tool is allowed; deleting the toolbelt itself is a separate
+     * DELETE. Returns 400 when a pin differs from the version the toolbelt holds, and 404 for an
+     * unknown or deleted toolbelt.
      *
      * @param name Toolbelt name, from the path.
-     * @param tools Tool slugs (`<provider>_<name>`) to add or remove, each
-     *   optionally pinned as `<tool_slug>@<version>`. At least one is required. When
-     *   adding, a pin must equal the tool's current released version.
+     * @param tools Tool slugs (`<provider>_<name>`) to add or remove, each optionally pinned as
+     *   `<tool_slug>@<version>`. At least one is required. When adding, a pin must equal the tool's
+     *   current released version.
      */
     suspend fun toolbeltsDeleteTools(
         clientConfig: ClientConfig,
         name: String,
         tools: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ToolbeltUpdateResponse {
         return toolbeltsDeleteToolsWithRawResponse(clientConfig, name, tools, options).data
     }
 
-    /** [toolbeltsDeleteTools], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toolbeltsDeleteTools], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun toolbeltsDeleteToolsWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         tools: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ToolbeltUpdateResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -819,14 +944,15 @@ internal object ActionGatewayToolbeltsDeleteToolsOperation {
                 body = SdkClient.bodyMap("tools" to tools),
                 operationId = "toolbeltsDeleteTools",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

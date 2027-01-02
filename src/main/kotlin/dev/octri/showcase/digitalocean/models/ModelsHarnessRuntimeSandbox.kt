@@ -9,39 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A customer-selectable sandbox (microVM) size.
- */
+/** A customer-selectable sandbox (microVM) size. */
 data class SandboxSize(
-    /**
-     * DO size slug; submit as spec.sandbox.sizeSlug on CreateSession. e.g. "mars-2vcpu-4gb".
-     */
+    /** DO size slug; submit as spec.sandbox.sizeSlug on CreateSession. e.g. "mars-2vcpu-4gb". */
     val slug: String? = null,
-    /**
-     * vCPU count (for display).
-     */
+    /** vCPU count (for display). */
     val vcpus: Long? = null,
-    /**
-     * Memory in MB (for display).
-     */
+    /** Memory in MB (for display). */
     @JsonProperty("memory_mb") val memoryMb: Long? = null,
-    /**
-     * Hourly on-demand price in USD (for display).
-     */
+    /** Hourly on-demand price in USD (for display). */
     @JsonProperty("price_per_hour_usd") val pricePerHourUsd: Double? = null,
-    /**
-     * Monthly on-demand price in USD, assuming continuous usage (for display).
-     */
-    @JsonProperty("price_per_month_usd") val pricePerMonthUsd: Double? = null
+    /** Monthly on-demand price in USD, assuming continuous usage (for display). */
+    @JsonProperty("price_per_month_usd") val pricePerMonthUsd: Double? = null,
 ) : SdkResource()
 
-/**
- * Response for ListSandboxSizes.
- */
+/** Response for ListSandboxSizes. */
 data class SandboxSizesResponse(
-    /**
-     * Selectable sizes, ordered smallest-to-largest.
-     */
+    /** Selectable sizes, ordered smallest-to-largest. */
     val sizes: List<SandboxSize>? = null
 ) : SdkResource()
 
@@ -51,26 +35,30 @@ data class SandboxTemplate(
     val status: SandboxTemplateStatusEnum,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    val spec: SandboxTemplateSpec? = null
+    val spec: SandboxTemplateSpec? = null,
 ) : SdkResource()
 
-class SandboxTemplateStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SandboxTemplateStatusEnum && value == other.value
+class SandboxTemplateStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SandboxTemplateStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TEMPLATE_STATUS_UNSPECIFIED = SandboxTemplateStatusEnum("TEMPLATE_STATUS_UNSPECIFIED")
+        @JvmField
+        val TEMPLATE_STATUS_UNSPECIFIED = SandboxTemplateStatusEnum("TEMPLATE_STATUS_UNSPECIFIED")
         @JvmField val TEMPLATE_STATUS_PENDING = SandboxTemplateStatusEnum("TEMPLATE_STATUS_PENDING")
-        @JvmField val TEMPLATE_STATUS_BUILDING = SandboxTemplateStatusEnum("TEMPLATE_STATUS_BUILDING")
+        @JvmField
+        val TEMPLATE_STATUS_BUILDING = SandboxTemplateStatusEnum("TEMPLATE_STATUS_BUILDING")
         @JvmField val TEMPLATE_STATUS_READY = SandboxTemplateStatusEnum("TEMPLATE_STATUS_READY")
         @JvmField val TEMPLATE_STATUS_FAILED = SandboxTemplateStatusEnum("TEMPLATE_STATUS_FAILED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SandboxTemplateStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SandboxTemplateStatusEnum(value)
     }
 }
 
@@ -82,14 +70,15 @@ data class SandboxTemplateBuild(
     @JsonProperty("template_id") val templateId: String? = null,
     val name: String? = null,
     val spec: SandboxTemplateSpec? = null,
-    val error: String? = null
+    val error: String? = null,
 ) : SdkResource()
 
-class SandboxTemplateBuildStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SandboxTemplateBuildStatusEnum && value == other.value
+class SandboxTemplateBuildStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SandboxTemplateBuildStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -101,7 +90,8 @@ class SandboxTemplateBuildStatusEnum private constructor(
         @JvmField val FAILED = SandboxTemplateBuildStatusEnum("FAILED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SandboxTemplateBuildStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SandboxTemplateBuildStatusEnum(value)
     }
 }
 
@@ -109,14 +99,14 @@ data class SandboxTemplateImageSource(
     val registry: String? = null,
     val repository: String? = null,
     val tag: String? = null,
-    val digest: String? = null
+    val digest: String? = null,
 ) : SdkResource()
 
 data class SandboxTemplateSpec(
     /**
-     * Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode,
-     * langgraph.
+     * Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes,
+     * coding-opencode, langgraph.
      */
     @JsonProperty("base_template") val baseTemplate: String? = null,
-    val image: SandboxTemplateImageSource? = null
+    val image: SandboxTemplateImageSource? = null,
 ) : SdkResource()

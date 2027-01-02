@@ -35,9 +35,7 @@ import dev.octri.showcase.digitalocean.models.SystemoneResponse
 import dev.octri.showcase.digitalocean.models.VideoGeneration
 
 class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Creates a model response for the given chat conversation.
-     */
+    /** Creates a model response for the given chat conversation. */
     suspend fun inferenceCreateChatCompletion(
         messages: List<ChatMessage>,
         model: String,
@@ -53,7 +51,8 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
         logitBias: Map<String, Long>? = null,
         logprobs: Boolean? = null,
         n: Long? = null,
-        streamOptions: dev.octri.showcase.digitalocean.methods.ServerlessInference.ChatCompletionRequestStreamOptions? =
+        streamOptions:
+            dev.octri.showcase.digitalocean.methods.ServerlessInference.ChatCompletionRequestStreamOptions? =
             null,
         reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
         seed: Long? = null,
@@ -61,492 +60,10 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
         temperature: Double? = null,
         topP: Double? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateChatCompletion(
-            clientConfig,
-            messages,
-            model,
-            maxTokens,
-            maxCompletionTokens,
-            frequencyPenalty,
-            presencePenalty,
-            topLogprobs,
-            tools,
-            toolChoice,
-            stream,
-            stop,
-            logitBias,
-            logprobs,
-            n,
-            streamOptions,
-            reasoningEffort,
-            seed,
-            metadata,
-            temperature,
-            topP,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Creates a model response for the given chat conversation.
-     */
-    fun inferenceCreateChatCompletionStream(
-        messages: List<ChatMessage>,
-        model: String,
-        maxTokens: Long? = null,
-        maxCompletionTokens: Long? = null,
-        frequencyPenalty: Double? = null,
-        presencePenalty: Double? = null,
-        topLogprobs: Long? = null,
-        tools: List<ChatCompletionTool>? = null,
-        toolChoice: ChatCompletionRequestToolChoice? = null,
-        stop: List<String>? = null,
-        logitBias: Map<String, Long>? = null,
-        logprobs: Boolean? = null,
-        n: Long? = null,
-        streamOptions: dev.octri.showcase.digitalocean.methods.ServerlessInference.ChatCompletionRequestStreamOptions? =
-            null,
-        reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
-        seed: Long? = null,
-        metadata: Map<String, String>? = null,
-        temperature: Double? = null,
-        topP: Double? = null,
-        user: String? = null,
-        options: RequestOptions? = null
-    ): SdkStream<ChatCompletionChunk> {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateChatCompletionStream(
-            clientConfig,
-            messages,
-            model,
-            maxTokens,
-            maxCompletionTokens,
-            frequencyPenalty,
-            presencePenalty,
-            topLogprobs,
-            tools,
-            toolChoice,
-            stop,
-            logitBias,
-            logprobs,
-            n,
-            streamOptions,
-            reasoningEffort,
-            seed,
-            metadata,
-            temperature,
-            topP,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Send a structured list of input messages with text and/or image content, and the model will generate the next
-     * message in the conversation.
-     */
-    suspend fun inferenceCreateMessages(
-        model: String,
-        maxTokens: Long,
-        messages: List<MessagesApiMessageParam>,
-        system: MessagesCreateRequestSystem? = null,
-        stopSequences: List<String>? = null,
-        stream: Boolean? = null,
-        temperature: Double? = null,
-        topP: Double? = null,
-        topK: Long? = null,
-        tools: List<MessagesToolDefinitionParam>? = null,
-        toolChoice: MessagesToolChoiceParam? = null,
-        metadata: dev.octri.showcase.digitalocean.methods.ServerlessInference.MessagesCreateRequestMetadata? = null,
-        reasoningEffort: MessagesCreateRequestReasoningEffortEnum? = null,
-        speed: MessagesCreateRequestSpeedEnum? = null,
-        thinking: MessagesThinkingConfigParam? = null,
-        options: RequestOptions? = null
-    ): MessagesCreateResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateMessages(
-            clientConfig,
-            model,
-            maxTokens,
-            messages,
-            system,
-            stopSequences,
-            stream,
-            temperature,
-            topP,
-            topK,
-            tools,
-            toolChoice,
-            metadata,
-            reasoningEffort,
-            speed,
-            thinking,
-            options
-        )
-    }
-
-    /**
-     * Send a structured list of input messages with text and/or image content, and the model will generate the next
-     * message in the conversation.
-     */
-    fun inferenceCreateMessagesStream(
-        model: String,
-        maxTokens: Long,
-        messages: List<MessagesApiMessageParam>,
-        system: MessagesCreateRequestSystem? = null,
-        stopSequences: List<String>? = null,
-        temperature: Double? = null,
-        topP: Double? = null,
-        topK: Long? = null,
-        tools: List<MessagesToolDefinitionParam>? = null,
-        toolChoice: MessagesToolChoiceParam? = null,
-        metadata: dev.octri.showcase.digitalocean.methods.ServerlessInference.MessagesCreateRequestMetadata? = null,
-        reasoningEffort: MessagesCreateRequestReasoningEffortEnum? = null,
-        speed: MessagesCreateRequestSpeedEnum? = null,
-        thinking: MessagesThinkingConfigParam? = null,
-        options: RequestOptions? = null
-    ): SdkStream<MessagesStreamEvent> {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateMessagesStream(
-            clientConfig,
-            model,
-            maxTokens,
-            messages,
-            system,
-            stopSequences,
-            temperature,
-            topP,
-            topK,
-            tools,
-            toolChoice,
-            metadata,
-            reasoningEffort,
-            speed,
-            thinking,
-            options
-        )
-    }
-
-    /**
-     * Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields in
-     * the request body are rejected. There is no streaming response for this endpoint.
-     */
-    suspend fun inferenceCreateEmbedding(
-        model: String,
-        input: List<String>,
-        user: String? = null,
-        encodingFormat: EmbeddingsRequestEncodingFormatEnum? = null,
-        options: RequestOptions? = null
-    ): EmbeddingsResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateEmbedding(
-            clientConfig,
-            model,
-            input,
-            user,
-            encodingFormat,
-            options
-        )
-    }
-
-    /**
-     * Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with
-     * automatic prompt optimization and enhanced visual capabilities.
-     */
-    suspend fun inferenceCreateImage(
-        prompt: String,
-        model: String,
-        n: Long,
-        moderation: String? = null,
-        background: String? = null,
-        outputFormat: String? = null,
-        outputCompression: Long? = null,
-        quality: String? = null,
-        size: CreateImageRequestSizeEnum? = null,
-        stream: Boolean? = null,
-        partialImages: Long? = null,
-        user: String? = null,
-        options: RequestOptions? = null
-    ): ImagesResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateImage(
-            clientConfig,
-            prompt,
-            model,
-            n,
-            moderation,
-            background,
-            outputFormat,
-            outputCompression,
-            quality,
-            size,
-            stream,
-            partialImages,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with
-     * automatic prompt optimization and enhanced visual capabilities.
-     */
-    fun inferenceCreateImageStream(
-        prompt: String,
-        model: String,
-        n: Long,
-        moderation: String? = null,
-        background: String? = null,
-        outputFormat: String? = null,
-        outputCompression: Long? = null,
-        quality: String? = null,
-        size: CreateImageRequestSizeEnum? = null,
-        partialImages: Long? = null,
-        user: String? = null,
-        options: RequestOptions? = null
-    ): SdkStream<ImageGenPartialImageEvent> {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateImageStream(
-            clientConfig,
-            prompt,
-            model,
-            n,
-            moderation,
-            background,
-            outputFormat,
-            outputCompression,
-            quality,
-            size,
-            partialImages,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Lists the currently available models, and provides basic information about each one such as the owner and
-     * availability.
-     */
-    suspend fun inferenceListModels(options: RequestOptions? = null): ListModelsResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceListModels(clientConfig, options)
-    }
-
-    /**
-     * Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat
-     * completion endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or a
-     * numeric score, each paired with a calibrated probability, instead of free-form text.
-     */
-    suspend fun inferenceCreateSystemone(
-        state: String,
-        model: String,
-        questions: Map<String, SystemoneQuestion>,
-        options: RequestOptions? = null
-    ): SystemoneResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateSystemone(
-            clientConfig,
-            state,
-            model,
-            questions,
-            options
-        )
-    }
-
-    /**
-     * Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
-     * supported text models.
-     */
-    suspend fun inferenceCreateResponse(
-        model: String,
-        input: CreateResponseRequestInput,
-        maxOutputTokens: Long? = null,
-        temperature: Double? = null,
-        stream: Boolean? = null,
-        instructions: String? = null,
-        topP: Double? = null,
-        streamOptions: dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestStreamOptions? =
-            null,
-        tools: List<dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestToolsItem>? = null,
-        toolChoice: CreateResponseRequestToolChoice? = null,
-        stop: List<String>? = null,
-        metadata: Map<String, String>? = null,
-        user: String? = null,
-        options: RequestOptions? = null
-    ): CreateResponseResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateResponse(
-            clientConfig,
-            model,
-            input,
-            maxOutputTokens,
-            temperature,
-            stream,
-            instructions,
-            topP,
-            streamOptions,
-            tools,
-            toolChoice,
-            stop,
-            metadata,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
-     * supported text models.
-     */
-    fun inferenceCreateResponseStream(
-        model: String,
-        input: CreateResponseRequestInput,
-        maxOutputTokens: Long? = null,
-        temperature: Double? = null,
-        instructions: String? = null,
-        topP: Double? = null,
-        streamOptions: dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestStreamOptions? =
-            null,
-        tools: List<dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestToolsItem>? = null,
-        toolChoice: CreateResponseRequestToolChoice? = null,
-        stop: List<String>? = null,
-        metadata: Map<String, String>? = null,
-        user: String? = null,
-        options: RequestOptions? = null
-    ): SdkStream<CreateResponseStreamResponse> {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateResponseStream(
-            clientConfig,
-            model,
-            input,
-            maxOutputTokens,
-            temperature,
-            instructions,
-            topP,
-            streamOptions,
-            tools,
-            toolChoice,
-            stop,
-            metadata,
-            user,
-            options
-        )
-    }
-
-    /**
-     * Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an asynchronous job and returns a
-     * request_id. The job status is QUEUED initially. Use the request_id to poll for the result.
-     */
-    suspend fun inferenceCreateAsyncInvoke(
-        modelId: String,
-        input: dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestInput,
-        tags: List<dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestTagsItem>? = null,
-        options: RequestOptions? = null
-    ): AsyncInvokeResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateAsyncInvoke(
-            clientConfig,
-            modelId,
-            input,
-            tags,
-            options
-        )
-    }
-
-    /**
-     * Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar)
-     * or a JSON envelope with base64-encoded audio in `data[].b64_json`.
-     */
-    suspend fun inferenceCreateSpeech(
-        model: String,
-        input: String,
-        voice: String? = null,
-        responseFormat: String? = null,
-        instructions: String? = null,
-        options: RequestOptions? = null
-    ): SpeechResponse {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateSpeech(
-            clientConfig,
-            model,
-            input,
-            voice,
-            responseFormat,
-            instructions,
-            options
-        )
-    }
-
-    /**
-     * Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
-     * reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url`
-     * when present.
-     */
-    suspend fun inferenceCreateVideo(
-        model: String,
-        prompt: String,
-        size: String? = null,
-        fps: Long? = null,
-        options: RequestOptions? = null
-    ): VideoGeneration {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateVideo(
-            clientConfig,
-            model,
-            prompt,
-            size,
-            fps,
-            options
-        )
-    }
-
-    /**
-     * Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
-     * `completed` or `failed`.
-     */
-    suspend fun inferenceGetVideo(videoId: String, options: RequestOptions? = null): VideoGeneration {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceGetVideo(
-            clientConfig,
-            videoId,
-            options
-        )
-    }
-
-    /**
-     * Downloads the generated MP4 for a completed video generation job.
-     */
-    suspend fun inferenceGetVideoContent(videoId: String, options: RequestOptions? = null): ByteArray {
-        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceGetVideoContent(
-            clientConfig,
-            videoId,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /** The operations of [ServerlessInferenceNamespace], returning the [SdkResponse] envelope around each result. */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Creates a model response for the given chat conversation.
-         */
-        suspend fun inferenceCreateChatCompletion(
-            messages: List<ChatMessage>,
-            model: String,
-            maxTokens: Long? = null,
-            maxCompletionTokens: Long? = null,
-            frequencyPenalty: Double? = null,
-            presencePenalty: Double? = null,
-            topLogprobs: Long? = null,
-            tools: List<ChatCompletionTool>? = null,
-            toolChoice: ChatCompletionRequestToolChoice? = null,
-            stream: Boolean? = null,
-            stop: List<String>? = null,
-            logitBias: Map<String, Long>? = null,
-            logprobs: Boolean? = null,
-            n: Long? = null,
-            streamOptions: dev.octri.showcase.digitalocean.methods.ServerlessInference.ChatCompletionRequestStreamOptions? =
-                null,
-            reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
-            seed: Long? = null,
-            metadata: Map<String, String>? = null,
-            temperature: Double? = null,
-            topP: Double? = null,
-            user: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<ChatCompletionResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateChatCompletionWithRawResponse(
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference
+            .inferenceCreateChatCompletion(
                 clientConfig,
                 messages,
                 model,
@@ -569,13 +86,534 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
                 temperature,
                 topP,
                 user,
-                options
+                options,
             )
+    }
+
+    /** Creates a model response for the given chat conversation. */
+    fun inferenceCreateChatCompletionStream(
+        messages: List<ChatMessage>,
+        model: String,
+        maxTokens: Long? = null,
+        maxCompletionTokens: Long? = null,
+        frequencyPenalty: Double? = null,
+        presencePenalty: Double? = null,
+        topLogprobs: Long? = null,
+        tools: List<ChatCompletionTool>? = null,
+        toolChoice: ChatCompletionRequestToolChoice? = null,
+        stop: List<String>? = null,
+        logitBias: Map<String, Long>? = null,
+        logprobs: Boolean? = null,
+        n: Long? = null,
+        streamOptions:
+            dev.octri.showcase.digitalocean.methods.ServerlessInference.ChatCompletionRequestStreamOptions? =
+            null,
+        reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
+        seed: Long? = null,
+        metadata: Map<String, String>? = null,
+        temperature: Double? = null,
+        topP: Double? = null,
+        user: String? = null,
+        options: RequestOptions? = null,
+    ): SdkStream<ChatCompletionChunk> {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference
+            .inferenceCreateChatCompletionStream(
+                clientConfig,
+                messages,
+                model,
+                maxTokens,
+                maxCompletionTokens,
+                frequencyPenalty,
+                presencePenalty,
+                topLogprobs,
+                tools,
+                toolChoice,
+                stop,
+                logitBias,
+                logprobs,
+                n,
+                streamOptions,
+                reasoningEffort,
+                seed,
+                metadata,
+                temperature,
+                topP,
+                user,
+                options,
+            )
+    }
+
+    /**
+     * Send a structured list of input messages with text and/or image content, and the model will
+     * generate the next message in the conversation.
+     */
+    suspend fun inferenceCreateMessages(
+        model: String,
+        maxTokens: Long,
+        messages: List<MessagesApiMessageParam>,
+        system: MessagesCreateRequestSystem? = null,
+        stopSequences: List<String>? = null,
+        stream: Boolean? = null,
+        temperature: Double? = null,
+        topP: Double? = null,
+        topK: Long? = null,
+        tools: List<MessagesToolDefinitionParam>? = null,
+        toolChoice: MessagesToolChoiceParam? = null,
+        metadata:
+            dev.octri.showcase.digitalocean.methods.ServerlessInference.MessagesCreateRequestMetadata? =
+            null,
+        reasoningEffort: MessagesCreateRequestReasoningEffortEnum? = null,
+        speed: MessagesCreateRequestSpeedEnum? = null,
+        thinking: MessagesThinkingConfigParam? = null,
+        options: RequestOptions? = null,
+    ): MessagesCreateResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateMessages(
+            clientConfig,
+            model,
+            maxTokens,
+            messages,
+            system,
+            stopSequences,
+            stream,
+            temperature,
+            topP,
+            topK,
+            tools,
+            toolChoice,
+            metadata,
+            reasoningEffort,
+            speed,
+            thinking,
+            options,
+        )
+    }
+
+    /**
+     * Send a structured list of input messages with text and/or image content, and the model will
+     * generate the next message in the conversation.
+     */
+    fun inferenceCreateMessagesStream(
+        model: String,
+        maxTokens: Long,
+        messages: List<MessagesApiMessageParam>,
+        system: MessagesCreateRequestSystem? = null,
+        stopSequences: List<String>? = null,
+        temperature: Double? = null,
+        topP: Double? = null,
+        topK: Long? = null,
+        tools: List<MessagesToolDefinitionParam>? = null,
+        toolChoice: MessagesToolChoiceParam? = null,
+        metadata:
+            dev.octri.showcase.digitalocean.methods.ServerlessInference.MessagesCreateRequestMetadata? =
+            null,
+        reasoningEffort: MessagesCreateRequestReasoningEffortEnum? = null,
+        speed: MessagesCreateRequestSpeedEnum? = null,
+        thinking: MessagesThinkingConfigParam? = null,
+        options: RequestOptions? = null,
+    ): SdkStream<MessagesStreamEvent> {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference
+            .inferenceCreateMessagesStream(
+                clientConfig,
+                model,
+                maxTokens,
+                messages,
+                system,
+                stopSequences,
+                temperature,
+                topP,
+                topK,
+                tools,
+                toolChoice,
+                metadata,
+                reasoningEffort,
+                speed,
+                thinking,
+                options,
+            )
+    }
+
+    /**
+     * Create vector embeddings for one or more text inputs. OpenAI-compatible request and response.
+     * Unknown fields in the request body are rejected. There is no streaming response for this
+     * endpoint.
+     */
+    suspend fun inferenceCreateEmbedding(
+        model: String,
+        input: List<String>,
+        user: String? = null,
+        encodingFormat: EmbeddingsRequestEncodingFormatEnum? = null,
+        options: RequestOptions? = null,
+    ): EmbeddingsResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateEmbedding(
+            clientConfig,
+            model,
+            input,
+            user,
+            encodingFormat,
+            options,
+        )
+    }
+
+    /**
+     * Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image
+     * generation model with automatic prompt optimization and enhanced visual capabilities.
+     */
+    suspend fun inferenceCreateImage(
+        prompt: String,
+        model: String,
+        n: Long,
+        moderation: String? = null,
+        background: String? = null,
+        outputFormat: String? = null,
+        outputCompression: Long? = null,
+        quality: String? = null,
+        size: CreateImageRequestSizeEnum? = null,
+        stream: Boolean? = null,
+        partialImages: Long? = null,
+        user: String? = null,
+        options: RequestOptions? = null,
+    ): ImagesResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateImage(
+            clientConfig,
+            prompt,
+            model,
+            n,
+            moderation,
+            background,
+            outputFormat,
+            outputCompression,
+            quality,
+            size,
+            stream,
+            partialImages,
+            user,
+            options,
+        )
+    }
+
+    /**
+     * Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image
+     * generation model with automatic prompt optimization and enhanced visual capabilities.
+     */
+    fun inferenceCreateImageStream(
+        prompt: String,
+        model: String,
+        n: Long,
+        moderation: String? = null,
+        background: String? = null,
+        outputFormat: String? = null,
+        outputCompression: Long? = null,
+        quality: String? = null,
+        size: CreateImageRequestSizeEnum? = null,
+        partialImages: Long? = null,
+        user: String? = null,
+        options: RequestOptions? = null,
+    ): SdkStream<ImageGenPartialImageEvent> {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference
+            .inferenceCreateImageStream(
+                clientConfig,
+                prompt,
+                model,
+                n,
+                moderation,
+                background,
+                outputFormat,
+                outputCompression,
+                quality,
+                size,
+                partialImages,
+                user,
+                options,
+            )
+    }
+
+    /**
+     * Lists the currently available models, and provides basic information about each one such as
+     * the owner and availability.
+     */
+    suspend fun inferenceListModels(options: RequestOptions? = null): ListModelsResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceListModels(
+            clientConfig,
+            options,
+        )
+    }
+
+    /**
+     * Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model.
+     * Unlike chat completion endpoints, System One returns typed answers, a truth-likelihood score,
+     * a choice from a fixed set, or a numeric score, each paired with a calibrated probability,
+     * instead of free-form text.
+     */
+    suspend fun inferenceCreateSystemone(
+        state: String,
+        model: String,
+        questions: Map<String, SystemoneQuestion>,
+        options: RequestOptions? = null,
+    ): SystemoneResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateSystemone(
+            clientConfig,
+            state,
+            model,
+            questions,
+            options,
+        )
+    }
+
+    /**
+     * Generate text responses from text prompts. This endpoint supports both streaming and
+     * non-streaming responses for supported text models.
+     */
+    suspend fun inferenceCreateResponse(
+        model: String,
+        input: CreateResponseRequestInput,
+        maxOutputTokens: Long? = null,
+        temperature: Double? = null,
+        stream: Boolean? = null,
+        instructions: String? = null,
+        topP: Double? = null,
+        streamOptions:
+            dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestStreamOptions? =
+            null,
+        tools:
+            List<
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestToolsItem
+            >? =
+            null,
+        toolChoice: CreateResponseRequestToolChoice? = null,
+        stop: List<String>? = null,
+        metadata: Map<String, String>? = null,
+        user: String? = null,
+        options: RequestOptions? = null,
+    ): CreateResponseResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateResponse(
+            clientConfig,
+            model,
+            input,
+            maxOutputTokens,
+            temperature,
+            stream,
+            instructions,
+            topP,
+            streamOptions,
+            tools,
+            toolChoice,
+            stop,
+            metadata,
+            user,
+            options,
+        )
+    }
+
+    /**
+     * Generate text responses from text prompts. This endpoint supports both streaming and
+     * non-streaming responses for supported text models.
+     */
+    fun inferenceCreateResponseStream(
+        model: String,
+        input: CreateResponseRequestInput,
+        maxOutputTokens: Long? = null,
+        temperature: Double? = null,
+        instructions: String? = null,
+        topP: Double? = null,
+        streamOptions:
+            dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestStreamOptions? =
+            null,
+        tools:
+            List<
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestToolsItem
+            >? =
+            null,
+        toolChoice: CreateResponseRequestToolChoice? = null,
+        stop: List<String>? = null,
+        metadata: Map<String, String>? = null,
+        user: String? = null,
+        options: RequestOptions? = null,
+    ): SdkStream<CreateResponseStreamResponse> {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference
+            .inferenceCreateResponseStream(
+                clientConfig,
+                model,
+                input,
+                maxOutputTokens,
+                temperature,
+                instructions,
+                topP,
+                streamOptions,
+                tools,
+                toolChoice,
+                stop,
+                metadata,
+                user,
+                options,
+            )
+    }
+
+    /**
+     * Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an
+     * asynchronous job and returns a request_id. The job status is QUEUED initially. Use the
+     * request_id to poll for the result.
+     */
+    suspend fun inferenceCreateAsyncInvoke(
+        modelId: String,
+        input: dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestInput,
+        tags:
+            List<
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestTagsItem
+            >? =
+            null,
+        options: RequestOptions? = null,
+    ): AsyncInvokeResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference
+            .inferenceCreateAsyncInvoke(
+                clientConfig,
+                modelId,
+                input,
+                tags,
+                options,
+            )
+    }
+
+    /**
+     * Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`,
+     * `audio/wav`, and similar) or a JSON envelope with base64-encoded audio in `data[].b64_json`.
+     */
+    suspend fun inferenceCreateSpeech(
+        model: String,
+        input: String,
+        voice: String? = null,
+        responseFormat: String? = null,
+        instructions: String? = null,
+        options: RequestOptions? = null,
+    ): SpeechResponse {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateSpeech(
+            clientConfig,
+            model,
+            input,
+            voice,
+            responseFormat,
+            instructions,
+            options,
+        )
+    }
+
+    /**
+     * Start an asynchronous video generation job from a text prompt. Poll `GET
+     * /v1/videos/{video_id}` until the job reaches a terminal status, then download the MP4 with
+     * `GET /v1/videos/{video_id}/content` or from `output.url` when present.
+     */
+    suspend fun inferenceCreateVideo(
+        model: String,
+        prompt: String,
+        size: String? = null,
+        fps: Long? = null,
+        options: RequestOptions? = null,
+    ): VideoGeneration {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateVideo(
+            clientConfig,
+            model,
+            prompt,
+            size,
+            fps,
+            options,
+        )
+    }
+
+    /**
+     * Returns the current state of a video generation job. Poll until `status` reaches a terminal
+     * value such as `completed` or `failed`.
+     */
+    suspend fun inferenceGetVideo(
+        videoId: String,
+        options: RequestOptions? = null,
+    ): VideoGeneration {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceGetVideo(
+            clientConfig,
+            videoId,
+            options,
+        )
+    }
+
+    /** Downloads the generated MP4 for a completed video generation job. */
+    suspend fun inferenceGetVideoContent(
+        videoId: String,
+        options: RequestOptions? = null,
+    ): ByteArray {
+        return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceGetVideoContent(
+            clientConfig,
+            videoId,
+            options,
+        )
+    }
+
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [ServerlessInferenceNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /** Creates a model response for the given chat conversation. */
+        suspend fun inferenceCreateChatCompletion(
+            messages: List<ChatMessage>,
+            model: String,
+            maxTokens: Long? = null,
+            maxCompletionTokens: Long? = null,
+            frequencyPenalty: Double? = null,
+            presencePenalty: Double? = null,
+            topLogprobs: Long? = null,
+            tools: List<ChatCompletionTool>? = null,
+            toolChoice: ChatCompletionRequestToolChoice? = null,
+            stream: Boolean? = null,
+            stop: List<String>? = null,
+            logitBias: Map<String, Long>? = null,
+            logprobs: Boolean? = null,
+            n: Long? = null,
+            streamOptions:
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.ChatCompletionRequestStreamOptions? =
+                null,
+            reasoningEffort: ChatCompletionRequestReasoningEffortEnum? = null,
+            seed: Long? = null,
+            metadata: Map<String, String>? = null,
+            temperature: Double? = null,
+            topP: Double? = null,
+            user: String? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<ChatCompletionResponse> {
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateChatCompletionWithRawResponse(
+                    clientConfig,
+                    messages,
+                    model,
+                    maxTokens,
+                    maxCompletionTokens,
+                    frequencyPenalty,
+                    presencePenalty,
+                    topLogprobs,
+                    tools,
+                    toolChoice,
+                    stream,
+                    stop,
+                    logitBias,
+                    logprobs,
+                    n,
+                    streamOptions,
+                    reasoningEffort,
+                    seed,
+                    metadata,
+                    temperature,
+                    topP,
+                    user,
+                    options,
+                )
         }
 
         /**
-         * Send a structured list of input messages with text and/or image content, and the model will generate the next
-         * message in the conversation.
+         * Send a structured list of input messages with text and/or image content, and the model
+         * will generate the next message in the conversation.
          */
         suspend fun inferenceCreateMessages(
             model: String,
@@ -589,57 +627,62 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
             topK: Long? = null,
             tools: List<MessagesToolDefinitionParam>? = null,
             toolChoice: MessagesToolChoiceParam? = null,
-            metadata: dev.octri.showcase.digitalocean.methods.ServerlessInference.MessagesCreateRequestMetadata? = null,
+            metadata:
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.MessagesCreateRequestMetadata? =
+                null,
             reasoningEffort: MessagesCreateRequestReasoningEffortEnum? = null,
             speed: MessagesCreateRequestSpeedEnum? = null,
             thinking: MessagesThinkingConfigParam? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<MessagesCreateResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateMessagesWithRawResponse(
-                clientConfig,
-                model,
-                maxTokens,
-                messages,
-                system,
-                stopSequences,
-                stream,
-                temperature,
-                topP,
-                topK,
-                tools,
-                toolChoice,
-                metadata,
-                reasoningEffort,
-                speed,
-                thinking,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateMessagesWithRawResponse(
+                    clientConfig,
+                    model,
+                    maxTokens,
+                    messages,
+                    system,
+                    stopSequences,
+                    stream,
+                    temperature,
+                    topP,
+                    topK,
+                    tools,
+                    toolChoice,
+                    metadata,
+                    reasoningEffort,
+                    speed,
+                    thinking,
+                    options,
+                )
         }
 
         /**
-         * Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields
-         * in the request body are rejected. There is no streaming response for this endpoint.
+         * Create vector embeddings for one or more text inputs. OpenAI-compatible request and
+         * response. Unknown fields in the request body are rejected. There is no streaming response
+         * for this endpoint.
          */
         suspend fun inferenceCreateEmbedding(
             model: String,
             input: List<String>,
             user: String? = null,
             encodingFormat: EmbeddingsRequestEncodingFormatEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmbeddingsResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateEmbeddingWithRawResponse(
-                clientConfig,
-                model,
-                input,
-                user,
-                encodingFormat,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateEmbeddingWithRawResponse(
+                    clientConfig,
+                    model,
+                    input,
+                    user,
+                    encodingFormat,
+                    options,
+                )
         }
 
         /**
-         * Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with
-         * automatic prompt optimization and enhanced visual capabilities.
+         * Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image
+         * generation model with automatic prompt optimization and enhanced visual capabilities.
          */
         suspend fun inferenceCreateImage(
             prompt: String,
@@ -654,60 +697,66 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
             stream: Boolean? = null,
             partialImages: Long? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ImagesResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateImageWithRawResponse(
-                clientConfig,
-                prompt,
-                model,
-                n,
-                moderation,
-                background,
-                outputFormat,
-                outputCompression,
-                quality,
-                size,
-                stream,
-                partialImages,
-                user,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateImageWithRawResponse(
+                    clientConfig,
+                    prompt,
+                    model,
+                    n,
+                    moderation,
+                    background,
+                    outputFormat,
+                    outputCompression,
+                    quality,
+                    size,
+                    stream,
+                    partialImages,
+                    user,
+                    options,
+                )
         }
 
         /**
-         * Lists the currently available models, and provides basic information about each one such as the owner and
-         * availability.
+         * Lists the currently available models, and provides basic information about each one such
+         * as the owner and availability.
          */
-        suspend fun inferenceListModels(options: RequestOptions? = null): SdkResponse<ListModelsResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceListModelsWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun inferenceListModels(
+            options: RequestOptions? = null
+        ): SdkResponse<ListModelsResponse> {
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceListModelsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat
-         * completion endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set,
-         * or a numeric score, each paired with a calibrated probability, instead of free-form text.
+         * Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev
+         * model. Unlike chat completion endpoints, System One returns typed answers, a
+         * truth-likelihood score, a choice from a fixed set, or a numeric score, each paired with a
+         * calibrated probability, instead of free-form text.
          */
         suspend fun inferenceCreateSystemone(
             state: String,
             model: String,
             questions: Map<String, SystemoneQuestion>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SystemoneResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateSystemoneWithRawResponse(
-                clientConfig,
-                state,
-                model,
-                questions,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateSystemoneWithRawResponse(
+                    clientConfig,
+                    state,
+                    model,
+                    questions,
+                    options,
+                )
         }
 
         /**
-         * Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses
-         * for supported text models.
+         * Generate text responses from text prompts. This endpoint supports both streaming and
+         * non-streaming responses for supported text models.
          */
         suspend fun inferenceCreateResponse(
             model: String,
@@ -717,57 +766,70 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
             stream: Boolean? = null,
             instructions: String? = null,
             topP: Double? = null,
-            streamOptions: dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestStreamOptions? =
+            streamOptions:
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestStreamOptions? =
                 null,
-            tools: List<dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestToolsItem>? =
+            tools:
+                List<
+                    dev.octri.showcase.digitalocean.methods.ServerlessInference.CreateResponseRequestToolsItem
+                >? =
                 null,
             toolChoice: CreateResponseRequestToolChoice? = null,
             stop: List<String>? = null,
             metadata: Map<String, String>? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateResponseResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateResponseWithRawResponse(
-                clientConfig,
-                model,
-                input,
-                maxOutputTokens,
-                temperature,
-                stream,
-                instructions,
-                topP,
-                streamOptions,
-                tools,
-                toolChoice,
-                stop,
-                metadata,
-                user,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateResponseWithRawResponse(
+                    clientConfig,
+                    model,
+                    input,
+                    maxOutputTokens,
+                    temperature,
+                    stream,
+                    instructions,
+                    topP,
+                    streamOptions,
+                    tools,
+                    toolChoice,
+                    stop,
+                    metadata,
+                    user,
+                    options,
+                )
         }
 
         /**
-         * Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an asynchronous job and
-         * returns a request_id. The job status is QUEUED initially. Use the request_id to poll for the result.
+         * Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an
+         * asynchronous job and returns a request_id. The job status is QUEUED initially. Use the
+         * request_id to poll for the result.
          */
         suspend fun inferenceCreateAsyncInvoke(
             modelId: String,
-            input: dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestInput,
-            tags: List<dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestTagsItem>? = null,
-            options: RequestOptions? = null
+            input:
+                dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestInput,
+            tags:
+                List<
+                    dev.octri.showcase.digitalocean.methods.ServerlessInference.AsyncInvokeRequestTagsItem
+                >? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<AsyncInvokeResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateAsyncInvokeWithRawResponse(
-                clientConfig,
-                modelId,
-                input,
-                tags,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateAsyncInvokeWithRawResponse(
+                    clientConfig,
+                    modelId,
+                    input,
+                    tags,
+                    options,
+                )
         }
 
         /**
-         * Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and
-         * similar) or a JSON envelope with base64-encoded audio in `data[].b64_json`.
+         * Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`,
+         * `audio/wav`, and similar) or a JSON envelope with base64-encoded audio in
+         * `data[].b64_json`.
          */
         suspend fun inferenceCreateSpeech(
             model: String,
@@ -775,63 +837,70 @@ class ServerlessInferenceNamespace(private val clientConfig: ClientConfig) {
             voice: String? = null,
             responseFormat: String? = null,
             instructions: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SpeechResponse> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateSpeechWithRawResponse(
-                clientConfig,
-                model,
-                input,
-                voice,
-                responseFormat,
-                instructions,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateSpeechWithRawResponse(
+                    clientConfig,
+                    model,
+                    input,
+                    voice,
+                    responseFormat,
+                    instructions,
+                    options,
+                )
         }
 
         /**
-         * Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
-         * reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from
-         * `output.url` when present.
+         * Start an asynchronous video generation job from a text prompt. Poll `GET
+         * /v1/videos/{video_id}` until the job reaches a terminal status, then download the MP4
+         * with `GET /v1/videos/{video_id}/content` or from `output.url` when present.
          */
         suspend fun inferenceCreateVideo(
             model: String,
             prompt: String,
             size: String? = null,
             fps: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VideoGeneration> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceCreateVideoWithRawResponse(
-                clientConfig,
-                model,
-                prompt,
-                size,
-                fps,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceCreateVideoWithRawResponse(
+                    clientConfig,
+                    model,
+                    prompt,
+                    size,
+                    fps,
+                    options,
+                )
         }
 
         /**
-         * Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
-         * `completed` or `failed`.
+         * Returns the current state of a video generation job. Poll until `status` reaches a
+         * terminal value such as `completed` or `failed`.
          */
-        suspend fun inferenceGetVideo(videoId: String, options: RequestOptions? = null): SdkResponse<VideoGeneration> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceGetVideoWithRawResponse(
-                clientConfig,
-                videoId,
-                options
-            )
+        suspend fun inferenceGetVideo(
+            videoId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<VideoGeneration> {
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceGetVideoWithRawResponse(
+                    clientConfig,
+                    videoId,
+                    options,
+                )
         }
 
-        /**
-         * Downloads the generated MP4 for a completed video generation job.
-         */
-        suspend fun inferenceGetVideoContent(videoId: String, options: RequestOptions? = null): SdkResponse<ByteArray> {
-            return dev.octri.showcase.digitalocean.methods.ServerlessInference.inferenceGetVideoContentWithRawResponse(
-                clientConfig,
-                videoId,
-                options
-            )
+        /** Downloads the generated MP4 for a completed video generation job. */
+        suspend fun inferenceGetVideoContent(
+            videoId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ByteArray> {
+            return dev.octri.showcase.digitalocean.methods.ServerlessInference
+                .inferenceGetVideoContentWithRawResponse(
+                    clientConfig,
+                    videoId,
+                    options,
+                )
         }
-
     }
 }

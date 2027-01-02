@@ -25,7 +25,8 @@ import kotlinx.coroutines.flow.Flow
 object Firewalls {
 
     /**
-     * To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
+     * To list all of the firewalls available on your account, send a GET request to
+     * `/v2/firewalls`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -34,20 +35,27 @@ object Firewalls {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFirewallsResponse {
         return firewallsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [firewallsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun firewallsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListFirewallsResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -59,21 +67,27 @@ object Firewalls {
                 "GET",
                 "/v2/firewalls",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "firewallsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
+     * To list all of the firewalls available on your account, send a GET request to
+     * `/v2/firewalls`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -82,46 +96,49 @@ object Firewalls {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Firewall> =
-        sdkItems(firewallsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Firewall> = sdkItems(firewallsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [firewallsListPaginated], each with the answer it came in. */
     fun firewallsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListFirewallsResponse, Firewall>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = firewallsList(clientConfig, perPage, count, options)
-        val found = answer.firewalls.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListFirewallsResponse, Firewall>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = firewallsList(clientConfig, perPage, count, options)
+            val found = answer.firewalls.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a firewall with access rules for controlling traffic to and from attached resources. Provide `name` and
-     * at least one of `inbound_rules` or `outbound_rules` in the request body. A 202 response returns the firewall
-     * object and its standard attributes.
+     * Creates a firewall with access rules for controlling traffic to and from attached resources.
+     * Provide `name` and at least one of `inbound_rules` or `outbound_rules` in the request body. A
+     * 202 response returns the firewall object and its standard attributes.
      *
-     * To create a new firewall, send a POST request to `/v2/firewalls`. The request must contain at least one inbound
-     * or outbound access rule.
+     * To create a new firewall, send a POST request to `/v2/firewalls`. The request must contain at
+     * least one inbound or outbound access rule.
      */
     suspend fun firewallsCreate(
         clientConfig: ClientConfig,
         body: FirewallRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateFirewallResponse {
         return firewallsCreateWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [firewallsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun firewallsCreateWithRawResponse(
         clientConfig: ClientConfig,
         body: FirewallRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateFirewallResponse> {
         return SdkClient.request<CreateFirewallResponse>(
             SdkClient.RequestSpec(
@@ -131,36 +148,40 @@ object Firewalls {
                 body = body,
                 operationId = "firewallsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
+     * To show information about an existing firewall, send a GET request to
+     * `/v2/firewalls/$FIREWALL_ID`.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
     suspend fun firewallsGet(
         clientConfig: ClientConfig,
         firewallId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetFirewallResponse {
         return firewallsGetWithRawResponse(clientConfig, firewallId, options).data
     }
 
-    /** [firewallsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun firewallsGetWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetFirewallResponse> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -171,45 +192,50 @@ object Firewalls {
                 config = clientConfig,
                 operationId = "firewallsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces the configuration of an existing firewall with the representation you provide. Include `name` and at
-     * least one of `inbound_rules` or `outbound_rules`; attributes you omit are reset to their default values. You also
-     * need read access to every resource attached to the firewall, such as the `droplet:read` scope.
+     * Replaces the configuration of an existing firewall with the representation you provide.
+     * Include `name` and at least one of `inbound_rules` or `outbound_rules`; attributes you omit
+     * are reset to their default values. You also need read access to every resource attached to
+     * the firewall, such as the `droplet:read` scope.
      *
-     * To update the configuration of an existing firewall, send a PUT request to `/v2/firewalls/$FIREWALL_ID`. The
-     * request should contain a full representation of the firewall including existing attributes. **Note that any
-     * attributes that are not provided will be reset to their default values.** You must have read access (e.g.
-     * `droplet:read`) to all resources attached to the firewall to successfully update the firewall.
+     * To update the configuration of an existing firewall, send a PUT request to
+     * `/v2/firewalls/$FIREWALL_ID`. The request should contain a full representation of the
+     * firewall including existing attributes. **Note that any attributes that are not provided will
+     * be reset to their default values.** You must have read access (e.g. `droplet:read`) to all
+     * resources attached to the firewall to successfully update the firewall.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
     suspend fun firewallsUpdate(
         clientConfig: ClientConfig,
         firewallId: String,
         body: FirewallRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PutFirewallResponse {
         return firewallsUpdateWithRawResponse(clientConfig, firewallId, body, options).data
     }
 
-    /** [firewallsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun firewallsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         body: FirewallRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PutFirewallResponse> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -221,35 +247,42 @@ object Firewalls {
                 body = body,
                 operationId = "firewallsUpdate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To delete a firewall send a DELETE request to `/v2/firewalls/$FIREWALL_ID`. No response body will be sent back,
-     * but the response code will indicate success. Specifically, the response code will be a 204, which means that the
-     * action was successful with no returned body data.
+     * To delete a firewall send a DELETE request to `/v2/firewalls/$FIREWALL_ID`. No response body
+     * will be sent back, but the response code will indicate success. Specifically, the response
+     * code will be a 204, which means that the action was successful with no returned body data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
-    suspend fun firewallsDelete(clientConfig: ClientConfig, firewallId: String, options: RequestOptions? = null): Unit {
+    suspend fun firewallsDelete(
+        clientConfig: ClientConfig,
+        firewallId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return firewallsDeleteWithRawResponse(clientConfig, firewallId, options).data
     }
 
-    /** [firewallsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun firewallsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -261,45 +294,47 @@ object Firewalls {
                 operationId = "firewallsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To assign a Droplet to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of
-     * the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will be
-     * sent back, but the response code will indicate success. Specifically, the response code will be a 204, which
-     * means that the action was successful with no returned body data.
+     * To assign a Droplet to a firewall, send a POST request to
+     * `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of the request, there should be a
+     * `droplet_ids` attribute containing a list of Droplet IDs. No response body will be sent back,
+     * but the response code will indicate success. Specifically, the response code will be a 204,
+     * which means that the action was successful with no returned body data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
-     * @param dropletIds An array containing the IDs of the Droplets to be assigned
-     *   to the firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
+     * @param dropletIds An array containing the IDs of the Droplets to be assigned to the firewall.
      */
     suspend fun firewallsAssignDroplets(
         clientConfig: ClientConfig,
         firewallId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return firewallsAssignDropletsWithRawResponse(clientConfig, firewallId, dropletIds, options).data
+        return firewallsAssignDropletsWithRawResponse(clientConfig, firewallId, dropletIds, options)
+            .data
     }
 
     /**
-     * [firewallsAssignDroplets], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [firewallsAssignDroplets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun firewallsAssignDropletsWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -313,46 +348,49 @@ object Firewalls {
                 operationId = "firewallsAssignDroplets",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To remove a Droplet from a firewall, send a DELETE request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body
-     * of the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will
-     * be sent back, but the response code will indicate success. Specifically, the response code will be a 204, which
-     * means that the action was successful with no returned body data.
+     * To remove a Droplet from a firewall, send a DELETE request to
+     * `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of the request, there should be a
+     * `droplet_ids` attribute containing a list of Droplet IDs. No response body will be sent back,
+     * but the response code will indicate success. Specifically, the response code will be a 204,
+     * which means that the action was successful with no returned body data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
+     * @param dropletIds An array containing the IDs of the Droplets to be removed from the
      *   firewall.
-     * @param dropletIds An array containing the IDs of the Droplets to be removed
-     *   from the firewall.
      */
     suspend fun firewallsDeleteDroplets(
         clientConfig: ClientConfig,
         firewallId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return firewallsDeleteDropletsWithRawResponse(clientConfig, firewallId, dropletIds, options).data
+        return firewallsDeleteDropletsWithRawResponse(clientConfig, firewallId, dropletIds, options)
+            .data
     }
 
     /**
-     * [firewallsDeleteDroplets], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [firewallsDeleteDroplets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun firewallsDeleteDropletsWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         dropletIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -366,45 +404,49 @@ object Firewalls {
                 operationId = "firewallsDeleteDroplets",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Adds tags representing groups of Droplets to a firewall. Supply `tags` as an array of existing tag names, and
-     * ensure the caller has the required tag scopes.
+     * Adds tags representing groups of Droplets to a firewall. Supply `tags` as an array of
+     * existing tag names, and ensure the caller has the required tag scopes.
      *
      * To assign a tag representing a group of Droplets to a firewall, send a POST request to
-     * `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request, there should be a `tags` attribute containing a
-     * list of tag names. No response body will be sent back, but the response code will indicate success. Specifically,
-     * the response code will be a 204, which means that the action was successful with no returned body data.
+     * `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request, there should be a `tags`
+     * attribute containing a list of tag names. No response body will be sent back, but the
+     * response code will indicate success. Specifically, the response code will be a 204, which
+     * means that the action was successful with no returned body data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
     suspend fun firewallsAddTags(
         clientConfig: ClientConfig,
         firewallId: String,
         tags: ExistingTagsArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return firewallsAddTagsWithRawResponse(clientConfig, firewallId, tags, options).data
     }
 
-    /** [firewallsAddTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsAddTags], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun firewallsAddTagsWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         tags: ExistingTagsArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -418,45 +460,49 @@ object Firewalls {
                 operationId = "firewallsAddTags",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes tags representing groups of Droplets from a firewall. Supply `tags` as an array of existing tag names to
-     * remove from the firewall.
+     * Removes tags representing groups of Droplets from a firewall. Supply `tags` as an array of
+     * existing tag names to remove from the firewall.
      *
      * To remove a tag representing a group of Droplets from a firewall, send a DELETE request to
-     * `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request, there should be a `tags` attribute containing a
-     * list of tag names. No response body will be sent back, but the response code will indicate success. Specifically,
-     * the response code will be a 204, which means that the action was successful with no returned body data.
+     * `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request, there should be a `tags`
+     * attribute containing a list of tag names. No response body will be sent back, but the
+     * response code will indicate success. Specifically, the response code will be a 204, which
+     * means that the action was successful with no returned body data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
     suspend fun firewallsDeleteTags(
         clientConfig: ClientConfig,
         firewallId: String,
         tags: ExistingTagsArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return firewallsDeleteTagsWithRawResponse(clientConfig, firewallId, tags, options).data
     }
 
-    /** [firewallsDeleteTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsDeleteTags], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun firewallsDeleteTagsWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         tags: ExistingTagsArray,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -470,45 +516,49 @@ object Firewalls {
                 operationId = "firewallsDeleteTags",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Adds inbound or outbound access rules to a firewall. Provide at least one of `inbound_rules` or `outbound_rules`;
-     * you can include both arrays in the same request.
+     * Adds inbound or outbound access rules to a firewall. Provide at least one of `inbound_rules`
+     * or `outbound_rules`; you can include both arrays in the same request.
      *
-     * To add additional access rules to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/rules`. The body
-     * of the request may include an inbound_rules and/or outbound_rules attribute containing an array of rules to be
-     * added. No response body will be sent back, but the response code will indicate success. Specifically, the
-     * response code will be a 204, which means that the action was successful with no returned body data.
+     * To add additional access rules to a firewall, send a POST request to
+     * `/v2/firewalls/$FIREWALL_ID/rules`. The body of the request may include an inbound_rules
+     * and/or outbound_rules attribute containing an array of rules to be added. No response body
+     * will be sent back, but the response code will indicate success. Specifically, the response
+     * code will be a 204, which means that the action was successful with no returned body data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
     suspend fun firewallsAddRules(
         clientConfig: ClientConfig,
         firewallId: String,
         body: FirewallRules? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return firewallsAddRulesWithRawResponse(clientConfig, firewallId, body, options).data
     }
 
-    /** [firewallsAddRules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsAddRules], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun firewallsAddRulesWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         body: FirewallRules? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -522,45 +572,50 @@ object Firewalls {
                 operationId = "firewallsAddRules",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes inbound or outbound access rules from a firewall. Provide at least one of `inbound_rules` or
-     * `outbound_rules`; you can include both arrays in the same request.
+     * Removes inbound or outbound access rules from a firewall. Provide at least one of
+     * `inbound_rules` or `outbound_rules`; you can include both arrays in the same request.
      *
-     * To remove access rules from a firewall, send a DELETE request to `/v2/firewalls/$FIREWALL_ID/rules`. The body of
-     * the request may include an `inbound_rules` and/or `outbound_rules` attribute containing an array of rules to be
-     * removed. No response body will be sent back, but the response code will indicate success. Specifically, the
-     * response code will be a 204, which means that the action was successful with no returned body data.
+     * To remove access rules from a firewall, send a DELETE request to
+     * `/v2/firewalls/$FIREWALL_ID/rules`. The body of the request may include an `inbound_rules`
+     * and/or `outbound_rules` attribute containing an array of rules to be removed. No response
+     * body will be sent back, but the response code will indicate success. Specifically, the
+     * response code will be a 204, which means that the action was successful with no returned body
+     * data.
      *
-     * @param firewallId A unique ID that can be used to identify and reference a
-     *   firewall.
+     * @param firewallId A unique ID that can be used to identify and reference a firewall.
      */
     suspend fun firewallsDeleteRules(
         clientConfig: ClientConfig,
         firewallId: String,
         body: FirewallRules? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return firewallsDeleteRulesWithRawResponse(clientConfig, firewallId, body, options).data
     }
 
-    /** [firewallsDeleteRules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [firewallsDeleteRules], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun firewallsDeleteRulesWithRawResponse(
         clientConfig: ClientConfig,
         firewallId: String,
         body: FirewallRules? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("firewall_id", firewallId)
 
@@ -574,16 +629,16 @@ object Firewalls {
                 operationId = "firewallsDeleteRules",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

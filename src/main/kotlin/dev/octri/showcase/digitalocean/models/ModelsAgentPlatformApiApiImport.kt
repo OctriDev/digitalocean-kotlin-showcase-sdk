@@ -6,77 +6,43 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Request to import a custom model (public)
- */
+/** Request to import a custom model (public) */
 data class ApiImportCustomModelInputPublic(
-    /**
-     * Whether the caller accepts storage of their HuggingFace token for gated model access
-     */
+    /** Whether the caller accepts storage of their HuggingFace token for gated model access */
     @JsonProperty("accept_hf_token_storage") val acceptHfTokenStorage: Boolean? = null,
-    /**
-     * Whether the caller accepts the terms and conditions for importing this model
-     */
+    /** Whether the caller accepts the terms and conditions for importing this model */
     @JsonProperty("accept_terms_and_conditions") val acceptTermsAndConditions: Boolean? = null,
-    /**
-     * Description of the model
-     */
+    /** Description of the model */
     val description: String? = null,
-    /**
-     * Name for the imported model
-     */
+    /** Name for the imported model */
     val name: String? = null,
-    /**
-     * Preferred GPU region for deployment
-     */
+    /** Preferred GPU region for deployment */
     @JsonProperty("preferred_gpu_region") val preferredGpuRegion: String? = null,
-    /**
-     * Reference to the original source of the model
-     */
+    /** Reference to the original source of the model */
     @JsonProperty("source_ref") val sourceRef: CustomModelSourceRef? = null,
-    /**
-     * Source from which the model was imported
-     */
+    /** Source from which the model was imported */
     @JsonProperty("source_type") val sourceType: CustomModelSourceType? = null,
-    /**
-     * User-defined tags for organizing models
-     */
-    val tags: CustomModelTags? = null
+    /** User-defined tags for organizing models */
+    val tags: CustomModelTags? = null,
 ) : SdkResource()
 
-/**
- * Response containing imported model details (public)
- */
+/** Response containing imported model details (public) */
 data class ApiImportCustomModelOutputPublic(
     val error: String? = null,
-    /**
-     * Import job tracking for a custom model
-     */
+    /** Import job tracking for a custom model */
     @JsonProperty("import_job") val importJob: ApiCustomModelImportJob? = null,
-    /**
-     * Custom model - user-imported model from HuggingFace, Spaces, etc.
-     */
+    /** Custom model - user-imported model from HuggingFace, Spaces, etc. */
     val model: ApiCustomModel? = null,
-    /**
-     * Validation steps performed during import
-     */
-    @JsonProperty("validation_steps") val validationSteps: List<ApiImportValidationStep>? = null
+    /** Validation steps performed during import */
+    @JsonProperty("validation_steps") val validationSteps: List<ApiImportValidationStep>? = null,
 ) : SdkResource()
 
-/**
- * Validation step result during model import
- */
+/** Validation step result during model import */
 data class ApiImportValidationStep(
-    /**
-     * Error message if validation failed
-     */
+    /** Error message if validation failed */
     val error: String? = null,
-    /**
-     * Name of the validation step
-     */
+    /** Name of the validation step */
     val name: String? = null,
-    /**
-     * Whether the validation step passed
-     */
-    val passed: Boolean? = null
+    /** Whether the validation step passed */
+    val passed: Boolean? = null,
 ) : SdkResource()

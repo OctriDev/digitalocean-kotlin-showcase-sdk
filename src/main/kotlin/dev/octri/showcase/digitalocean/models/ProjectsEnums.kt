@@ -6,14 +6,13 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The environment of the project's resources.
- */
-class ProjectsCreateEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsCreateEnvironmentEnum && value == other.value
+/** The environment of the project's resources. */
+class ProjectsCreateEnvironmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsCreateEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,18 +22,18 @@ class ProjectsCreateEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ProjectsCreateEnvironmentEnum("Production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsCreateEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsCreateEnvironmentEnum(value)
     }
 }
 
-/**
- * The environment of the project's resources.
- */
-class ProjectsUpdateEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsUpdateEnvironmentEnum && value == other.value
+/** The environment of the project's resources. */
+class ProjectsUpdateEnvironmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsUpdateEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,18 +43,18 @@ class ProjectsUpdateEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ProjectsUpdateEnvironmentEnum("Production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsUpdateEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsUpdateEnvironmentEnum(value)
     }
 }
 
-/**
- * The environment of the project's resources.
- */
-class ProjectsUpdateDefaultEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsUpdateDefaultEnvironmentEnum && value == other.value
+/** The environment of the project's resources. */
+class ProjectsUpdateDefaultEnvironmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsUpdateDefaultEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,6 +64,7 @@ class ProjectsUpdateDefaultEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ProjectsUpdateDefaultEnvironmentEnum("Production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsUpdateDefaultEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsUpdateDefaultEnvironmentEnum(value)
     }
 }

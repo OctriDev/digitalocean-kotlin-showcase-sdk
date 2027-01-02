@@ -41,30 +41,32 @@ import kotlinx.coroutines.flow.Flow
 
 internal object HarnessRuntimeHarnessPostSessionPauseOperation {
     /**
-     * Supported on microvm-substrate sessions only; dewdrop/docker sessions return 501 Not Implemented. Paused sessions
-     * count against quota. Clients learn state via GetSession/ListSessions; no live session.updated event is emitted.
+     * Supported on microvm-substrate sessions only; dewdrop/docker sessions return 501 Not
+     * Implemented. Paused sessions count against quota. Clients learn state via
+     * GetSession/ListSessions; no live session.updated event is emitted.
      *
      * @param sessionId The session UUID.
-     * @param xDeviceUuid Optional hardware device id forwarded by doctl. Recorded
-     *   for audit.
+     * @param xDeviceUuid Optional hardware device id forwarded by doctl. Recorded for audit.
      */
     suspend fun harnessPostSessionPause(
         clientConfig: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return harnessPostSessionPauseWithRawResponse(clientConfig, sessionId, xDeviceUuid, options).data
+        return harnessPostSessionPauseWithRawResponse(clientConfig, sessionId, xDeviceUuid, options)
+            .data
     }
 
     /**
-     * [harnessPostSessionPause], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessPostSessionPause], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessPostSessionPauseWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -74,20 +76,22 @@ internal object HarnessRuntimeHarnessPostSessionPauseOperation {
                 config = clientConfig,
                 operationId = "harnessPostSessionPause",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("X-Device-UUID" to SdkClient.headerValue(xDeviceUuid, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Device-UUID" to SdkClient.headerValue(xDeviceUuid, false)),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -95,31 +99,37 @@ internal object HarnessRuntimeHarnessPostSessionPauseOperation {
 
 internal object HarnessRuntimeHarnessPostSessionResumeOperation {
     /**
-     * Only valid for microvm-substrate sessions; dewdrop/docker sessions return 501 Not Implemented. Implicit resume
-     * also occurs when SendInput or ResolveHITL is called on a paused session. Returns synchronously once the sandbox
-     * is ready.
+     * Only valid for microvm-substrate sessions; dewdrop/docker sessions return 501 Not
+     * Implemented. Implicit resume also occurs when SendInput or ResolveHITL is called on a paused
+     * session. Returns synchronously once the sandbox is ready.
      *
      * @param sessionId The session UUID.
-     * @param xDeviceUuid Optional hardware device id forwarded by doctl. Recorded
-     *   for audit.
+     * @param xDeviceUuid Optional hardware device id forwarded by doctl. Recorded for audit.
      */
     suspend fun harnessPostSessionResume(
         clientConfig: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return harnessPostSessionResumeWithRawResponse(clientConfig, sessionId, xDeviceUuid, options).data
+        return harnessPostSessionResumeWithRawResponse(
+                clientConfig,
+                sessionId,
+                xDeviceUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessPostSessionResume], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessPostSessionResume], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessPostSessionResumeWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -129,20 +139,22 @@ internal object HarnessRuntimeHarnessPostSessionResumeOperation {
                 config = clientConfig,
                 operationId = "harnessPostSessionResume",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("X-Device-UUID" to SdkClient.headerValue(xDeviceUuid, false)),
+                extraHeaders =
+                    SdkClient.headers("X-Device-UUID" to SdkClient.headerValue(xDeviceUuid, false)),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -150,19 +162,19 @@ internal object HarnessRuntimeHarnessPostSessionResumeOperation {
 
 internal object HarnessRuntimeHarnessPostSessionSandboxExecOperation {
     /**
-     * Runs `argv` directly in the guest (no shell). Stdout/stderr are buffered and capped at 1 MiB each; truncation is
-     * indicated via response headers when present. A non-zero exit code is still HTTP 200.
+     * Runs `argv` directly in the guest (no shell). Stdout/stderr are buffered and capped at 1 MiB
+     * each; truncation is indicated via response headers when present. A non-zero exit code is
+     * still HTTP 200.
      *
      * @param sessionId The session UUID.
-     * @param argv Program and arguments. Required and non-empty; run directly, with
-     *   no shell interpretation.
-     * @param workdir Working directory inside the sandbox. Empty uses the sandbox
-     *   default (/workspace); not restricted to the workspace root.
-     * @param stdin Optional base64 stdin payload, delivered in full and then closed
-     *   so the process sees EOF. One-shot only — there is no streaming stdin on this
-     *   endpoint.
-     * @param timeoutSeconds Optional timeout. Clamped server-side (default 60,
-     *   maximum 240) regardless of the value sent.
+     * @param argv Program and arguments. Required and non-empty; run directly, with no shell
+     *   interpretation.
+     * @param workdir Working directory inside the sandbox. Empty uses the sandbox default
+     *   (/workspace); not restricted to the workspace root.
+     * @param stdin Optional base64 stdin payload, delivered in full and then closed so the process
+     *   sees EOF. One-shot only — there is no streaming stdin on this endpoint.
+     * @param timeoutSeconds Optional timeout. Clamped server-side (default 60, maximum 240)
+     *   regardless of the value sent.
      */
     suspend fun harnessPostSessionSandboxExec(
         clientConfig: ClientConfig,
@@ -171,22 +183,23 @@ internal object HarnessRuntimeHarnessPostSessionSandboxExecOperation {
         workdir: String? = null,
         stdin: ByteArray? = null,
         timeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExecInSandboxResponse {
         return harnessPostSessionSandboxExecWithRawResponse(
-            clientConfig,
-            sessionId,
-            argv,
-            workdir,
-            stdin,
-            timeoutSeconds,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                argv,
+                workdir,
+                stdin,
+                timeoutSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessPostSessionSandboxExec], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessPostSessionSandboxExec], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessPostSessionSandboxExecWithRawResponse(
         clientConfig: ClientConfig,
@@ -195,7 +208,7 @@ internal object HarnessRuntimeHarnessPostSessionSandboxExecOperation {
         workdir: String? = null,
         stdin: ByteArray? = null,
         timeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExecInSandboxResponse> {
         return SdkClient.request<ExecInSandboxResponse>(
             SdkClient.RequestSpec(
@@ -203,26 +216,28 @@ internal object HarnessRuntimeHarnessPostSessionSandboxExecOperation {
                 "/v2/agents/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/sandbox/exec",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "argv" to argv,
-                    "workdir" to SdkClient.omitIfNull(workdir),
-                    "stdin" to SdkClient.omitIfNull(stdin),
-                    "timeout_seconds" to SdkClient.omitIfNull(timeoutSeconds)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "argv" to argv,
+                        "workdir" to SdkClient.omitIfNull(workdir),
+                        "stdin" to SdkClient.omitIfNull(stdin),
+                        "timeout_seconds" to SdkClient.omitIfNull(timeoutSeconds),
+                    ),
                 operationId = "harnessPostSessionSandboxExec",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -230,39 +245,46 @@ internal object HarnessRuntimeHarnessPostSessionSandboxExecOperation {
 
 internal object HarnessRuntimeHarnessGetSessionWorkspaceDownloadOperation {
     /**
-     * Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
-     * fixed integrity footer. Response body layout: `<payload>` + `<footer>`, where the footer is exactly 73 bytes:
-     * `DOWSSHA1` (8 bytes) + 64-char lowercase SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes before
-     * saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic +
-     * 64 hex + newline) as a failed…
+     * Streams the workspace payload back as `application/octet-stream` using chunked transfer
+     * encoding, followed by a fixed integrity footer. Response body layout: `<payload>` +
+     * `<footer>`, where the footer is exactly 73 bytes: `DOWSSHA1` (8 bytes) + 64-char lowercase
+     * SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes before saving, verify
+     * SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape
+     * (magic + 64 hex + newline) as a failed…
      *
      * @param sessionId The session UUID.
-     * @param path Source path inside the sandbox workspace. Relative paths resolve
-     *   under the workspace root; paths that escape the workspace are rejected.
-     *   Required.
-     * @param asArchive If true, the guest returns a tar stream of `path` (e.g. for a
-     *   directory). Defaults to false (single file).
+     * @param path Source path inside the sandbox workspace. Relative paths resolve under the
+     *   workspace root; paths that escape the workspace are rejected. Required.
+     * @param asArchive If true, the guest returns a tar stream of `path` (e.g. for a directory).
+     *   Defaults to false (single file).
      */
     suspend fun harnessGetSessionWorkspaceDownload(
         clientConfig: ClientConfig,
         sessionId: String,
         path: String,
         asArchive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
-        return harnessGetSessionWorkspaceDownloadWithRawResponse(clientConfig, sessionId, path, asArchive, options).data
+        return harnessGetSessionWorkspaceDownloadWithRawResponse(
+                clientConfig,
+                sessionId,
+                path,
+                asArchive,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessGetSessionWorkspaceDownload], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessGetSessionWorkspaceDownload], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun harnessGetSessionWorkspaceDownloadWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         path: String,
         asArchive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -271,24 +293,29 @@ internal object HarnessRuntimeHarnessGetSessionWorkspaceDownloadOperation {
                     "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/workspace" +
                     "/download",
                 config = clientConfig,
-                query = mapOf("path" to SdkClient.queryValue(path), "as_archive" to SdkClient.queryValue(asArchive)),
+                query =
+                    mapOf(
+                        "path" to SdkClient.queryValue(path),
+                        "as_archive" to SdkClient.queryValue(asArchive),
+                    ),
                 operationId = "harnessGetSessionWorkspaceDownload",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "502" to ApiError::class.java,
-                    "503" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "502" to ApiError::class.java,
+                        "503" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -296,23 +323,23 @@ internal object HarnessRuntimeHarnessGetSessionWorkspaceDownloadOperation {
 
 internal object HarnessRuntimeHarnessCreateSessionWorkspaceTransferOperation {
     /**
-     * Creates an asynchronous, object-storage-backed transfer for payloads larger than the streaming path supports (>
-     * ~50 MiB). Bulk bytes never traverse harness-api: the client PUTs/GETs presigned DO Spaces URLs directly. Set
-     * `direction` to `upload` or `download`. - `upload`: responds 201 with `transfer_id` + `part_size`; the client then
-     * requests per-part presigned PUT URLs, uploads them to Spaces, and calls `commit`. - `download`: responds 202 with
-     * `transfer_id`; the client…
+     * Creates an asynchronous, object-storage-backed transfer for payloads larger than the
+     * streaming path supports (> ~50 MiB). Bulk bytes never traverse harness-api: the client
+     * PUTs/GETs presigned DO Spaces URLs directly. Set `direction` to `upload` or `download`. -
+     * `upload`: responds 201 with `transfer_id` + `part_size`; the client then requests per-part
+     * presigned PUT URLs, uploads them to Spaces, and calls `commit`. - `download`: responds 202
+     * with `transfer_id`; the client…
      *
      * @param sessionId The session UUID.
      * @param direction Transfer direction.
-     * @param path Workspace-relative path. Destination for upload, source for
-     *   download. Paths that escape the workspace root are rejected.
-     * @param isArchive Upload only. When true, the payload is a tar the guest
-     *   extracts at `path`.
+     * @param path Workspace-relative path. Destination for upload, source for download. Paths that
+     *   escape the workspace root are rejected.
+     * @param isArchive Upload only. When true, the payload is a tar the guest extracts at `path`.
      * @param asArchive Download only. When true, `path` is exported as a tar stream.
-     * @param sizeBytes Optional total payload size. Validated against the maximum
-     *   staged object size (50 GiB); a larger value returns 413.
-     * @param sha256 Optional lowercase hex SHA-256 of the full payload. If set on an
-     *   upload, it must match on commit.
+     * @param sizeBytes Optional total payload size. Validated against the maximum staged object
+     *   size (50 GiB); a larger value returns 413.
+     * @param sha256 Optional lowercase hex SHA-256 of the full payload. If set on an upload, it
+     *   must match on commit.
      */
     suspend fun harnessCreateSessionWorkspaceTransfer(
         clientConfig: ClientConfig,
@@ -323,24 +350,25 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceTransferOperation {
         asArchive: Boolean? = null,
         sizeBytes: String? = null,
         sha256: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkspaceTransferCreated {
         return harnessCreateSessionWorkspaceTransferWithRawResponse(
-            clientConfig,
-            sessionId,
-            direction,
-            path,
-            isArchive,
-            asArchive,
-            sizeBytes,
-            sha256,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                direction,
+                path,
+                isArchive,
+                asArchive,
+                sizeBytes,
+                sha256,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessCreateSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [harnessCreateSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun harnessCreateSessionWorkspaceTransferWithRawResponse(
         clientConfig: ClientConfig,
@@ -351,7 +379,7 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceTransferOperation {
         asArchive: Boolean? = null,
         sizeBytes: String? = null,
         sha256: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkspaceTransferCreated> {
         return SdkClient.request<WorkspaceTransferCreated>(
             SdkClient.RequestSpec(
@@ -360,31 +388,33 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceTransferOperation {
                     "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/workspace" +
                     "/transfers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "direction" to direction,
-                    "path" to path,
-                    "is_archive" to SdkClient.omitIfNull(isArchive),
-                    "as_archive" to SdkClient.omitIfNull(asArchive),
-                    "size_bytes" to SdkClient.omitIfNull(sizeBytes),
-                    "sha256" to SdkClient.omitIfNull(sha256)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "direction" to direction,
+                        "path" to path,
+                        "is_archive" to SdkClient.omitIfNull(isArchive),
+                        "as_archive" to SdkClient.omitIfNull(asArchive),
+                        "size_bytes" to SdkClient.omitIfNull(sizeBytes),
+                        "sha256" to SdkClient.omitIfNull(sha256),
+                    ),
                 operationId = "harnessCreateSessionWorkspaceTransfer",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "413" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "502" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "413" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "502" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -392,8 +422,9 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceTransferOperation {
 
 internal object HarnessRuntimeHarnessGetSessionWorkspaceTransferOperation {
     /**
-     * Returns the current transfer state. For a completed download the response also carries a freshly minted presigned
-     * GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side verification.
+     * Returns the current transfer state. For a completed download the response also carries a
+     * freshly minted presigned GET `download_url` (its TTL starts at poll time) and the payload
+     * `sha256` for client-side verification.
      *
      * @param sessionId The session UUID.
      * @param transferId The workspace transfer identifier.
@@ -402,20 +433,26 @@ internal object HarnessRuntimeHarnessGetSessionWorkspaceTransferOperation {
         clientConfig: ClientConfig,
         sessionId: String,
         transferId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkspaceTransferStatus {
-        return harnessGetSessionWorkspaceTransferWithRawResponse(clientConfig, sessionId, transferId, options).data
+        return harnessGetSessionWorkspaceTransferWithRawResponse(
+                clientConfig,
+                sessionId,
+                transferId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessGetSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessGetSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun harnessGetSessionWorkspaceTransferWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         transferId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkspaceTransferStatus> {
         return SdkClient.request<WorkspaceTransferStatus>(
             SdkClient.RequestSpec(
@@ -426,16 +463,17 @@ internal object HarnessRuntimeHarnessGetSessionWorkspaceTransferOperation {
                 config = clientConfig,
                 operationId = "harnessGetSessionWorkspaceTransfer",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -443,8 +481,8 @@ internal object HarnessRuntimeHarnessGetSessionWorkspaceTransferOperation {
 
 internal object HarnessRuntimeHarnessCancelSessionWorkspaceTransferOperation {
     /**
-     * Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns `aborted: false` with
-     * the current status. The request body is optional.
+     * Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns
+     * `aborted: false` with the current status. The request body is optional.
      *
      * @param sessionId The session UUID.
      * @param transferId The workspace transfer identifier.
@@ -455,27 +493,28 @@ internal object HarnessRuntimeHarnessCancelSessionWorkspaceTransferOperation {
         sessionId: String,
         transferId: String,
         reason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkspaceTransferCancelled {
         return harnessCancelSessionWorkspaceTransferWithRawResponse(
-            clientConfig,
-            sessionId,
-            transferId,
-            reason,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                transferId,
+                reason,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessCancelSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [harnessCancelSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun harnessCancelSessionWorkspaceTransferWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         transferId: String,
         reason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkspaceTransferCancelled> {
         return SdkClient.request<WorkspaceTransferCancelled>(
             SdkClient.RequestSpec(
@@ -488,16 +527,17 @@ internal object HarnessRuntimeHarnessCancelSessionWorkspaceTransferOperation {
                 body = SdkClient.bodyMap("reason" to SdkClient.omitIfNull(reason)),
                 operationId = "harnessCancelSessionWorkspaceTransfer",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -505,40 +545,42 @@ internal object HarnessRuntimeHarnessCancelSessionWorkspaceTransferOperation {
 
 internal object HarnessRuntimeHarnessCommitSessionWorkspaceTransferOperation {
     /**
-     * Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
-     * asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
+     * Upload only. Call once, after all parts have been uploaded. Completes the multipart upload
+     * and starts the asynchronous import into the workspace. Responds 202; poll the transfer until
+     * `completed` or `failed`.
      *
      * @param sessionId The session UUID.
      * @param transferId The workspace transfer identifier.
-     * @param sha256 Optional lowercase hex SHA-256. Must match the value supplied at
-     *   create when both are set.
+     * @param sha256 Optional lowercase hex SHA-256. Must match the value supplied at create when
+     *   both are set.
      */
     suspend fun harnessCommitSessionWorkspaceTransfer(
         clientConfig: ClientConfig,
         sessionId: String,
         transferId: String,
         sha256: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkspaceUploadCommitted {
         return harnessCommitSessionWorkspaceTransferWithRawResponse(
-            clientConfig,
-            sessionId,
-            transferId,
-            sha256,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                transferId,
+                sha256,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessCommitSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [harnessCommitSessionWorkspaceTransfer], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun harnessCommitSessionWorkspaceTransferWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         transferId: String,
         sha256: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkspaceUploadCommitted> {
         return SdkClient.request<WorkspaceUploadCommitted>(
             SdkClient.RequestSpec(
@@ -551,18 +593,19 @@ internal object HarnessRuntimeHarnessCommitSessionWorkspaceTransferOperation {
                 body = SdkClient.bodyMap("sha256" to SdkClient.omitIfNull(sha256)),
                 operationId = "harnessCommitSessionWorkspaceTransfer",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -570,9 +613,10 @@ internal object HarnessRuntimeHarnessCommitSessionWorkspaceTransferOperation {
 
 internal object HarnessRuntimeHarnessCreateSessionWorkspacePartUploadUrlsOperation {
     /**
-     * Upload only. Pass one or more 1-based `part_numbers`; the response returns a presigned `upload_url` per part (all
-     * sharing one `expires_at`), so a client can drive parallel part uploads without a round trip per part. PUT each
-     * part's bytes directly to its URL (bypassing harness-api). If URLs expire before the PUT, request them again.
+     * Upload only. Pass one or more 1-based `part_numbers`; the response returns a presigned
+     * `upload_url` per part (all sharing one `expires_at`), so a client can drive parallel part
+     * uploads without a round trip per part. PUT each part's bytes directly to its URL (bypassing
+     * harness-api). If URLs expire before the PUT, request them again.
      *
      * @param sessionId The session UUID.
      * @param transferId The workspace transfer identifier.
@@ -583,27 +627,28 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspacePartUploadUrlsOperati
         sessionId: String,
         transferId: String,
         partNumbers: List<Int>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkspacePartUploadUrls {
         return harnessCreateSessionWorkspacePartUploadUrlsWithRawResponse(
-            clientConfig,
-            sessionId,
-            transferId,
-            partNumbers,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                transferId,
+                partNumbers,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessCreateSessionWorkspacePartUploadUrls], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [harnessCreateSessionWorkspacePartUploadUrls], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun harnessCreateSessionWorkspacePartUploadUrlsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         transferId: String,
         partNumbers: List<Int>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkspacePartUploadUrls> {
         return SdkClient.request<WorkspacePartUploadUrls>(
             SdkClient.RequestSpec(
@@ -616,18 +661,19 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspacePartUploadUrlsOperati
                 body = SdkClient.bodyMap("part_numbers" to partNumbers),
                 operationId = "harnessCreateSessionWorkspacePartUploadUrls",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -635,22 +681,23 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspacePartUploadUrlsOperati
 
 internal object HarnessRuntimeHarnessCreateSessionWorkspaceUploadOperation {
     /**
-     * Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes in the request body
-     * and use `is_archive` to have the guest extract a tar stream under the destination path. Include
-     * `X-Content-Sha256` to verify the payload after it is written; uploads are capped at 500 MiB.
+     * Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes
+     * in the request body and use `is_archive` to have the guest extract a tar stream under the
+     * destination path. Include `X-Content-Sha256` to verify the payload after it is written;
+     * uploads are capped at 500 MiB.
      *
-     * Streams the raw request body to a path inside the sandbox workspace. Concurrent transfers (upload + download) are
-     * capped server-side; over the cap the request blocks and may return 503. The optional `X-Content-Sha256` request
-     * header carries a hex digest the guest verifies after the full payload is written.
+     * Streams the raw request body to a path inside the sandbox workspace. Concurrent transfers
+     * (upload + download) are capped server-side; over the cap the request blocks and may
+     * return 503. The optional `X-Content-Sha256` request header carries a hex digest the guest
+     * verifies after the full payload is written.
      *
      * @param sessionId The session UUID.
-     * @param path Destination path inside the sandbox workspace. Relative paths
-     *   resolve under the workspace root; paths that escape the workspace are
-     *   rejected. Required.
-     * @param isArchive If true, the body is a tar stream that the guest extracts
-     *   under `path`. Defaults to false (single file).
-     * @param xContentSha256 Optional hex SHA-256 of the full payload. The guest
-     *   verifies it after writing; a mismatch returns 400.
+     * @param path Destination path inside the sandbox workspace. Relative paths resolve under the
+     *   workspace root; paths that escape the workspace are rejected. Required.
+     * @param isArchive If true, the body is a tar stream that the guest extracts under `path`.
+     *   Defaults to false (single file).
+     * @param xContentSha256 Optional hex SHA-256 of the full payload. The guest verifies it after
+     *   writing; a mismatch returns 400.
      */
     suspend fun harnessCreateSessionWorkspaceUpload(
         clientConfig: ClientConfig,
@@ -659,22 +706,23 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceUploadOperation {
         body: ByteArray,
         isArchive: Boolean? = null,
         xContentSha256: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkspaceUploadResponse {
         return harnessCreateSessionWorkspaceUploadWithRawResponse(
-            clientConfig,
-            sessionId,
-            path,
-            body,
-            isArchive,
-            xContentSha256,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                path,
+                body,
+                isArchive,
+                xContentSha256,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessCreateSessionWorkspaceUpload], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessCreateSessionWorkspaceUpload], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun harnessCreateSessionWorkspaceUploadWithRawResponse(
         clientConfig: ClientConfig,
@@ -683,7 +731,7 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceUploadOperation {
         body: ByteArray,
         isArchive: Boolean? = null,
         xContentSha256: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkspaceUploadResponse> {
         return SdkClient.request<WorkspaceUploadResponse>(
             SdkClient.RequestSpec(
@@ -691,28 +739,36 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceUploadOperation {
                 "/v2/agents/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/workspace/upload",
                 config = clientConfig,
-                query = mapOf("path" to SdkClient.queryValue(path), "is_archive" to SdkClient.queryValue(isArchive)),
+                query =
+                    mapOf(
+                        "path" to SdkClient.queryValue(path),
+                        "is_archive" to SdkClient.queryValue(isArchive),
+                    ),
                 body = body,
                 contentType = "application/octet-stream",
                 operationId = "harnessCreateSessionWorkspaceUpload",
-                extraHeaders = SdkClient.headers("X-Content-Sha256" to SdkClient.headerValue(xContentSha256, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "X-Content-Sha256" to SdkClient.headerValue(xContentSha256, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "413" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "502" to ApiError::class.java,
-                    "503" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "413" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "502" to ApiError::class.java,
+                        "503" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -720,28 +776,29 @@ internal object HarnessRuntimeHarnessCreateSessionWorkspaceUploadOperation {
 
 internal object HarnessRuntimeHarnessGetSessionEventsOperation {
     /**
-     * Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane (OHP). Each frame is
-     * `event: <type>` plus a `data:` line holding a JSON event envelope; comment lines (`: keepalive`) arrive about
-     * every 15s and must be ignored. Decode every `data:` with one envelope parser and dispatch on the envelope's
-     * `type`. Every stream opens with a `stream.state` control frame (its `data` is a `stream_state`). Delivery is
+     * Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane
+     * (OHP). Each frame is `event: <type>` plus a `data:` line holding a JSON event envelope;
+     * comment lines (`: keepalive`) arrive about every 15s and must be ignored. Decode every
+     * `data:` with one envelope parser and dispatch on the envelope's `type`. Every stream opens
+     * with a `stream.state` control frame (its `data` is a `stream_state`). Delivery is
      * at-least-once: clients MUST…
      *
      * @param sessionId The session UUID.
-     * @param replayOnly Write the selected history and then close the stream, rather
-     *   than going live. Does not advance the device's delivery cursor, so it never
-     *   supersedes a live attach from the same device.
-     * @param replayFrom Event-id pagination cursor for the `replay_only` lane only;
-     *   return events after this one. There is no last-N floor, so a cursor already at
-     *   the head yields nothing. Ignored on a live attach.
-     * @param cursor Query-param equivalent of `Last-Event-ID`, because a browser
-     *   EventSource cannot set request headers. Takes precedence over the header when
-     *   both are present. Live-attach lane only.
-     * @param deviceId Query-param equivalent of `X-Device-UUID`. Identifies one
-     *   client install so its delivery cursor and live slot are its own; a second
-     *   attach from the same device supersedes the first.
-     * @param lastEventId The last event this client rendered (not merely received).
-     *   Its presence marks the request a reconnect, so OHP serves strictly what
-     *   follows it with no last-N floor. Persist it only after rendering.
+     * @param replayOnly Write the selected history and then close the stream, rather than going
+     *   live. Does not advance the device's delivery cursor, so it never supersedes a live attach
+     *   from the same device.
+     * @param replayFrom Event-id pagination cursor for the `replay_only` lane only; return events
+     *   after this one. There is no last-N floor, so a cursor already at the head yields nothing.
+     *   Ignored on a live attach.
+     * @param cursor Query-param equivalent of `Last-Event-ID`, because a browser EventSource cannot
+     *   set request headers. Takes precedence over the header when both are present. Live-attach
+     *   lane only.
+     * @param deviceId Query-param equivalent of `X-Device-UUID`. Identifies one client install so
+     *   its delivery cursor and live slot are its own; a second attach from the same device
+     *   supersedes the first.
+     * @param lastEventId The last event this client rendered (not merely received). Its presence
+     *   marks the request a reconnect, so OHP serves strictly what follows it with no last-N floor.
+     *   Persist it only after rendering.
      * @param xDeviceUuid A stable per-install device id. See `device_id`.
      */
     fun harnessGetSessionEvents(
@@ -753,58 +810,61 @@ internal object HarnessRuntimeHarnessGetSessionEventsOperation {
         deviceId: String? = null,
         lastEventId: String? = null,
         xDeviceUuid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<StreamEvent> {
         return sdkEvents(
             SdkClient.stream(
-            SdkClient.RequestSpec(
-                "GET",
-                "/v2/agents/sessions" +
-                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/events",
-                config = clientConfig,
-                query = mapOf(
-                    "replay_only" to SdkClient.queryValue(replayOnly),
-                    "replay_from" to SdkClient.queryValue(replayFrom),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "device_id" to SdkClient.queryValue(deviceId)
-                ),
-                operationId = "harnessGetSessionEvents",
-                streamFormat = "sse",
-                streamMediaType = "text/event-stream",
-                chunkDomain = "bytes",
-                extraHeaders = SdkClient.headers(
-                    "Last-Event-ID" to SdkClient.headerValue(lastEventId, false),
-                    "X-Device-UUID" to SdkClient.headerValue(xDeviceUuid, false)
-                ),
-                options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "503" to ApiError::class.java
+                SdkClient.RequestSpec(
+                    "GET",
+                    "/v2/agents/sessions" +
+                        "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}/events",
+                    config = clientConfig,
+                    query =
+                        mapOf(
+                            "replay_only" to SdkClient.queryValue(replayOnly),
+                            "replay_from" to SdkClient.queryValue(replayFrom),
+                            "cursor" to SdkClient.queryValue(cursor),
+                            "device_id" to SdkClient.queryValue(deviceId),
+                        ),
+                    operationId = "harnessGetSessionEvents",
+                    streamFormat = "sse",
+                    streamMediaType = "text/event-stream",
+                    chunkDomain = "bytes",
+                    extraHeaders =
+                        SdkClient.headers(
+                            "Last-Event-ID" to SdkClient.headerValue(lastEventId, false),
+                            "X-Device-UUID" to SdkClient.headerValue(xDeviceUuid, false),
+                        ),
+                    options = options,
+                    errors =
+                        mapOf(
+                            "401" to ApiError::class.java,
+                            "404" to ApiError::class.java,
+                            "429" to ApiError::class.java,
+                            "500" to ApiError::class.java,
+                            "503" to ApiError::class.java,
+                        ),
                 )
-            )
-        ),
+            ),
             errorFrames = true,
-
         ) { event ->
             try {
-                    SdkClient.mapper.readValue(event.data, StreamEvent::class.java)
-                } catch (error: JsonProcessingException) {
-                    SdkClient.rethrowEventDecode(error, event.data)
-                }
+                SdkClient.mapper.readValue(event.data, StreamEvent::class.java)
+            } catch (error: JsonProcessingException) {
+                SdkClient.rethrowEventDecode(error, event.data)
+            }
         }
     }
 }
 
 internal object HarnessRuntimeHarnessGetSessionPortForwardOperation {
     /**
-     * Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
-     * Binary frames carry the opaque byte stream in both directions; the server closes with a descriptive WebSocket
-     * close code when the tunnel ends. This is the raw TCP tunnel; browser clients reaching the in-guest OpenHands
-     * Agent Server use the ingress URL (`GET /v2/agents/sessions/{session_id}/ingress`), which has replaced this bridge
-     * for them. WebSocket is not…
+     * Upgrades the request to a WebSocket and bridges it to one TCP connection on the session
+     * sandbox's guest `port`. Binary frames carry the opaque byte stream in both directions; the
+     * server closes with a descriptive WebSocket close code when the tunnel ends. This is the raw
+     * TCP tunnel; browser clients reaching the in-guest OpenHands Agent Server use the ingress URL
+     * (`GET /v2/agents/sessions/{session_id}/ingress`), which has replaced this bridge for them.
+     * WebSocket is not…
      *
      * @param sessionId The session UUID.
      * @param port The guest TCP port to connect to. Must be between 1024 and 65535.
@@ -813,20 +873,21 @@ internal object HarnessRuntimeHarnessGetSessionPortForwardOperation {
         clientConfig: ClientConfig,
         sessionId: String,
         port: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return harnessGetSessionPortForwardWithRawResponse(clientConfig, sessionId, port, options).data
+        return harnessGetSessionPortForwardWithRawResponse(clientConfig, sessionId, port, options)
+            .data
     }
 
     /**
-     * [harnessGetSessionPortForward], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [harnessGetSessionPortForward], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessGetSessionPortForwardWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         port: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateRange("port", port, Validation.RangeOpts(min = 1024.0, max = 65535.0))
 
@@ -839,18 +900,19 @@ internal object HarnessRuntimeHarnessGetSessionPortForwardOperation {
                 config = clientConfig,
                 operationId = "harnessGetSessionPortForward",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "502" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "502" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -858,29 +920,31 @@ internal object HarnessRuntimeHarnessGetSessionPortForwardOperation {
 
 internal object HarnessRuntimeHarnessGetSessionIngressOperation {
     /**
-     * Publishes the URL on first call and returns it. Idempotent while the session runs: the same URL is returned until
-     * the session is paused, locked or rolled back, after which the next call returns a new hostname (pause and lock
-     * revoke the URL; rollback moves the session to a new sandbox, so re-fetch after resume, unlock or rollback). The
-     * URL fronts guest port 8000 (the OpenHands Agent Server, HTTP + WebSocket) and replaces the port-forward bridge
-     * for browser clients. Requests…
+     * Publishes the URL on first call and returns it. Idempotent while the session runs: the same
+     * URL is returned until the session is paused, locked or rolled back, after which the next call
+     * returns a new hostname (pause and lock revoke the URL; rollback moves the session to a new
+     * sandbox, so re-fetch after resume, unlock or rollback). The URL fronts guest port 8000 (the
+     * OpenHands Agent Server, HTTP + WebSocket) and replaces the port-forward bridge for browser
+     * clients. Requests…
      *
      * @param sessionId The session UUID.
      */
     suspend fun harnessGetSessionIngress(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetIngressUrlResponse {
         return harnessGetSessionIngressWithRawResponse(clientConfig, sessionId, options).data
     }
 
     /**
-     * [harnessGetSessionIngress], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessGetSessionIngress], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessGetSessionIngressWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetIngressUrlResponse> {
         return SdkClient.request<GetIngressUrlResponse>(
             SdkClient.RequestSpec(
@@ -890,17 +954,18 @@ internal object HarnessRuntimeHarnessGetSessionIngressOperation {
                 config = clientConfig,
                 operationId = "harnessGetSessionIngress",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "423" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "501" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "423" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "501" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -911,42 +976,46 @@ internal object HarnessRuntimeHarnessListTemplatesOperation {
      * team_id is stamped from the authenticated principal; never accepted from the client.
      *
      * @param pageSize Page size. Defaults to 50 when omitted or non-positive.
-     * @param pageToken Optional pagination cursor (opaque). Empty starts from the
-     *   beginning.
+     * @param pageToken Optional pagination cursor (opaque). Empty starts from the beginning.
      */
     suspend fun harnessListTemplates(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTemplatesResponse {
         return harnessListTemplatesWithRawResponse(clientConfig, pageSize, pageToken, options).data
     }
 
-    /** [harnessListTemplates], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessListTemplates], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessListTemplatesWithRawResponse(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTemplatesResponse> {
         return SdkClient.request<ListTemplatesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/agents/templates",
                 config = clientConfig,
-                query = mapOf(
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "harnessListTemplates",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -955,14 +1024,13 @@ internal object HarnessRuntimeHarnessListTemplatesOperation {
      * team_id is stamped from the authenticated principal; never accepted from the client.
      *
      * @param pageSize Page size. Defaults to 50 when omitted or non-positive.
-     * @param pageToken Optional pagination cursor (opaque). Empty starts from the
-     *   beginning.
+     * @param pageToken Optional pagination cursor (opaque). Empty starts from the beginning.
      */
     fun harnessListTemplatesPaginated(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SandboxTemplate> =
         sdkItems(harnessListTemplatesPages(clientConfig, pageSize, pageToken, options))
 
@@ -971,66 +1039,80 @@ internal object HarnessRuntimeHarnessListTemplatesOperation {
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListTemplatesResponse, SandboxTemplate>> = sdkPages(pageToken) { position ->
-        val answer = harnessListTemplates(clientConfig, pageSize, position, options)
-        val found = answer.templates.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListTemplatesResponse, SandboxTemplate>> =
+        sdkPages(pageToken) { position ->
+            val answer = harnessListTemplates(clientConfig, pageSize, position, options)
+            val found = answer.templates.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object HarnessRuntimeHarnessCreateTemplateOperation {
     /**
-     * Creates a team-owned template by rebasing a customer OCI reference onto a base template, then kicks off a build.
-     * Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must identify one of the supported base
-     * templates. The team ID is taken from the authenticated user.
+     * Creates a team-owned template by rebasing a customer OCI reference onto a base template, then
+     * kicks off a build. Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must
+     * identify one of the supported base templates. The team ID is taken from the authenticated
+     * user.
      *
-     * Creates a team-owned template from a customer OCI ref rebased onto a base template. team_id is stamped from the
-     * authenticated principal.
+     * Creates a team-owned template from a customer OCI ref rebased onto a base template. team_id
+     * is stamped from the authenticated principal.
      *
-     * @param baseTemplate Base template key. One of: coding-base,
-     *   coding-claude-code, coding-codex, coding-hermes, coding-opencode, langgraph.
+     * @param baseTemplate Base template key. One of: coding-base, coding-claude-code, coding-codex,
+     *   coding-hermes, coding-opencode, langgraph.
      */
     suspend fun harnessCreateTemplate(
         clientConfig: ClientConfig,
         name: String,
         baseTemplate: String,
         sourceOciRef: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTemplateResponse {
-        return harnessCreateTemplateWithRawResponse(clientConfig, name, baseTemplate, sourceOciRef, options).data
+        return harnessCreateTemplateWithRawResponse(
+                clientConfig,
+                name,
+                baseTemplate,
+                sourceOciRef,
+                options,
+            )
+            .data
     }
 
-    /** [harnessCreateTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessCreateTemplate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessCreateTemplateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         baseTemplate: String,
         sourceOciRef: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTemplateResponse> {
         return SdkClient.request<CreateTemplateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/agents/templates",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "base_template" to baseTemplate,
-                    "source_oci_ref" to sourceOciRef
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "base_template" to baseTemplate,
+                        "source_oci_ref" to sourceOciRef,
+                    ),
                 operationId = "harnessCreateTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1045,16 +1127,19 @@ internal object HarnessRuntimeHarnessGetTemplateOperation {
     suspend fun harnessGetTemplate(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTemplateResponse {
         return harnessGetTemplateWithRawResponse(clientConfig, templateId, options).data
     }
 
-    /** [harnessGetTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessGetTemplate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun harnessGetTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTemplateResponse> {
         Validation.validateUuid("template_id", templateId)
 
@@ -1066,13 +1151,14 @@ internal object HarnessRuntimeHarnessGetTemplateOperation {
                 config = clientConfig,
                 operationId = "harnessGetTemplate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1080,8 +1166,9 @@ internal object HarnessRuntimeHarnessGetTemplateOperation {
 
 internal object HarnessRuntimeHarnessUpdateTemplateOperation {
     /**
-     * Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
-     * `base_template`, or both to update the template; the body fields are optional.
+     * Replaces the source configuration of a team template and kicks off a new build. Supply
+     * `source_oci_ref`, `base_template`, or both to update the template; the body fields are
+     * optional.
      *
      * UpdateTemplate updates a team template's source and kicks a new build.
      *
@@ -1092,18 +1179,28 @@ internal object HarnessRuntimeHarnessUpdateTemplateOperation {
         templateId: String,
         sourceOciRef: String? = null,
         baseTemplate: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTemplateResponse {
-        return harnessUpdateTemplateWithRawResponse(clientConfig, templateId, sourceOciRef, baseTemplate, options).data
+        return harnessUpdateTemplateWithRawResponse(
+                clientConfig,
+                templateId,
+                sourceOciRef,
+                baseTemplate,
+                options,
+            )
+            .data
     }
 
-    /** [harnessUpdateTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessUpdateTemplate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessUpdateTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
         sourceOciRef: String? = null,
         baseTemplate: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTemplateResponse> {
         Validation.validateUuid("template_id", templateId)
 
@@ -1113,20 +1210,22 @@ internal object HarnessRuntimeHarnessUpdateTemplateOperation {
                 "/v2/agents/templates" +
                     "/${SdkClient.encodePathSegment(templateId, name = "template_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "source_oci_ref" to SdkClient.omitIfNull(sourceOciRef),
-                    "base_template" to SdkClient.omitIfNull(baseTemplate)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "source_oci_ref" to SdkClient.omitIfNull(sourceOciRef),
+                        "base_template" to SdkClient.omitIfNull(baseTemplate),
+                    ),
                 operationId = "harnessUpdateTemplate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "402" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "402" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1134,8 +1233,8 @@ internal object HarnessRuntimeHarnessUpdateTemplateOperation {
 
 internal object HarnessRuntimeHarnessDeleteTemplateOperation {
     /**
-     * Deletes a team-owned custom template. Use the template ID to identify the template to remove; global templates
-     * cannot be deleted through this operation.
+     * Deletes a team-owned custom template. Use the template ID to identify the template to remove;
+     * global templates cannot be deleted through this operation.
      *
      * Global templates cannot be deleted via this API.
      *
@@ -1144,16 +1243,19 @@ internal object HarnessRuntimeHarnessDeleteTemplateOperation {
     suspend fun harnessDeleteTemplate(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteTemplateResponse {
         return harnessDeleteTemplateWithRawResponse(clientConfig, templateId, options).data
     }
 
-    /** [harnessDeleteTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessDeleteTemplate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun harnessDeleteTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteTemplateResponse> {
         Validation.validateUuid("template_id", templateId)
 
@@ -1165,13 +1267,14 @@ internal object HarnessRuntimeHarnessDeleteTemplateOperation {
                 config = clientConfig,
                 operationId = "harnessDeleteTemplate",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1183,28 +1286,35 @@ internal object HarnessRuntimeHarnessListTemplateBuildsOperation {
      *
      * @param templateId The template UUID.
      * @param pageSize Page size. Defaults to 50 when omitted or non-positive.
-     * @param pageToken Optional pagination cursor (opaque). Empty starts from the
-     *   beginning.
+     * @param pageToken Optional pagination cursor (opaque). Empty starts from the beginning.
      */
     suspend fun harnessListTemplateBuilds(
         clientConfig: ClientConfig,
         templateId: String,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTemplateBuildsResponse {
-        return harnessListTemplateBuildsWithRawResponse(clientConfig, templateId, pageSize, pageToken, options).data
+        return harnessListTemplateBuildsWithRawResponse(
+                clientConfig,
+                templateId,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [harnessListTemplateBuilds], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessListTemplateBuilds], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessListTemplateBuildsWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTemplateBuildsResponse> {
         Validation.validateUuid("template_id", templateId)
 
@@ -1214,19 +1324,21 @@ internal object HarnessRuntimeHarnessListTemplateBuildsOperation {
                 "/v2/agents/templates" +
                     "/${SdkClient.encodePathSegment(templateId, name = "template_id")}/builds",
                 config = clientConfig,
-                query = mapOf(
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "harnessListTemplateBuilds",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1236,17 +1348,18 @@ internal object HarnessRuntimeHarnessListTemplateBuildsOperation {
      *
      * @param templateId The template UUID.
      * @param pageSize Page size. Defaults to 50 when omitted or non-positive.
-     * @param pageToken Optional pagination cursor (opaque). Empty starts from the
-     *   beginning.
+     * @param pageToken Optional pagination cursor (opaque). Empty starts from the beginning.
      */
     fun harnessListTemplateBuildsPaginated(
         clientConfig: ClientConfig,
         templateId: String,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SandboxTemplateBuild> =
-        sdkItems(harnessListTemplateBuildsPages(clientConfig, templateId, pageSize, pageToken, options))
+        sdkItems(
+            harnessListTemplateBuildsPages(clientConfig, templateId, pageSize, pageToken, options)
+        )
 
     /** The pages of [harnessListTemplateBuildsPaginated], each with the answer it came in. */
     fun harnessListTemplateBuildsPages(
@@ -1254,20 +1367,22 @@ internal object HarnessRuntimeHarnessListTemplateBuildsOperation {
         templateId: String,
         pageSize: Int? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListTemplateBuildsResponse, SandboxTemplateBuild>> = sdkPages(pageToken) { position ->
-        val answer = harnessListTemplateBuilds(clientConfig, templateId, pageSize, position, options)
-        val found = answer.builds.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListTemplateBuildsResponse, SandboxTemplateBuild>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                harnessListTemplateBuilds(clientConfig, templateId, pageSize, position, options)
+            val found = answer.builds.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object HarnessRuntimeHarnessGetTemplateBuildOperation {
     /**
-     * Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its
-     * status, timestamps, and any reported error.
+     * Retrieves a single build for a template. Use the template and build UUIDs to identify the
+     * build and inspect its status, timestamps, and any reported error.
      *
      * GetTemplateBuild returns a single template build.
      *
@@ -1278,19 +1393,21 @@ internal object HarnessRuntimeHarnessGetTemplateBuildOperation {
         clientConfig: ClientConfig,
         templateId: String,
         buildId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTemplateBuildResponse {
-        return harnessGetTemplateBuildWithRawResponse(clientConfig, templateId, buildId, options).data
+        return harnessGetTemplateBuildWithRawResponse(clientConfig, templateId, buildId, options)
+            .data
     }
 
     /**
-     * [harnessGetTemplateBuild], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [harnessGetTemplateBuild], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun harnessGetTemplateBuildWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
         buildId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTemplateBuildResponse> {
         Validation.validateUuid("template_id", templateId)
 
@@ -1305,13 +1422,14 @@ internal object HarnessRuntimeHarnessGetTemplateBuildOperation {
                 config = clientConfig,
                 operationId = "harnessGetTemplateBuild",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1319,12 +1437,12 @@ internal object HarnessRuntimeHarnessGetTemplateBuildOperation {
 
 internal object HarnessRuntimeHarnessListTriggersOperation {
     /**
-     * Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
+     * Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the
+     * authenticated team.
      *
-     * @param pageSize Page size. Defaults to 50 when omitted or non-positive;
-     *   server-clamped.
-     * @param pageToken Opaque keyset cursor returned by the previous page. Empty
-     *   starts from the beginning.
+     * @param pageSize Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+     * @param pageToken Opaque keyset cursor returned by the previous page. Empty starts from the
+     *   beginning.
      * @param kind Optional filter by trigger kind.
      * @param status Optional filter by trigger status.
      */
@@ -1334,19 +1452,30 @@ internal object HarnessRuntimeHarnessListTriggersOperation {
         pageToken: String? = null,
         kind: TriggerKind? = null,
         status: TriggerStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTriggersResponse {
-        return harnessListTriggersWithRawResponse(clientConfig, pageSize, pageToken, kind, status, options).data
+        return harnessListTriggersWithRawResponse(
+                clientConfig,
+                pageSize,
+                pageToken,
+                kind,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [harnessListTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [harnessListTriggers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun harnessListTriggersWithRawResponse(
         clientConfig: ClientConfig,
         pageSize: Int? = null,
         pageToken: String? = null,
         kind: TriggerKind? = null,
         status: TriggerStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTriggersResponse> {
         if (pageSize != null) {
             Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0))
@@ -1357,32 +1486,34 @@ internal object HarnessRuntimeHarnessListTriggersOperation {
                 "GET",
                 "/v2/agents/triggers",
                 config = clientConfig,
-                query = mapOf(
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken),
-                    "kind" to SdkClient.queryValue(kind),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                        "kind" to SdkClient.queryValue(kind),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "harnessListTriggers",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
+     * Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the
+     * authenticated team.
      *
-     * @param pageSize Page size. Defaults to 50 when omitted or non-positive;
-     *   server-clamped.
-     * @param pageToken Opaque keyset cursor returned by the previous page. Empty
-     *   starts from the beginning.
+     * @param pageSize Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+     * @param pageToken Opaque keyset cursor returned by the previous page. Empty starts from the
+     *   beginning.
      * @param kind Optional filter by trigger kind.
      * @param status Optional filter by trigger status.
      */
@@ -1392,7 +1523,7 @@ internal object HarnessRuntimeHarnessListTriggersOperation {
         pageToken: String? = null,
         kind: TriggerKind? = null,
         status: TriggerStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Trigger> =
         sdkItems(harnessListTriggersPages(clientConfig, pageSize, pageToken, kind, status, options))
 
@@ -1403,12 +1534,14 @@ internal object HarnessRuntimeHarnessListTriggersOperation {
         pageToken: String? = null,
         kind: TriggerKind? = null,
         status: TriggerStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListTriggersResponse, Trigger>> = sdkPages(pageToken) { position ->
-        val answer = harnessListTriggers(clientConfig, pageSize, position, kind, status, options)
-        val found = answer.triggers.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListTriggersResponse, Trigger>> =
+        sdkPages(pageToken) { position ->
+            val answer =
+                harnessListTriggers(clientConfig, pageSize, position, kind, status, options)
+            val found = answer.triggers.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

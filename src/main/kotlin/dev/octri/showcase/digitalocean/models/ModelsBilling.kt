@@ -12,124 +12,82 @@ import java.time.OffsetDateTime
 
 data class Balance(
     /**
-     * Balance as of the `generated_at` time. This value includes the `account_balance` and `month_to_date_usage`.
+     * Balance as of the `generated_at` time. This value includes the `account_balance` and
+     * `month_to_date_usage`.
      */
     @JsonProperty("month_to_date_balance") val monthToDateBalance: String? = null,
     /**
-     * Current balance of the customer's most recent billing activity. Does not reflect `month_to_date_usage`.
+     * Current balance of the customer's most recent billing activity. Does not reflect
+     * `month_to_date_usage`.
      */
     @JsonProperty("account_balance") val accountBalance: String? = null,
-    /**
-     * Amount used in the current billing period as of the `generated_at` time.
-     */
+    /** Amount used in the current billing period as of the `generated_at` time. */
     @JsonProperty("month_to_date_usage") val monthToDateUsage: String? = null,
-    /**
-     * The time at which balances were most recently generated.
-     */
-    @JsonProperty("generated_at") val generatedAt: OffsetDateTime? = null
+    /** The time at which balances were most recently generated. */
+    @JsonProperty("generated_at") val generatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class BillingAddress(
-    /**
-     * Street address line 1
-     */
+    /** Street address line 1 */
     @JsonProperty("address_line1") val addressLine1: String? = null,
-    /**
-     * Street address line 2
-     */
+    /** Street address line 2 */
     @JsonProperty("address_line2") val addressLine2: String? = null,
-    /**
-     * City
-     */
+    /** City */
     val city: String? = null,
-    /**
-     * Region
-     */
+    /** Region */
     val region: String? = null,
-    /**
-     * Postal code
-     */
+    /** Postal code */
     @JsonProperty("postal_code") val postalCode: String? = null,
-    /**
-     * Country (ISO2) code
-     */
+    /** Country (ISO2) code */
     @JsonProperty("country_iso2_code") val countryIso2Code: String? = null,
-    /**
-     * Timestamp billing address was created
-     */
+    /** Timestamp billing address was created */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp billing address was updated
-     */
-    @JsonProperty("updated_at") val updatedAt: String? = null
+    /** Timestamp billing address was updated */
+    @JsonProperty("updated_at") val updatedAt: String? = null,
 ) : SdkResource()
 
 data class BillingDataPoint(
-    /**
-     * URN of the team that incurred the usage
-     */
+    /** URN of the team that incurred the usage */
     @JsonProperty("usage_team_urn") val usageTeamUrn: String? = null,
-    /**
-     * Start date of the billing data point in YYYY-MM-DD format
-     */
+    /** Start date of the billing data point in YYYY-MM-DD format */
     @JsonProperty("start_date") val startDate: LocalDate? = null,
-    /**
-     * Total amount for this data point in USD
-     */
+    /** Total amount for this data point in USD */
     @JsonProperty("total_amount") val totalAmount: String? = null,
-    /**
-     * Region where the usage occurred
-     */
+    /** Region where the usage occurred */
     val region: String? = null,
-    /**
-     * Unique SKU identifier for the billed resource
-     */
+    /** Unique SKU identifier for the billed resource */
     val sku: String? = null,
-    /**
-     * Description of the billed resource or service as shown on an invoice item
-     */
+    /** Description of the billed resource or service as shown on an invoice item */
     val description: String? = null,
     /**
-     * Optional invoice item group name of the billed resource or service, blank when not part an invoice item group
+     * Optional invoice item group name of the billed resource or service, blank when not part an
+     * invoice item group
      */
-    @JsonProperty("group_description") val groupDescription: String? = null
+    @JsonProperty("group_description") val groupDescription: String? = null,
 ) : SdkResource()
 
 data class BillingHistory(
-    /**
-     * Description of the billing history entry.
-     */
+    /** Description of the billing history entry. */
     val description: String? = null,
-    /**
-     * Amount of the billing history entry.
-     */
+    /** Amount of the billing history entry. */
     val amount: String? = null,
-    /**
-     * ID of the invoice associated with the billing history entry, if applicable.
-     */
+    /** ID of the invoice associated with the billing history entry, if applicable. */
     @JsonProperty("invoice_id") val invoiceId: String? = null,
-    /**
-     * UUID of the invoice associated with the billing history entry, if applicable.
-     */
+    /** UUID of the invoice associated with the billing history entry, if applicable. */
     @JsonProperty("invoice_uuid") val invoiceUuid: String? = null,
-    /**
-     * Time the billing history entry occurred.
-     */
+    /** Time the billing history entry occurred. */
     val date: OffsetDateTime? = null,
-    /**
-     * Type of billing history entry.
-     */
-    val type: BillingHistoryTypeEnum? = null
+    /** Type of billing history entry. */
+    val type: BillingHistoryTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * Type of billing history entry.
- */
-class BillingHistoryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BillingHistoryTypeEnum && value == other.value
+/** Type of billing history entry. */
+class BillingHistoryTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BillingHistoryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -146,283 +104,187 @@ class BillingHistoryTypeEnum private constructor(
         @JvmField val REVERSAL = BillingHistoryTypeEnum("Reversal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BillingHistoryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BillingHistoryTypeEnum(value)
     }
 }
 
 data class BillingHistoryResponse(
-    /**
-     * Information about the response itself.
-     */
+    /** Information about the response itself. */
     val meta: MetaProperties,
     @JsonProperty("billing_history") val billingHistory: List<BillingHistory>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class BillingInsights(
     /**
-     * Array of billing data points, which are day-over-day changes in billing resource usage based on nightly invoice
-     * item estimates, for the requested period
+     * Array of billing data points, which are day-over-day changes in billing resource usage based
+     * on nightly invoice item estimates, for the requested period
      */
     @JsonProperty("data_points") val dataPoints: List<BillingDataPoint>,
-    /**
-     * Total number of items available across all pages
-     */
+    /** Total number of items available across all pages */
     @JsonProperty("total_items") val totalItems: Long,
-    /**
-     * Total number of pages available
-     */
+    /** Total number of pages available */
     @JsonProperty("total_pages") val totalPages: Long,
-    /**
-     * Current page number
-     */
-    @JsonProperty("current_page") val currentPage: Long
+    /** Current page number */
+    @JsonProperty("current_page") val currentPage: Long,
 ) : SdkResource()
 
 data class Invoice(
     val meta: MetaMeta,
     @JsonProperty("invoice_items") val invoiceItems: List<InvoiceItem>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class InvoiceItem(
-    /**
-     * Name of the product being billed in the invoice item.
-     */
+    /** Name of the product being billed in the invoice item. */
     val product: String? = null,
-    /**
-     * UUID of the resource billing in the invoice item if available.
-     */
+    /** UUID of the resource billing in the invoice item if available. */
     @JsonProperty("resource_uuid") val resourceUuid: String? = null,
-    /**
-     * ID of the resource billing in the invoice item if available.
-     */
+    /** ID of the resource billing in the invoice item if available. */
     @JsonProperty("resource_id") val resourceId: String? = null,
     /**
      * Description of the invoice item when it is a grouped set of usage, such as DOKS or databases.
      */
     @JsonProperty("group_description") val groupDescription: String? = null,
-    /**
-     * Description of the invoice item.
-     */
+    /** Description of the invoice item. */
     val description: String? = null,
-    /**
-     * Billed amount of this invoice item. Billed in USD.
-     */
+    /** Billed amount of this invoice item. Billed in USD. */
     val amount: String? = null,
-    /**
-     * Duration of time this invoice item was used and subsequently billed.
-     */
+    /** Duration of time this invoice item was used and subsequently billed. */
     val duration: String? = null,
-    /**
-     * Unit of time for duration.
-     */
+    /** Unit of time for duration. */
     @JsonProperty("duration_unit") val durationUnit: String? = null,
-    /**
-     * Time the invoice item began to be billed for usage.
-     */
+    /** Time the invoice item began to be billed for usage. */
     @JsonProperty("start_time") val startTime: String? = null,
-    /**
-     * Time the invoice item stopped being billed for usage.
-     */
+    /** Time the invoice item stopped being billed for usage. */
     @JsonProperty("end_time") val endTime: String? = null,
-    /**
-     * Name of the DigitalOcean Project this resource belongs to.
-     */
-    @JsonProperty("project_name") val projectName: String? = null
+    /** Name of the DigitalOcean Project this resource belongs to. */
+    @JsonProperty("project_name") val projectName: String? = null,
 ) : SdkResource()
 
-/**
- * The invoice preview.
- */
+/** The invoice preview. */
 data class InvoicePreview(
-    /**
-     * The UUID of the invoice. The canonical reference for the invoice.
-     */
+    /** The UUID of the invoice. The canonical reference for the invoice. */
     @JsonProperty("invoice_uuid") val invoiceUuid: String? = null,
-    /**
-     * ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
-     */
+    /** ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number". */
     @JsonProperty("invoice_id") val invoiceId: String? = null,
     /**
-     * Total amount of the invoice, in USD. This will reflect month-to-date usage in the invoice preview.
+     * Total amount of the invoice, in USD. This will reflect month-to-date usage in the invoice
+     * preview.
      */
     val amount: String? = null,
-    /**
-     * Billing period of usage for which the invoice is issued, in `YYYY-MM` format.
-     */
+    /** Billing period of usage for which the invoice is issued, in `YYYY-MM` format. */
     @JsonProperty("invoice_period") val invoicePeriod: String? = null,
-    /**
-     * Time the invoice was last updated. This is only included with the invoice preview.
-     */
-    @JsonProperty("updated_at") val updatedAt: String? = null
+    /** Time the invoice was last updated. This is only included with the invoice preview. */
+    @JsonProperty("updated_at") val updatedAt: String? = null,
 ) : SdkResource()
 
 data class Invoices(
     val meta: MetaMeta,
     val invoices: List<InvoicePreview>? = null,
-    /**
-     * The invoice preview.
-     */
+    /** The invoice preview. */
     @JsonProperty("invoice_preview") val invoicePreview: InvoicePreview? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class InvoiceSummary(
-    /**
-     * UUID of the invoice
-     */
+    /** UUID of the invoice */
     @JsonProperty("invoice_uuid") val invoiceUuid: String? = null,
-    /**
-     * ID of the invoice
-     */
+    /** ID of the invoice */
     @JsonProperty("invoice_id") val invoiceId: String? = null,
-    /**
-     * Billing period of usage for which the invoice is issued, in `YYYY-MM` format.
-     */
+    /** Billing period of usage for which the invoice is issued, in `YYYY-MM` format. */
     @JsonProperty("billing_period") val billingPeriod: String? = null,
     /**
-     * Total amount of the invoice, in USD. This will reflect month-to-date usage in the invoice preview.
+     * Total amount of the invoice, in USD. This will reflect month-to-date usage in the invoice
+     * preview.
      */
     val amount: String? = null,
-    /**
-     * Name of the DigitalOcean customer being invoiced.
-     */
+    /** Name of the DigitalOcean customer being invoiced. */
     @JsonProperty("user_name") val userName: String? = null,
-    /**
-     * The billing address of the customer being invoiced.
-     */
+    /** The billing address of the customer being invoiced. */
     @JsonProperty("user_billing_address") val userBillingAddress: BillingAddress? = null,
-    /**
-     * Company of the DigitalOcean customer being invoiced, if set.
-     */
+    /** Company of the DigitalOcean customer being invoiced, if set. */
     @JsonProperty("user_company") val userCompany: String? = null,
-    /**
-     * Email of the DigitalOcean customer being invoiced.
-     */
+    /** Email of the DigitalOcean customer being invoiced. */
     @JsonProperty("user_email") val userEmail: String? = null,
     /**
-     * A summary of the product usage charges contributing to the invoice. This will include an amount, and grouped
-     * aggregates by resource type under the `items` key.
+     * A summary of the product usage charges contributing to the invoice. This will include an
+     * amount, and grouped aggregates by resource type under the `items` key.
      */
     @JsonProperty("product_charges") val productCharges: ProductUsageCharges? = null,
-    /**
-     * A summary of the overages contributing to the invoice.
-     */
+    /** A summary of the overages contributing to the invoice. */
     val overages: SimpleCharge? = null,
-    /**
-     * A summary of the taxes contributing to the invoice.
-     */
+    /** A summary of the taxes contributing to the invoice. */
     val taxes: SimpleCharge? = null,
-    /**
-     * A summary of the credits and adjustments contributing to the invoice.
-     */
-    @JsonProperty("credits_and_adjustments") val creditsAndAdjustments: SimpleCharge? = null
+    /** A summary of the credits and adjustments contributing to the invoice. */
+    @JsonProperty("credits_and_adjustments") val creditsAndAdjustments: SimpleCharge? = null,
 ) : SdkResource()
 
 data class MetaOptionalTotal(
-    /**
-     * Information about the response itself.
-     */
+    /** Information about the response itself. */
     val meta: MetaProperties
 ) : SdkResource()
 
 data class PrepaymentConfig(
     /**
-     * Maximum spend allowed before the prepayment gate blocks usage. Decimal dollars, e.g. `"100.00"`.
+     * Maximum spend allowed before the prepayment gate blocks usage. Decimal dollars, e.g.
+     * `"100.00"`.
      */
     @JsonProperty("spend_limit") val spendLimit: String? = null,
-    /**
-     * Whether automatic prepayment top-up is enabled.
-     */
+    /** Whether automatic prepayment top-up is enabled. */
     @JsonProperty("is_auto_prepay_enabled") val isAutoPrepayEnabled: Boolean? = null,
-    /**
-     * Amount to charge when auto top-up triggers. Decimal dollars, e.g. `"50.00"`.
-     */
+    /** Amount to charge when auto top-up triggers. Decimal dollars, e.g. `"50.00"`. */
     @JsonProperty("prepay_amount") val prepayAmount: String? = null,
-    /**
-     * Balance threshold that triggers auto top-up. Decimal dollars, e.g. `"10.00"`.
-     */
+    /** Balance threshold that triggers auto top-up. Decimal dollars, e.g. `"10.00"`. */
     @JsonProperty("prepay_threshold") val prepayThreshold: String? = null,
-    /**
-     * Time at which the prepayment configuration was created.
-     */
+    /** Time at which the prepayment configuration was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Time at which the prepayment configuration was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** Time at which the prepayment configuration was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class PrepaymentConfigResponse(
     val config: PrepaymentConfig? = null,
-    val status: PrepaymentStatus? = null
+    val status: PrepaymentStatus? = null,
 ) : SdkResource()
 
 data class PrepaymentStatus(
-    /**
-     * Current prepayment balance. Decimal dollars, e.g. `"25.00"`.
-     */
+    /** Current prepayment balance. Decimal dollars, e.g. `"25.00"`. */
     val balance: String? = null,
-    /**
-     * Whether automatic prepayment top-up is enabled.
-     */
+    /** Whether automatic prepayment top-up is enabled. */
     @JsonProperty("is_auto_prepay_enabled") val isAutoPrepayEnabled: Boolean? = null,
-    /**
-     * Whether the prepayment gate is currently blocking usage.
-     */
+    /** Whether the prepayment gate is currently blocking usage. */
     val blocked: Boolean? = null,
-    /**
-     * Whether the account is eligible for the prepayment gate experience.
-     */
+    /** Whether the account is eligible for the prepayment gate experience. */
     val eligible: Boolean? = null,
-    /**
-     * Current account balance including month-to-date usage. Decimal dollars, e.g. `"75.00"`.
-     */
-    @JsonProperty("month_to_date_balance") val monthToDateBalance: String? = null
+    /** Current account balance including month-to-date usage. Decimal dollars, e.g. `"75.00"`. */
+    @JsonProperty("month_to_date_balance") val monthToDateBalance: String? = null,
 ) : SdkResource()
 
-data class PrepaymentStatusResponse(
-    val status: PrepaymentStatus? = null
-) : SdkResource()
+data class PrepaymentStatusResponse(val status: PrepaymentStatus? = null) : SdkResource()
 
 data class ProductChargeItem(
-    /**
-     * Amount of the charge
-     */
+    /** Amount of the charge */
     val amount: String? = null,
-    /**
-     * Description of the charge
-     */
+    /** Description of the charge */
     val name: String? = null,
-    /**
-     * Number of times the charge was applied
-     */
-    val count: String? = null
+    /** Number of times the charge was applied */
+    val count: String? = null,
 ) : SdkResource()
 
 data class ProductUsageCharges(
-    /**
-     * Description of usage charges
-     */
+    /** Description of usage charges */
     val name: String? = null,
-    /**
-     * Total amount charged
-     */
+    /** Total amount charged */
     val amount: String? = null,
-    /**
-     * List of amount, and grouped aggregates by resource type.
-     */
-    val items: List<ProductChargeItem>? = null
+    /** List of amount, and grouped aggregates by resource type. */
+    val items: List<ProductChargeItem>? = null,
 ) : SdkResource()
 
 data class SimpleCharge(
-    /**
-     * Name of the charge
-     */
+    /** Name of the charge */
     val name: String? = null,
-    /**
-     * Total amount charged in USD
-     */
-    val amount: String? = null
+    /** Total amount charged in USD */
+    val amount: String? = null,
 ) : SdkResource()

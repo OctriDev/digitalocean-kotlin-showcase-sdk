@@ -10,15 +10,12 @@ data class DedicatedInferenceGpuModelConfig(
     @JsonProperty("gpu_slugs") val gpuSlugs: List<String>? = null,
     @JsonProperty("model_slug") val modelSlug: String? = null,
     @JsonProperty("model_name") val modelName: String? = null,
-    /**
-     * Whether the model requires gated access (e.g. Hugging Face token).
-     */
-    @JsonProperty("is_gated_model") val isGatedModel: Boolean? = null
+    /** Whether the model requires gated access (e.g. Hugging Face token). */
+    @JsonProperty("is_gated_model") val isGatedModel: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Supported GPU and model configurations for Dedicated Inference.
- */
+/** Supported GPU and model configurations for Dedicated Inference. */
 data class DedicatedInferenceGpuModelConfigsResponse(
-    @JsonProperty("gpu_model_configs") val gpuModelConfigs: List<DedicatedInferenceGpuModelConfig>? = null
+    @JsonProperty("gpu_model_configs")
+    val gpuModelConfigs: List<DedicatedInferenceGpuModelConfig>? = null
 ) : SdkResource()

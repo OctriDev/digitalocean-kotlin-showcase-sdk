@@ -23,8 +23,8 @@ import kotlinx.coroutines.flow.Flow
 
 internal object MonitoringListAlertPolicyOperation {
     /**
-     * Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
-     * request to `/v2/monitoring/alerts`.
+     * Returns all alert policies that are configured for the given account. To List all alert
+     * policies, send a GET request to `/v2/monitoring/alerts`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -33,22 +33,27 @@ internal object MonitoringListAlertPolicyOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MonitoringListAlertPolicyResponse {
         return monitoringListAlertPolicyWithRawResponse(clientConfig, perPage, page, options).data
     }
 
     /**
-     * [monitoringListAlertPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [monitoringListAlertPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringListAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MonitoringListAlertPolicyResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -60,22 +65,27 @@ internal object MonitoringListAlertPolicyOperation {
                 "GET",
                 "/v2/monitoring/alerts",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "monitoringListAlertPolicy",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
-     * request to `/v2/monitoring/alerts`.
+     * Returns all alert policies that are configured for the given account. To List all alert
+     * policies, send a GET request to `/v2/monitoring/alerts`.
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -84,7 +94,7 @@ internal object MonitoringListAlertPolicyOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AlertPolicy> =
         sdkItems(monitoringListAlertPolicyPages(clientConfig, perPage, page, options))
 
@@ -93,23 +103,25 @@ internal object MonitoringListAlertPolicyOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<MonitoringListAlertPolicyResponse, AlertPolicy>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = monitoringListAlertPolicy(clientConfig, perPage, count, options)
-        val found = answer.policies.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<MonitoringListAlertPolicyResponse, AlertPolicy>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = monitoringListAlertPolicy(clientConfig, perPage, count, options)
+            val found = answer.policies.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object MonitoringCreateAlertPolicyOperation {
     /**
-     * Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale
-     * pools. Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are
-     * empty, it applies to all entities of the selected type in the account. A 200 response returns the alert policy,
-     * including its generated UUID.
+     * Creates an alert policy that monitors a selected metric for droplets, load balancers,
+     * databases, or autoscale pools. Set `type`, `entities`, and `tags` to define what the policy
+     * monitors; when both `entities` and `tags` are empty, it applies to all entities of the
+     * selected type in the account. A 200 response returns the alert policy, including its
+     * generated UUID.
      *
      * To create a new alert, send a POST request to `/v2/monitoring/alerts`.
      */
@@ -124,26 +136,27 @@ internal object MonitoringCreateAlertPolicyOperation {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertPolicyResponse {
         return monitoringCreateAlertPolicyWithRawResponse(
-            clientConfig,
-            alerts,
-            compare,
-            description,
-            enabled,
-            entities,
-            tags,
-            type,
-            value,
-            window,
-            options
-        ).data
+                clientConfig,
+                alerts,
+                compare,
+                description,
+                enabled,
+                entities,
+                tags,
+                type,
+                value,
+                window,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringCreateAlertPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringCreateAlertPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringCreateAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -156,32 +169,34 @@ internal object MonitoringCreateAlertPolicyOperation {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertPolicyResponse> {
         return SdkClient.request<AlertPolicyResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/monitoring/alerts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "alerts" to alerts,
-                    "compare" to compare,
-                    "description" to description,
-                    "enabled" to enabled,
-                    "entities" to entities,
-                    "tags" to tags,
-                    "type" to type,
-                    "value" to value,
-                    "window" to window
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "alerts" to alerts,
+                        "compare" to compare,
+                        "description" to description,
+                        "enabled" to enabled,
+                        "entities" to entities,
+                        "tags" to tags,
+                        "type" to type,
+                        "value" to value,
+                        "window" to window,
+                    ),
                 operationId = "monitoringCreateAlertPolicy",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -196,18 +211,19 @@ internal object MonitoringGetAlertPolicyOperation {
     suspend fun monitoringGetAlertPolicy(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertPolicyResponse {
         return monitoringGetAlertPolicyWithRawResponse(clientConfig, alertUuid, options).data
     }
 
     /**
-     * [monitoringGetAlertPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [monitoringGetAlertPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringGetAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertPolicyResponse> {
         return SdkClient.request<AlertPolicyResponse>(
             SdkClient.RequestSpec(
@@ -217,13 +233,14 @@ internal object MonitoringGetAlertPolicyOperation {
                 config = clientConfig,
                 operationId = "monitoringGetAlertPolicy",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -231,9 +248,10 @@ internal object MonitoringGetAlertPolicyOperation {
 
 internal object MonitoringUpdateAlertPolicyOperation {
     /**
-     * Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
-     * configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications,
-     * and enabled state. A 200 response returns the updated alert policy.
+     * Replaces the configuration of an existing alert policy identified by its UUID. Provide the
+     * complete policy configuration, including its metric type, threshold, evaluation window,
+     * monitored entities, tags, notifications, and enabled state. A 200 response returns the
+     * updated alert policy.
      *
      * To update en existing policy, send a PUT request to `v2/monitoring/alerts/{alert_uuid}`.
      *
@@ -251,27 +269,28 @@ internal object MonitoringUpdateAlertPolicyOperation {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertPolicyResponse {
         return monitoringUpdateAlertPolicyWithRawResponse(
-            clientConfig,
-            alertUuid,
-            alerts,
-            compare,
-            description,
-            enabled,
-            entities,
-            tags,
-            type,
-            value,
-            window,
-            options
-        ).data
+                clientConfig,
+                alertUuid,
+                alerts,
+                compare,
+                description,
+                enabled,
+                entities,
+                tags,
+                type,
+                value,
+                window,
+                options,
+            )
+            .data
     }
 
     /**
-     * [monitoringUpdateAlertPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringUpdateAlertPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringUpdateAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -285,7 +304,7 @@ internal object MonitoringUpdateAlertPolicyOperation {
         type: AlertPolicyRequestTypeEnum,
         value: Double,
         window: AlertPolicyRequestWindowEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertPolicyResponse> {
         return SdkClient.request<AlertPolicyResponse>(
             SdkClient.RequestSpec(
@@ -293,26 +312,28 @@ internal object MonitoringUpdateAlertPolicyOperation {
                 "/v2/monitoring/alerts" +
                     "/${SdkClient.encodePathSegment(alertUuid, name = "alert_uuid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "alerts" to alerts,
-                    "compare" to compare,
-                    "description" to description,
-                    "enabled" to enabled,
-                    "entities" to entities,
-                    "tags" to tags,
-                    "type" to type,
-                    "value" to value,
-                    "window" to window
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "alerts" to alerts,
+                        "compare" to compare,
+                        "description" to description,
+                        "enabled" to enabled,
+                        "entities" to entities,
+                        "tags" to tags,
+                        "type" to type,
+                        "value" to value,
+                        "window" to window,
+                    ),
                 operationId = "monitoringUpdateAlertPolicy",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -327,19 +348,19 @@ internal object MonitoringDeleteAlertPolicyOperation {
     suspend fun monitoringDeleteAlertPolicy(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return monitoringDeleteAlertPolicyWithRawResponse(clientConfig, alertUuid, options).data
     }
 
     /**
-     * [monitoringDeleteAlertPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [monitoringDeleteAlertPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun monitoringDeleteAlertPolicyWithRawResponse(
         clientConfig: ClientConfig,
         alertUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -350,13 +371,14 @@ internal object MonitoringDeleteAlertPolicyOperation {
                 operationId = "monitoringDeleteAlertPolicy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

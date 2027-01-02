@@ -20,20 +20,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object InsightsListAlertInstancesOperation {
     /**
-     * To list alert instances for your account, send a GET request to `/v2/insights/alert-instances`. Alert instances
-     * are read-only records of alert rule firings against your resources. Results can optionally be filtered by
-     * `status`, `rule_id`, or `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because
-     * the list is append-only and continuously growing, offset-based pagination is best-effort: newly triggered
-     * instances may shift older rows onto…
+     * To list alert instances for your account, send a GET request to
+     * `/v2/insights/alert-instances`. Alert instances are read-only records of alert rule firings
+     * against your resources. Results can optionally be filtered by `status`, `rule_id`, or
+     * `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the
+     * list is append-only and continuously growing, offset-based pagination is best-effort: newly
+     * triggered instances may shift older rows onto…
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param status Optional filter. When set, only alert instances with this status
-     *   are returned.
-     * @param ruleId Optional filter. When set, only alert instances fired by the
-     *   alert rule with this ID are returned.
-     * @param resourceUrn Optional filter. When set, only resources associated with
-     *   this resource URN are returned.
+     * @param status Optional filter. When set, only alert instances with this status are returned.
+     * @param ruleId Optional filter. When set, only alert instances fired by the alert rule with
+     *   this ID are returned.
+     * @param resourceUrn Optional filter. When set, only resources associated with this resource
+     *   URN are returned.
      */
     suspend fun insightsListAlertInstances(
         clientConfig: ClientConfig,
@@ -42,21 +42,23 @@ internal object InsightsListAlertInstancesOperation {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAlertInstancesResponse {
         return insightsListAlertInstancesWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            status,
-            ruleId,
-            resourceUrn,
-            options
-        ).data
+                clientConfig,
+                perPage,
+                page,
+                status,
+                ruleId,
+                resourceUrn,
+                options,
+            )
+            .data
     }
 
     /**
-     * [insightsListAlertInstances], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [insightsListAlertInstances], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun insightsListAlertInstancesWithRawResponse(
         clientConfig: ClientConfig,
@@ -65,10 +67,14 @@ internal object InsightsListAlertInstancesOperation {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAlertInstancesResponse> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -84,41 +90,43 @@ internal object InsightsListAlertInstancesOperation {
                 "GET",
                 "/v2/insights/alert-instances",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "status" to SdkClient.queryValue(status),
-                    "rule_id" to SdkClient.queryValue(ruleId),
-                    "resource_urn" to SdkClient.queryValue(resourceUrn)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "status" to SdkClient.queryValue(status),
+                        "rule_id" to SdkClient.queryValue(ruleId),
+                        "resource_urn" to SdkClient.queryValue(resourceUrn),
+                    ),
                 operationId = "insightsListAlertInstances",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list alert instances for your account, send a GET request to `/v2/insights/alert-instances`. Alert instances
-     * are read-only records of alert rule firings against your resources. Results can optionally be filtered by
-     * `status`, `rule_id`, or `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because
-     * the list is append-only and continuously growing, offset-based pagination is best-effort: newly triggered
-     * instances may shift older rows onto…
+     * To list alert instances for your account, send a GET request to
+     * `/v2/insights/alert-instances`. Alert instances are read-only records of alert rule firings
+     * against your resources. Results can optionally be filtered by `status`, `rule_id`, or
+     * `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the
+     * list is append-only and continuously growing, offset-based pagination is best-effort: newly
+     * triggered instances may shift older rows onto…
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
-     * @param status Optional filter. When set, only alert instances with this status
-     *   are returned.
-     * @param ruleId Optional filter. When set, only alert instances fired by the
-     *   alert rule with this ID are returned.
-     * @param resourceUrn Optional filter. When set, only resources associated with
-     *   this resource URN are returned.
+     * @param status Optional filter. When set, only alert instances with this status are returned.
+     * @param ruleId Optional filter. When set, only alert instances fired by the alert rule with
+     *   this ID are returned.
+     * @param resourceUrn Optional filter. When set, only resources associated with this resource
+     *   URN are returned.
      */
     fun insightsListAlertInstancesPaginated(
         clientConfig: ClientConfig,
@@ -127,9 +135,19 @@ internal object InsightsListAlertInstancesOperation {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AlertInstance> =
-        sdkItems(insightsListAlertInstancesPages(clientConfig, perPage, page, status, ruleId, resourceUrn, options))
+        sdkItems(
+            insightsListAlertInstancesPages(
+                clientConfig,
+                perPage,
+                page,
+                status,
+                ruleId,
+                resourceUrn,
+                options,
+            )
+        )
 
     /** The pages of [insightsListAlertInstancesPaginated], each with the answer it came in. */
     fun insightsListAlertInstancesPages(
@@ -139,38 +157,50 @@ internal object InsightsListAlertInstancesOperation {
         status: InsightsListAlertInstancesStatus? = null,
         ruleId: String? = null,
         resourceUrn: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAlertInstancesResponse, AlertInstance>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = insightsListAlertInstances(clientConfig, perPage, count, status, ruleId, resourceUrn, options)
-        val found = answer.alertInstances.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAlertInstancesResponse, AlertInstance>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                insightsListAlertInstances(
+                    clientConfig,
+                    perPage,
+                    count,
+                    status,
+                    ruleId,
+                    resourceUrn,
+                    options,
+                )
+            val found = answer.alertInstances.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object InsightsGetAlertInstanceOperation {
     /**
-     * To retrieve a single alert instance, send a GET request to `/v2/insights/alert-instances/{id}`.
+     * To retrieve a single alert instance, send a GET request to
+     * `/v2/insights/alert-instances/{id}`.
      *
      * @param id A unique identifier for an alert instance.
      */
     suspend fun insightsGetAlertInstance(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AlertInstanceResponse {
         return insightsGetAlertInstanceWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [insightsGetAlertInstance], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [insightsGetAlertInstance], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun insightsGetAlertInstanceWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AlertInstanceResponse> {
         Validation.validateUuid("id", id)
 
@@ -181,13 +211,14 @@ internal object InsightsGetAlertInstanceOperation {
                 config = clientConfig,
                 operationId = "insightsGetAlertInstance",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

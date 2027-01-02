@@ -9,61 +9,61 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-data class AllRegistriesInfo(
-    val registries: List<Registry>? = null
-) : SdkResource()
+data class AllRegistriesInfo(val registries: List<Registry>? = null) : SdkResource()
 
 data class Multiregistry(
     /**
-     * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
-     * `-`, up to a limit of 63 characters.
+     * A globally unique name for the container registry. Must be lowercase and be composed only of
+     * numbers, letters and `-`, up to a limit of 63 characters.
      */
     val name: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the registry was created.
+     * A time value given in ISO8601 combined date and time format that represents when the registry
+     * was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Slug of the region where registry data is stored
-     */
+    /** Slug of the region where registry data is stored */
     val region: String? = null,
-    /**
-     * The amount of storage used in the registry in bytes.
-     */
+    /** The amount of storage used in the registry in bytes. */
     @JsonProperty("storage_usage_bytes") val storageUsageBytes: Long? = null,
     /**
-     * The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not
-     * immediately reflect pushes to the registry.
+     * The time at which the storage usage was updated. Storage usage is calculated asynchronously,
+     * and may not immediately reflect pushes to the registry.
      */
-    @JsonProperty("storage_usage_bytes_updated_at") val storageUsageBytesUpdatedAt: OffsetDateTime? = null
+    @JsonProperty("storage_usage_bytes_updated_at")
+    val storageUsageBytesUpdatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class MultiregistryCreate(
     /**
-     * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
-     * `-`, up to a limit of 63 characters.
+     * A globally unique name for the container registry. Must be lowercase and be composed only of
+     * numbers, letters and `-`, up to a limit of 63 characters.
      */
     val name: String,
     /**
-     * The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
+     * The slug of the subscription tier to sign up for. Valid values can be retrieved using the
+     * options endpoint.
      */
     @JsonProperty("subscription_tier_slug")
     val subscriptionTierSlug: MultiregistryCreateSubscriptionTierSlugEnum? = null,
     /**
-     * Slug of the region where registry data is stored. When not provided, a region will be selected.
+     * Slug of the region where registry data is stored. When not provided, a region will be
+     * selected.
      */
-    val region: MultiregistryCreateRegionEnum? = null
+    val region: MultiregistryCreateRegionEnum? = null,
 ) : SdkResource()
 
 /**
- * The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
+ * The slug of the subscription tier to sign up for. Valid values can be retrieved using the options
+ * endpoint.
  */
-class MultiregistryCreateSubscriptionTierSlugEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class MultiregistryCreateSubscriptionTierSlugEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MultiregistryCreateSubscriptionTierSlugEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,18 +73,20 @@ class MultiregistryCreateSubscriptionTierSlugEnum private constructor(
         @JvmField val PROFESSIONAL = MultiregistryCreateSubscriptionTierSlugEnum("professional")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MultiregistryCreateSubscriptionTierSlugEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MultiregistryCreateSubscriptionTierSlugEnum(value)
     }
 }
 
 /**
  * Slug of the region where registry data is stored. When not provided, a region will be selected.
  */
-class MultiregistryCreateRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MultiregistryCreateRegionEnum && value == other.value
+class MultiregistryCreateRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MultiregistryCreateRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,10 +101,9 @@ class MultiregistryCreateRegionEnum private constructor(
         @JvmField val SYD1 = MultiregistryCreateRegionEnum("syd1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MultiregistryCreateRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MultiregistryCreateRegionEnum(value)
     }
 }
 
-data class MultiregistryInfo(
-    val registry: Multiregistry? = null
-) : SdkResource()
+data class MultiregistryInfo(val registry: Multiregistry? = null) : SdkResource()

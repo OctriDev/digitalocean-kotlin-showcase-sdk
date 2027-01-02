@@ -14,45 +14,55 @@ import dev.octri.showcase.digitalocean.models.ProjectsUpdateEnvironmentEnum
 import kotlinx.coroutines.flow.Flow
 
 class ProjectsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * To list all your projects, send a GET request to `/v2/projects`.
-     */
-    suspend fun list(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): ProjectsList {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsList(clientConfig, perPage, page, options)
+    /** To list all your projects, send a GET request to `/v2/projects`. */
+    suspend fun list(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): ProjectsList {
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsList(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
-    /**
-     * To list all your projects, send a GET request to `/v2/projects`.
-     */
-    fun listPaginated(perPage: Long? = null, page: Long? = null, options: RequestOptions? = null): Flow<Project> {
+    /** To list all your projects, send a GET request to `/v2/projects`. */
+    fun listPaginated(
+        perPage: Long? = null,
+        page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Project> {
         return dev.octri.showcase.digitalocean.methods.Projects.projectsListPaginated(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * To list all your projects, send a GET request to `/v2/projects`.
-     */
+    /** To list all your projects, send a GET request to `/v2/projects`. */
     fun listPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectsList, Project>> {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsListPages(clientConfig, perPage, page, options)
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsListPages(
+            clientConfig,
+            perPage,
+            page,
+            options,
+        )
     }
 
-    /**
-     * To create a project, send a POST request to `/v2/projects`.
-     */
+    /** To create a project, send a POST request to `/v2/projects`. */
     suspend fun create(
         name: String,
         purpose: String,
         description: String? = null,
         environment: ProjectsCreateEnvironmentEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return dev.octri.showcase.digitalocean.methods.Projects.projectsCreate(
             clientConfig,
@@ -60,20 +70,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             purpose,
             description,
             environment,
-            options
+            options,
+        )
+    }
+
+    /** To get your default project, send a GET request to `/v2/projects/default`. */
+    suspend fun getDefault(options: RequestOptions? = null): DefaultProject {
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsGetDefault(
+            clientConfig,
+            options,
         )
     }
 
     /**
-     * To get your default project, send a GET request to `/v2/projects/default`.
-     */
-    suspend fun getDefault(options: RequestOptions? = null): DefaultProject {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsGetDefault(clientConfig, options)
-    }
-
-    /**
-     * To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must
-     * be sent.
+     * To update you default project, send a PUT request to `/v2/projects/default`. All of the
+     * following attributes must be sent.
      */
     suspend fun updateDefault(
         name: String,
@@ -81,7 +92,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         purpose: String,
         environment: ProjectsUpdateDefaultEnvironmentEnum,
         isDefault: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return dev.octri.showcase.digitalocean.methods.Projects.projectsUpdateDefault(
             clientConfig,
@@ -90,28 +101,37 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             purpose,
             environment,
             isDefault,
-            options
+            options,
         )
     }
 
     /**
-     * To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`. At
-     * least one of the following attributes needs to be sent.
+     * To update only specific attributes of your default project, send a PATCH request to
+     * `/v2/projects/default`. At least one of the following attributes needs to be sent.
      */
-    suspend fun patchDefault(body: ProjectRequest, options: RequestOptions? = null): ExistingProject {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsPatchDefault(clientConfig, body, options)
+    suspend fun patchDefault(
+        body: ProjectRequest,
+        options: RequestOptions? = null,
+    ): ExistingProject {
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsPatchDefault(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
-    /**
-     * To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
-     */
+    /** To get a project, send a GET request to `/v2/projects/$PROJECT_ID`. */
     suspend fun get(projectId: String, options: RequestOptions? = null): ExistingProject {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsGet(clientConfig, projectId, options)
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsGet(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be
-     * sent.
+     * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following
+     * attributes must be sent.
      */
     suspend fun update(
         projectId: String,
@@ -120,7 +140,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         purpose: String,
         environment: ProjectsUpdateEnvironmentEnum,
         isDefault: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExistingProject {
         return dev.octri.showcase.digitalocean.methods.Projects.projectsUpdate(
             clientConfig,
@@ -130,58 +150,74 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             purpose,
             environment,
             isDefault,
-            options
+            options,
         )
     }
 
     /**
-     * To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least one
-     * of the following attributes needs to be sent.
+     * To update only specific attributes of a project, send a PATCH request to
+     * `/v2/projects/$PROJECT_ID`. At least one of the following attributes needs to be sent.
      */
-    suspend fun patch(projectId: String, body: ProjectRequest, options: RequestOptions? = null): ExistingProject {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsPatch(clientConfig, projectId, body, options)
+    suspend fun patch(
+        projectId: String,
+        body: ProjectRequest,
+        options: RequestOptions? = null,
+    ): ExistingProject {
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsPatch(
+            clientConfig,
+            projectId,
+            body,
+            options,
+        )
     }
 
     /**
-     * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have
-     * any resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will receive a
-     * 412 error. A successful request will receive a 204 status code with no body in response. This indicates that the
-     * request was processed successfully.
+     * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a
+     * project must not have any resources assigned to it. Any existing resources must first be
+     * reassigned or destroyed, or you will receive a 412 error. A successful request will receive a
+     * 204 status code with no body in response. This indicates that the request was processed
+     * successfully.
      */
     suspend fun delete(projectId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.digitalocean.methods.Projects.projectsDelete(clientConfig, projectId, options)
+        return dev.octri.showcase.digitalocean.methods.Projects.projectsDelete(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * To list all your projects, send a GET request to `/v2/projects`.
-         */
+        /** To list all your projects, send a GET request to `/v2/projects`. */
         suspend fun list(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsList> {
             return dev.octri.showcase.digitalocean.methods.Projects.projectsListWithRawResponse(
                 clientConfig,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * To create a project, send a POST request to `/v2/projects`.
-         */
+        /** To create a project, send a POST request to `/v2/projects`. */
         suspend fun create(
             name: String,
             purpose: String,
             description: String? = null,
             environment: ProjectsCreateEnvironmentEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingProject> {
             return dev.octri.showcase.digitalocean.methods.Projects.projectsCreateWithRawResponse(
                 clientConfig,
@@ -189,23 +225,22 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 purpose,
                 description,
                 environment,
-                options
+                options,
             )
         }
 
-        /**
-         * To get your default project, send a GET request to `/v2/projects/default`.
-         */
+        /** To get your default project, send a GET request to `/v2/projects/default`. */
         suspend fun getDefault(options: RequestOptions? = null): SdkResponse<DefaultProject> {
-            return dev.octri.showcase.digitalocean.methods.Projects.projectsGetDefaultWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Projects
+                .projectsGetDefaultWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes
-         * must be sent.
+         * To update you default project, send a PUT request to `/v2/projects/default`. All of the
+         * following attributes must be sent.
          */
         suspend fun updateDefault(
             name: String,
@@ -213,45 +248,51 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             purpose: String,
             environment: ProjectsUpdateDefaultEnvironmentEnum,
             isDefault: Boolean,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingProject> {
-            return dev.octri.showcase.digitalocean.methods.Projects.projectsUpdateDefaultWithRawResponse(
-                clientConfig,
-                name,
-                description,
-                purpose,
-                environment,
-                isDefault,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.Projects
+                .projectsUpdateDefaultWithRawResponse(
+                    clientConfig,
+                    name,
+                    description,
+                    purpose,
+                    environment,
+                    isDefault,
+                    options,
+                )
         }
 
         /**
-         * To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`.
-         * At least one of the following attributes needs to be sent.
+         * To update only specific attributes of your default project, send a PATCH request to
+         * `/v2/projects/default`. At least one of the following attributes needs to be sent.
          */
-        suspend fun patchDefault(body: ProjectRequest, options: RequestOptions? = null): SdkResponse<ExistingProject> {
-            return dev.octri.showcase.digitalocean.methods.Projects.projectsPatchDefaultWithRawResponse(
-                clientConfig,
-                body,
-                options
-            )
+        suspend fun patchDefault(
+            body: ProjectRequest,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingProject> {
+            return dev.octri.showcase.digitalocean.methods.Projects
+                .projectsPatchDefaultWithRawResponse(
+                    clientConfig,
+                    body,
+                    options,
+                )
         }
 
-        /**
-         * To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
-         */
-        suspend fun get(projectId: String, options: RequestOptions? = null): SdkResponse<ExistingProject> {
+        /** To get a project, send a GET request to `/v2/projects/$PROJECT_ID`. */
+        suspend fun get(
+            projectId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ExistingProject> {
             return dev.octri.showcase.digitalocean.methods.Projects.projectsGetWithRawResponse(
                 clientConfig,
                 projectId,
-                options
+                options,
             )
         }
 
         /**
-         * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must
-         * be sent.
+         * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the
+         * following attributes must be sent.
          */
         suspend fun update(
             projectId: String,
@@ -260,7 +301,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             purpose: String,
             environment: ProjectsUpdateEnvironmentEnum,
             isDefault: Boolean,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingProject> {
             return dev.octri.showcase.digitalocean.methods.Projects.projectsUpdateWithRawResponse(
                 clientConfig,
@@ -270,40 +311,40 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 purpose,
                 environment,
                 isDefault,
-                options
+                options,
             )
         }
 
         /**
-         * To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least
-         * one of the following attributes needs to be sent.
+         * To update only specific attributes of a project, send a PATCH request to
+         * `/v2/projects/$PROJECT_ID`. At least one of the following attributes needs to be sent.
          */
         suspend fun patch(
             projectId: String,
             body: ProjectRequest,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExistingProject> {
             return dev.octri.showcase.digitalocean.methods.Projects.projectsPatchWithRawResponse(
                 clientConfig,
                 projectId,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not
-         * have any resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will
-         * receive a 412 error. A successful request will receive a 204 status code with no body in response. This
-         * indicates that the request was processed successfully.
+         * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted,
+         * a project must not have any resources assigned to it. Any existing resources must first
+         * be reassigned or destroyed, or you will receive a 412 error. A successful request will
+         * receive a 204 status code with no body in response. This indicates that the request was
+         * processed successfully.
          */
         suspend fun delete(projectId: String, options: RequestOptions? = null): SdkResponse<Unit> {
             return dev.octri.showcase.digitalocean.methods.Projects.projectsDeleteWithRawResponse(
                 clientConfig,
                 projectId,
-                options
+                options,
             )
         }
-
     }
 }

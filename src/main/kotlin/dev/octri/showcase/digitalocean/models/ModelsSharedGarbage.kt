@@ -10,59 +10,48 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class GarbageCollection(
-    /**
-     * A string specifying the UUID of the garbage collection.
-     */
+    /** A string specifying the UUID of the garbage collection. */
     val uuid: String? = null,
-    /**
-     * The name of the container registry.
-     */
+    /** The name of the container registry. */
     @JsonProperty("registry_name") val registryName: String? = null,
-    /**
-     * The current status of this garbage collection.
-     */
+    /** The current status of this garbage collection. */
     val status: GarbageCollectionStatusEnum? = null,
-    /**
-     * The time the garbage collection was created.
-     */
+    /** The time the garbage collection was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the garbage collection was last updated.
-     */
+    /** The time the garbage collection was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The number of blobs deleted as a result of this garbage collection.
-     */
+    /** The number of blobs deleted as a result of this garbage collection. */
     @JsonProperty("blobs_deleted") val blobsDeleted: Long? = null,
-    /**
-     * The number of bytes freed as a result of this garbage collection.
-     */
-    @JsonProperty("freed_bytes") val freedBytes: Long? = null
+    /** The number of bytes freed as a result of this garbage collection. */
+    @JsonProperty("freed_bytes") val freedBytes: Long? = null,
 ) : SdkResource()
 
-/**
- * The current status of this garbage collection.
- */
-class GarbageCollectionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GarbageCollectionStatusEnum && value == other.value
+/** The current status of this garbage collection. */
+class GarbageCollectionStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GarbageCollectionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REQUESTED = GarbageCollectionStatusEnum("requested")
-        @JvmField val WAITING_FOR_WRITE_JWTS_TO_EXPIRE = GarbageCollectionStatusEnum("waiting for write JWTs to expire")
+        @JvmField
+        val WAITING_FOR_WRITE_JWTS_TO_EXPIRE =
+            GarbageCollectionStatusEnum("waiting for write JWTs to expire")
         @JvmField val SCANNING_MANIFESTS = GarbageCollectionStatusEnum("scanning manifests")
-        @JvmField val DELETING_UNREFERENCED_BLOBS = GarbageCollectionStatusEnum("deleting unreferenced blobs")
+        @JvmField
+        val DELETING_UNREFERENCED_BLOBS = GarbageCollectionStatusEnum("deleting unreferenced blobs")
         @JvmField val CANCELLING = GarbageCollectionStatusEnum("cancelling")
         @JvmField val FAILED = GarbageCollectionStatusEnum("failed")
         @JvmField val SUCCEEDED = GarbageCollectionStatusEnum("succeeded")
         @JvmField val CANCELLED = GarbageCollectionStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GarbageCollectionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GarbageCollectionStatusEnum(value)
     }
 }
 

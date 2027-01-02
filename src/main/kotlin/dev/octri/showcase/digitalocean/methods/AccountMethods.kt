@@ -12,17 +12,21 @@ import dev.octri.showcase.digitalocean.models.ApiError
 
 object AccountMethods {
 
-    /**
-     * To show information about the current user account, send a GET request to `/v2/account`.
-     */
-    suspend fun accountGet(clientConfig: ClientConfig, options: RequestOptions? = null): AccountResponse {
+    /** To show information about the current user account, send a GET request to `/v2/account`. */
+    suspend fun accountGet(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): AccountResponse {
         return accountGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [accountGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [accountGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun accountGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AccountResponse> {
         return SdkClient.request<AccountResponse>(
             SdkClient.RequestSpec(
@@ -31,14 +35,14 @@ object AccountMethods {
                 config = clientConfig,
                 operationId = "accountGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -7,36 +7,20 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * OpenAI API Key Info
- */
+/** OpenAI API Key Info */
 data class ApiOpenAIAPIKeyInfo(
-    /**
-     * Key creation date
-     */
+    /** Key creation date */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Created by user id from DO
-     */
+    /** Created by user id from DO */
     @JsonProperty("created_by") val createdBy: String? = null,
-    /**
-     * Key deleted date
-     */
+    /** Key deleted date */
     @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
-    /**
-     * Models supported by the openAI api key
-     */
+    /** Models supported by the openAI api key */
     val models: List<ApiModel>? = null,
-    /**
-     * Name
-     */
+    /** Name */
     val name: String? = null,
-    /**
-     * Key last updated date
-     */
+    /** Key last updated date */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Uuid
-     */
-    val uuid: String? = null
+    /** Uuid */
+    val uuid: String? = null,
 ) : SdkResource()

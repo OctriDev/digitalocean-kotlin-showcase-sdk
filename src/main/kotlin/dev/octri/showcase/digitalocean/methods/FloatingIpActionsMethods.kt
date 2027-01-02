@@ -24,16 +24,19 @@ object FloatingIpActionsMethods {
     suspend fun floatingIpsActionList(
         clientConfig: ClientConfig,
         floatingIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FloatingIpActions {
         return floatingIpsActionListWithRawResponse(clientConfig, floatingIp, options).data
     }
 
-    /** [floatingIpsActionList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsActionList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun floatingIpsActionListWithRawResponse(
         clientConfig: ClientConfig,
         floatingIp: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FloatingIpActions> {
         return SdkClient.request<FloatingIpActions>(
             SdkClient.RequestSpec(
@@ -43,25 +46,28 @@ object FloatingIpActionsMethods {
                 config = clientConfig,
                 operationId = "floatingIpsActionList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Triggers an assignment or unassignment action on a floating IP. Set `type` to `assign` or `unassign`; include
-     * `droplet_id` when assigning the floating IP to a Droplet. The response contains the action object for tracking
-     * the operation.
+     * Triggers an assignment or unassignment action on a floating IP. Set `type` to `assign` or
+     * `unassign`; include `droplet_id` when assigning the floating IP to a Droplet. The response
+     * contains the action object for tracking the operation.
      *
-     * To initiate an action on a floating IP send a POST request to `/v2/floating_ips/$FLOATING_IP/actions`. In the
-     * JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
-     * `assign` | Assigns a floating IP to a Droplet | `unassign` | Unassign a floating IP from a Droplet
+     * To initiate an action on a floating IP send a POST request to
+     * `/v2/floating_ips/$FLOATING_IP/actions`. In the JSON body to the request, set the `type`
+     * attribute to on of the supported action types: | Action | Details |------------|-------- |
+     * `assign` | Assigns a floating IP to a Droplet | `unassign` | Unassign a floating IP from a
+     * Droplet
      *
      * @param floatingIp A floating IP address.
      */
@@ -69,17 +75,20 @@ object FloatingIpActionsMethods {
         clientConfig: ClientConfig,
         floatingIp: String,
         body: FloatingIPsActionPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FloatingIpAction {
         return floatingIpsActionPostWithRawResponse(clientConfig, floatingIp, body, options).data
     }
 
-    /** [floatingIpsActionPost], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsActionPost], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun floatingIpsActionPostWithRawResponse(
         clientConfig: ClientConfig,
         floatingIp: String,
         body: FloatingIPsActionPostBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FloatingIpAction> {
         return SdkClient.request<FloatingIpAction>(
             SdkClient.RequestSpec(
@@ -90,13 +99,14 @@ object FloatingIpActionsMethods {
                 body = body,
                 operationId = "floatingIpsActionPost",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -106,24 +116,26 @@ object FloatingIpActionsMethods {
      * `/v2/floating_ips/$FLOATING_IP/actions/$ACTION_ID`.
      *
      * @param floatingIp A floating IP address.
-     * @param actionId A unique numeric ID that can be used to identify and reference
-     *   an action.
+     * @param actionId A unique numeric ID that can be used to identify and reference an action.
      */
     suspend fun floatingIpsActionGet(
         clientConfig: ClientConfig,
         floatingIp: String,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FloatingIpAction {
         return floatingIpsActionGetWithRawResponse(clientConfig, floatingIp, actionId, options).data
     }
 
-    /** [floatingIpsActionGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [floatingIpsActionGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun floatingIpsActionGetWithRawResponse(
         clientConfig: ClientConfig,
         floatingIp: String,
         actionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FloatingIpAction> {
         Validation.validateRange("action_id", actionId, Validation.RangeOpts(min = 1.0))
 
@@ -136,15 +148,15 @@ object FloatingIpActionsMethods {
                 config = clientConfig,
                 operationId = "floatingIpsActionGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -21,19 +21,24 @@ internal object DatabasesMethodsDatabasesGetMigrationStatusOperation {
     suspend fun databasesGetMigrationStatus(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OnlineMigration {
-        return databasesGetMigrationStatusWithRawResponse(clientConfig, databaseClusterUuid, options).data
+        return databasesGetMigrationStatusWithRawResponse(
+                clientConfig,
+                databaseClusterUuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesGetMigrationStatus], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesGetMigrationStatus], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesGetMigrationStatusWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OnlineMigration> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -46,13 +51,14 @@ internal object DatabasesMethodsDatabasesGetMigrationStatusOperation {
                 config = clientConfig,
                 operationId = "databasesGetMigrationStatus",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -60,20 +66,21 @@ internal object DatabasesMethodsDatabasesGetMigrationStatusOperation {
 
 internal object DatabasesMethodsDatabasesUpdateOnlineMigrationOperation {
     /**
-     * Submits an online migration that connects a database cluster to an existing source cluster and replicates its
-     * contents. Supply the source connection details in `source`; online migration is available for MySQL, PostgreSQL,
-     * Caching, and Valkey clusters. If the source database continues to receive writes, migration can continue for up
-     * to two weeks unless you stop it manually.
+     * Submits an online migration that connects a database cluster to an existing source cluster
+     * and replicates its contents. Supply the source connection details in `source`; online
+     * migration is available for MySQL, PostgreSQL, Caching, and Valkey clusters. If the source
+     * database continues to receive writes, migration can continue for up to two weeks unless you
+     * stop it manually.
      *
-     * To start an online migration, send a PUT request to `/v2/databases/$DATABASE_ID/online-migration` endpoint.
-     * Migrating a cluster establishes a connection with an existing cluster and replicates its contents to the target
-     * cluster. Online migration is only available for MySQL, PostgreSQL, Caching, and Valkey clusters. If the existing
-     * database is continuously being written to, the migration process will continue for up to two weeks unless it is
-     * manually stopped. Online migration…
+     * To start an online migration, send a PUT request to
+     * `/v2/databases/$DATABASE_ID/online-migration` endpoint. Migrating a cluster establishes a
+     * connection with an existing cluster and replicates its contents to the target cluster. Online
+     * migration is only available for MySQL, PostgreSQL, Caching, and Valkey clusters. If the
+     * existing database is continuously being written to, the migration process will continue for
+     * up to two weeks unless it is manually stopped. Online migration…
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
-     * @param disableSsl Enables SSL encryption when connecting to the source
-     *   database.
+     * @param disableSsl Enables SSL encryption when connecting to the source database.
      * @param ignoreDbs List of databases that should be ignored during migration.
      */
     suspend fun databasesUpdateOnlineMigration(
@@ -82,21 +89,22 @@ internal object DatabasesMethodsDatabasesUpdateOnlineMigrationOperation {
         source: DatabasesMethods.SourceDatabaseSource,
         disableSsl: Boolean? = null,
         ignoreDbs: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OnlineMigration {
         return databasesUpdateOnlineMigrationWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            source,
-            disableSsl,
-            ignoreDbs,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                source,
+                disableSsl,
+                ignoreDbs,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesUpdateOnlineMigration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesUpdateOnlineMigration], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesUpdateOnlineMigrationWithRawResponse(
         clientConfig: ClientConfig,
@@ -104,7 +112,7 @@ internal object DatabasesMethodsDatabasesUpdateOnlineMigrationOperation {
         source: DatabasesMethods.SourceDatabaseSource,
         disableSsl: Boolean? = null,
         ignoreDbs: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OnlineMigration> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -115,20 +123,22 @@ internal object DatabasesMethodsDatabasesUpdateOnlineMigrationOperation {
                     "/${SdkClient.encodePathSegment(databaseClusterUuid, name = "database_cluster_uuid")}" +
                     "/online-migration",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "source" to source,
-                    "disable_ssl" to SdkClient.omitIfNull(disableSsl),
-                    "ignore_dbs" to SdkClient.omitIfNull(ignoreDbs)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "source" to source,
+                        "disable_ssl" to SdkClient.omitIfNull(disableSsl),
+                        "ignore_dbs" to SdkClient.omitIfNull(ignoreDbs),
+                    ),
                 operationId = "databasesUpdateOnlineMigration",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -137,8 +147,9 @@ internal object DatabasesMethodsDatabasesUpdateOnlineMigrationOperation {
 internal object DatabasesMethodsDatabasesDeleteOnlineMigrationOperation {
     /**
      * To stop an online migration, send a DELETE request to
-     * `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A status of 204 will be given. This indicates that
-     * the request was processed successfully, but that no response body is needed.
+     * `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A status of 204 will be given.
+     * This indicates that the request was processed successfully, but that no response body is
+     * needed.
      *
      * @param databaseClusterUuid A unique identifier for a database cluster.
      * @param migrationId A unique identifier assigned to the online migration.
@@ -147,25 +158,26 @@ internal object DatabasesMethodsDatabasesDeleteOnlineMigrationOperation {
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         migrationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return databasesDeleteOnlineMigrationWithRawResponse(
-            clientConfig,
-            databaseClusterUuid,
-            migrationId,
-            options
-        ).data
+                clientConfig,
+                databaseClusterUuid,
+                migrationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [databasesDeleteOnlineMigration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [databasesDeleteOnlineMigration], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun databasesDeleteOnlineMigrationWithRawResponse(
         clientConfig: ClientConfig,
         databaseClusterUuid: String,
         migrationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateUuid("database_cluster_uuid", databaseClusterUuid)
 
@@ -180,13 +192,14 @@ internal object DatabasesMethodsDatabasesDeleteOnlineMigrationOperation {
                 operationId = "databasesDeleteOnlineMigration",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

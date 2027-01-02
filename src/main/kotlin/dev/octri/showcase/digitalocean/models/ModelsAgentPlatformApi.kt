@@ -6,28 +6,16 @@ package dev.octri.showcase.digitalocean.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Description for a specific Region
- */
+/** Description for a specific Region */
 data class GenaiapiRegion(
-    /**
-     * Url for inference server
-     */
+    /** Url for inference server */
     @JsonProperty("inference_url") val inferenceUrl: String? = null,
-    /**
-     * Region code
-     */
+    /** Region code */
     val region: String? = null,
-    /**
-     * This datacenter is capable of running batch jobs
-     */
+    /** This datacenter is capable of running batch jobs */
     @JsonProperty("serves_batch") val servesBatch: Boolean? = null,
-    /**
-     * This datacenter is capable of serving inference
-     */
+    /** This datacenter is capable of serving inference */
     @JsonProperty("serves_inference") val servesInference: Boolean? = null,
-    /**
-     * The url for the inference streaming server
-     */
-    @JsonProperty("stream_inference_url") val streamInferenceUrl: String? = null
+    /** The url for the inference streaming server */
+    @JsonProperty("stream_inference_url") val streamInferenceUrl: String? = null,
 ) : SdkResource()

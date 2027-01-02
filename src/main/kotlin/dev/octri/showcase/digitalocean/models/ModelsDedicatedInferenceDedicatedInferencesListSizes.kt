@@ -10,16 +10,12 @@ data class DedicatedInferenceSize(
     @JsonProperty("gpu_slug") val gpuSlug: String? = null,
     @JsonProperty("price_per_hour") val pricePerHour: String? = null,
     val region: String? = null,
-    val currency: String? = null
+    val currency: String? = null,
 ) : SdkResource()
 
-/**
- * Available Dedicated Inference sizes and pricing.
- */
+/** Available Dedicated Inference sizes and pricing. */
 data class DedicatedInferenceSizesResponse(
-    /**
-     * Regions where Dedicated Inference is available.
-     */
+    /** Regions where Dedicated Inference is available. */
     @JsonProperty("enabled_regions") val enabledRegions: List<String>? = null,
-    val sizes: List<DedicatedInferenceSize>? = null
+    val sizes: List<DedicatedInferenceSize>? = null,
 ) : SdkResource()

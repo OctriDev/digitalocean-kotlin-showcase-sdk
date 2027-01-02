@@ -11,72 +11,53 @@ import java.time.OffsetDateTime
 
 data class OpensearchConnection(
     /**
-     * This is provided as a convenience and should be able to be constructed by the other attributes.
+     * This is provided as a convenience and should be able to be constructed by the other
+     * attributes.
      */
     val uri: String? = null,
-    /**
-     * The FQDN pointing to the opensearch cluster's current primary node.
-     */
+    /** The FQDN pointing to the opensearch cluster's current primary node. */
     val host: String? = null,
-    /**
-     * The port on which the opensearch dashboard is listening.
-     */
+    /** The port on which the opensearch dashboard is listening. */
     val port: Long? = null,
     /**
      * The default user for the opensearch dashboard. Requires `database:view_credentials` scope.
      */
     val user: String? = null,
     /**
-     * The randomly generated password for the default user. Requires `database:view_credentials` scope.
+     * The randomly generated password for the default user. Requires `database:view_credentials`
+     * scope.
      */
     val password: String? = null,
-    /**
-     * A boolean value indicating if the connection should be made over SSL.
-     */
-    val ssl: Boolean? = null
+    /** A boolean value indicating if the connection should be made over SSL. */
+    val ssl: Boolean? = null,
 ) : SdkResource()
 
 class OpensearchConnectionRequest : SdkResource()
 
 data class OpensearchIndex(
-    /**
-     * The name of the opensearch index.
-     */
+    /** The name of the opensearch index. */
     @JsonProperty("index_name") val indexName: String? = null,
-    /**
-     * The number of shards for the index.
-     */
+    /** The number of shards for the index. */
     @JsonProperty("number_of_shards") val numberOfShards: Long? = null,
-    /**
-     * The number of replicas for the index.
-     */
+    /** The number of replicas for the index. */
     @JsonProperty("number_of_replicas") val numberOfReplicas: Long? = null,
-    /**
-     * The size of the index.
-     */
+    /** The size of the index. */
     val size: Long? = null,
-    /**
-     * The date and time the index was created.
-     */
+    /** The date and time the index was created. */
     @JsonProperty("created_time") val createdTime: OffsetDateTime? = null,
-    /**
-     * The status of the OpenSearch index.
-     */
+    /** The status of the OpenSearch index. */
     val status: OpensearchIndexStatusEnum? = null,
-    /**
-     * The health of the OpenSearch index.
-     */
-    val health: OpensearchIndexHealthEnum? = null
+    /** The health of the OpenSearch index. */
+    val health: OpensearchIndexHealthEnum? = null,
 ) : SdkResource()
 
-/**
- * The status of the OpenSearch index.
- */
-class OpensearchIndexStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OpensearchIndexStatusEnum && value == other.value
+/** The status of the OpenSearch index. */
+class OpensearchIndexStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OpensearchIndexStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -87,18 +68,18 @@ class OpensearchIndexStatusEnum private constructor(
         @JvmField val NONE = OpensearchIndexStatusEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OpensearchIndexStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OpensearchIndexStatusEnum(value)
     }
 }
 
-/**
- * The health of the OpenSearch index.
- */
-class OpensearchIndexHealthEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OpensearchIndexHealthEnum && value == other.value
+/** The health of the OpenSearch index. */
+class OpensearchIndexHealthEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OpensearchIndexHealthEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,33 +91,22 @@ class OpensearchIndexHealthEnum private constructor(
         @JvmField val RED_2 = OpensearchIndexHealthEnum("red*")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OpensearchIndexHealthEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OpensearchIndexHealthEnum(value)
     }
 }
 
 data class OpensearchIndexBase(
-    /**
-     * The name of the opensearch index.
-     */
+    /** The name of the opensearch index. */
     @JsonProperty("index_name") val indexName: String? = null,
-    /**
-     * The number of shards for the index.
-     */
+    /** The number of shards for the index. */
     @JsonProperty("number_of_shards") val numberOfShards: Long? = null,
-    /**
-     * The number of replicas for the index.
-     */
+    /** The number of replicas for the index. */
     @JsonProperty("number_of_replicas") val numberOfReplicas: Long? = null,
-    /**
-     * The size of the index.
-     */
+    /** The size of the index. */
     val size: Long? = null,
-    /**
-     * The date and time the index was created.
-     */
-    @JsonProperty("created_time") val createdTime: OffsetDateTime? = null
+    /** The date and time the index was created. */
+    @JsonProperty("created_time") val createdTime: OffsetDateTime? = null,
 ) : SdkResource()
 
-data class OpensearchIndexes(
-    val indexes: List<OpensearchIndex>? = null
-) : SdkResource()
+data class OpensearchIndexes(val indexes: List<OpensearchIndex>? = null) : SdkResource()

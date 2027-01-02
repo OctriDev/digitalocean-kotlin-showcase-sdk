@@ -8,9 +8,9 @@ import dev.octri.showcase.digitalocean.SdkResource
 data class AllDropletBackupPolicies(
     val meta: MetaMeta,
     /**
-     * A map where the keys are the Droplet IDs and the values are objects containing the backup policy information for
-     * each Droplet.
+     * A map where the keys are the Droplet IDs and the values are objects containing the backup
+     * policy information for each Droplet.
      */
     val policies: Map<String, DropletBackupPolicyRecord>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()

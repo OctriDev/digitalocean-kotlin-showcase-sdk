@@ -8,86 +8,62 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.digitalocean.SdkResource
 
-/**
- * Represents the content of a generated image.
- */
+/** Represents the content of a generated image. */
 data class GeneratedImage(
-    /**
-     * The base64-encoded JSON of the generated image.
-     */
+    /** The base64-encoded JSON of the generated image. */
     @JsonProperty("b64_json") val b64Json: String,
-    /**
-     * The optimized prompt that was used to generate the image.
-     */
-    @JsonProperty("revised_prompt") val revisedPrompt: String? = null
+    /** The optimized prompt that was used to generate the image. */
+    @JsonProperty("revised_prompt") val revisedPrompt: String? = null,
 ) : SdkResource()
 
-/**
- * Emitted when a partial image is available during image generation streaming.
- */
+/** Emitted when a partial image is available during image generation streaming. */
 data class ImageGenPartialImageEvent(
-    /**
-     * The type of the event. Always `image_generation.partial_image`.
-     */
+    /** The type of the event. Always `image_generation.partial_image`. */
     val type: ImageGenPartialImageEventTypeEnum,
-    /**
-     * Base64-encoded partial image data, suitable for rendering as an image.
-     */
+    /** Base64-encoded partial image data, suitable for rendering as an image. */
     @JsonProperty("b64_json") val b64Json: String,
-    /**
-     * The Unix timestamp when the event was created.
-     */
+    /** The Unix timestamp when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The size of the requested image.
-     */
+    /** The size of the requested image. */
     val size: ImageGenPartialImageEventSizeEnum,
-    /**
-     * The quality setting for the requested image.
-     */
+    /** The quality setting for the requested image. */
     val quality: ImageGenPartialImageEventQualityEnum,
-    /**
-     * The background setting for the requested image.
-     */
+    /** The background setting for the requested image. */
     val background: ImageGenPartialImageEventBackgroundEnum,
-    /**
-     * The output format for the requested image.
-     */
+    /** The output format for the requested image. */
     @JsonProperty("output_format") val outputFormat: ImageGenPartialImageEventOutputFormatEnum,
-    /**
-     * 0-based index for the partial image (streaming).
-     */
-    @JsonProperty("partial_image_index") val partialImageIndex: Long
+    /** 0-based index for the partial image (streaming). */
+    @JsonProperty("partial_image_index") val partialImageIndex: Long,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `image_generation.partial_image`.
- */
-class ImageGenPartialImageEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenPartialImageEventTypeEnum && value == other.value
+/** The type of the event. Always `image_generation.partial_image`. */
+class ImageGenPartialImageEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenPartialImageEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val IMAGE_GENERATION_PARTIAL_IMAGE = ImageGenPartialImageEventTypeEnum("image_generation.partial_image")
+        val IMAGE_GENERATION_PARTIAL_IMAGE =
+            ImageGenPartialImageEventTypeEnum("image_generation.partial_image")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventTypeEnum(value)
     }
 }
 
-/**
- * The size of the requested image.
- */
-class ImageGenPartialImageEventSizeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenPartialImageEventSizeEnum && value == other.value
+/** The size of the requested image. */
+class ImageGenPartialImageEventSizeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenPartialImageEventSizeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,18 +74,18 @@ class ImageGenPartialImageEventSizeEnum private constructor(
         @JvmField val AUTO = ImageGenPartialImageEventSizeEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventSizeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventSizeEnum(value)
     }
 }
 
-/**
- * The quality setting for the requested image.
- */
-class ImageGenPartialImageEventQualityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenPartialImageEventQualityEnum && value == other.value
+/** The quality setting for the requested image. */
+class ImageGenPartialImageEventQualityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenPartialImageEventQualityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,18 +96,19 @@ class ImageGenPartialImageEventQualityEnum private constructor(
         @JvmField val AUTO = ImageGenPartialImageEventQualityEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventQualityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventQualityEnum(value)
     }
 }
 
-/**
- * The background setting for the requested image.
- */
-class ImageGenPartialImageEventBackgroundEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenPartialImageEventBackgroundEnum && value == other.value
+/** The background setting for the requested image. */
+class ImageGenPartialImageEventBackgroundEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenPartialImageEventBackgroundEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,19 +118,19 @@ class ImageGenPartialImageEventBackgroundEnum private constructor(
         @JvmField val AUTO = ImageGenPartialImageEventBackgroundEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventBackgroundEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventBackgroundEnum(value)
     }
 }
 
-/**
- * The output format for the requested image.
- */
-class ImageGenPartialImageEventOutputFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The output format for the requested image. */
+class ImageGenPartialImageEventOutputFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ImageGenPartialImageEventOutputFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,32 +140,26 @@ class ImageGenPartialImageEventOutputFormatEnum private constructor(
         @JvmField val JPEG = ImageGenPartialImageEventOutputFormatEnum("jpeg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventOutputFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventOutputFormatEnum(value)
     }
 }
 
-/**
- * Response listing available models.
- */
+/** Response listing available models. */
 data class ListModelsResponse(
-    /**
-     * The object type, which is always "list".
-     */
+    /** The object type, which is always "list". */
     @JsonProperty("object") val `object`: ListModelsResponseObjectEnum,
-    /**
-     * The list of available models.
-     */
-    val data: List<Model>
+    /** The list of available models. */
+    val data: List<Model>,
 ) : SdkResource()
 
-/**
- * The object type, which is always "list".
- */
-class ListModelsResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListModelsResponseObjectEnum && value == other.value
+/** The object type, which is always "list". */
+class ListModelsResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListModelsResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -196,40 +167,29 @@ class ListModelsResponseObjectEnum private constructor(
         @JvmField val LIST = ListModelsResponseObjectEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListModelsResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListModelsResponseObjectEnum(value)
     }
 }
 
-/**
- * Describes a model offering that can be used with the API.
- */
+/** Describes a model offering that can be used with the API. */
 data class Model(
-    /**
-     * The model identifier, which can be referenced in the API endpoints.
-     */
+    /** The model identifier, which can be referenced in the API endpoints. */
     val id: String,
-    /**
-     * The Unix timestamp (in seconds) when the model was created.
-     */
+    /** The Unix timestamp (in seconds) when the model was created. */
     val created: Long,
-    /**
-     * The object type, which is always "model".
-     */
+    /** The object type, which is always "model". */
     @JsonProperty("object") val `object`: ModelObjectEnum,
-    /**
-     * The organization that owns the model.
-     */
-    @JsonProperty("owned_by") val ownedBy: String
+    /** The organization that owns the model. */
+    @JsonProperty("owned_by") val ownedBy: String,
 ) : SdkResource()
 
-/**
- * The object type, which is always "model".
- */
-class ModelObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The object type, which is always "model". */
+class ModelObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ModelObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -237,56 +197,39 @@ class ModelObjectEnum private constructor(
         @JvmField val MODEL = ModelObjectEnum("model")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ModelObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ModelObjectEnum(value)
     }
 }
 
-/**
- * A detailed breakdown of the input tokens.
- */
+/** A detailed breakdown of the input tokens. */
 data class ResponseUsageInputTokensDetails(
-    /**
-     * The number of tokens that were retrieved from the cache.
-     */
+    /** The number of tokens that were retrieved from the cache. */
     @JsonProperty("cached_tokens") val cachedTokens: Long
 ) : SdkResource()
 
-/**
- * A detailed breakdown of the output tokens.
- */
+/** A detailed breakdown of the output tokens. */
 data class ResponseUsageOutputTokensDetails(
-    /**
-     * The number of reasoning tokens.
-     */
+    /** The number of reasoning tokens. */
     @JsonProperty("reasoning_tokens") val reasoningTokens: Long,
-    /**
-     * The number of tool output tokens.
-     */
-    @JsonProperty("tool_output_tokens") val toolOutputTokens: Long
+    /** The number of tool output tokens. */
+    @JsonProperty("tool_output_tokens") val toolOutputTokens: Long,
 ) : SdkResource()
 
 /**
- * Detailed usage statistics for the Responses API request, including input/output token counts and detailed breakdowns.
+ * Detailed usage statistics for the Responses API request, including input/output token counts and
+ * detailed breakdowns.
  */
 data class ResponseUsage(
-    /**
-     * The number of input tokens.
-     */
+    /** The number of input tokens. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * A detailed breakdown of the input tokens.
-     */
+    /** A detailed breakdown of the input tokens. */
     @JsonProperty("input_tokens_details") val inputTokensDetails: ResponseUsageInputTokensDetails,
-    /**
-     * The number of output tokens.
-     */
+    /** The number of output tokens. */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * A detailed breakdown of the output tokens.
-     */
-    @JsonProperty("output_tokens_details") val outputTokensDetails: ResponseUsageOutputTokensDetails,
-    /**
-     * The total number of tokens used.
-     */
-    @JsonProperty("total_tokens") val totalTokens: Long
+    /** A detailed breakdown of the output tokens. */
+    @JsonProperty("output_tokens_details")
+    val outputTokensDetails: ResponseUsageOutputTokensDetails,
+    /** The total number of tokens used. */
+    @JsonProperty("total_tokens") val totalTokens: Long,
 ) : SdkResource()

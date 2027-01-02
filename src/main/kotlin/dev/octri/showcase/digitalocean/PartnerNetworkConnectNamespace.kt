@@ -25,13 +25,13 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
     suspend fun partnerAttachmentsList(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllPartnerAttachments {
         return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsList(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
@@ -42,14 +42,15 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
     fun partnerAttachmentsListPaginated(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PartnerAttachment> {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsListPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -59,24 +60,27 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
     fun partnerAttachmentsListPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllPartnerAttachments, PartnerAttachment>> {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListPages(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsListPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Creates a partner attachment that connects VPCs through a partner network provider. Supply `name`,
-     * `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name must use alphanumeric
-     * characters, dashes, or periods, and the bandwidth and region must be supported values. A 202 response returns
-     * attachment details, including attached VPC network IDs and BGP configuration information.
+     * Creates a partner attachment that connects VPCs through a partner network provider. Supply
+     * `name`, `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name
+     * must use alphanumeric characters, dashes, or periods, and the bandwidth and region must be
+     * supported values. A 202 response returns attachment details, including attached VPC network
+     * IDs and BGP configuration information.
      *
-     * To create a new partner attachment, send a `POST` request to `/v2/partner_network_connect/attachments` with a
-     * JSON object containing the required configuration details.
+     * To create a new partner attachment, send a `POST` request to
+     * `/v2/partner_network_connect/attachments` with a JSON object containing the required
+     * configuration details.
      */
     suspend fun partnerAttachmentsCreate(
         name: String,
@@ -85,56 +89,64 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
         naasProvider: String,
         vpcIds: List<String>,
         parentUuid: String? = null,
-        bgp: dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.PartnerAttachmentWritableBgp? = null,
+        bgp:
+            dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.PartnerAttachmentWritableBgp? =
+            null,
         redundancyZone: PartnerAttachmentWritableRedundancyZoneEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachment {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsCreate(
-            clientConfig,
-            name,
-            connectionBandwidthInMbps,
-            region,
-            naasProvider,
-            vpcIds,
-            parentUuid,
-            bgp,
-            redundancyZone,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsCreate(
+                clientConfig,
+                name,
+                connectionBandwidthInMbps,
+                region,
+                naasProvider,
+                vpcIds,
+                parentUuid,
+                bgp,
+                redundancyZone,
+                options,
+            )
     }
 
     /**
      * To get the details of a partner attachment, send a `GET` request to
      * `/v2/partner_network_connect/attachments/{pa_id}`.
      */
-    suspend fun partnerAttachmentsGet(paId: String, options: RequestOptions? = null): SinglePartnerAttachment {
+    suspend fun partnerAttachmentsGet(
+        paId: String,
+        options: RequestOptions? = null,
+    ): SinglePartnerAttachment {
         return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsGet(
             clientConfig,
             paId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you want
-     * to change; attachment names may contain only letters, numbers, dashes, and periods, and `vpc_ids` must contain at
-     * least one ID. A 202 response returns attachment details, including attached VPC network IDs and BGP configuration
-     * information.
+     * Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply
+     * the fields you want to change; attachment names may contain only letters, numbers, dashes,
+     * and periods, and `vpc_ids` must contain at least one ID. A 202 response returns attachment
+     * details, including attached VPC network IDs and BGP configuration information.
      *
      * To update an existing partner attachment, send a `PATCH` request to
-     * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the fields to be updated.
+     * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the fields to
+     * be updated.
      */
     suspend fun partnerAttachmentsPatch(
         paId: String,
         body: PartnerAttachmentUpdatable? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachment {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsPatch(
-            clientConfig,
-            paId,
-            body,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsPatch(
+                clientConfig,
+                paId,
+                body,
+                options,
+            )
     }
 
     /**
@@ -143,13 +155,14 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
      */
     suspend fun partnerAttachmentsDelete(
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachmentDeleting {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsDelete(
-            clientConfig,
-            paId,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsDelete(
+                clientConfig,
+                paId,
+                options,
+            )
     }
 
     /**
@@ -158,13 +171,14 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
      */
     suspend fun partnerAttachmentsGetBgpAuthKey(
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachmentBgpAuthKey {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsGetBgpAuthKey(
-            clientConfig,
-            paId,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsGetBgpAuthKey(
+                clientConfig,
+                paId,
+                options,
+            )
     }
 
     /**
@@ -175,15 +189,16 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllPartnerAttachmentRemoteRoutes {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListRemoteRoutes(
-            clientConfig,
-            paId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsListRemoteRoutes(
+                clientConfig,
+                paId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -194,15 +209,16 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PartnerAttachmentRemoteRoute> {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListRemoteRoutesPaginated(
-            clientConfig,
-            paId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsListRemoteRoutesPaginated(
+                clientConfig,
+                paId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -213,15 +229,16 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
         paId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AllPartnerAttachmentRemoteRoutes, PartnerAttachmentRemoteRoute>> {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListRemoteRoutesPages(
-            clientConfig,
-            paId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsListRemoteRoutesPages(
+                clientConfig,
+                paId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
@@ -230,32 +247,44 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
      */
     suspend fun partnerAttachmentsGetServiceKey(
         paId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SinglePartnerAttachmentServiceKey {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsGetServiceKey(
-            clientConfig,
-            paId,
-            options
-        )
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsGetServiceKey(
+                clientConfig,
+                paId,
+                options,
+            )
     }
 
     /**
-     * This operation generates a new service key for the specified partner attachment. The operation is asynchronous,
-     * and the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send a
-     * `GET` request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
+     * This operation generates a new service key for the specified partner attachment. The
+     * operation is asynchronous, and the response is an empty JSON object returned with a 202
+     * status code. To poll for the new service key, send a `GET` request to
+     * `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
      */
-    suspend fun partnerAttachmentsCreateServiceKey(paId: String, options: RequestOptions? = null): Map<String, Any> {
-        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsCreateServiceKey(
-            clientConfig,
-            paId,
-            options
-        )
+    suspend fun partnerAttachmentsCreateServiceKey(
+        paId: String,
+        options: RequestOptions? = null,
+    ): Map<String, Any> {
+        return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+            .partnerAttachmentsCreateServiceKey(
+                clientConfig,
+                paId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [PartnerNetworkConnectNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [PartnerNetworkConnectNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
          * To list all of the Partner Attachments on your account, send a `GET` request to
@@ -264,24 +293,27 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
         suspend fun partnerAttachmentsList(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllPartnerAttachments> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsListWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Creates a partner attachment that connects VPCs through a partner network provider. Supply `name`,
-         * `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name must use alphanumeric
-         * characters, dashes, or periods, and the bandwidth and region must be supported values. A 202 response returns
-         * attachment details, including attached VPC network IDs and BGP configuration information.
+         * Creates a partner attachment that connects VPCs through a partner network provider.
+         * Supply `name`, `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`;
+         * the name must use alphanumeric characters, dashes, or periods, and the bandwidth and
+         * region must be supported values. A 202 response returns attachment details, including
+         * attached VPC network IDs and BGP configuration information.
          *
-         * To create a new partner attachment, send a `POST` request to `/v2/partner_network_connect/attachments` with a
-         * JSON object containing the required configuration details.
+         * To create a new partner attachment, send a `POST` request to
+         * `/v2/partner_network_connect/attachments` with a JSON object containing the required
+         * configuration details.
          */
         suspend fun partnerAttachmentsCreate(
             name: String,
@@ -290,22 +322,25 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
             naasProvider: String,
             vpcIds: List<String>,
             parentUuid: String? = null,
-            bgp: dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.PartnerAttachmentWritableBgp? = null,
+            bgp:
+                dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.PartnerAttachmentWritableBgp? =
+                null,
             redundancyZone: PartnerAttachmentWritableRedundancyZoneEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SinglePartnerAttachment> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsCreateWithRawResponse(
-                clientConfig,
-                name,
-                connectionBandwidthInMbps,
-                region,
-                naasProvider,
-                vpcIds,
-                parentUuid,
-                bgp,
-                redundancyZone,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsCreateWithRawResponse(
+                    clientConfig,
+                    name,
+                    connectionBandwidthInMbps,
+                    region,
+                    naasProvider,
+                    vpcIds,
+                    parentUuid,
+                    bgp,
+                    redundancyZone,
+                    options,
+                )
         }
 
         /**
@@ -314,35 +349,38 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun partnerAttachmentsGet(
             paId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SinglePartnerAttachment> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsGetWithRawResponse(
-                clientConfig,
-                paId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsGetWithRawResponse(
+                    clientConfig,
+                    paId,
+                    options,
+                )
         }
 
         /**
-         * Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you
-         * want to change; attachment names may contain only letters, numbers, dashes, and periods, and `vpc_ids` must
-         * contain at least one ID. A 202 response returns attachment details, including attached VPC network IDs and
-         * BGP configuration information.
+         * Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration.
+         * Supply the fields you want to change; attachment names may contain only letters, numbers,
+         * dashes, and periods, and `vpc_ids` must contain at least one ID. A 202 response returns
+         * attachment details, including attached VPC network IDs and BGP configuration information.
          *
          * To update an existing partner attachment, send a `PATCH` request to
-         * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the fields to be updated.
+         * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the
+         * fields to be updated.
          */
         suspend fun partnerAttachmentsPatch(
             paId: String,
             body: PartnerAttachmentUpdatable? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SinglePartnerAttachment> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsPatchWithRawResponse(
-                clientConfig,
-                paId,
-                body,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsPatchWithRawResponse(
+                    clientConfig,
+                    paId,
+                    body,
+                    options,
+                )
         }
 
         /**
@@ -351,13 +389,14 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun partnerAttachmentsDelete(
             paId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SinglePartnerAttachmentDeleting> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsDeleteWithRawResponse(
-                clientConfig,
-                paId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsDeleteWithRawResponse(
+                    clientConfig,
+                    paId,
+                    options,
+                )
         }
 
         /**
@@ -366,13 +405,14 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun partnerAttachmentsGetBgpAuthKey(
             paId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SinglePartnerAttachmentBgpAuthKey> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsGetBgpAuthKeyWithRawResponse(
-                clientConfig,
-                paId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsGetBgpAuthKeyWithRawResponse(
+                    clientConfig,
+                    paId,
+                    options,
+                )
         }
 
         /**
@@ -383,15 +423,16 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
             paId: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AllPartnerAttachmentRemoteRoutes> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsListRemoteRoutesWithRawResponse(
-                clientConfig,
-                paId,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsListRemoteRoutesWithRawResponse(
+                    clientConfig,
+                    paId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
@@ -400,30 +441,32 @@ class PartnerNetworkConnectNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun partnerAttachmentsGetServiceKey(
             paId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SinglePartnerAttachmentServiceKey> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsGetServiceKeyWithRawResponse(
-                clientConfig,
-                paId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsGetServiceKeyWithRawResponse(
+                    clientConfig,
+                    paId,
+                    options,
+                )
         }
 
         /**
-         * This operation generates a new service key for the specified partner attachment. The operation is
-         * asynchronous, and the response is an empty JSON object returned with a 202 status code. To poll for the new
-         * service key, send a `GET` request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
+         * This operation generates a new service key for the specified partner attachment. The
+         * operation is asynchronous, and the response is an empty JSON object returned with a 202
+         * status code. To poll for the new service key, send a `GET` request to
+         * `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
          */
         suspend fun partnerAttachmentsCreateServiceKey(
             paId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect.partnerAttachmentsCreateServiceKeyWithRawResponse(
-                clientConfig,
-                paId,
-                options
-            )
+            return dev.octri.showcase.digitalocean.methods.PartnerNetworkConnect
+                .partnerAttachmentsCreateServiceKeyWithRawResponse(
+                    clientConfig,
+                    paId,
+                    options,
+                )
         }
-
     }
 }

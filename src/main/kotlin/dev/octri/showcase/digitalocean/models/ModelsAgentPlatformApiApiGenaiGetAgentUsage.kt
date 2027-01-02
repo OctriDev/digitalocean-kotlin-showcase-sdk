@@ -7,20 +7,16 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Resource Usage Description
- */
+/** Resource Usage Description */
 data class ApiResourceUsage(
     val measurements: List<ApiUsageMeasurement>? = null,
     @JsonProperty("resource_uuid") val resourceUuid: String? = null,
     val start: OffsetDateTime? = null,
-    val stop: OffsetDateTime? = null
+    val stop: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Usage Measurement Description
- */
+/** Usage Measurement Description */
 data class ApiUsageMeasurement(
     val tokens: Long? = null,
-    @JsonProperty("usage_type") val usageType: String? = null
+    @JsonProperty("usage_type") val usageType: String? = null,
 ) : SdkResource()

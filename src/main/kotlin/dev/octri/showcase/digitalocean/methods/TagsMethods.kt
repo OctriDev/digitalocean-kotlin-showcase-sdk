@@ -26,19 +26,17 @@ import kotlinx.coroutines.flow.Flow
 object TagsMethods {
 
     data class TagsResourceResourcesItem(
-        /**
-         * The identifier of a resource.
-         */
+        /** The identifier of a resource. */
         @JsonProperty("resource_id") val resourceId: String? = null,
-        /**
-         * The type of the resource.
-         */
-        @JsonProperty("resource_type") val resourceType: TagsResourceResourcesItemResourceTypeEnum? = null
+        /** The type of the resource. */
+        @JsonProperty("resource_type")
+        val resourceType: TagsResourceResourcesItemResourceTypeEnum? = null,
     ) : SdkResource()
 
     /**
-     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
-     * resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
+     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only
+     * return tagged resources that you are authorized to see (e.g. Droplets will only be returned
+     * if you have `droplet:read`).
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -47,20 +45,27 @@ object TagsMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TagsAll {
         return tagsListWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [tagsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [tagsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun tagsListWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TagsAll> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 200.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 200.0),
+            )
         }
 
         if (page != null) {
@@ -72,22 +77,28 @@ object TagsMethods {
                 "GET",
                 "/v2/tags",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "tagsList",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
-     * resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
+     * To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only
+     * return tagged resources that you are authorized to see (e.g. Droplets will only be returned
+     * if you have `droplet:read`).
      *
      * @param perPage Number of items returned per page
      * @param page Which 'page' of paginated results to return.
@@ -96,45 +107,51 @@ object TagsMethods {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Tags> =
-        sdkItems(tagsListPages(clientConfig, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Tags> = sdkItems(tagsListPages(clientConfig, perPage, page, options))
 
     /** The pages of [tagsListPaginated], each with the answer it came in. */
     fun tagsListPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<TagsAll, Tags>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = tagsList(clientConfig, perPage, count, options)
-        val found = answer.tags.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<TagsAll, Tags>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = tagsList(clientConfig, perPage, count, options)
+            val found = answer.tags.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
      * To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
      *
-     * @param name The name of the tag. Tags may contain letters, numbers, colons,
-     *   dashes, and underscores. There is a limit of 255 characters per tag. **Note:**
-     *   Tag names are case stable, which means the capitalization you use when you
-     *   first create a tag is canonical. When working with tags in the API, you must
-     *   use the tag's canonical capitalization. For example, if you create a tag named
-     *   "PROD", the URL to add that tag to a resource would be `api.digitalocean.com
-     *   (not…
+     * @param name The name of the tag. Tags may contain letters, numbers, colons, dashes, and
+     *   underscores. There is a limit of 255 characters per tag. **Note:** Tag names are case
+     *   stable, which means the capitalization you use when you first create a tag is canonical.
+     *   When working with tags in the API, you must use the tag's canonical capitalization. For
+     *   example, if you create a tag named "PROD", the URL to add that tag to a resource would be
+     *   `api.digitalocean.com (not…
      */
-    suspend fun tagsCreate(clientConfig: ClientConfig, name: String? = null, options: RequestOptions? = null): TagsNew {
+    suspend fun tagsCreate(
+        clientConfig: ClientConfig,
+        name: String? = null,
+        options: RequestOptions? = null,
+    ): TagsNew {
         return tagsCreateWithRawResponse(clientConfig, name, options).data
     }
 
-    /** [tagsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [tagsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun tagsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TagsNew> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
@@ -149,34 +166,42 @@ object TagsMethods {
                 body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
                 operationId = "tagsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorWithRootCauses::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorWithRootCauses::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only
-     * return tagged resources that you are authorized to see. For example, to see tagged Droplets, include the
-     * `droplet:read` scope.
+     * To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This
+     * endpoint will only return tagged resources that you are authorized to see. For example, to
+     * see tagged Droplets, include the `droplet:read` scope.
      *
-     * @param tagId The name of the tag. Tags may contain letters, numbers, colons,
-     *   dashes, and underscores. There is a limit of 255 characters per tag.
+     * @param tagId The name of the tag. Tags may contain letters, numbers, colons, dashes, and
+     *   underscores. There is a limit of 255 characters per tag.
      */
-    suspend fun tagsGet(clientConfig: ClientConfig, tagId: String, options: RequestOptions? = null): TagsExisting {
+    suspend fun tagsGet(
+        clientConfig: ClientConfig,
+        tagId: String,
+        options: RequestOptions? = null,
+    ): TagsExisting {
         return tagsGetWithRawResponse(clientConfig, tagId, options).data
     }
 
-    /** [tagsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [tagsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun tagsGetWithRawResponse(
         clientConfig: ClientConfig,
         tagId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TagsExisting> {
         Validation.validateLength("tag_id", tagId, Validation.LengthOpts(max = 255))
         Validation.validatePattern("tag_id", tagId, "^[a-zA-Z0-9_\\-\\:]+$")
@@ -188,33 +213,41 @@ object TagsMethods {
                 config = clientConfig,
                 operationId = "tagsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
-     * resources that have previously been tagged by the Tag
+     * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag
+     * also untags all the resources that have previously been tagged by the Tag
      *
-     * @param tagId The name of the tag. Tags may contain letters, numbers, colons,
-     *   dashes, and underscores. There is a limit of 255 characters per tag.
+     * @param tagId The name of the tag. Tags may contain letters, numbers, colons, dashes, and
+     *   underscores. There is a limit of 255 characters per tag.
      */
-    suspend fun tagsDelete(clientConfig: ClientConfig, tagId: String, options: RequestOptions? = null): Unit {
+    suspend fun tagsDelete(
+        clientConfig: ClientConfig,
+        tagId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return tagsDeleteWithRawResponse(clientConfig, tagId, options).data
     }
 
-    /** [tagsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [tagsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun tagsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         tagId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("tag_id", tagId, Validation.LengthOpts(max = 255))
         Validation.validatePattern("tag_id", tagId, "^[a-zA-Z0-9_\\-\\:]+$")
@@ -227,45 +260,50 @@ object TagsMethods {
                 operationId = "tagsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json objects
-     * containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases, Images,
-     * Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`, `database`,
-     * `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
+     * Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an
+     * array of json objects containing `resource_id` and `resource_type` attributes. Currently only
+     * tagging of Droplets, Databases, Images, Volumes, and Volume Snapshots is supported.
+     * `resource_type` is expected to be the string `droplet`, `database`, `image`, `volume` or
+     * `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
      * order to tag a resource, you…
      *
-     * @param tagId The name of the tag. Tags may contain letters, numbers, colons,
-     *   dashes, and underscores. There is a limit of 255 characters per tag.
-     * @param resources An array of objects containing resource_id and resource_type
-     *   attributes. This response will only include resources that you are authorized
-     *   to see. For example, to see Droplets, include the `droplet:read` scope.
+     * @param tagId The name of the tag. Tags may contain letters, numbers, colons, dashes, and
+     *   underscores. There is a limit of 255 characters per tag.
+     * @param resources An array of objects containing resource_id and resource_type attributes.
+     *   This response will only include resources that you are authorized to see. For example, to
+     *   see Droplets, include the `droplet:read` scope.
      */
     suspend fun tagsAssignResources(
         clientConfig: ClientConfig,
         tagId: String,
         resources: List<TagsResourceResourcesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return tagsAssignResourcesWithRawResponse(clientConfig, tagId, resources, options).data
     }
 
-    /** [tagsAssignResources], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [tagsAssignResources], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun tagsAssignResourcesWithRawResponse(
         clientConfig: ClientConfig,
         tagId: String,
         resources: List<TagsResourceResourcesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("tag_id", tagId, Validation.LengthOpts(max = 255))
         Validation.validatePattern("tag_id", tagId, "^[a-zA-Z0-9_\\-\\:]+$")
@@ -279,45 +317,50 @@ object TagsMethods {
                 operationId = "tagsAssignResources",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
-     * objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets, Databases,
-     * Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`,
-     * `database`, `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a
-     * string. In order to untag a…
+     * Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with
+     * an array of json objects containing `resource_id` and `resource_type` attributes. Currently
+     * only untagging of Droplets, Databases, Images, Volumes, and Volume Snapshots is supported.
+     * `resource_type` is expected to be the string `droplet`, `database`, `image`, `volume` or
+     * `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
+     * order to untag a…
      *
-     * @param tagId The name of the tag. Tags may contain letters, numbers, colons,
-     *   dashes, and underscores. There is a limit of 255 characters per tag.
-     * @param resources An array of objects containing resource_id and resource_type
-     *   attributes. This response will only include resources that you are authorized
-     *   to see. For example, to see Droplets, include the `droplet:read` scope.
+     * @param tagId The name of the tag. Tags may contain letters, numbers, colons, dashes, and
+     *   underscores. There is a limit of 255 characters per tag.
+     * @param resources An array of objects containing resource_id and resource_type attributes.
+     *   This response will only include resources that you are authorized to see. For example, to
+     *   see Droplets, include the `droplet:read` scope.
      */
     suspend fun tagsUnassignResources(
         clientConfig: ClientConfig,
         tagId: String,
         resources: List<TagsResourceResourcesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return tagsUnassignResourcesWithRawResponse(clientConfig, tagId, resources, options).data
     }
 
-    /** [tagsUnassignResources], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [tagsUnassignResources], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun tagsUnassignResourcesWithRawResponse(
         clientConfig: ClientConfig,
         tagId: String,
         resources: List<TagsResourceResourcesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("tag_id", tagId, Validation.LengthOpts(max = 255))
         Validation.validatePattern("tag_id", tagId, "^[a-zA-Z0-9_\\-\\:]+$")
@@ -331,15 +374,15 @@ object TagsMethods {
                 operationId = "tagsUnassignResources",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

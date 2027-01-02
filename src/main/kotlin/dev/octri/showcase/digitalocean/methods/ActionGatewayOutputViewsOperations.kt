@@ -19,23 +19,23 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionGatewayOutputViewsCreateOperation {
     /**
-     * An output view is a named projection of one tool version's output: tool calls that use it return only the listed
-     * fields, and its `output_schema` describes the result. The view is bound to the tool version your catalog
-     * currently releases. Returns 409 when your team already has a view with this name on the tool version, and 429
-     * when your team already has the maximum of 20 views on it.
+     * An output view is a named projection of one tool version's output: tool calls that use it
+     * return only the listed fields, and its `output_schema` describes the result. The view is
+     * bound to the tool version your catalog currently releases. Returns 409 when your team already
+     * has a view with this name on the tool version, and 429 when your team already has the maximum
+     * of 20 views on it.
      *
-     * @param name View name. Must match `^`\[a-z\]``\[a-z0-9_-\]`{0,63}$` and be unique
-     *   per tool version within your team.
-     * @param fields Output paths to keep, 1 to 64 of them. Each is a dotted path of
-     *   up to 8 segments made of `[A-Za-z0-9_-]`, and must be declared by the tool's
-     *   output schema; arrays are traversed element-wise. Paths may not repeat or be a
-     *   prefix of one another. The tool version must declare an object output schema.
-     * @param tool Exactly one of tool or `tool_id` selects the tool version. tool is
-     *   a provider-qualified slug, optionally pinned as `<tool>@<version>`. You can
-     *   bind only the released version your catalog exposes: an unpinned slug resolves
-     *   it and the response echoes it as version; a pin must equal it, and a `tool_id`
-     *   (the opaque identity from tool search) must be that version. Any other version
-     *   returns 404.
+     * @param name View name. Must match `^`\[a-z\]``\[a-z0-9_-\]`{0,63}$` and be unique per tool
+     *   version within your team.
+     * @param fields Output paths to keep, 1 to 64 of them. Each is a dotted path of up to 8
+     *   segments made of `[A-Za-z0-9_-]`, and must be declared by the tool's output schema; arrays
+     *   are traversed element-wise. Paths may not repeat or be a prefix of one another. The tool
+     *   version must declare an object output schema.
+     * @param tool Exactly one of tool or `tool_id` selects the tool version. tool is a
+     *   provider-qualified slug, optionally pinned as `<tool>@<version>`. You can bind only the
+     *   released version your catalog exposes: an unpinned slug resolves it and the response echoes
+     *   it as version; a pin must equal it, and a `tool_id` (the opaque identity from tool search)
+     *   must be that version. Any other version returns 404.
      * @param toolId Opaque ID of the tool version; see tool.
      * @param description Optional description. At most 512 bytes.
      */
@@ -46,12 +46,24 @@ internal object ActionGatewayOutputViewsCreateOperation {
         tool: String? = null,
         toolId: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutputViewResponse {
-        return outputViewsCreateWithRawResponse(clientConfig, name, fields, tool, toolId, description, options).data
+        return outputViewsCreateWithRawResponse(
+                clientConfig,
+                name,
+                fields,
+                tool,
+                toolId,
+                description,
+                options,
+            )
+            .data
     }
 
-    /** [outputViewsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [outputViewsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun outputViewsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -59,7 +71,7 @@ internal object ActionGatewayOutputViewsCreateOperation {
         tool: String? = null,
         toolId: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutputViewResponse> {
         Validation.validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$")
 
@@ -74,24 +86,26 @@ internal object ActionGatewayOutputViewsCreateOperation {
                 "POST",
                 "/v2/action-gateway/output-views",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "fields" to fields,
-                    "tool" to SdkClient.omitIfNull(tool),
-                    "tool_id" to SdkClient.omitIfNull(toolId),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "fields" to fields,
+                        "tool" to SdkClient.omitIfNull(tool),
+                        "tool_id" to SdkClient.omitIfNull(toolId),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "outputViewsCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -99,18 +113,18 @@ internal object ActionGatewayOutputViewsCreateOperation {
 
 internal object ActionGatewayOutputViewsListOperation {
     /**
-     * Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
-     * Cursor-paged with `page_size` and `page_token`; no total is reported.
+     * Returns the output views your team can use: views DigitalOcean publishes to every team, plus
+     * your team's own. Cursor-paged with `page_size` and `page_token`; no total is reported.
      *
-     * @param tool At most one of tool or `tool_id`, as on create. With one set, the
-     *   list is the published views plus your team's own on that tool version. With
-     *   neither, it is every live view your team owns plus every published view on a
-     *   tool version your catalog exposes, across tools.
+     * @param tool At most one of tool or `tool_id`, as on create. With one set, the list is the
+     *   published views plus your team's own on that tool version. With neither, it is every live
+     *   view your team owns plus every published view on a tool version your catalog exposes,
+     *   across tools.
      * @param toolId Opaque ID of the tool version; see tool.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same tool selection; otherwise the request is rejected with 400.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same tool
+     *   selection; otherwise the request is rejected with 400.
      */
     suspend fun outputViewsList(
         clientConfig: ClientConfig,
@@ -118,22 +132,37 @@ internal object ActionGatewayOutputViewsListOperation {
         toolId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListOutputViewsResponse {
-        return outputViewsListWithRawResponse(clientConfig, tool, toolId, pageSize, pageToken, options).data
+        return outputViewsListWithRawResponse(
+                clientConfig,
+                tool,
+                toolId,
+                pageSize,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [outputViewsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [outputViewsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun outputViewsListWithRawResponse(
         clientConfig: ClientConfig,
         tool: String? = null,
         toolId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListOutputViewsResponse> {
         if (pageSize != null) {
-            Validation.validateRange("page_size", pageSize, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "page_size",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<ListOutputViewsResponse>(
@@ -141,39 +170,41 @@ internal object ActionGatewayOutputViewsListOperation {
                 "GET",
                 "/v2/action-gateway/output-views",
                 config = clientConfig,
-                query = mapOf(
-                    "tool" to SdkClient.queryValue(tool),
-                    "tool_id" to SdkClient.queryValue(toolId),
-                    "page_size" to SdkClient.queryValue(pageSize),
-                    "page_token" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "tool" to SdkClient.queryValue(tool),
+                        "tool_id" to SdkClient.queryValue(toolId),
+                        "page_size" to SdkClient.queryValue(pageSize),
+                        "page_token" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "outputViewsList",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
-     * Cursor-paged with `page_size` and `page_token`; no total is reported.
+     * Returns the output views your team can use: views DigitalOcean publishes to every team, plus
+     * your team's own. Cursor-paged with `page_size` and `page_token`; no total is reported.
      *
-     * @param tool At most one of tool or `tool_id`, as on create. With one set, the
-     *   list is the published views plus your team's own on that tool version. With
-     *   neither, it is every live view your team owns plus every published view on a
-     *   tool version your catalog exposes, across tools.
+     * @param tool At most one of tool or `tool_id`, as on create. With one set, the list is the
+     *   published views plus your team's own on that tool version. With neither, it is every live
+     *   view your team owns plus every published view on a tool version your catalog exposes,
+     *   across tools.
      * @param toolId Opaque ID of the tool version; see tool.
-     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other
-     *   values are rejected with 400.
-     * @param pageToken `next_page_token` from the previous response. Valid only with
-     *   the same tool selection; otherwise the request is rejected with 400.
+     * @param pageSize Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are
+     *   rejected with 400.
+     * @param pageToken `next_page_token` from the previous response. Valid only with the same tool
+     *   selection; otherwise the request is rejected with 400.
      */
     fun outputViewsListPaginated(
         clientConfig: ClientConfig,
@@ -181,7 +212,7 @@ internal object ActionGatewayOutputViewsListOperation {
         toolId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OutputView> =
         sdkItems(outputViewsListPages(clientConfig, tool, toolId, pageSize, pageToken, options))
 
@@ -192,21 +223,22 @@ internal object ActionGatewayOutputViewsListOperation {
         toolId: String? = null,
         pageSize: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListOutputViewsResponse, OutputView>> = sdkPages(pageToken) { position ->
-        val answer = outputViewsList(clientConfig, tool, toolId, pageSize, position, options)
-        val found = answer.views.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListOutputViewsResponse, OutputView>> =
+        sdkPages(pageToken) { position ->
+            val answer = outputViewsList(clientConfig, tool, toolId, pageSize, position, options)
+            val found = answer.views.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPageToken?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionGatewayOutputViewsValidateOperation {
     /**
-     * Validates a projection exactly as create does and returns the view it would produce, including `output_schema`,
-     * without storing anything. name and description are optional here; name uniqueness and the per-tool-version limit
-     * are not checked.
+     * Validates a projection exactly as create does and returns the view it would produce,
+     * including `output_schema`, without storing anything. name and description are optional here;
+     * name uniqueness and the per-tool-version limit are not checked.
      *
      * @param fields Output paths to keep; as on create.
      * @param tool Tool slug, optionally pinned; as on create.
@@ -221,12 +253,24 @@ internal object ActionGatewayOutputViewsValidateOperation {
         toolId: String? = null,
         name: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutputViewResponse {
-        return outputViewsValidateWithRawResponse(clientConfig, fields, tool, toolId, name, description, options).data
+        return outputViewsValidateWithRawResponse(
+                clientConfig,
+                fields,
+                tool,
+                toolId,
+                name,
+                description,
+                options,
+            )
+            .data
     }
 
-    /** [outputViewsValidate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [outputViewsValidate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun outputViewsValidateWithRawResponse(
         clientConfig: ClientConfig,
         fields: List<String>,
@@ -234,30 +278,32 @@ internal object ActionGatewayOutputViewsValidateOperation {
         toolId: String? = null,
         name: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutputViewResponse> {
         return SdkClient.request<OutputViewResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/action-gateway/output-views/preview",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "fields" to fields,
-                    "tool" to SdkClient.omitIfNull(tool),
-                    "tool_id" to SdkClient.omitIfNull(toolId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "fields" to fields,
+                        "tool" to SdkClient.omitIfNull(tool),
+                        "tool_id" to SdkClient.omitIfNull(toolId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "outputViewsValidate",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -265,24 +311,27 @@ internal object ActionGatewayOutputViewsValidateOperation {
 
 internal object ActionGatewayOutputViewsGetOperation {
     /**
-     * Returns one of your team's views, or a published view on a tool version your catalog exposes. Returns 404 when
-     * the view does not exist, was deleted, or belongs to another team.
+     * Returns one of your team's views, or a published view on a tool version your catalog exposes.
+     * Returns 404 when the view does not exist, was deleted, or belongs to another team.
      *
      * @param viewId Output view ID.
      */
     suspend fun outputViewsGet(
         clientConfig: ClientConfig,
         viewId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutputViewResponse {
         return outputViewsGetWithRawResponse(clientConfig, viewId, options).data
     }
 
-    /** [outputViewsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [outputViewsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun outputViewsGetWithRawResponse(
         clientConfig: ClientConfig,
         viewId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutputViewResponse> {
         return SdkClient.request<OutputViewResponse>(
             SdkClient.RequestSpec(
@@ -292,13 +341,14 @@ internal object ActionGatewayOutputViewsGetOperation {
                 config = clientConfig,
                 operationId = "outputViewsGet",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -306,24 +356,28 @@ internal object ActionGatewayOutputViewsGetOperation {
 
 internal object ActionGatewayOutputViewsDeleteOperation {
     /**
-     * Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published
-     * views cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
+     * Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer
+     * be used. Published views cannot be deleted. Returns 404 when the view does not exist, is
+     * already deleted, or is not your team's.
      *
      * @param viewId Output view ID.
      */
     suspend fun outputViewsDelete(
         clientConfig: ClientConfig,
         viewId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutputViewResponse {
         return outputViewsDeleteWithRawResponse(clientConfig, viewId, options).data
     }
 
-    /** [outputViewsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [outputViewsDelete], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun outputViewsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         viewId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutputViewResponse> {
         return SdkClient.request<OutputViewResponse>(
             SdkClient.RequestSpec(
@@ -333,13 +387,14 @@ internal object ActionGatewayOutputViewsDeleteOperation {
                 config = clientConfig,
                 operationId = "outputViewsDelete",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "429" to ApiError::class.java,
-                    "500" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                        "500" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }

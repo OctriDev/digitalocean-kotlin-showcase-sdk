@@ -10,41 +10,33 @@ import dev.octri.showcase.digitalocean.SdkResource
 import java.time.OffsetDateTime
 
 data class FirewallRule(
-    /**
-     * The type of resource that the firewall rule allows to access the database cluster.
-     */
+    /** The type of resource that the firewall rule allows to access the database cluster. */
     val type: FirewallRuleTypeEnum,
     /**
-     * The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the
-     * firewall rule allows to access the database cluster.
+     * The ID of the specific resource, the name of a tag applied to a group of resources, or the IP
+     * address that the firewall rule allows to access the database cluster.
      */
     val value: String,
-    /**
-     * A unique ID for the firewall rule itself.
-     */
+    /** A unique ID for the firewall rule itself. */
     val uuid: String? = null,
-    /**
-     * A unique ID for the database cluster to which the rule is applied.
-     */
+    /** A unique ID for the database cluster to which the rule is applied. */
     @JsonProperty("cluster_uuid") val clusterUuid: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the firewall rule was created.
+     * A time value given in ISO8601 combined date and time format that represents when the firewall
+     * rule was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * A human-readable description of the rule.
-     */
-    val description: String? = null
+    /** A human-readable description of the rule. */
+    val description: String? = null,
 ) : SdkResource()
 
-/**
- * The type of resource that the firewall rule allows to access the database cluster.
- */
-class FirewallRuleTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FirewallRuleTypeEnum && value == other.value
+/** The type of resource that the firewall rule allows to access the database cluster. */
+class FirewallRuleTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FirewallRuleTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,38 +48,32 @@ class FirewallRuleTypeEnum private constructor(
         @JvmField val APP = FirewallRuleTypeEnum("app")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallRuleTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallRuleTypeEnum(value)
     }
 }
 
 data class FirewallRuleRequest(
-    /**
-     * The type of resource that the firewall rule allows to access the database cluster.
-     */
+    /** The type of resource that the firewall rule allows to access the database cluster. */
     val type: FirewallRuleRequestTypeEnum,
     /**
-     * The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the
-     * firewall rule allows to access the database cluster.
+     * The ID of the specific resource, the name of a tag applied to a group of resources, or the IP
+     * address that the firewall rule allows to access the database cluster.
      */
     val value: String,
-    /**
-     * A unique ID for the firewall rule itself.
-     */
+    /** A unique ID for the firewall rule itself. */
     val uuid: String? = null,
-    /**
-     * A human-readable description of the rule.
-     */
-    val description: String? = null
+    /** A human-readable description of the rule. */
+    val description: String? = null,
 ) : SdkResource()
 
-/**
- * The type of resource that the firewall rule allows to access the database cluster.
- */
-class FirewallRuleRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FirewallRuleRequestTypeEnum && value == other.value
+/** The type of resource that the firewall rule allows to access the database cluster. */
+class FirewallRuleRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FirewallRuleRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,10 +85,9 @@ class FirewallRuleRequestTypeEnum private constructor(
         @JvmField val APP = FirewallRuleRequestTypeEnum("app")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FirewallRuleRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FirewallRuleRequestTypeEnum(value)
     }
 }
 
-data class FirewallRulesResponse(
-    val rules: List<FirewallRule>? = null
-) : SdkResource()
+data class FirewallRulesResponse(val rules: List<FirewallRule>? = null) : SdkResource()

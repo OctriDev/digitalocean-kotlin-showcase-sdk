@@ -16,53 +16,51 @@ import java.time.OffsetDateTime
 data class AllCertificates(
     val meta: MetaMeta,
     val certificates: List<Certificate>? = null,
-    val links: PageLinks? = null
+    val links: PageLinks? = null,
 ) : SdkResource()
 
 data class Certificate(
-    /**
-     * A unique ID that can be used to identify and reference a certificate.
-     */
+    /** A unique ID that can be used to identify and reference a certificate. */
     val id: String? = null,
-    /**
-     * A unique human-readable name referring to a certificate.
-     */
+    /** A unique human-readable name referring to a certificate. */
     val name: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents the certificate's expiration date.
+     * A time value given in ISO8601 combined date and time format that represents the certificate's
+     * expiration date.
      */
     @JsonProperty("not_after") val notAfter: OffsetDateTime? = null,
-    /**
-     * A unique identifier generated from the SHA-1 fingerprint of the certificate.
-     */
+    /** A unique identifier generated from the SHA-1 fingerprint of the certificate. */
     @JsonProperty("sha1_fingerprint") val sha1Fingerprint: String? = null,
     /**
-     * A time value given in ISO8601 combined date and time format that represents when the certificate was created.
+     * A time value given in ISO8601 combined date and time format that represents when the
+     * certificate was created.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * An array of fully qualified domain names (FQDNs) for which the certificate was issued.
-     */
+    /** An array of fully qualified domain names (FQDNs) for which the certificate was issued. */
     @JsonProperty("dns_names") val dnsNames: List<String>? = null,
     /**
-     * A string representing the current state of the certificate. It may be `pending`, `verified`, or `error`.
+     * A string representing the current state of the certificate. It may be `pending`, `verified`,
+     * or `error`.
      */
     val state: CertificateStateEnum? = null,
     /**
-     * A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
-     * `lets_encrypt` for one automatically generated with Let's Encrypt.
+     * A string representing the type of the certificate. The value will be `custom` for a
+     * user-uploaded certificate or `lets_encrypt` for one automatically generated with Let's
+     * Encrypt.
      */
-    val type: CertificateTypeEnum? = null
+    val type: CertificateTypeEnum? = null,
 ) : SdkResource()
 
 /**
- * A string representing the current state of the certificate. It may be `pending`, `verified`, or `error`.
+ * A string representing the current state of the certificate. It may be `pending`, `verified`, or
+ * `error`.
  */
-class CertificateStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CertificateStateEnum && value == other.value
+class CertificateStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CertificateStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,19 +70,20 @@ class CertificateStateEnum private constructor(
         @JvmField val ERROR = CertificateStateEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CertificateStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CertificateStateEnum(value)
     }
 }
 
 /**
- * A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
- * `lets_encrypt` for one automatically generated with Let's Encrypt.
+ * A string representing the type of the certificate. The value will be `custom` for a user-uploaded
+ * certificate or `lets_encrypt` for one automatically generated with Let's Encrypt.
  */
-class CertificateTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CertificateTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CertificateTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,31 +92,32 @@ class CertificateTypeEnum private constructor(
         @JvmField val LETS_ENCRYPT = CertificateTypeEnum("lets_encrypt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CertificateTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CertificateTypeEnum(value)
     }
 }
 
 data class CertificateCreateBase(
-    /**
-     * A unique human-readable name referring to a certificate.
-     */
+    /** A unique human-readable name referring to a certificate. */
     val name: String,
     /**
-     * A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
-     * `lets_encrypt` for one automatically generated with Let's Encrypt.
+     * A string representing the type of the certificate. The value will be `custom` for a
+     * user-uploaded certificate or `lets_encrypt` for one automatically generated with Let's
+     * Encrypt.
      */
-    val type: CertificateCreateBaseTypeEnum? = null
+    val type: CertificateCreateBaseTypeEnum? = null,
 ) : SdkResource()
 
 /**
- * A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
- * `lets_encrypt` for one automatically generated with Let's Encrypt.
+ * A string representing the type of the certificate. The value will be `custom` for a user-uploaded
+ * certificate or `lets_encrypt` for one automatically generated with Let's Encrypt.
  */
-class CertificateCreateBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CertificateCreateBaseTypeEnum && value == other.value
+class CertificateCreateBaseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CertificateCreateBaseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,65 +126,58 @@ class CertificateCreateBaseTypeEnum private constructor(
         @JvmField val LETS_ENCRYPT = CertificateCreateBaseTypeEnum("lets_encrypt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CertificateCreateBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CertificateCreateBaseTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CertificateRequestCustom(
-    /**
-     * A unique human-readable name referring to a certificate.
-     */
+    /** A unique human-readable name referring to a certificate. */
     val name: String,
-    /**
-     * The contents of a PEM-formatted private-key corresponding to the SSL certificate.
-     */
+    /** The contents of a PEM-formatted private-key corresponding to the SSL certificate. */
     @JsonProperty("private_key") val privateKey: String,
-    /**
-     * The contents of a PEM-formatted public SSL certificate.
-     */
+    /** The contents of a PEM-formatted public SSL certificate. */
     @JsonProperty("leaf_certificate") val leafCertificate: String,
     /**
-     * A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
-     * `lets_encrypt` for one automatically generated with Let's Encrypt.
+     * A string representing the type of the certificate. The value will be `custom` for a
+     * user-uploaded certificate or `lets_encrypt` for one automatically generated with Let's
+     * Encrypt.
      */
     val type: CertificateCreateBaseTypeEnum? = null,
     /**
-     * The full PEM-formatted trust chain between the certificate authority's certificate and your domain's SSL
-     * certificate.
+     * The full PEM-formatted trust chain between the certificate authority's certificate and your
+     * domain's SSL certificate.
      */
-    @JsonProperty("certificate_chain") val certificateChain: String? = null
+    @JsonProperty("certificate_chain") val certificateChain: String? = null,
 ) : SdkResource(), CertificatesCreateBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CertificateRequestLetsEncrypt(
-    /**
-     * A unique human-readable name referring to a certificate.
-     */
+    /** A unique human-readable name referring to a certificate. */
     val name: String,
     /**
-     * An array of fully qualified domain names (FQDNs) for which the certificate was issued. A certificate covering all
-     * subdomains can be issued using a wildcard (e.g. `*.example.com`).
+     * An array of fully qualified domain names (FQDNs) for which the certificate was issued. A
+     * certificate covering all subdomains can be issued using a wildcard (e.g. `*.example.com`).
      */
     @JsonProperty("dns_names") val dnsNames: List<String>,
     /**
-     * A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
-     * `lets_encrypt` for one automatically generated with Let's Encrypt.
+     * A string representing the type of the certificate. The value will be `custom` for a
+     * user-uploaded certificate or `lets_encrypt` for one automatically generated with Let's
+     * Encrypt.
      */
-    val type: CertificateCreateBaseTypeEnum? = null
+    val type: CertificateCreateBaseTypeEnum? = null,
 ) : SdkResource(), CertificatesCreateBody
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CertificateRequestLetsEncrypt::class),
-    JsonSubTypes.Type(value = CertificateRequestCustom::class)
+    JsonSubTypes.Type(value = CertificateRequestCustom::class),
 )
 sealed interface CertificatesCreateBody
 
-data class ExistingCertificate(
-    val certificate: Certificate? = null
-) : SdkResource()
+data class ExistingCertificate(val certificate: Certificate? = null) : SdkResource()
 
-data class NewCertificate(
-    val certificate: Certificate? = null
-) : SdkResource()
+data class NewCertificate(val certificate: Certificate? = null) : SdkResource()

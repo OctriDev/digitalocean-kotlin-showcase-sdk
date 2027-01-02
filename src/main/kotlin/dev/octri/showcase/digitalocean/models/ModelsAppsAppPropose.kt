@@ -7,46 +7,36 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.digitalocean.SdkResource
 
 data class AppProposeRequest(
-    /**
-     * The desired configuration of an application.
-     */
+    /** The desired configuration of an application. */
     val spec: AppSpecRequest,
     /**
-     * An optional ID of an existing app. If set, the spec will be treated as a proposed update to the specified app.
-     * The existing app is not modified using this method.
+     * An optional ID of an existing app. If set, the spec will be treated as a proposed update to
+     * the specified app. The existing app is not modified using this method.
      */
-    @JsonProperty("app_id") val appId: String? = null
+    @JsonProperty("app_id") val appId: String? = null,
 ) : SdkResource()
 
 data class AppProposeResponse(
-    /**
-     * Indicates whether the app is a static app.
-     */
+    /** Indicates whether the app is a static app. */
     @JsonProperty("app_is_static") val appIsStatic: Boolean? = null,
-    /**
-     * Indicates whether the app name is available.
-     */
+    /** Indicates whether the app name is available. */
     @JsonProperty("app_name_available") val appNameAvailable: Boolean? = null,
-    /**
-     * The suggested name if the proposed app name is unavailable.
-     */
+    /** The suggested name if the proposed app name is unavailable. */
     @JsonProperty("app_name_suggestion") val appNameSuggestion: String? = null,
     /**
-     * The maximum number of free static apps the account can have. We will charge you for any additional static apps.
+     * The maximum number of free static apps the account can have. We will charge you for any
+     * additional static apps.
      */
     @JsonProperty("existing_static_apps") val existingStaticApps: String? = null,
-    /**
-     * The desired configuration of an application.
-     */
+    /** The desired configuration of an application. */
     val spec: AppSpec? = null,
-    /**
-     * The monthly cost of the proposed app in USD.
-     */
+    /** The monthly cost of the proposed app in USD. */
     @JsonProperty("app_cost") val appCost: Int? = null,
     /**
-     * The monthly cost of the proposed app in USD using the previous pricing plan tier. For example, if you propose an
-     * app that uses the Professional tier, the `app_tier_downgrade_cost` field displays the monthly cost of the app if
-     * it were to use the Basic tier. If the proposed app already uses the lest expensive tier, the field is empty.
+     * The monthly cost of the proposed app in USD using the previous pricing plan tier. For
+     * example, if you propose an app that uses the Professional tier, the `app_tier_downgrade_cost`
+     * field displays the monthly cost of the app if it were to use the Basic tier. If the proposed
+     * app already uses the lest expensive tier, the field is empty.
      */
-    @JsonProperty("app_tier_downgrade_cost") val appTierDowngradeCost: Int? = null
+    @JsonProperty("app_tier_downgrade_cost") val appTierDowngradeCost: Int? = null,
 ) : SdkResource()
